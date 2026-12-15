@@ -36,30 +36,37 @@
 \DeclareMathOperator{\lcm}{lcm}
 \DeclareMathOperator{\Var}{Var}
 \DeclareMathOperator{\Img}{Im}
+\DeclareMathOperator{\Tr}{Tr}
 
-\title[Two-point Chowla conjecture over $\mathbb{F}_3{[T]}$]{The two-point Chowla conjecture over $\mathbb{F}_3[T]$}
+\title[Two-point Chowla conjecture in characteristic three]{Quantitative two-point Chowla conjecture in characteristic three}
 
 \author[Changlong Du]{Changlong Du}
 \address{Independent Researcher \textup{(ORCID: \texttt{0000-0002-2506-2270})}}
 \email{duchanglong666@gmail.com}
 
 \subjclass[2020]{11T55, 11N36, 11L05, 11T06, 11N25}
-\keywords{Chowla conjecture, M\"obius function, function fields, characteristic three, Selberg sieve, Bombieri--Weil bound, smooth polynomials}
+\keywords{Chowla conjecture, M\"obius function, Liouville function, function fields, characteristic three, arithmetic progressions, Selberg sieve, Bombieri--Weil bound}
 
 \begin{document}
-\hypersetup{pdftitle={The two-point Chowla conjecture over F_3[T]}}
+\hypersetup{pdftitle={Quantitative two-point Chowla conjecture in characteristic three}}
 \ifdefined\XeTeXrevision\special{pdf:docinfo << /Producer () >>}\fi
 \raggedbottom
 
 \begin{abstract}
-We prove the two-point Chowla conjecture for the M\"obius function over the minimal odd polynomial ring $\F_3[T]$: for every fixed nonzero shift $h \in \F_3[T] \setminus \{0\}$,
+We prove the quantitative two-point Chowla conjecture for both the M\"obius function $\mu$ and the Liouville function $\lambda$ over every fixed finite field $\F_q$ of characteristic three ($q = 3^k$, $k \ge 1$).
+For every integer $n \ge 2$ and every nonzero shift $h \in \F_q[T] \setminus \{0\}$ of degree at most $0.08 n$,
 \[
-\lim_{n \to \infty} \frac{1}{3^n} \sum_{F \in \M_n} \mu(F)\,\mu(F + h) = 0.
+\frac{1}{q^n} \left|\sum_{F \in \M_n} a(F)\,a(F + h)\right| \;\ll_q\; n^{-1/500}
+\qquad (a \in \{\mu, \lambda\}).
 \]
-Earlier unconditional results over $\F_q[T]$ required either the large-$q$ limit $q \to \infty$ or a fixed sufficiently large odd prime power $q > q_0$, or else relied on characteristic two.
-In characteristic three, the derivative kernel $\F_3[T^3]$ has dimension near $n/3$ and the derivative image $\{X^3 - T Y^3\}$ has dimension $K$ near $2n/3$.
-We introduce a conic--Parseval axis average that transfers the two-point correlation to fixed ray classes of derivatives, and we close the resulting two-row positivity problem strictly below level $K$ without crossing $2n/3$.
-The closure pairs a single-row smoothness lower bound, certified by an explicit $317$-term rational linear-programming dual incorporating the first moment of small prime degrees, with a subgroup Parseval variance bound for a single marked prime and a one-dimensional Selberg upper-bound sieve.
+Furthermore, for every squarefree monic modulus $D \in \F_q[T]$ of degree $d \le 10^{-48} n$ and every residue class $A \bmod D$,
+\[
+\frac{1}{q^{n-d}} \left|\sum_{\substack{F \in \M_n \\ F \equiv A \pmod{D}}} \mu(F)\,\mu(F + h)\right| \;\ll_q\; n^{-1/500}.
+\]
+In particular, this resolves all five characteristic-three fields $\F_3, \F_9, \F_{27}, \F_{81}, \F_{243}$ left open by large-$q$ monodromy methods.
+The proof relies solely on the one-dimensional mixed Bombieri--Weil bound, a conic--Parseval axis average with explicit collision exponent $1/120$, and exact Euler-product residue cancellation inside a low-level Selberg sieve.
+These are combined with a Fubini subgroup Parseval pairing lemma without box union bounds and an explicit $317$-term rational linear-programming dual certificate below level $2/3$.
+The Liouville extension aligns moving origins via cube-completed axes, while the progression theorem uses a shortened-space Fourier pullback over coprime squarefree axes.
 \end{abstract}
 
 \maketitle
@@ -67,146 +74,181 @@ The closure pairs a single-row smoothness lower bound, certified by an explicit 
 \section{Introduction}
 \label{sec:intro}
 
-Let $\F_3[T]$ be the polynomial ring over the field of three elements.
-For each integer $n \ge 1$, we denote by $\M_n \subset \F_3[T]$ the set of monic polynomials of degree $n$, by $\M_n^{\mathrm{sf}} \subset \M_n$ the subset of squarefree monic polynomials, and by $\mathcal{P}$ the set of monic irreducibles in $\F_3[T]$.
-We write $|D| := 3^{\deg D}$ for the norm of a nonzero polynomial $D \in \F_3[T]$, and $\mu$ for the polynomial M\"obius function, which equals $(-1)^k$ on a product of $k$ distinct monic irreducibles and vanishes on non-squarefree polynomials.
+Let $\F_q$ be a fixed finite field of characteristic three, so $q = 3^k$ for a fixed integer $k \ge 1$.
+For each integer $n \ge 1$, let $\M_n \subset \F_q[T]$ denote the set of monic polynomials of degree $n$, $\M_n^{\mathrm{sf}} \subset \M_n$ the subset of squarefree monic polynomials, and $\mathcal{P}$ the set of monic irreducibles in $\F_q[T]$.
+We write $|F| := q^{\deg F}$ for the norm of a nonzero polynomial $F \in \F_q[T]$.
+The polynomial Liouville function is $\lambda(F) := (-1)^{\Omega(F)}$, where $\Omega(F)$ counts monic irreducible factors of $F$ with multiplicity, and the polynomial M\"obius function $\mu(F)$ equals $\lambda(F)$ when $F$ is squarefree and vanishes otherwise (with $\mu(0) = \lambda(0) = 0$).
 
-For a fixed nonzero polynomial shift $h \in \F_3[T] \setminus \{0\}$, the function-field two-point Chowla conjecture predicts complete asymptotic cancellation in the autocorrelation
+For a nonzero polynomial shift $h \in \F_q[T] \setminus \{0\}$, the function-field two-point Chowla conjecture asserts cancellation in the autocorrelation
 \begin{equation}
 \label{eq:chowla-def}
-C_2(n; h) \;:=\; \frac{1}{3^n} \sum_{F \in \M_n} \mu(F)\,\mu(F + h)
+C_2(n; h; a) \;:=\; \frac{1}{q^n} \sum_{F \in \M_n} a(F)\,a(F + h)
+\qquad (a \in \{\mu, \lambda\})
 \end{equation}
 as $n \to \infty$.
-Our main theorem establishes this conjecture unconditionally over $\F_3[T]$.
+Our first main theorem establishes unconditional quantitative power-of-degree cancellation for both $\mu$ and $\lambda$ over every fixed characteristic-three field $\F_q$, uniformly over shifts of degree up to $0.08 n$.
 
 \begin{theorem}
 \label{thm:main}
-For every fixed nonzero polynomial $h \in \F_3[T] \setminus \{0\}$,
+Fix a finite field $\F_q$ of characteristic three \textup{(}$q = 3^k$, $k \ge 1$\textup{)}.
+For every integer $n \ge 2$ and every nonzero polynomial $h \in \F_q[T] \setminus \{0\}$ with $\deg h \le 0.08 n$,
 \[
-\lim_{n \to \infty} \frac{1}{3^n} \sum_{F \in \M_n} \mu(F)\,\mu(F + h) = 0.
+\frac{1}{q^n} \left|\sum_{F \in \M_n} a(F)\,a(F + h)\right| \;\ll_q\; n^{-1/500}
+\qquad (a \in \{\mu, \lambda\}),
 \]
+where the implied constant depends only on $q$ and is uniform in $h$.
 \end{theorem}
+
+Our second main theorem extends the M\"obius bound to individual residue classes modulo arbitrary squarefree polynomials of positive linear degree.
+
+\begin{theorem}
+\label{thm:ap}
+Fix a finite field $\F_q$ of characteristic three \textup{(}$q = 3^k$, $k \ge 1$\textup{)}, and set $\theta_0 := 10^{-48}$.
+For every integer $n \ge 2$, every nonzero polynomial $h \in \F_q[T] \setminus \{0\}$ with $\deg h \le 0.08 n$, every squarefree monic modulus $D \in \F_q[T]$ with $d := \deg D \le \theta_0 n$, and every residue class $A \bmod D$,
+\[
+\frac{1}{q^{n-d}} \left|\sum_{\substack{F \in \M_n \\ F \equiv A \pmod{D}}} \mu(F)\,\mu(F + h)\right| \;\ll_q\; n^{-1/500},
+\]
+where the implied constant depends only on $q$ and is uniform in $h$, $D$, and $A$.
+\end{theorem}
+
+The level $\theta_0 = 10^{-48}$ in Theorem~\ref{thm:ap} is a conservative positive threshold chosen for simplicity in the proof; no claim of optimality is made, and the progression bound is proved only for $\mu$ and squarefree moduli $D$.
 
 \subsection{Context and comparison with earlier work}
 \label{subsec:context}
 
-Over $\F_q[T]$ with $q$ odd, the first breakthrough on Chowla's conjecture was obtained by Carmon and Rudnick \cite{CarmonRudnick2014}, who proved cancellation in the large-field limit $q \to \infty$ for fixed degree $n$ by combining Pellet's discriminant formula \cite{Pellet1878,Stickelberger1897,Swan1962} with Deligne's equidistribution theorem.
-In the large-degree limit $n \to \infty$ at fixed odd prime power $q$, Sawin and Shusterman \cite{SawinShusterman2022} proved both the $k$-point Chowla conjecture and the twin-prime conjecture provided $q > q_0(k)$ is sufficiently large (with $q$ odd and coprime to the problem parameters); see also Sawin \cite{Sawin2024} for square-root cancellation in progressions.
-The threshold $q_0$ in their theorem is large because the geometric monodromy and Betti-number estimates incur exponential growth in $n$ that must be dominated by powers of $q$.
-At the minimal odd prime $q = 3$, this geometric approach stalls.
+Over $\F_q[T]$ with $q$ odd, Carmon and Rudnick \cite{CarmonRudnick2014} established the Chowla conjecture in the large-field limit $q \to \infty$ for fixed degree $n$ by combining Pellet's discriminant formula \cite{Pellet1878,Stickelberger1897,Swan1962} with Deligne's equidistribution theorem.
+In the large-degree limit $n \to \infty$ at fixed odd prime power $q$, Sawin and Shusterman \cite{SawinShusterman2022} proved both the $k$-point Chowla conjecture and the twin-prime conjecture provided $q > 4 e^2 k^2 p^2$ (with $p = \operatorname{char}(\F_q)$ odd); see also Sawin \cite{Sawin2024} for square-root cancellation in progressions.
+At $p = 3$ and $k = 2$, the threshold $4 e^2 \cdot 4 \cdot 9 \approx 266.01$ requires $q \ge 3^6 = 729$, leaving the five fixed fields $\F_3, \F_9, \F_{27}, \F_{81}, \F_{243}$ open.
+Theorems~\ref{thm:main} and~\ref{thm:ap} close all five of these fields uniformly.
 
-A separate line of work addressed characteristic two, where every polynomial decomposes as $F = A^2 + T B^2$ and the derivative $F' = B^2$ leaves a Frobenius-kernel fibre of dimension near $n/2$ \cite{CappuChiraPartI,CappuChiraPartII,DuPartIII}.
-In characteristic three, the derivative kernel $\ker(\partial) = \F_3[T^3]$ has dimension only $n/3$, while the derivative image $\Img(\partial) = \{X^3 - T Y^3\}$ has dimension near $2n/3$.
-Earlier characteristic-three studies explored Legendre-symbol and Pellet structures \cite{CappuChiraChar3}, yet fixed-$q = 3$ two-point Chowla remained open because of an apparent dimensional mismatch: a one-dimensional character sum over a kernel fibre of dimension $\ell \approx n/3$ can beat at most a single active prime of degree below $2\ell \approx 2n/3$, whereas forcing two shifted derivative rows $C_0, C_1$ to avoid large primes simultaneously by naive divisor implantation exceeds the available box dimension $K \approx 2n/3$.
+A parallel line of work treated characteristic two, where every polynomial decomposes as $F = A^2 + T B^2$ and the derivative $F' = B^2$ leaves a Frobenius-kernel fibre of dimension near $n/2$ \cite{CappuChiraPartI,CappuChiraPartII,DuPartIII}.
+In characteristic three, the derivative kernel $\ker(\partial) = \F_q[T^3]$ has dimension only $n/3$, while the derivative image $\Img(\partial) = \{X^3 - T Y^3\}$ has dimension near $2n/3$.
+Earlier characteristic-three studies investigated Legendre-symbol and Pellet structures \cite{CappuChiraChar3}, yet fixed small-$q$ two-point Chowla remained open because of an apparent dimensional mismatch: a one-dimensional character sum over a kernel fibre of dimension $\ell \approx n/3$ beats at most a single active prime of degree below $2\ell \approx 2n/3$, whereas forcing two shifted derivative rows $C_0, C_1$ to avoid large primes simultaneously by naive divisor implantation exceeds the available box dimension $K \approx 2n/3$.
 
 \subsection{Proof strategy}
 \label{subsec:overview}
 
-The proof of Theorem~\ref{thm:main} breaks this barrier through a four-link architecture in which every average Chinese remainder estimate stays strictly below the free box dimension $K = \frac{2}{3}(n + r) - O_C(1)$.
+The proofs of Theorems~\ref{thm:main} and~\ref{thm:ap} resolve this barrier through a four-link architecture operating strictly below the free box dimension $K \approx \frac{2}{3}n$, reinforced by three quantitative ingredients: exact Euler-product cancellation in the Selberg sieve, growing complexity cutoff $C = \lfloor \frac{1}{2}\log_q n \rfloor$ averaged via Fubini without box union bounds, and exact algebraic reductions for Liouville and linear-level progressions.
 
-We fix a complexity cutoff $C \ge 1$ first, send $n \to \infty$, and only let $C \to \infty$ at the end.
-For a small linear axis degree $r \asymp_C n$ chosen so that $3 \nmid (n + r)$, we average over squarefree monic axes $\pi \in \Omega_r := \M_r^{\mathrm{sf}}$ and pass to the derivative pair
+We fix absolute sieve parameters $\delta := 10^{-40}$, $\varepsilon := \delta/100$, $\theta_0 := 10^{-48}$, and $\beta := 7/10000$, and take $C := \lfloor \frac{1}{2}\log_q n \rfloor$ and $Q_* := \lcm_{\deg M \le C} M^3$, whose degree satisfies $\deg Q_* \ll_q n^{1/2} \ll \theta_0 n$.
+Choosing a small linear axis degree $r \approx \varepsilon n$ with $3 \nmid (n + r)$, we average over squarefree monic axes $\pi \in \Omega_r := \M_r^{\mathrm{sf}}$ and pass to the derivative pair
 \begin{equation}
 \label{eq:rows-def}
 C_0 = (\pi F)', \qquad C_1 = (\pi(F + h))' = C_0 + b_\pi, \qquad b_\pi := (\pi h)'.
 \end{equation}
-Because $3 \nmid (n + r)$, the common affine derivative image $\mathcal{A}$ excludes $0$, and every $C_0$ and $C_1$ has exact degree $N := n + r - 1$.
+Because $3 \nmid (n + r)$, the affine derivative image $\mathcal{A}$ excludes $0$, and every $C_0, C_1$ has exact degree $N := n + r - 1$.
 
 \medskip
 \noindent\emph{Link 1: Fibre cancellation and conic--Parseval axis averaging (Sections~\ref{sec:fibre}--\ref{sec:conic}).}
-Inside each fibre of $F \mapsto (\pi F)'$, we shift $F$ along $\pi^2 V_m^3$, where $m = \lceil (n - 2r)/3 \rceil$.
-By Pellet's formula, $\mu(F)\mu(F + h)$ factors on a fibre into local quadratic characters and root-avoidance masks modulo the prime divisors of $C_0 C_1$.
-When both rows have repeated-prime radical of degree at most $H = \lfloor \varepsilon_H n \rfloor$, the sum of degrees of simple primes exceeding the bin capacity $a = m - 3H$ across both rows is at most $b = 2a - \eta n < 2a$, and $C_0$ has a simple prime anchor of degree at least $0.09 n$, greedy bin packing followed by one-step-per-bin van der Corput differencing isolates a single exclusive active prime $P_{\mathrm{kept}}$ of degree at most $b$.
-The one-dimensional mixed Bombieri--Weil bound \cite{Weil1948,Bombieri1966} then yields exponential cancellation $O_{C,h}(3^{-c(C)n})$ on every good fibre (Proposition~\ref{prop:fibre-bw}).
+Along each fibre $F_* + \pi^2 V_m^3$ ($m = \lceil(n - 2r)/3\rceil$), Pellet's formula factors $\mu(F)\mu(F + h)$ into local quadratic characters and root-avoidance masks modulo primes dividing $C_0 C_1$.
+When both rows have repeated-prime radical of degree at most $H = \lfloor \varepsilon n \rfloor$, the total degree of simple primes exceeding the bin capacity $a = \lfloor(1/3 - 5\varepsilon)n\rfloor$ is at most $b = 2a - \varepsilon n < 2a$, and $C_0$ contains a simple prime anchor of degree at least $0.09 n$, greedy bin packing plus one-step-per-bin van der Corput differencing isolates a single exclusive active prime $P_{\mathrm{kept}}$ of degree at most $b$.
+The one-dimensional mixed Bombieri--Weil bound \cite{Weil1948,Bombieri1966} (with absolute trace $\Tr_{\F_q/\F_3}$) gives exponential cancellation $O_q(q^{-c_{\mathrm{BW}} n})$ on every good fibre, uniformly in $\deg h \le 0.08 n$ (Proposition~\ref{prop:fibre-bw}).
 
-To compare a nonnegative fibre-supported weight $W(F) = \E_{\pi \in \Omega_r}[g_\pi((\pi F)')]$ with the constant $1$, we expand the cross-axis covariance via Parseval on $V_n$.
-Pulling a non-zero frequency $\xi$ back to $V_n^*$ produces a three-slot Hankel system for $\tau^2 = A_0(T^3) + T A_1(T^3) + T^2 A_2(T^3)$.
-We classify its linear solution space by rank $0, 1, 2, 3$: rank $2$ yields a nondegenerate ternary quadratic form with determinant $-(S^2 w_0^3 + S w_1^3 + w_2^3) \neq 0$, while rank $3$ yields a congruence modulo $D(S)$ and triangularly invertible high-degree equations at infinity.
-High-complexity frequencies ($\deg D + d_\infty > C$) collide across axes with probability $O(3^{-c_1 C})$ for an absolute constant $c_1 > 0$, whereas low-complexity frequencies depend only on $U \bmod Q_*(C)$ and the top $O(C)$ digits, where $Q_*(C) := \lcm_{\deg D \le C} D^3$ (Proposition~\ref{prop:conic-parseval}).
-Normalizing $g_\pi$ on fixed ray classes reduces Theorem~\ref{thm:main} to showing that the good-fibre density $p_\pi(\mathcal{C})$ on each non-empty ray class $\mathcal{C}$ exceeds $c_0(C) \gg (C + 1)^{-1}$ for almost all $\pi \in \Omega_r$ (Corollary~\ref{cor:l2-reduction}).
+Expanding the cross-axis covariance via Parseval on $V_n$ leads to a three-slot Hankel system for $\tau^2 = A_0(S) + T A_1(S) + T^2 A_2(S)$ ($S = T^3$).
+Classifying its solution rank $0, 1, 2, 3$ yields an explicit high-complexity collision bound $O_q(q^{-C/120})$ (with $c_1 = 1/120$), while low-complexity frequencies pull back to fixed ray classes modulo $Q_*$ and the top $O(C)$ digits (Proposition~\ref{prop:conic-parseval} and Corollary~\ref{cor:l2-reduction}).
 
 \medskip
-\noindent\emph{Link 2: Cubic-box Poisson and subgroup Parseval pairing (Sections~\ref{sec:poisson}--\ref{sec:parseval}).}
-Each non-empty ray class decomposes into $O_C(1)$ equal-sized cubic boxes
-\[
-\mathcal{B}_{U_0} = \bigl\{U_0 + Q_*^3(X^3 - T Y^3) : (X, Y) \in V_{k_1} \times V_{k_2}\bigr\},
-\qquad K = k_1 + k_2 = \tfrac{2}{3}(n + r) - O_C(1).
-\]
-Over $\mathcal{B}_{U_0}$, any squarefree congruence $M_0 \mid U$, $M_1 \mid (U + b_\pi)$ with $(M_0 M_1, Q_*) = 1$ linearizes via $\gamma = T^{1/3}$ to $X - \gamma Y \equiv c \pmod{M_0 M_1}$, and Poisson summation gives an average absolute CRT error $3^{d - K + o(n)}$ uniform in $b_\pi$ and $U_0$ (Proposition~\ref{prop:cubic-poisson}).
-Instead of implanting divisors on both rows, we pair an arbitrary row-$0$ indicator $f_0$ of density $\alpha$ with a single-prime row-$1$ weight $f_1(V) = p_1^{-1} \sum_{P \in J} \mathbf{1}_{P \mid V}$ supported on a narrow window $J = [(\frac{1}{3} - 2\delta)n, (\frac{1}{3} - \delta)n]$.
-Squaring $f_1$ reaches total modulus degree at most $(\frac{2}{3} - 2\delta)n < K$, strictly inside Proposition~\ref{prop:cubic-poisson}.
-Parseval on the shift subgroup $\Lambda_r = Q_*^3 \{(\tilde p h)'\}$ then forces $\E[f_0(U) f_1(U + b_\pi)] \ge \frac{3}{4}\alpha$ simultaneously on all cubic boxes for $1 - O_{C,h}(3^{-c(C)n})$ of all axes $\pi$ (Proposition~\ref{prop:subgroup-parseval}).
+\noindent\emph{Link 2: Cubic-box Poisson and Fubini subgroup Parseval pairing (Sections~\ref{sec:poisson}--\ref{sec:parseval}).}
+Each ray class decomposes into equal-sized cubic boxes $\mathcal{B}_{U_0} = U_0 + S^3(V_{k_1}^3 - T V_{k_2}^3)$ with general box modulus $S$ ($\deg S \le 2\theta_0 n$) and free dimension $K = k_1 + k_2 \ge \frac{2}{3}n - 4\theta_0 n - o(n)$.
+Since $\deg S$ can grow with $n$, the number of boxes may be exponential, so we never take a union bound over boxes.
+On each box, Poisson summation yields an average absolute CRT error $q^{d_{\mathrm{mod}} - K + o(n)}$ uniform in $U_0$ and $b_\pi$ (Proposition~\ref{prop:cubic-poisson}).
+Pairing an arbitrary row-$0$ indicator $f_0$ with a single-prime row-$1$ weight $f_1$ supported on $J = [(\frac{1}{3} - 2\delta)n, (\frac{1}{3} - \delta)n]$ keeps squared moduli below $(\frac{2}{3} - 2\delta)n < K$.
+Subgroup Parseval on $\Lambda_r = S^3\{(\tilde p h)'\}$ (whose dimension stays $\ge \frac{2}{3} L_r - 1$ even for growing $\deg h \le 0.08 n$) gives an exponential exceptional probability per box, which averages cleanly across boxes by Fubini (Proposition~\ref{prop:subgroup-parseval}).
 
 \medskip
-\noindent\emph{Link 3: Low-level Selberg upper-bound sieve (Section~\ref{sec:selberg}).}
-When row $0$ is $0.330N$-smooth and row $1$ carries a marked prime $P \in J$, violating the giant-prime budget forces a short cofactor $W = A B$ ($\deg W \le 3\delta n$, $(AB, Q_*) = 1$) whose complement $V/(PAB)$ has no prime factor below $z \approx \frac{1}{6}n$ coprime to $P A B Q_*$.
-We excise large powerful parts $B$ ($\deg B > H$) using the exact global factorization $V = g^3 V_1$ with $g = \gcd(x_0, y_0)$ and $V_1$ squarefree, and we handle small powerful moduli $\deg B \le H$ via the exact local valuation identity $v_q(X^3 - T Y^3) = \min(3v_q(X - \gamma Y), 1 + 3v_q(Y))$ and symmetric sub-box decomposition modulo $J_B = \prod_{q^k \parallel B} q^{\lceil k/3\rceil}$.
-A one-dimensional Selberg upper-bound sieve \cite{FriedlanderIwaniec2010,IwaniecKowalski2004} then uses squarefree moduli of degree at most $(\frac{2}{3} - \delta - 10^{-4})n < K - 2H$ and bounds the bad row-$1$ weight by $O((C + 1)\delta) < \beta/4$ (Proposition~\ref{prop:bad-row1}).
+\noindent\emph{Link 3: Exact Euler cancellation and low-level Selberg sieve (Section~\ref{sec:selberg}).}
+A naive upper bound on the Selberg factor $L(S) = \prod_{p \mid S}(1 - |p|^{-1})^{-1}$ would force $\delta$ to shrink with $C$, blocking a quantitative rate.
+Instead, we prove an exact generating-function identity $H_S(u) := L(S)(1 - u) F_S(u)$ with $H_S(1) = 1$, which cancels $L(S)$ completely up to an additive error $O_q((1 + \log n)^3)$ (Lemma~\ref{lem:euler-cancel}).
+Combined with global powerful-tail excision ($V = g^3 V_1$), exact small-modulus prime-power rank $\rho(B) \le |B|^{-3/5}$, and symmetric sub-box decomposition modulo $J_B = \prod_{p^j \parallel B} p^{\lceil j/3\rceil}$ (Lemma~\ref{lem:prime-power}), the one-dimensional Selberg sieve \cite{FriedlanderIwaniec2010,IwaniecKowalski2004} bounds the bad row-$1$ weight by less than $\beta/4$ with fixed $\delta = 10^{-40}$ (Proposition~\ref{prop:bad-row1}).
 
 \medskip
-\noindent\emph{Link 4: Single-row smoothness below level $2/3$ via an exact rational dual certificate (Section~\ref{sec:certificate}).}
-It remains to establish a uniform positive density $\alpha \ge \beta = 7/10000$ for the single-row event $0.10 N' < P^+(U/g_0) \le 0.330 N'$ on every cubic box $\mathcal{B}_{U_0}$, using only divisor moments of total degree at most $0.660 N' < K$.
-Because $0.660 + 0.330 = 0.990 < 1$, naive divisor implantation cannot force all prime factors below $0.330 N'$.
-We overcome this by incorporating the first moment of the small-prime degree mass $\sigma(\widetilde U) = (N')^{-1} \sum_{\deg p \le 0.10 N'} v_p(\widetilde U)\deg p$, whose product with squarefree divisors of degree up to $0.560 N'$ still has total modulus degree at most $0.660 N' < K$.
-An explicit $317$-term rational linear-programming dual certificate (integer numerators over denominator $10^6$), verified in exact integer and rational arithmetic over all $3{,}882$ relaxed partition types and $7{,}762$ interval endpoints, certifies a main term strictly exceeding $769/10^6$ (Proposition~\ref{prop:single-row-smooth}).
-Combining Links 1--4 completes the proof of Theorem~\ref{thm:main} in Section~\ref{sec:assembly}.
+\noindent\emph{Link 4: Rational dual certificate, Liouville alignment, and AP pullback (Sections~\ref{sec:certificate}--\ref{sec:ap}).}
+Because the prime polynomial theorem $I_q(j) \sim q^j/j$ yields harmonic weights $w_j = \log(\mathrm{hi}_j/\mathrm{lo}_j)$ independent of $q$, the same $317$-term exact rational dual certificate (incorporating the small-prime degree mass $\sigma(\widetilde U)$ up to total modulus $0.660 N' < K$) establishes a uniform smoothness density $\ge \beta = 7/10000$ on every box in $\F_q[T]$, with the powerful part of $\sigma(\widetilde U)$ bounded boxwise via local rank rather than coarse box conditioning (Proposition~\ref{prop:single-row-smooth}).
+Fubini assembly yields Theorem~\ref{thm:main} for $a = \mu$ at rate $O_q(q^{-C/240}) \ll_q n^{-1/500}$ (Section~\ref{sec:assembly}).
+
+To prove Theorem~\ref{thm:main} for $a = \lambda$ (Section~\ref{sec:liouville}), we peel square factors via $\lambda(F) = \sum_{A^2 \mid F} \mu(F/A^2)$, truncate at $L = \lceil \log_q n \rceil$, and align the CRT pair $F_0 = B_1^2 G + \alpha_0$, $F_1 = A_1^2 G + \alpha_1$ via the cube-completed common coordinates $R_0 = A_1^3(B_1 \pi F_0)'$ and $R_1 = B_1^3(A_1 \pi F_1)'$, which share the cube multiplier $s^3 = (A_1 B_1)^3$ and differ by $(\pi s h_1)'$ (Proposition~\ref{prop:liouville-align}).
+To prove Theorem~\ref{thm:ap} (Section~\ref{sec:ap}), we restrict to coprime squarefree axes $(\pi, D) = 1$, pull back dual frequencies via the exact identity $\eta(D^2 Z) = \xi_D((\pi Z)')$ on the shortened space $V_{n-3d}$ (Lemma~\ref{lem:ap-pullback}), and establish the uniform coprime-axis density lower bound $\gg_q (1 + \log n)^{-1}$ (Lemma~\ref{lem:coprime-axis-density}).
 
 \begin{remark}
 \label{rem:sharp-char3}
-The proof exploits a numerical coincidence unique to characteristic three: the fibre Bombieri--Weil threshold $2\ell \approx \frac{2}{3}n$ matches the free derivative-image dimension $K \approx \frac{2}{3}n$, and the single-prime window $J$ near $\frac{1}{3}n$ sits simultaneously below $\frac{1}{2}K$ (so its square stays below $K$ in Link~2) and at $1 - 2\ell$ (so bad giant-prime configurations leave a short cofactor $W$ of degree $O(\delta n)$ in Link~3).
-In odd characteristic $p \ge 5$, one has $2\ell \approx \frac{2}{p}n$ while $K \approx (1 - \frac{1}{p})n$, breaking this exact balance.
+The proof exploits a dimensional balance unique to characteristic three: the fibre Bombieri--Weil threshold $2\ell \approx \frac{2}{3}n$ matches the free derivative-image dimension $K \approx \frac{2}{3}n$, so the single-prime window $J$ near $\frac{1}{3}n$ sits simultaneously below $\frac{1}{2}K$ (keeping squared moduli below $K$ in Link~2) and at $1 - 2\ell$ (leaving a short cofactor of degree $O(\delta n)$ in Link~3).
+In odd characteristic $p \ge 5$, one has $2\ell \approx \frac{2}{p}n$ whereas $K \approx (1 - \frac{1}{p})n$, breaking this exact match.
 \end{remark}
 
 \subsection{Organisation}
 \label{subsec:org}
 
-Section~\ref{sec:params} fixes all global parameters and elementary polynomial conventions.
-Section~\ref{sec:fibre} proves the fibre surjectivity and one-step-per-bin Bombieri--Weil bound.
-Section~\ref{sec:conic} develops the conic--Parseval axis average and ray-class $L^2$ reduction.
-Section~\ref{sec:poisson} establishes the cubic-box linear Poisson identity and average CRT error below $K$.
-Section~\ref{sec:parseval} proves the subgroup Parseval pairing lemma.
-Section~\ref{sec:selberg} establishes the local prime-power rank, powerful tail excision, and Selberg upper bound for bad row-$1$ weights.
-Section~\ref{sec:certificate} constructs and verifies the single-row smoothness lower bound via the $317$-term rational dual certificate.
-Section~\ref{sec:assembly} assembles the four links to prove Theorem~\ref{thm:main}.
-Section~\ref{sec:verification} documents the standalone computational verification scripts, their exact outputs and checksums, and a four-part tool and computational resource disclosure.
+Section~\ref{sec:params} fixes global parameters and characteristic-three field conventions.
+Section~\ref{sec:fibre} proves fibre surjectivity and the one-step-per-bin Bombieri--Weil bound.
+Section~\ref{sec:conic} develops the conic--Parseval axis average with explicit collision exponent $c_1 = 1/120$.
+Section~\ref{sec:poisson} establishes the cubic-box Poisson identity and uniform average CRT below $K$.
+Section~\ref{sec:parseval} proves the Fubini subgroup Parseval pairing lemma.
+Section~\ref{sec:selberg} proves exact Euler cancellation, boxwise prime-power rank bounds, and the Selberg upper bound for bad row-$1$ weights.
+Section~\ref{sec:certificate} establishes uniform single-row smoothness below level $2/3$ via the $317$-term rational dual certificate.
+Section~\ref{sec:assembly} completes Theorem~\ref{thm:main} for $a = \mu$.
+Section~\ref{sec:liouville} proves the Liouville extension of Theorem~\ref{thm:main}.
+Section~\ref{sec:ap} proves Theorem~\ref{thm:ap} for squarefree arithmetic progressions.
+Section~\ref{sec:verification} documents the four standalone computational verification scripts, their checksums, scope boundaries, and tool disclosure.
 
-\section{Parameters and notation}
+\section{Parameters and characteristic-three conventions}
 \label{sec:params}
 
-Throughout the paper, $h \in \F_3[T] \setminus \{0\}$ is a fixed nonzero polynomial.
-We write $V_j := \{f \in \F_3[T] : \deg f < j\}$ for $j \ge 1$ and $V_0 := \{0\}$, and we denote by $f' = \partial(f)$ the formal derivative of $f$ with respect to $T$.
-Prime symbols are reserved exclusively for formal $T$-derivatives.
-For a nonzero polynomial $f \in \F_3[T]$, we denote by $P^+(f)$ the maximum degree of a monic irreducible dividing $f$ (with $P^+(c) = 0$ for $c \in \F_3^\times$), by $v_q(f)$ the $q$-adic valuation at $q \in \mathcal{P}$, and by $\varphi(D) := |D| \prod_{q \mid D}(1 - |q|^{-1})$ the Euler totient function on $\F_3[T]$.
-By the prime polynomial theorem over $\F_3[T]$ \cite[Theorem~2.2]{Rosen2002}, the number $I_3(j)$ of monic irreducibles of degree $j$ satisfies
+Throughout the paper, $\F_q$ is a fixed finite field of characteristic three ($q = 3^k$, $k \ge 1$).
+All implied constants in $\ll_q$ and $O_q(\cdot)$ may depend on $q$ but are uniform in $n$, $h$, $D$, and $A$ within their stated ranges.
+We write $V_j := \{f \in \F_q[T] : \deg f < j\}$ for $j \ge 1$ and $V_0 := \{0\}$, so $|V_j| = q^j$.
+Prime symbols denote exclusively formal $T$-derivatives $f' = \partial(f)$.
+For a nonzero $f \in \F_q[T]$, we denote by $P^+(f)$ the maximum degree of a monic irreducible dividing $f$ (with $P^+(c) = 0$ for $c \in \F_q^\times$), by $v_p(f)$ the $p$-adic valuation at $p \in \mathcal{P}$, and by $\varphi(M) := |M| \prod_{p \mid M}(1 - |p|^{-1})$ the polynomial Euler totient function.
+By the prime polynomial theorem over $\F_q[T]$ \cite[Theorem~2.2]{Rosen2002}, the number $I_q(j)$ of monic irreducibles of degree $j$ satisfies
 \begin{equation}
 \label{eq:prime-poly}
-I_3(j) = \frac{3^j}{j} + O\!\left(\frac{3^{j/2}}{j}\right), \qquad I_3(j) \le \frac{3^j}{j} \quad (j \ge 1).
+I_q(j) = \frac{q^j}{j} + O\!\left(\frac{q^{j/2}}{j}\right), \qquad I_q(j) \le \frac{q^j}{j} \quad (j \ge 1).
 \end{equation}
 
-We fix an integer complexity cutoff $C \ge 1$, take $n \to \infty$ with $C$ and $h$ fixed, and send $C \to \infty$ only at the conclusion of Section~\ref{sec:assembly}.
-Given $C \ge 1$, we set
+Over $\F_q[T]$ with $q = 3^k$, the cube map $x \mapsto x^3$ is an $\F_3$-linear (Frobenius-semilinear, generally not $\F_q$-linear) field automorphism of $\F_q$.
+Even so, the derivative kernel $\F_q[T^3]$, the derivative image $\Img(\partial) = \{X^3 - T Y^3\}$, all cube-slot coordinate boxes, and all linearized congruence kernels over $\F_q[T]$ remain $\F_q$-vector subspaces, so free dimensions translate into cardinality $q^j$.
+For Fourier analysis on $\F_q[T]$, we fix the standard nontrivial additive character $e_q(x) := \exp\bigl(\frac{2\pi i}{3} \Tr_{\F_q/\F_3}(x)\bigr)$ on $\F_q$.
+Because the trace pairing $(x, y) \mapsto \Tr_{\F_q/\F_3}(x y)$ is nondegenerate on $\F_q \times \F_q$, a linear functional vanishes if and only if its trace pairing vanishes for every $\F_q$-scalar multiple.
+
+We fix the absolute parameters
 \begin{equation}
 \label{eq:global-params}
-\delta := \frac{10^{-30}}{C + 1}, \qquad
-\varepsilon_r = \varepsilon_H = \eta := \frac{\delta}{100}, \qquad
-H := \lfloor \varepsilon_H n \rfloor, \qquad
+\delta := 10^{-40}, \qquad
+\varepsilon := \frac{\delta}{100} = 10^{-42}, \qquad
+\theta_0 := 10^{-48}, \qquad
 \beta := \frac{7}{10000}.
 \end{equation}
-For each sufficiently large $n$, we choose $r \in \{\lfloor \varepsilon_r n \rfloor, \lfloor \varepsilon_r n \rfloor + 1\}$ such that $3 \nmid (n + r)$, and we put
+For $n$ sufficiently large (depending only on $q$; small $n$ are absorbed into the implied constant of $\ll_q$), we set the growing complexity cutoff and auxiliary scales
+\begin{equation}
+\label{eq:growing-C}
+C := \left\lfloor \frac{1}{2}\log_q n \right\rfloor, \qquad
+Q_* := \lcm_{\deg M \le C} M^3, \qquad
+H := \lfloor \varepsilon n \rfloor.
+\end{equation}
+By~\eqref{eq:prime-poly}, the degree of $Q_*$ satisfies
+\begin{equation}
+\label{eq:deg-Qstar}
+\deg Q_* = 3 \sum_{j=1}^{C} j I_q(j) \left\lfloor \frac{C}{j} \right\rfloor
+\le 3 \sum_{i \ge 1} \sum_{j \le C/i} q^j
+\le \frac{3q}{q - 1} q^C + O_q(C q^{C/2})
+\ll_q n^{1/2}.
+\end{equation}
+In our unified framework (Sections~\ref{sec:poisson}--\ref{sec:certificate}), cubic boxes are conditioned modulo a monic modulus $S$ with $Q_* \mid S$ and $\deg S \le 2\theta_0 n$ for large $n$: specifically, $S = Q_*$ for the M\"obius case of Theorem~\ref{thm:main}, $S = s Q_*$ (with $\deg s = O(\log n)$) for the Liouville case in Section~\ref{sec:liouville}, and $S = D Q_*$ ($\deg D \le \theta_0 n$) for Theorem~\ref{thm:ap} in Section~\ref{sec:ap}.
+
+We choose $r \in \{\lfloor \varepsilon n \rfloor, \lfloor \varepsilon n \rfloor + 1\}$ such that $3 \nmid (n + r)$, and we define
 \begin{equation}
 \label{eq:deg-params}
 N := n + r - 1, \qquad
 m := \left\lceil \frac{n - 2r}{3} \right\rceil, \qquad
-a := m - 3H, \qquad
-b := 2a - \eta n.
+a := \bigl\lfloor (\tfrac{1}{3} - 5\varepsilon)n \bigr\rfloor, \qquad
+b := 2a - \varepsilon n.
 \end{equation}
-We set $\Omega_r := \M_r^{\mathrm{sf}}$ and define the row-$1$ prime degree window
+We set $\Omega_r := \M_r^{\mathrm{sf}}$ (which has exact density $1 - q^{-1}$ in $\M_r$ for $r \ge 2$) and define the row-$1$ prime window
 \begin{equation}
 \label{eq:window-J}
 J := \Bigl[\Bigl(\tfrac{1}{3} - 2\delta\Bigr)n,\; \Bigl(\tfrac{1}{3} - \delta\Bigr)n\Bigr], \qquad
 p_1 := \sum_{\substack{P \in \mathcal{P} \\ \deg P \in J}} \frac{1}{|P|}.
 \end{equation}
-For sufficiently large $n$ (depending on $C$ and $h$), the definitions~\eqref{eq:global-params}--\eqref{eq:window-J} ensure that
+For all sufficiently large $n$ and every nonzero $h \in \F_q[T]$ with $\deg h \le 0.08 n$, the choices~\eqref{eq:global-params}--\eqref{eq:window-J} ensure
 \begin{equation}
 \label{eq:basic-ineqs}
 0.330 N < a, \qquad
@@ -215,39 +257,37 @@ For sufficiently large $n$ (depending on $C$ and $h$), the definitions~\eqref{eq
 r + \deg h - 1 < 0.09 n, \qquad
 p_1 \ge \delta.
 \end{equation}
-Indeed, $p_1 \to \log\bigl((\frac{1}{3} - \delta)/(\frac{1}{3} - 2\delta)\bigr) > 3\delta$ as $n \to \infty$ by~\eqref{eq:prime-poly}.
-Moreover, $b = 2a - \eta n < 2a$, which ensures that any two primes of degree exceeding $a$ have degree sum strictly greater than $b$.
+Indeed, $p_1 \to \log\bigl((\frac{1}{3} - \delta)/(\frac{1}{3} - 2\delta)\bigr) > 3\delta$ by~\eqref{eq:prime-poly}.
+Moreover, $m - 3H \ge a$ (with linear room to accommodate the slightly shortened fibres of Sections~\ref{sec:liouville} and~\ref{sec:ap}) and $b = 2a - \varepsilon n < 2a$, so any two primes of degree exceeding $a$ have degree sum strictly greater than $b$.
 
 \section{Derivative fibres and one-step-per-bin Bombieri--Weil cancellation}
 \label{sec:fibre}
 
-Let $V := \partial(V_{n+r})$ be the $\F_3$-linear space of polynomials of degree less than $N$ having zero coefficient at every $T^{3i+2}$.
+Let $V := \partial(V_{n+r})$ be the $\F_q$-linear space of polynomials of degree less than $N$ with zero coefficient at every $T^{3i+2}$.
 Because $3 \nmid (n + r)$, the leading derivative $(T^{n+r})'$ is nonzero of degree $N$, and we set $\mathcal{A} := (T^{n+r})' + V$.
 
 \begin{lemma}[Fibre surjectivity and exact degree]
 \label{lem:surjectivity}
-Let $n$ be sufficiently large so that $n > 2r + \deg h$, and let $\pi \in \Omega_r$.
+Let $n$ be sufficiently large, let $h \in \F_q[T] \setminus \{0\}$ satisfy $\deg h \le 0.08 n$, and let $\pi \in \Omega_r$.
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item The affine map $F \mapsto (\pi F)'$ maps $\M_n$ surjectively onto $\mathcal{A}$, and every fibre is a translate of $\pi^2 V_m^3$.
-\item Every $U \in \mathcal{A}$ is nonzero of exact degree $N$; moreover, for $b_\pi := (\pi h)'$, the shifted polynomial $U + b_\pi$ also has exact degree $N$ and agrees with $U$ on all top $n - \deg h - 1$ coefficients.
-\item For a given nonzero $h \in \F_3[T]$, at most one $\pi \in \Omega_r$ satisfies $b_\pi = 0$.
+\item Every $U \in \mathcal{A}$ is nonzero of exact degree $N$; moreover, for $b_\pi := (\pi h)'$, the shifted polynomial $U + b_\pi$ also has exact degree $N$ and agrees with $U$ on all top $0.91 n$ coefficients.
+\item For a given nonzero $h \in \F_q[T]$, at most one $\pi \in \Omega_r$ satisfies $b_\pi = 0$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-For $G \in V_n$, we have $(\pi G)' = 0$ if and only if $\pi G = Z^3$ for some $Z \in \F_3[T]$.
-Because $\pi$ is squarefree, every irreducible dividing $\pi$ divides $Z$, so $\pi \mid Z$ and therefore $G = \pi^2 x^3$ with $\deg x < (n - 2r)/3$, that is, $x \in V_m$.
-Hence the linear part of $F \mapsto (\pi F)'$ has kernel $\pi^2 V_m^3$ of dimension $m$.
-Its image lies in $V$, whose dimension is
+For $G \in V_n$, we have $(\pi G)' = 0$ if and only if $\pi G = Z^3$ for some $Z \in \F_q[T]$.
+Since $\pi$ is squarefree, $\pi \mid Z$ and hence $G = \pi^2 x^3$ with $x \in V_m$.
+The linear part therefore has kernel $\pi^2 V_m^3$ of $\F_q$-dimension $m$, while its image lies in $V$, which has $\F_q$-dimension
 \[
-\dim V = (n + r) - \left\lceil \frac{n + r}{3} \right\rceil = n - \left\lceil \frac{n - 2r}{3} \right\rceil = n - m.
+\dim_{\F_q} V = (n + r) - \left\lceil \frac{n + r}{3} \right\rceil = n - \left\lceil \frac{n - 2r}{3} \right\rceil = n - m.
 \]
-Since $(\pi - T^r)T^n \in V_{n+r}$, we have $(\pi T^n)' \in \mathcal{A}$, so the affine map $\M_n \to \mathcal{A}$ is surjective.
-This proves (i).
+Since $(\pi - T^r) T^n \in V_{n+r}$, we have $(\pi T^n)' \in \mathcal{A}$, giving surjectivity onto $\mathcal{A}$.
 
-Part (ii) follows because $3 \nmid (n + r)$ forces $(T^{n+r})'$ to have degree $N$ with nonzero leading coefficient, whereas every $v \in V$ has degree less than $N$ and $\deg b_\pi \le r + \deg h - 1 < N$.
-For (iii), $(\pi h)' = 0$ means $\pi h = c Z^3$ with $c \in \F_3^\times$.
-Since $\pi$ is monic and squarefree, for each $q \in \mathcal{P}$ we must have $v_q(\pi) \in \{0, 1\}$ and $v_q(\pi) + v_q(h) \equiv 0 \pmod{3}$, which determines $\pi$ uniquely if such a polynomial exists.
+Part (ii) follows because $3 \nmid (n + r)$ forces $(T^{n+r})'$ to have degree $N$, while $\deg v < N$ for $v \in V$ and $\deg b_\pi \le r + \deg h - 1 < 0.09 n$.
+For (iii), $(\pi h)' = 0$ means $\pi h = c Z^3$ with $c \in \F_q^\times$.
+Because $\pi$ is monic and squarefree, $v_p(\pi) \in \{0, 1\}$ and $v_p(\pi) + v_p(h) \equiv 0 \pmod{3}$ for every $p \in \mathcal{P}$, which uniquely determines $\pi$ if it exists.
 \end{proof}
 
 Fix $\pi \in \Omega_r$ with $b_\pi \neq 0$.
@@ -260,138 +300,116 @@ We define the set $\mathcal{S}_{\mathrm{BW},\pi} \subset \mathcal{A}$ of good fi
 
 \begin{proposition}[Exponential cancellation on good fibres]
 \label{prop:fibre-bw}
-Fix $C \ge 1$ and $h \in \F_3[T] \setminus \{0\}$.
-There exists a constant $c_{\mathrm{BW}} = c_{\mathrm{BW}}(C) > 0$ such that for all sufficiently large $n$, every $\pi \in \Omega_r$ with $b_\pi \neq 0$, and every $C_0 \in \mathcal{S}_{\mathrm{BW},\pi}$,
+There exists an absolute constant $c_{\mathrm{BW}} > 0$ such that for all sufficiently large $n$, every $h \in \F_q[T] \setminus \{0\}$ with $\deg h \le 0.08 n$, every $\pi \in \Omega_r$ with $b_\pi \neq 0$, and every $C_0 \in \mathcal{S}_{\mathrm{BW},\pi}$,
 \begin{equation}
 \label{eq:fibre-bw}
-\left|\frac{1}{3^m} \sum_{\substack{F \in \M_n \\ (\pi F)' = C_0}} \mu(F)\,\mu(F + h)\right| \;\ll_{C,h}\; 3^{-c_{\mathrm{BW}} n}.
+\left|\frac{1}{q^m} \sum_{\substack{F \in \M_n \\ (\pi F)' = C_0}} \mu(F)\,\mu(F + h)\right| \;\ll_q\; q^{-c_{\mathrm{BW}} n}.
 \end{equation}
 \end{proposition}
 
 \begin{proof}
-Fix a base point $F_* \in \M_n$ with $(\pi F_*)' = C_0$, so the fibre is parametrized by $F(x) = F_* + \pi^2 x^3$ for $x \in V_m$.
-For each $i \in \{0, 1\}$, the residue class of $F(x) + i h$ modulo $\pi^2$ is constant along the fibre.
-If some irreducible $q \mid \pi$ satisfies $q^2 \mid (F_* + i h)$, then $\mu(F(x) + ih) = 0$ identically on the fibre and~\eqref{eq:fibre-bw} is trivial.
-Otherwise, $g_i := \gcd(\pi, F(x) + i h)$ is independent of $x$ and divides $\pi$ with $\mu(g_i) \neq 0$.
-Writing $F(x) + ih = g_i A_i(x)$ with $(A_i(x), \pi) = 1$, we obtain
+Fix a base point $F_* \in \M_n$ with $(\pi F_*)' = C_0$, parametrizing the fibre by $F(x) = F_* + \pi^2 x^3$ ($x \in V_m$).
+For each $i \in \{0, 1\}$, the residue class of $F(x) + i h \bmod \pi^2$ is constant along the fibre.
+If some $p \mid \pi$ satisfies $p^2 \mid (F_* + i h)$, then $\mu(F(x) + ih) = 0$ identically and~\eqref{eq:fibre-bw} is trivial.
+Otherwise, $g_i := \gcd(\pi, F(x) + ih)$ is fibre-constant with $\mu(g_i) \neq 0$, and $F(x) + ih = g_i A_i(x)$ satisfies $(A_i(x), \pi) = 1$ and
 \[
 A_i(x) = A_{i,*} + \frac{\pi^2}{g_i} x^3, \qquad \mu(F(x) + ih) = \mu(g_i)\,\mu(A_i(x)).
 \]
-At any root of $A_i(x)$ in an algebraic closure, differentiating $\pi(F(x) + ih) = \pi g_i A_i(x)$ yields $C_i = \pi g_i A_i(x)'$.
-By Pellet's formula in odd characteristic \cite{Pellet1878,Stickelberger1897,Swan1962}, for any monic $A \in \F_3[T]$,
+At any root of $A_i(x)$ in an algebraic closure, differentiating $\pi(F(x) + ih) = \pi g_i A_i(x)$ gives $C_i = \pi g_i A_i(x)'$.
+By Pellet's formula in odd characteristic \cite{Pellet1878,Stickelberger1897,Swan1962}, for every monic $A \in \F_q[T]$,
 \[
-\mu(A) = (-1)^{\deg A}\,\chi_{\F_3}\bigl(\Disc(A)\bigr),
+\mu(A) = (-1)^{\deg A}\,\chi_q\bigl(\Disc(A)\bigr),
 \]
-where $\chi_{\F_3}$ is the quadratic character of $\F_3^\times$ extended by $\chi_{\F_3}(0) = 0$.
-Using $\Disc(A_i) = \pm \Res(A_i, A_i')$, the product rule for resultants, and the constancy of $A_i(x) \bmod p$ for $p \mid \pi$, the product $\mu(F(x))\mu(F(x)+h)$ equals a fibre-constant sign times
+where $\chi_q$ is the quadratic character of $\F_q^\times$ extended by $\chi_q(0) = 0$.
+Using $\Disc(A_i) = \pm \Res(A_i, A_i')$, multiplicativity of resultants, and constancy of $A_i(x) \bmod p$ for $p \mid \pi$, the product $\mu(F(x))\mu(F(x)+h)$ equals a fibre-constant sign times
 \begin{equation}
 \label{eq:pellet-product}
 \prod_{\substack{p \mid C_0 C_1 \\ p \nmid \pi}} \psi_p(x),
 \end{equation}
-where for each $p \nmid \pi$: if $p$ divides $C_i$ to odd multiplicity, then $A_i(x) \bmod p$ contributes $\chi_p(x + c_{i,p})$ (using that $x \mapsto x^3$ is a field automorphism of $\F_3[T]/p$ and $\pi^2/g_i$ is invertible modulo $p$); if $p$ divides $C_i$ to positive even multiplicity, it contributes the root-avoidance mask $\mathbf{1}_{p \nmid A_i(x)}$.
-Here $\chi_p$ denotes the quadratic character of $(\F_3[T]/p)^\times$ extended by $\chi_p(0) = 0$.
+where for $p \nmid \pi$: if $p$ divides $C_i$ to odd multiplicity, then $A_i(x) \bmod p$ contributes $\chi_p(x + c_{i,p})$ (since $x \mapsto x^3$ is a field automorphism of $\F_q[T]/p$ and $\pi^2/g_i$ is a unit modulo $p$, and $\chi_p$ is the quadratic character of $(\F_q[T]/p)^\times$ extended by $0$); if $p$ divides $C_i$ to positive even multiplicity, it contributes the root-avoidance mask $\mathbf{1}_{p \nmid A_i(x)}$.
 
-We select a single distinguished active prime $P_{\mathrm{kept}}$ as follows.
-Because $b = 2a - \eta n < 2a$, condition \textup{(BW2)} permits at most one simple prime of degree exceeding $a$ across both rows.
-If such a prime exists, we take $P_{\mathrm{kept}}$ to be that prime; it cannot divide the other row as a simple prime (else the sum in \textup{(BW2)} exceeds $2a > b$) nor as a repeated prime (else its degree exceeds $a > H$, contradicting \textup{(BW1)}).
-If no such giant prime exists, we take $P_{\mathrm{kept}}$ to be the anchor of degree $\ge 0.09 n$ guaranteed by \textup{(BW3)}.
-Since $\deg b_\pi \le r + \deg h - 1 < 0.09 n$, we have $P_{\mathrm{kept}} \nmid b_\pi$, so $P_{\mathrm{kept}}$ divides $C_0$ simply and does not divide $C_1$.
-In both cases, $\deg P_{\mathrm{kept}} \ge 0.09 n > \max(r, \deg h)$, so $P_{\mathrm{kept}} \nmid \pi$, and $\psi_{P_{\mathrm{kept}}}(x) = \chi_{P_{\mathrm{kept}}}(x + c_*)$ is a pure linear quadratic character.
+We select a unique exclusive active prime $P_{\mathrm{kept}}$ as follows.
+Because $b = 2a - \varepsilon n < 2a$, condition \textup{(BW2)} allows at most one simple prime of degree exceeding $a$ across both rows.
+If such a prime exists, we take it as $P_{\mathrm{kept}}$; it cannot divide the other row simply (else the sum in \textup{(BW2)} exceeds $2a > b$) nor repeatedly (else its degree exceeds $a > H$, contradicting \textup{(BW1)}).
+Otherwise, we take $P_{\mathrm{kept}}$ to be the anchor of degree $\ge 0.09 n$ from \textup{(BW3)}.
+By~\eqref{eq:basic-ineqs}, $\deg b_\pi \le r + \deg h - 1 < 0.09 n \le \deg P_{\mathrm{kept}}$, so $P_{\mathrm{kept}} \nmid b_\pi$ and $P_{\mathrm{kept}}$ divides $C_0$ simply without dividing $C_1$.
+In both cases, $\deg P_{\mathrm{kept}} \ge 0.09 n > r$, so $P_{\mathrm{kept}} \nmid \pi$ and $\psi_{P_{\mathrm{kept}}}(x) = \chi_{P_{\mathrm{kept}}}(x + c_*)$.
 
 Let $E$ be the product of all distinct repeated prime divisors of $C_0$ and $C_1$ not dividing $\pi$; by \textup{(BW1)}, $\deg E \le 2H$.
-We partition $V_m$ into residue boxes $x = x_0 + E y$ with $y \in V_\ell$, where $\ell := m - \deg E \ge m - 2H = a + H$.
+Partition $V_m$ into residue boxes $x = x_0 + E y$ with $y \in V_\ell$, where $\ell := m - \deg E \ge m - 2H \ge a + H$ (since $m \ge (\frac{1}{3} - \frac{2}{3}\varepsilon)n$ and $a \le (\frac{1}{3} - 5\varepsilon)n$).
 On each box, all factors $\psi_p$ with $p \mid E$ are constant.
-We list the remaining primes $p \mid C_0 C_1$ ($p \nmid \pi E P_{\mathrm{kept}}$), each of degree at most $a$, and greedily pack them into pairwise coprime products $B_1, \dots, B_{J_{\mathrm{bin}}}$ of degree at most $a$ so that $\deg(B_j B_{j+1}) > a$ for $1 \le j < J_{\mathrm{bin}}$.
-Since the sum of degrees of all packed primes is at most $2N$, we have
-\[
-J_{\mathrm{bin}} \le \left\lfloor \frac{4N}{a} \right\rfloor + 1 \le 14
-\]
-for large $n$.
+Pack all remaining primes $p \mid C_0 C_1$ ($p \nmid \pi E P_{\mathrm{kept}}$, each of degree $\le a$) greedily into pairwise coprime products $B_1, \dots, B_{J_{\mathrm{bin}}}$ of degree $\le a$ with $\deg(B_j B_{j+1}) > a$.
+Since the sum of all degrees is at most $2N$, we have $J_{\mathrm{bin}} \le \lfloor 4N/a \rfloor + 1 \le 14$.
 
 Fix a residue box $x_0 + E V_\ell$ and write $f(y) := \prod_{p \nmid \pi E} \psi_p(x_0 + E y)$.
-At step $j = 1, \dots, J_{\mathrm{bin}}$, we average $y$ over shifts $y \mapsto y + B_j z_j$ with $z_j \in V_{\ell - \deg B_j}$ (a subgroup of dimension at least $\ell - a \ge H$).
-By Cauchy--Schwarz, the factors $\psi_p$ with $p \mid B_j$ are periodic modulo $B_j$ and drop out upon differencing $z_j^{(1)} - z_j^{(2)}$, which remains uniformly distributed over $V_{\ell - \deg B_j}$.
-Iterating $J_{\mathrm{bin}}$ times yields
+Applying one-step van der Corput differencing along the $\F_q$-subspaces $B_j V_{\ell - \deg B_j}$ (each of dimension at least $\ell - a \ge H$) for $j = 1, \dots, J_{\mathrm{bin}}$ eliminates all $p \mid B_j$ and yields
 \begin{equation}
 \label{eq:vdc-corners}
 \left|\E_{y \in V_\ell} f(y)\right|^{2^{J_{\mathrm{bin}}}}
 \;\le\; \E_{\mathbf{u}} \left|\E_{y \in V_\ell} \prod_{\omega \in \{0,1\}^{J_{\mathrm{bin}}}} \chi_{P_{\mathrm{kept}}}\!\Bigl(E y + c_0 + E \sum_{j=1}^{J_{\mathrm{bin}}} \omega_j B_j u_j\Bigr)\right|,
 \end{equation}
 where $\mathbf{u} = (u_1, \dots, u_{J_{\mathrm{bin}}}) \in \prod_{j=1}^{J_{\mathrm{bin}}} V_{\ell - \deg B_j}$.
+Two distinct corners $\omega \neq \omega'$ collide modulo $P_{\mathrm{kept}}$ only if $\sum_j (\omega_j - \omega'_j) B_j u_j \equiv 0 \pmod{P_{\mathrm{kept}}}$.
+Since each $\omega_j - \omega'_j \in \{0, \pm 1\} \subset \F_3$ and $(B_{j_0}, P_{\mathrm{kept}}) = 1$ at an index where $\omega_{j_0} \neq \omega'_{j_0}$, each nontrivial relation holds with probability at most $q^{-\min(\ell - \deg B_{j_0}, \deg P_{\mathrm{kept}})} \le q^{-H}$.
+Summing over at most $3^{J_{\mathrm{bin}}} - 1$ nontrivial relations (whose coefficients remain in the prime field $\F_3$) bounds the collision probability by $3^{J_{\mathrm{bin}}} q^{-H}$.
 
-Two distinct corners $\omega \neq \omega'$ produce the same root modulo $P_{\mathrm{kept}}$ only if $\sum_{j=1}^{J_{\mathrm{bin}}} (\omega_j - \omega'_j) B_j u_j \equiv 0 \pmod{P_{\mathrm{kept}}}$.
-Pick an index $j_0$ with $\omega_{j_0} \neq \omega'_{j_0}$.
-Because $B_{j_0}$ is coprime to $P_{\mathrm{kept}}$, for any fixed values of $u_j$ ($j \neq j_0$), this congruence fixes $u_{j_0} \bmod P_{\mathrm{kept}}$ to a unique residue class, which hits $V_{\ell - \deg B_{j_0}}$ with probability at most $3^{-\min(\ell - \deg B_{j_0}, \deg P_{\mathrm{kept}})} \le 3^{-\min(H, \deg P_{\mathrm{kept}})} = 3^{-H}$.
-Summing over at most $3^{J_{\mathrm{bin}}} - 1$ nontrivial $\F_3$-linear relations shows that the $2^{J_{\mathrm{bin}}}$ roots modulo $P_{\mathrm{kept}}$ are pairwise distinct outside a set of $\mathbf{u}$ of probability at most $3^{J_{\mathrm{bin}} - H}$.
-
-For every non-degenerate $\mathbf{u}$, the polynomial $\prod_\omega (z + s_\omega)$ of degree $2^{J_{\mathrm{bin}}}$ is squarefree in $(\F_3[T]/P_{\mathrm{kept}})[z]$.
-Completing the short-box sum $y \in V_\ell$ by additive characters of $\F_3[T]/P_{\mathrm{kept}}$ (an exact orthogonal dual box of size $3^{(\deg P_{\mathrm{kept}} - \ell)_+}$) and applying the one-dimensional mixed Bombieri--Weil bound \cite{Weil1948,Bombieri1966} to every additive frequency (including the zero frequency) gives
+For every non-degenerate $\mathbf{u}$, the polynomial $\prod_\omega (z + s_\omega)$ of degree $2^{J_{\mathrm{bin}}}$ is squarefree over $\F_q[T]/P_{\mathrm{kept}}$.
+Completing $y \in V_\ell$ via additive characters of $\F_q[T]/P_{\mathrm{kept}}$ using the absolute trace $e_q$ (an exact dual box of size $q^{(\deg P_{\mathrm{kept}} - \ell)_+}$) and applying the one-dimensional mixed Bombieri--Weil bound \cite{Weil1948,Bombieri1966} to every additive frequency gives
 \[
 \left|\E_{y \in V_\ell} \prod_{\omega} \chi_{P_{\mathrm{kept}}}(E y + s_\omega)\right|
-\;\ll_{J_{\mathrm{bin}}}\; 3^{-\min(\ell, \deg P_{\mathrm{kept}}) + \frac{1}{2}\deg P_{\mathrm{kept}}}.
+\;\ll_{J_{\mathrm{bin}}}\; q^{-\min(\ell, \deg P_{\mathrm{kept}}) + \frac{1}{2}\deg P_{\mathrm{kept}}}.
 \]
-If $\deg P_{\mathrm{kept}} \le \ell$, the exponent is $-\frac{1}{2}\deg P_{\mathrm{kept}} \le -0.045 n$.
-If $\ell < \deg P_{\mathrm{kept}} \le b$, then since $\ell \ge a + H$ and $b = 2a - \eta n$, the exponent is
-\[
--\ell + \frac{1}{2}\deg P_{\mathrm{kept}} \le -(a + H) + \left(a - \frac{\eta n}{2}\right) = -H - \frac{\eta n}{2}.
-\]
-Substituting both cases and the degeneracy tail $3^{J_{\mathrm{bin}} - H}$ into~\eqref{eq:vdc-corners}, taking $2^{J_{\mathrm{bin}}}$-th roots, and averaging over all residue boxes $x_0$ yields~\eqref{eq:fibre-bw}.
+If $\deg P_{\mathrm{kept}} \le \ell$, the exponent is at most $-\frac{1}{2}\deg P_{\mathrm{kept}} \le -0.045 n$; if $\ell < \deg P_{\mathrm{kept}} \le b$, then since $\ell \ge a + H$ and $b = 2a - \varepsilon n$, the exponent is at most $-(a + H) + (a - \frac{1}{2}\varepsilon n) = -H - \frac{1}{2}\varepsilon n$.
+Inserting both cases and the degeneracy tail $3^{J_{\mathrm{bin}}} q^{-H}$ into~\eqref{eq:vdc-corners}, taking $2^{J_{\mathrm{bin}}}$-th roots, and averaging over $x_0$ proves~\eqref{eq:fibre-bw} with an absolute $c_{\mathrm{BW}} > 0$.
 \end{proof}
 
-\section{Conic--Parseval axis averaging and ray-class reduction}
+\section{Conic--Parseval axis averaging and explicit collision exponent}
 \label{sec:conic}
 
-Let $\Phi_\pi : V_n \to V$ denote the linear part $G \mapsto (\pi G)'$ of the derivative map, and let $\Phi_\pi^* : V^* \to V_n^*$ be its dual pullback.
-Because $\Phi_\pi$ is surjective (Lemma~\ref{lem:surjectivity}(i)), $\Phi_\pi^*$ is injective.
-We identify functions on $\mathcal{A}$ with functions on $V$ by subtracting the fixed leading term $(T^{n+r})'$.
+Let $\Phi_\pi : V_n \to V$ denote the linear map $G \mapsto (\pi G)'$ and let $\Phi_\pi^* : V^* \to V_n^*$ be its dual pullback with respect to the absolute-trace pairing $(u, v) \mapsto e_q([T^{-1}](u v))$.
+By Lemma~\ref{lem:surjectivity}(i), $\Phi_\pi^*$ is injective.
+We identify functions on $\mathcal{A}$ with functions on $V$ by subtracting $(T^{n+r})'$.
 
-For any $\eta \in V_n^*$ with coordinates $\eta_l = \eta(T^l)$ ($0 \le l < n$), we define the generating Laurent series
+For any $\eta \in V_n^*$ represented by coordinates $\eta_l \in \F_q$ ($0 \le l < n$) via $\eta(G) = \sum_{l=0}^{n-1} \eta_l g_l$, define the Laurent series
 \begin{equation}
 \label{eq:laurent-eta}
 E_\eta(T) := \sum_{l=0}^{n-1} \eta_l T^{-l-1} = \sum_{i=0}^{2} T^{2-i} E_i(T^3),
 \qquad
 E_i(S) := \sum_{\substack{j \ge 0 \\ 3j + i < n}} \eta_{3j+i} S^{-j-1}.
 \end{equation}
-Set $a_{\mathrm{cone}} := \lfloor 2r/3 \rfloor$.
-For an axis $\tau \in \Omega_r$, write $\tau^2 = A_0(S) + T A_1(S) + T^2 A_2(S)$ with $S = T^3$ and $\deg A_i \le a_{\mathrm{cone}}$.
-Then $\eta \perp \tau^2 V_m^3$ holds if and only if the coefficients of $S^{-1}, \dots, S^{-m}$ in $\sum_{i=0}^{2} A_i(S) E_i(S)$ all vanish.
+Put $a_{\mathrm{cone}} := \lfloor 2r/3 \rfloor$.
+For an axis $\tau \in \Omega_r$, expand $\tau^2 = A_0(S) + T A_1(S) + T^2 A_2(S)$ with $S = T^3$ and $\deg_S A_i \le a_{\mathrm{cone}}$.
+Because the trace pairing on $\F_q$ is nondegenerate and $V_m^3$ is an $\F_q$-subspace, $\eta \perp \tau^2 V_m^3$ holds if and only if the coefficients of $S^{-1}, \dots, S^{-m}$ in $\sum_{i=0}^{2} A_i(S) E_i(S)$ all vanish.
 
 \begin{definition}[Frequency complexity and ray classes]
 \label{def:complexity}
-For $\eta \in V_n^*$, let $\mathcal{L}(\eta) \subset \F_3[S]^3$ be the $\F_3(S)$-subspace spanned by all triples $(B_0, B_1, B_2) \in \F_3[S]^3$ of degree at most $a_{\mathrm{cone}}$ for which the coefficients of $S^{-1}, \dots, S^{-m}$ in $\sum_{i=0}^{2} B_i(S) E_i(S)$ vanish.
-When $\operatorname{rank} \mathcal{L}(\eta) = 3$, Cramer's rule (Proposition~\ref{prop:conic-parseval} below) produces a unique monic polynomial $D \in \F_3[S]$ of minimal degree and a polynomial $R \in \F_3[T]$ such that $E_\eta(T) - R(T)/D(T^3) = O(T^{-e-1})$ with maximal $e \le n$; we set $d_\infty(\eta) := n - e$ and call $\deg D + d_\infty(\eta)$ the \emph{complexity} of $\eta$.
-When $\operatorname{rank} \mathcal{L}(\eta) \le 2$, we define the complexity of $\eta$ to be $+\infty$.
-For $C \ge 1$, put $Q_*(C) := \lcm_{\deg D \le C} D^3 \in \F_3[T]$.
+For $\eta \in V_n^*$, let $\mathcal{L}(\eta) \subset \F_q[S]^3$ be the $\F_q(S)$-subspace spanned by all triples $(B_0, B_1, B_2) \in \F_q[S]^3$ of degree at most $a_{\mathrm{cone}}$ for which the coefficients of $S^{-1}, \dots, S^{-m}$ in $\sum_{i=0}^{2} B_i(S) E_i(S)$ vanish.
+When $\operatorname{rank} \mathcal{L}(\eta) = 3$, Cramer's rule produces a unique minimal monic polynomial $D_{\mathrm{cone}} \in \F_q[S]$ and a polynomial $R \in \F_q[T]$ such that $E_\eta(T) - R(T)/D_{\mathrm{cone}}(T^3) = O(T^{-e-1})$ with maximal $e \le n$; we set $d_\infty(\eta) := n - e$ and call $\deg D_{\mathrm{cone}} + d_\infty(\eta)$ the \emph{complexity} of $\eta$.
+When $\operatorname{rank} \mathcal{L}(\eta) \le 2$, we set the complexity of $\eta$ to $+\infty$.
 \end{definition}
 
 \begin{proposition}[Conic--Parseval collision bound and ray pullback]
 \label{prop:conic-parseval}
-There exist absolute constants $c_1 > 0$ and $c_{\mathrm{top}} \ge 1$ such that for every fixed $C \ge 1$, all sufficiently large $n$ (in particular $r/n \le 0.01$ and $r \ge 10 C$), and every $\pi \in \Omega_r$:
+There exists an absolute constant $c_{\mathrm{top}} \ge 1$ such that for all sufficiently large $n$ \textup{(}so that $r/n \le 0.01$ and $r \ge 10 C$\textup{)} and every $\pi \in \Omega_r$:
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item For every nonzero $\xi \in V^*$ whose pullback $\eta = \Phi_\pi^* \xi$ has complexity strictly greater than $C$,
 \begin{equation}
 \label{eq:collision-bound}
-\Pr_{\tau \in \Omega_r}\bigl(\eta \perp \tau^2 V_m^3\bigr) \;\ll\; 3^{-c_1 C},
+\Pr_{\tau \in \Omega_r}\bigl(\eta \perp \tau^2 V_m^3\bigr) \;\ll_q\; q^{-C/120}.
 \end{equation}
-with an absolute implied constant independent of $C$, $\pi$, and $n$.
-\item If $\xi \in V^*$ has pullback $\eta = \Phi_\pi^* \xi$ of complexity at most $C$, then $\xi(U)$ depends only on $U \bmod Q_*(C)$ and the top $C' := c_{\mathrm{top}} C$ coefficients of $U$ (independently of $\pi$).
+\item If $\xi \in V^*$ has pullback $\eta = \Phi_\pi^* \xi$ of complexity at most $C$, then $\xi(U)$ depends only on $U \bmod Q_*$ and the top $C' := c_{\mathrm{top}} C$ coefficients of $U$ \textup{(}independently of $\pi$\textup{)}.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-Since $\Omega_r$ has density $2/3$ in $\M_r$ (for $r \ge 2$), we bound the probability over all monic $\tau \in \M_r$ and multiply by $3/2$.
+Since $\Omega_r$ has density $1 - q^{-1}$ in $\M_r$ ($r \ge 2$), we bound the probability over monic $\tau \in \M_r$ and multiply by $(1 - q^{-1})^{-1} \le 3/2$.
 
 \emph{Proof of \textup{(i)}.}
 Let $k := \operatorname{rank} \mathcal{L}(\eta) \in \{0, 1, 2, 3\}$.
-If $k \le 1$, then at least one coordinate projection from $\mathcal{L}(\eta)$ to $\F_3[S]$ is injective; hence $(A_0, A_1, A_2)$ lies in a space of size at most $3^{a_{\mathrm{cone}} + 1}$.
-Because $\tau \mapsto \tau^2$ is injective on $\M_r$, the number of admissible $\tau \in \M_r$ is at most $3^{2r/3 + O(1)}$, giving probability $O(3^{-r/3}) \ll 3^{-c_1 C}$.
+If $k \le 1$, at least one coordinate projection from $\mathcal{L}(\eta)$ to $\F_q[S]$ is injective, and $\tau \mapsto \tau^2$ is injective on $\M_r$, leaving at most $q^{a_{\mathrm{cone}} + 1}$ axes and probability $O_q(q^{-r/3})$.
 
-If $k = 2$, choose a primitive nonzero normal vector $w = (w_0, w_1, w_2) \in \F_3[S]^3$ orthogonal to $\mathcal{L}(\eta)$.
-Writing $\tau = u_0(S) + T u_1(S) + T^2 u_2(S)$, we have
-\[
-(A_0, A_1, A_2) = (u_0^2 + 2S u_1 u_2,\; 2 u_0 u_1 + S u_2^2,\; u_1^2 + 2 u_0 u_2).
-\]
-The orthogonality equation $\sum_{i=0}^{2} w_i A_i = 0$ is a ternary quadratic form $Q_w(u_0, u_1, u_2) = 0$ with symmetric matrix
+If $k = 2$, choose a primitive nonzero normal vector $w = (w_0, w_1, w_2) \in \F_q[S]^3$ orthogonal to $\mathcal{L}(\eta)$.
+Writing $\tau = u_0(S) + T u_1(S) + T^2 u_2(S)$, the orthogonality relation $\sum_{i=0}^{2} w_i A_i = 0$ is a ternary quadratic form $Q_w(u_0, u_1, u_2) = 0$ with symmetric matrix
 \[
 M_w = \begin{pmatrix}
 w_0 & w_1 & w_2 \\
@@ -401,59 +419,53 @@ w_2 & S w_0 & S w_1
 \qquad
 \det M_w = -(S^2 w_0^3 + S w_1^3 + w_2^3).
 \]
-The three terms $S^2 w_0^3$, $S w_1^3$, and $w_2^3$ have distinct degrees modulo $3$, so $\det M_w \neq 0$.
-In particular, at least one diagonal entry ($w_0$, $w_2$, or $S w_1$) is nonzero.
-Fixing the other two slots leaves a genuine quadratic equation over $\F_3(S)$ with at most two solutions, so at most $2 \cdot 3^{2r/3 + O(1)}$ monic $\tau$ survive, giving probability $O(3^{-r/3})$.
+Because $S^2 w_0^3$, $S w_1^3$, and $w_2^3$ have distinct degrees modulo $3$, we have $\det M_w \neq 0$, so some diagonal entry is nonzero.
+Fixing the other two slots leaves a quadratic equation over $\F_q(S)$ with at most two solutions, giving probability $O_q(q^{-r/3})$.
 
 Suppose now that $k = 3$.
-Pick three $\F_3(S)$-linearly independent solutions in $\mathcal{L}(\eta)$ as the rows of a $3 \times 3$ matrix $B$ with $D_0 := \det B \neq 0$ and $\deg D_0 \le 3 a_{\mathrm{cone}}$.
+Pick three $\F_q(S)$-linearly independent rows in $\mathcal{L}(\eta)$ forming a matrix $B$ with $D_0 := \det B \neq 0$ and $\deg_S D_0 \le 3 a_{\mathrm{cone}}$.
 Since $r/n \le 0.01$, we have $m > 3 a_{\mathrm{cone}} + O(1)$.
-Multiplying $B (E_0, E_1, E_2)^\top = O(S^{-m-1})$ by the adjugate of $B$ (whose entries have degree at most $2 a_{\mathrm{cone}}$) gives
-\[
-D_0 E_i(S) = P_{0,i}(S) + O\bigl(S^{2 a_{\mathrm{cone}} - m - 1}\bigr) \qquad (i = 0, 1, 2),
-\]
-where $\deg P_{0,i} < \deg D_0$.
-For any other triple $(A_0, A_1, A_2) \in \mathcal{L}(\eta)$ of degree at most $a_{\mathrm{cone}}$, taking the inner product with $(P_{0,0}, P_{0,1}, P_{0,2})$ yields $\sum_i A_i P_{0,i} \equiv 0 \pmod{D_0}$ because the error has negative degree $3 a_{\mathrm{cone}} - m - 1 < 0$.
-Dividing $(D_0, P_{0,0}, P_{0,1}, P_{0,2})$ by their greatest common divisor gives a monic $D \in \F_3[S]$ and a primitive triple $(P_0, P_1, P_2)$ such that $D \mid Q_P(u_0, u_1, u_2) := \sum_i P_i A_i$.
+Multiplying $B(E_0, E_1, E_2)^\top = O(S^{-m-1})$ by the adjugate of $B$ yields $D_0 E_i(S) = P_{0,i}(S) + O(S^{2 a_{\mathrm{cone}} - m - 1})$ with $\deg_S P_{0,i} < \deg_S D_0$.
+Taking the inner product with any $(A_0, A_1, A_2) \in \mathcal{L}(\eta)$ of degree $\le a_{\mathrm{cone}}$ forces $\sum_i A_i P_{0,i} \equiv 0 \pmod{D_0}$.
+Cancelling $\gcd(D_0, P_{0,0}, P_{0,1}, P_{0,2})$ gives the minimal monic $D_{\mathrm{cone}} \in \F_q[S]$ and a primitive triple $(P_0, P_1, P_2)$ with $D_{\mathrm{cone}} \mid Q_P(u_0, u_1, u_2) := \sum_i P_i A_i$.
 
-We bound the probability of $D \mid Q_P$ (finite place) and of the tail equations at infinity separately, then take their geometric mean.
+We bound the finite-place probability of $D_{\mathrm{cone}} \mid Q_P$ and the infinite-place tail separately, then take their geometric mean.
 At the finite place, fix $O(1)$ top digits of $\tau$ so that the three free slots $(u_0, u_1, u_2)$ have equal length $\ell_0 = r/3 + O(1)$.
-At each prime power $p^e \parallel D$, primitivity implies that some $P_i$ is a unit modulo $p$.
-If $p \neq S$, at least one diagonal coefficient of $Q_P$ is a unit modulo $p$; if $p = S$ and only cross terms are units, an invertible $\F_3$-linear change of variables creates a unit diagonal coefficient.
-Fixing the other two slots and completing the square leaves a congruence $y^2 \equiv \Delta_0 \pmod{p^e}$: if $p^e \mid \Delta_0$, then $p^{\lceil e/2\rceil} \mid y$; if $v_p(\Delta_0) = 2v < e$, at most two classes modulo $p^{e-v}$ survive; odd valuation gives no solution.
-Hence the local pass rate modulo $p^e$ is at most $2 |p|^{-\lceil e/2\rceil} \le 3^{-0.15 e\deg p}$ (with $|p| = 3^{\deg_S p}$).
-If some prime $p \mid D$ has $\deg p > \ell_0$, the single free slot injects into $\F_3[S]/p$, leaving at most two roots and pass rate $O(3^{-\ell_0})$.
-Otherwise, greedily assembling prime powers of $D$ yields a divisor $D_1 \mid D$ with $\deg D_1 \le \ell_0$ and $\deg D_1 \gg \min(\deg D, r)$ on which all three slots are uniform modulo $D_1$; CRT then gives pass rate $\ll 3^{-c'\min(\deg D, r)}$.
+At each prime power $p^e \parallel D_{\mathrm{cone}}$ ($e \ge 1$), primitivity ensures that some diagonal coefficient of $Q_P$ is a unit modulo $p$ (after an invertible $\F_q$-linear change of variables if $p = S$).
+Fixing the other two slots and completing the square yields $y^2 \equiv \Delta_0 \pmod{p^e}$, whose local pass rate is at most $2 |p|^{-\lceil e/2\rceil}$ (with $|p| = q^{\deg_S p}$).
+Because $q \ge 3$ and $2 \cdot 3^{-\lceil e/2\rceil} \le 3^{-e/10}$ for every $e \ge 1$ (worst case $e = 1$: $2/3 < 3^{-1/10}$), we have $2 |p|^{-\lceil e/2\rceil} \le |p|^{-e/10}$.
+If some prime $p \mid D_{\mathrm{cone}}$ has $\deg_S p > \ell_0$, the free slot injects into $\F_q[S]/p$ with at most two solutions, giving pass rate $O_q(q^{-\ell_0})$.
+Otherwise, greedily assembling prime powers of $D_{\mathrm{cone}}$ yields a divisor $D_1 \mid D_{\mathrm{cone}}$ with $\deg_S D_1 \le \ell_0$ and $\deg_S D_1 \ge \min(\deg_S D_{\mathrm{cone}}, \ell_0/2 - O(1))$, on which all three slots are uniform modulo $D_1$.
+CRT across $D_1$ therefore gives pass rate $O_q(q^{-\min(r, \deg_S D_{\mathrm{cone}})/60})$.
 
-At infinity, reassembling~\eqref{eq:laurent-eta} gives $E_\eta(T) = R(T)/D(T^3) + O(T^{-e-1})$ where $e \ge 3m - 6 a_{\mathrm{cone}} - O(1) \ge 2r$ and $d_\infty = n - e$ is exact.
-For any $\tau$ satisfying $D \mid Q_P$, the rational part $R(T)/D(T^3)$ contributes no negative powers when multiplied by $\tau^2$ in the sampled window, while the $j$-th residual equation ($0 \le j < m$) has leading $\tau^2$-coefficient at index $e - 3j$ with unit multiplier.
-Taking $j$ such that $r \le e - 3j < 2r$ yields at least $\min(r, d_\infty)/3 - O(1)$ equations.
-Because the coefficients of $\tau^2$ in degrees $[r, 2r - 1]$ are triangularly invertible in the coefficients of monic $\tau$ (with leading factor $2 \in \F_3^\times$), each equation fixes one digit of $\tau$, giving pass rate $\ll 3^{-\min(r, d_\infty)/3 + O(1)}$.
-Taking the geometric mean of the finite and infinite bounds yields~\eqref{eq:collision-bound} for an absolute $c_1 > 0$.
+At infinity,~\eqref{eq:laurent-eta} gives $E_\eta(T) = R(T)/D_{\mathrm{cone}}(T^3) + O(T^{-e-1})$ with $e \ge 3m - 6 a_{\mathrm{cone}} - O(1) \ge 2r$ and exact $d_\infty = n - e$.
+Whenever $D_{\mathrm{cone}} \mid Q_P$, the rational term contributes no negative powers in the sampled window, while the $j$-th residual equation ($0 \le j < m$) has leading $\tau^2$-coefficient at index $e - 3j$.
+Indices $r \le e - 3j < 2r$ supply at least $\min(r, d_\infty)/3 - O(1)$ equations.
+Because the coefficients of $\tau^2$ in degrees $[r, 2r - 1]$ are triangularly invertible in the coefficients of monic $\tau$ (with unit multiplier $2 \in \F_3^\times \subset \F_q^\times$), the infinite-place pass rate is $O_q(q^{-\min(r, d_\infty)/3})$.
+Taking the geometric mean of the finite-place bound $q^{-\min(r, \deg_S D_{\mathrm{cone}})/60}$ and the infinite-place bound $q^{-\min(r, d_\infty)/3}$ gives pass rate $O_q(q^{-\min(r, \deg_S D_{\mathrm{cone}} + d_\infty)/120}) \ll_q q^{-C/120}$, proving~\eqref{eq:collision-bound}.
 
 \emph{Proof of \textup{(ii)}.}
-Represent $\xi \in V^*$ by a Laurent series $L(T) \in T^{-1}\F_3[[T^{-1}]]$ via $\xi(U) = [T^{-1}](L(T) U(T))$.
-Integration by parts in $\F_3((T^{-1}))$ identifies $E_\eta(T)$ with the truncation of $-\pi(T) L'(T)$ to $T^{-1}, \dots, T^{-n}$.
-When $\deg D + d_\infty \le C$, setting $J_0(T) := [-\pi L']_{\ge 0} \in \F_3[T]$ gives
+Represent $\xi \in V^*$ by $L(T) \in T^{-1}\F_q[[T^{-1}]]$ via $\xi(U) = [T^{-1}](L(T) U(T))$.
+Integration by parts identifies $E_\eta(T)$ with the truncation of $-\pi(T) L'(T)$ to $T^{-1}, \dots, T^{-n}$.
+When $\deg D_{\mathrm{cone}} + d_\infty \le C$, setting $J_0(T) := [-\pi L']_{\ge 0} \in \F_q[T]$ gives
 \[
-Q(T) := -\frac{J_0(T) + R(T)/D(T^3)}{\pi(T)} = -\frac{\pi(T)^2\bigl(J_0(T) D(T)^3 + R(T)\bigr)}{\bigl(\pi(T) D(T)\bigr)^3},
+Q(T) := -\frac{J_0(T) + R(T)/D_{\mathrm{cone}}(T^3)}{\pi(T)}
+= -\frac{\pi(T)^2\bigl(J_0(T) D_{\mathrm{cone}}(T)^3 + R(T)\bigr)}{\bigl(\pi(T) D_{\mathrm{cone}}(T)\bigr)^3},
 \]
 which agrees with $L'(T)$ through the first $n + r - O(C)$ negative powers of $T$.
-Since $L'(T)$ has no $T^{3i+2}$ terms and $n - 2r \gg C$, the numerator $\pi^2(J_0 D^3 + R)$ cannot contain any $T^{3i+2}$ slot (otherwise its highest such term would appear at degree at least $2 - 3(r + \deg D)$ in $Q(T)$, contradicting agreement with $L'$).
-Hence $Q(T)$ has an explicit rational antiderivative (as $(D^3)' = 0$ and $(\pi^3)' = 0$).
-If any root of the squarefree polynomial $\pi$ failed to cancel in $J_0 D^3 + R$, then $Q(T)$ would possess a pole of order $3 v_p(D) + 1 \equiv 1 \pmod{3}$, which is impossible for the derivative of a rational function in characteristic three.
-Therefore $\pi \mid (J_0 D^3 + R)$, and integrating gives $Q = L_0'$ for a rational function $L_0$ whose finite denominator divides $D(T)^3 \mid Q_*(C)$.
-After dropping terms of exponent $\equiv 0 \pmod{3}$ from $L - L_0$ (which pair trivially against $V$), only the top $O(C)$ digits remain.
-Thus $\xi(U)$ depends only on $U \bmod Q_*(C)$ and the top $C' = c_{\mathrm{top}} C$ digits of $U$.
+Because $L'(T)$ has no $T^{3i+2}$ terms and $n - 2r \gg C$, the numerator $\pi^2(J_0 D_{\mathrm{cone}}^3 + R)$ has zero $T^{3i+2}$ slot, so $Q(T)$ has an explicit rational antiderivative.
+Any root of squarefree $\pi$ failing to cancel in $J_0 D_{\mathrm{cone}}^3 + R$ would yield a pole of order $3 v_p(D_{\mathrm{cone}}) + 1 \equiv 1 \pmod{3}$, impossible for the derivative of a rational function in characteristic three.
+Hence $\pi \mid (J_0 D_{\mathrm{cone}}^3 + R)$, and integrating gives $Q = L_0'$ with denominator dividing $D_{\mathrm{cone}}(T)^3 \mid Q_*$.
+Dropping $T^{3j}$ terms from $L - L_0$ leaves only the top $C' = c_{\mathrm{top}} C$ digits, proving (ii).
 \end{proof}
 
-Partition $\mathcal{A}$ into non-empty \emph{ray classes} $\mathcal{C}$ determined by fixing $U \bmod Q_*(C)$ and the top $C'$ digits of $U$.
-For each $\pi \in \Omega_r$ and each ray class $\mathcal{C}$, define the good-fibre proportion
+Partition $\mathcal{A}$ into non-empty \emph{ray classes} $\mathcal{C}$ obtained by fixing $U \bmod Q_*$ and the top $C'$ digits of $U$.
+For each $\pi \in \Omega_r$ and each ray class $\mathcal{C}$, put
 \begin{equation}
 \label{eq:ppi-def}
 p_\pi(\mathcal{C}) := \frac{\#(\mathcal{C} \cap \mathcal{S}_{\mathrm{BW},\pi})}{\#\mathcal{C}}.
 \end{equation}
-Given a threshold $c_0 = c_0(C) > 0$, define the nonnegative weight $g_\pi : \mathcal{A} \to \R_{\ge 0}$ on each ray class $\mathcal{C}$ by
+Given an absolute threshold $c_0 > 0$, define the nonnegative weight $g_\pi : \mathcal{A} \to \R_{\ge 0}$ on each ray class $\mathcal{C}$ by
 \begin{equation}
 \label{eq:gpi-def}
 g_\pi(U) :=
@@ -467,261 +479,329 @@ W(F) := \E_{\pi \in \Omega_r}\bigl[g_\pi((\pi F)')\bigr].
 
 \begin{corollary}[Ray-class $L^2$ reduction]
 \label{cor:l2-reduction}
-With $W$ defined by~\eqref{eq:gpi-def}, we have $\E_{F \in \M_n}[W(F)] \le 1$,
+With $W$ defined by~\eqref{eq:gpi-def} and fixed $c_0 > 0$, we have $\E_{F \in \M_n}[W(F)] \le 1$,
 \begin{equation}
 \label{eq:weighted-main}
-\bigl|\E_{F \in \M_n}\bigl[W(F)\,\mu(F)\,\mu(F + h)\bigr]\bigr| \;\ll_{C,h}\; 3^{-c_{\mathrm{BW}} n},
+\bigl|\E_{F \in \M_n}\bigl[W(F)\,\mu(F)\,\mu(F + h)\bigr]\bigr| \;\ll_q\; q^{-c_{\mathrm{BW}} n},
 \end{equation}
 and
 \begin{equation}
 \label{eq:l2-error}
-\E_{F \in \M_n}\bigl|1 - W(F)\bigr|^2 \;\ll\; \frac{3^{-c_1 C} + |\Omega_r|^{-1}}{c_0} + \E_{\pi \in \Omega_r} \Pr_{\mathrm{ray}}\bigl(p_\pi(\mathcal{C}) < c_0\bigr),
+\E_{F \in \M_n}\bigl|1 - W(F)\bigr|^2 \;\ll_q\; \frac{q^{-C/120} + |\Omega_r|^{-1}}{c_0} + \E_{\pi \in \Omega_r} \Pr_{\mathrm{ray}}\bigl(p_\pi(\mathcal{C}) < c_0\bigr),
 \end{equation}
-where $\Pr_{\mathrm{ray}}$ averages over $\mathcal{C}$ weighted by $\#\mathcal{C}/\#\mathcal{A}$, and the implied constant in~\eqref{eq:l2-error} is absolute.
+where $\Pr_{\mathrm{ray}}$ averages over $\mathcal{C}$ weighted by $\#\mathcal{C}/\#\mathcal{A}$, uniformly in $h$ with $\deg h \le 0.08 n$.
 \end{corollary}
 
 \begin{proof}
-Since $g_\pi \ge 0$ is supported on $\mathcal{S}_{\mathrm{BW},\pi}$ and has ray-class average $\mathbf{1}_{\{p_\pi(\mathcal{C}) \ge c_0\}} \le 1$, we have $\E[W] \le 1$, and~\eqref{eq:weighted-main} follows immediately from Proposition~\ref{prop:fibre-bw} by conditioning on the fibre $(\pi F)' = C_0$ for each $\pi \in \Omega_r$.
-
-For~\eqref{eq:l2-error}, write $f_\pi(U) := g_\pi(U) - \mathbf{1}_{\{p_\pi(\mathcal{C}(U)) \ge c_0\}}$ and $e_\pi(U) := \mathbf{1}_{\{p_\pi(\mathcal{C}(U)) < c_0\}}$, so $1 - W(F) = \E_\pi[e_\pi((\pi F)')] - \E_\pi[f_\pi((\pi F)')]$.
-By Jensen's inequality, $\E_F|\E_\pi e_\pi((\pi F)')|^2 \le \E_\pi \E_U e_\pi(U) = \E_\pi \Pr_{\mathrm{ray}}(p_\pi < c_0)$.
-For $f_\pi$, note that $\E_{U \in \mathcal{C}}[f_\pi(U)] = 0$ on every ray class $\mathcal{C}$, so by Proposition~\ref{prop:conic-parseval}(ii), $\widehat{f_\pi}(\xi) = 0$ whenever $\Phi_\pi^*\xi$ has complexity at most $C$.
+Since $g_\pi \ge 0$ is supported on $\mathcal{S}_{\mathrm{BW},\pi}$ with ray-class mean $\mathbf{1}_{\{p_\pi(\mathcal{C}) \ge c_0\}} \le 1$, we have $\E[W] \le 1$, and~\eqref{eq:weighted-main} follows from Proposition~\ref{prop:fibre-bw} by conditioning on the fibre $(\pi F)' = C_0$ for each $\pi \in \Omega_r$.
+For~\eqref{eq:l2-error}, set $f_\pi(U) := g_\pi(U) - \mathbf{1}_{\{p_\pi(\mathcal{C}(U)) \ge c_0\}}$ and $e_\pi(U) := \mathbf{1}_{\{p_\pi(\mathcal{C}(U)) < c_0\}}$, so $1 - W(F) = \E_\pi[e_\pi((\pi F)')] - \E_\pi[f_\pi((\pi F)')]$.
+Jensen's inequality bounds $\E_F|\E_\pi e_\pi((\pi F)')|^2 \le \E_\pi \Pr_{\mathrm{ray}}(p_\pi < c_0)$.
+Because $\E_{U \in \mathcal{C}}[f_\pi(U)] = 0$ on every ray class $\mathcal{C}$, Proposition~\ref{prop:conic-parseval}(ii) forces $\widehat{f_\pi}(\xi) = 0$ whenever $\Phi_\pi^*\xi$ has complexity at most $C$.
 Moreover, $\|f_\pi\|_2^2 \le \|g_\pi\|_2^2 \le 1/c_0$.
-Expanding $\E_F |\E_\pi f_\pi((\pi F)')|^2$ on $V_n$ via Parseval, the diagonal $\tau = \pi$ contributes at most $|\Omega_r|^{-1}/c_0$.
-For $\tau \neq \pi$, the inner product sums over shared high-complexity pullback frequencies $\eta = \Phi_\pi^*\xi_\pi = \Phi_\tau^*\xi_\tau$.
-Applying $2|a_\pi \overline{a_\tau}| \le |a_\pi|^2 + |a_\tau|^2$ term by term on shared frequencies and invoking Proposition~\ref{prop:conic-parseval}(i) gives
+Expanding $\E_F|\E_\pi f_\pi((\pi F)')|^2$ via Parseval on $V_n$, bounding cross terms on shared frequencies by $2|a_\pi \overline{a_\tau}| \le |a_\pi|^2 + |a_\tau|^2$, and invoking Proposition~\ref{prop:conic-parseval}(i) gives
 \[
 \E_F\bigl|\E_\pi f_\pi((\pi F)')\bigr|^2
 \;\le\; \frac{1}{|\Omega_r| c_0} + \E_\pi \sum_{\xi\text{ high}} |\widehat{f_\pi}(\xi)|^2 \Pr_{\tau \in \Omega_r}(\Phi_\pi^*\xi \perp \tau^2 V_m^3)
-\;\ll\; \frac{3^{-c_1 C} + |\Omega_r|^{-1}}{c_0}. \qedhere
+\;\ll_q\; \frac{q^{-C/120} + |\Omega_r|^{-1}}{c_0}. \qedhere
 \]
 \end{proof}
+
+\begin{remark}
+\label{rem:class-norm}
+One may alternatively normalize $g_\pi$ by the axis-class average $\bar p_{\mathfrak{a}}(\mathcal{C})$ over axes $\pi$ in a fixed class $\mathfrak{a}$ (modulo $Q_*^3$ and top $O(C)$ digits, so that $(\pi F)'$ stays in the same ray class $\mathcal{C}$).
+On classes with $\bar p_{\mathfrak{a}}(\mathcal{C}) > 0$, this makes the class-averaged ray bias vanish identically and bounds the high-frequency squared norm by $\E_{\mathrm{ray}}[\bar p_{\mathfrak{a}}^{-1}]$ without multiplying by the number of axis classes; classes with $\bar p_{\mathfrak{a}}(\mathcal{C}) = 0$ must still be excised as bad rays, and passing from full linear axis classes to squarefree axes $\Omega_r$ uses that non-empty squarefree classes already exclude $p^2$ for $\deg p \le C$, leaving $O_q(q^{-C} + q^{-r/2 + O(\deg Q_*)})$ non-squarefree loss.
+Our proof below uses the direct per-axis normalization~\eqref{eq:gpi-def} with Fubini averaging, which handles all three settings (M\"obius, Liouville, and arithmetic progressions) uniformly.
+\end{remark}
 
 \section{Cubic-box linearization and average CRT below $K$}
 \label{sec:poisson}
 
-Every polynomial $U \in \mathcal{A}$ has a unique representation $U = \bar X^3 - T \bar Y^3$ with $\bar X, \bar Y \in \F_3[T]$, since $V$ lacks precisely the $T^{3i+2}$ terms.
-Fixing the residue classes of $\bar X$ and $\bar Y$ modulo $Q_* = Q_*(C)$ together with their top $O(C)$ coefficients partitions each non-empty ray class $\mathcal{C}$ into $O_C(1)$ equal-sized \emph{cubic boxes}
+Every $U \in \mathcal{A}$ has a unique representation $U = \bar X^3 - T \bar Y^3$ with $\bar X, \bar Y \in \F_q[T]$.
+Given a monic modulus $S$ with $Q_* \mid S$ and $\deg S \le 2\theta_0 n$, fixing $\bar X, \bar Y \bmod S$ together with their top $O(C + \log n)$ coefficients decomposes each non-empty ray class into equal-sized \emph{cubic boxes}
 \begin{equation}
 \label{eq:cubic-box}
-\mathcal{B}_{U_0} := \bigl\{U_0 + Q_*^3(X^3 - T Y^3) : (X, Y) \in V_{k_1} \times V_{k_2}\bigr\},
-\qquad
-K := k_1 + k_2 = \tfrac{2}{3}(n + r) - O_C(1),
+\mathcal{B}_{U_0} := \bigl\{U_0 + S^3(X^3 - T Y^3) : (X, Y) \in V_{k_1} \times V_{k_2}\bigr\},
 \end{equation}
-with $|k_1 - k_2| \le O(1)$.
-Note that multiplying by $Q_*^3$ preserves the derivative image because $(Q_*^3)' = 0$.
+where $|k_1 - k_2| \le O(1)$ and the free box dimension satisfies
+\begin{equation}
+\label{eq:K-dim}
+K := k_1 + k_2 = \tfrac{2}{3}(n + r) - 2\deg S - O(C + \log n) \ge \tfrac{2}{3}n - 4\theta_0 n - o(n).
+\end{equation}
+Multiplying by $S^3$ preserves $\Img(\partial)$ because $(S^3)' = 0$.
 
 \begin{proposition}[Exact cubic-box Poisson formula and average CRT]
 \label{prop:cubic-poisson}
 Let $\mathcal{B}_{U_0}$ be a cubic box of the form~\eqref{eq:cubic-box} and let $b_0 \in \Img(\partial)$ be arbitrary.
-For any coprime squarefree polynomials $M_0, M_1 \in \F_3[T]$ with $R := M_0 M_1$ coprime to $Q_*$ and $d := \deg R$, let $\gamma \in \F_3[T]/R$ be the unique cube root of $T \bmod R$ \textup{(}so $\gamma \equiv 0 \pmod{T}$ if $T \mid R$\textup{)}, and define $c \in \F_3[T]/R$ by CRT from
+For any coprime squarefree polynomials $M_0, M_1 \in \F_q[T]$ with $R := M_0 M_1$ coprime to $S$ and $d_{\mathrm{mod}} := \deg R$, let $\gamma \in \F_q[T]/R$ be the unique cube root of $T \bmod R$ \textup{(}so $\gamma \equiv 0 \pmod{T}$ if $T \mid R$\textup{)}, and define $c \in \F_q[T]/R$ by CRT from
 \[
-c \equiv -Q_*^{-1} U_0^{1/3} \pmod{M_0}, \qquad c \equiv -Q_*^{-1}(U_0 + b_0)^{1/3} \pmod{M_1}.
+c \equiv -S^{-1} U_0^{1/3} \pmod{M_0}, \qquad c \equiv -S^{-1}(U_0 + b_0)^{1/3} \pmod{M_1}.
 \]
 \begin{enumerate}[label=\textup{(\roman*)}]
-\item With the standard additive character $e_R(f) := \exp\bigl(\frac{2\pi i}{3}[T^{-1}](f/R)\bigr)$,
+\item With the absolute-trace character $e_R(f) := e_q\bigl([T^{-1}](f/R)\bigr)$,
 \begin{equation}
 \label{eq:exact-poisson}
 \mathcal{N}_{M_0, M_1}(b_0) := \#\bigl\{U \in \mathcal{B}_{U_0} : M_0 \mid U,\; M_1 \mid (U + b_0)\bigr\}
-= 3^{K - d} \sum_{\substack{u \in V_{(d-k_1)_+},\; v \in V_{(d-k_2)_+} \\ v \equiv \gamma u \pmod{R}}} e_R(-u c).
+= q^{K - d_{\mathrm{mod}}} \sum_{\substack{u \in V_{(d_{\mathrm{mod}} - k_1)_+},\; v \in V_{(d_{\mathrm{mod}} - k_2)_+} \\ v \equiv \gamma u \pmod{R}}} e_R(-u c).
 \end{equation}
-\item For any fixed degrees $d_0 + d_1 = d$, the normalized absolute CRT error summed over all coprime squarefree pairs $(M_0, M_1)$ of degrees $(d_0, d_1)$ coprime to $Q_*$ satisfies
+\item For any fixed degrees $d_0 + d_1 = d_{\mathrm{mod}}$, the normalized absolute CRT error summed over all coprime squarefree pairs $(M_0, M_1)$ of degrees $(d_0, d_1)$ coprime to $S$ satisfies
 \begin{equation}
 \label{eq:avg-crt}
-\sum_{\substack{\deg M_0 = d_0,\; \deg M_1 = d_1 \\ (M_0 M_1, Q_*) = 1,\; \mu^2(M_0 M_1) = 1}} \left|\frac{\mathcal{N}_{M_0, M_1}(b_0)}{3^K} - \frac{1}{|M_0 M_1|}\right|
-\;\ll\; 3^{-d + (d-k_1)_+ + (d-k_2)_+ + o(n)},
+\sum_{\substack{\deg M_0 = d_0,\; \deg M_1 = d_1 \\ (M_0 M_1, S) = 1,\; \mu^2(M_0 M_1) = 1}} \left|\frac{\mathcal{N}_{M_0, M_1}(b_0)}{q^K} - \frac{1}{|M_0 M_1|}\right|
+\;\ll_q\; q^{-d_{\mathrm{mod}} + (d_{\mathrm{mod}} - k_1)_+ + (d_{\mathrm{mod}} - k_2)_+ + o(n)},
 \end{equation}
-uniformly in $U_0$, $b_0$, and arbitrary divisor-bounded multiplicities.
-In particular, when $d \ge \max(k_1, k_2)$ the bound is $3^{d - K + o(n)}$, and when $2d < 3\min(k_1, k_2) - O(1)$ the error vanishes identically for every individual pair $(M_0, M_1)$.
+uniformly in $S$, $U_0$, $b_0$, and arbitrary divisor-bounded multiplicities.
+In particular, when $d_{\mathrm{mod}} \ge \max(k_1, k_2)$ the bound is $q^{d_{\mathrm{mod}} - K + o(n)}$, and when $2 d_{\mathrm{mod}} < 3\min(k_1, k_2) - O(1)$ the error vanishes identically for every individual pair $(M_0, M_1)$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-Because $R$ is squarefree, $\F_3[T]/R$ is a finite product of finite fields, on which $z \mapsto z^3$ is an automorphism.
-Since $(R, Q_*) = 1$, the system $M_0 \mid U$, $M_1 \mid (U + b_0)$ is equivalent to $X - \gamma Y \equiv c \pmod{R}$.
-Writing the indicator of this congruence as $3^{-d} \sum_{u \in V_d} e_R\bigl(u(X - \gamma Y - c)\bigr)$ and summing over $(X, Y) \in V_{k_1} \times V_{k_2}$, the orthogonal complement of $V_k$ under $e_R$ is precisely $V_{(d-k)_+}$.
-Hence the sum over $X$ vanishes unless $u \in V_{(d-k_1)_+}$, and the sum over $Y$ vanishes unless $v := \gamma u \bmod R$ lies in $V_{(d-k_2)_+}$.
-This proves~\eqref{eq:exact-poisson}.
+Since $R$ is squarefree, $\F_q[T]/R$ is a finite product of finite fields of characteristic three, on which $z \mapsto z^3$ is a bijection.
+Because $(R, S) = 1$, the system $M_0 \mid U$, $M_1 \mid (U + b_0)$ is equivalent to $X - \gamma Y \equiv c \pmod{R}$.
+Writing its indicator as $q^{-d_{\mathrm{mod}}} \sum_{u \in V_{d_{\mathrm{mod}}}} e_R\bigl(u(X - \gamma Y - c)\bigr)$ and summing over $(X, Y) \in V_{k_1} \times V_{k_2}$, nondegeneracy of the trace pairing on $\F_q$ identifies the orthogonal complement of $V_k$ under $e_R$ as $V_{(d_{\mathrm{mod}} - k)_+}$.
+Hence the sum over $X$ vanishes unless $u \in V_{(d_{\mathrm{mod}} - k_1)_+}$, and the sum over $Y$ vanishes unless $v := \gamma u \bmod R$ lies in $V_{(d_{\mathrm{mod}} - k_2)_+}$, proving~\eqref{eq:exact-poisson}.
 
-For~\eqref{eq:avg-crt}, the $u = 0$ term in~\eqref{eq:exact-poisson} is the main term $3^{K-d}$.
-Every nonzero dual pair $(u, v)$ satisfies $v \equiv \gamma u \pmod{R}$, which is equivalent to $R \mid (v^3 - T u^3)$.
-The polynomial $v^3 - T u^3$ is always nonzero for $(u, v) \neq (0, 0)$ because $\deg(v^3) \equiv 0 \pmod{3}$ whereas $\deg(T u^3) \equiv 1 \pmod{3}$.
-Furthermore, $\deg(v^3 - T u^3) \le 3d$, so a fixed nonzero pair $(u, v)$ admits at most $3^{o(n)}$ ordered coprime squarefree factorizations $(M_0, M_1)$ dividing $v^3 - T u^3$ (by the standard polynomial divisor bound).
-Summing $3^{-d}$ over all nonzero $(u, v) \in V_{(d-k_1)_+} \times V_{(d-k_2)_+}$ yields~\eqref{eq:avg-crt}.
-Finally, if $2d < 3\min(k_1, k_2) - 2$, then for every nonzero $(u, v)$ we have $\deg(v^3 - T u^3) \le 3(d - \min(k_1, k_2)) + 1 < d$, forcing the dual sum to be empty.
+For~\eqref{eq:avg-crt}, the $u = 0$ term gives the main term $q^{K - d_{\mathrm{mod}}}$.
+Every nonzero dual pair $(u, v)$ satisfies $R \mid (v^3 - T u^3)$.
+Because $\deg(v^3) \equiv 0 \pmod{3}$ and $\deg(T u^3) \equiv 1 \pmod{3}$, the polynomial $v^3 - T u^3$ is nonzero of degree at most $3 d_{\mathrm{mod}}$, so it admits at most $q^{o(n)}$ ordered coprime squarefree factorizations $(M_0, M_1)$ (independent of $S$).
+Summing $q^{-d_{\mathrm{mod}}}$ over all nonzero $(u, v) \in V_{(d_{\mathrm{mod}} - k_1)_+} \times V_{(d_{\mathrm{mod}} - k_2)_+}$ yields~\eqref{eq:avg-crt}.
+When $2 d_{\mathrm{mod}} < 3\min(k_1, k_2) - 2$, every nonzero $(u, v)$ satisfies $\deg(v^3 - T u^3) \le 3(d_{\mathrm{mod}} - \min(k_1, k_2)) + 1 < d_{\mathrm{mod}}$, so no nonzero dual pair exists.
 \end{proof}
 
-\section{Subgroup Parseval pairing}
+\section{Fubini subgroup Parseval pairing}
 \label{sec:parseval}
 
-Fix a source cubic box $\mathcal{B}_{U_0} = U_0 + G$, where $G := Q_*^3(V_{k_1}^3 - T V_{k_2}^3)$.
+Fix a box modulus $S$ with $Q_* \mid S$ and $\deg S \le 2\theta_0 n$, and fix a source cubic box $\mathcal{B}_{U_0} = U_0 + G$, where $G := S^3(V_{k_1}^3 - T V_{k_2}^3)$.
 Write a monic axis $\pi \in \M_r$ as $\pi = T^r + p$ with $p \in V_r$.
-Fixing $p \bmod Q_*^3$ decomposes $b_\pi = (\pi h)'$ as $b_\pi = b_* + w$, where $b_*$ is fixed (absorbing $(T^r h)'$) and $w$ varies uniformly over the $\F_3$-linear subgroup
+Conditioning on a fixed coset of $p \bmod S^3$ (and on fixed top $O(C + \log n)$ digits of $p$ if required by a box subdivision) writes $b_\pi = (\pi h)' = b_* + w$, where $b_*$ is fixed and $w$ varies uniformly over the $\F_q$-linear subgroup
 \begin{equation}
 \label{eq:shift-subgroup}
-\Lambda_r := Q_*^3\bigl\{(\tilde p h)' : \tilde p \in V_{L_r}\bigr\} \subset G, \qquad L_r := r - 3\deg Q_*.
+\Lambda_r := S^3\bigl\{(\tilde p h)' : \tilde p \in V_{L_r}\bigr\} \subset G,
+\qquad
+L_r := r - 3\deg S - O(C + \log n).
 \end{equation}
-Since $(Q_*^3)' = 0$ and $\deg b_\pi \le r + \deg h - 1$, we have $\Lambda_r \subset G$ for large $n$, and $U \mapsto U + b_*$ maps $\mathcal{B}_{U_0}$ bijectively onto the shifted cubic box $\mathcal{B}_{V_0}$ with $V_0 := U_0 + b_*$.
-Setting $g_h := \prod_{P \in \mathcal{P}} P^{(-v_P(h) \bmod 3)}$ (with exponents in $\{0, 1, 2\}$), the kernel of $\tilde p \mapsto (\tilde p h)'$ on $V_{L_r}$ is $g_h V_{\lceil (L_r - \deg g_h)/3\rceil}^3$, so
+Because $\deg S \le 2\theta_0 n = 2 \cdot 10^{-6}\varepsilon n$ and $r \ge \lfloor \varepsilon n \rfloor$, we have $L_r \ge 0.99 r$ for large $n$.
+Note that the dimension of $\Lambda_r$ does not degrade as $\deg h$ grows: $(\tilde p h)' = 0$ holds if and only if $\tilde p = g_h z^3$ where $g_h := \prod_{p \in \mathcal{P}} p^{(-v_p(h) \bmod 3)}$, so the kernel has dimension at most $\lceil L_r / 3 \rceil$ regardless of $\deg h$, giving
 \begin{equation}
 \label{eq:subgroup-dim}
-\dim_{\F_3} \Lambda_r = L_r - \max\!\Bigl(0,\; \Bigl\lceil \frac{L_r - \deg g_h}{3} \Bigr\rceil\Bigr) = \frac{2}{3} r + O_{C,h}(1).
+\dim_{\F_q} \Lambda_r \;\ge\; \frac{2}{3} L_r - 1 \;\ge\; \frac{1}{2}\varepsilon n.
 \end{equation}
+Moreover, $U \mapsto U + b_*$ maps $\mathcal{B}_{U_0}$ bijectively onto the shifted cubic box $\mathcal{B}_{V_0}$ with $V_0 := U_0 + b_*$.
 
-On the shifted box $\mathcal{B}_{V_0}$, define the normalized single-prime weight
+On $\mathcal{B}_{V_0}$, define the normalized single-prime weight
 \begin{equation}
 \label{eq:f1-def}
 f_1(V) := \frac{1}{p_1} \sum_{\substack{P \in \mathcal{P} \\ \deg P \in J}} \mathbf{1}_{P \mid V}.
 \end{equation}
-By~\eqref{eq:basic-ineqs}, every $V \in \mathcal{B}_{V_0}$ has degree $N < 4(\frac{1}{3} - 2\delta)n$, so $0 \le f_1(V) \le 3/p_1$ pointwise.
+By~\eqref{eq:basic-ineqs}, every $V \in \mathcal{B}_{V_0}$ satisfies $0 \le f_1(V) \le 3/p_1$ pointwise.
 
-\begin{proposition}[Subgroup Parseval pairing below $K$]
+\begin{proposition}[Uniform per-box subgroup Parseval pairing]
 \label{prop:subgroup-parseval}
-Fix $C \ge 1$ and $h \in \F_3[T] \setminus \{0\}$.
-For any cubic box $\mathcal{B}_{U_0}$ and any indicator function $f_0 : \mathcal{B}_{U_0} \to \{0, 1\}$ with density $\alpha := \E_{U \in \mathcal{B}_{U_0}}[f_0(U)] \ge \beta$, define
-\[
-Z_\pi := \E_{U \in \mathcal{B}_{U_0}}\bigl[f_0(U)\,f_1(U + b_\pi)\bigr].
-\]
-Then there exists $c_2 = c_2(C) > 0$ such that
+There exists an absolute constant $c_2 > 0$ such that for all sufficiently large $n$, every $h \in \F_q[T] \setminus \{0\}$ with $\deg h \le 0.08 n$, every modulus $S$ with $Q_* \mid S$ and $\deg S \le 2\theta_0 n$, every cubic box $\mathcal{B}_{U_0}$, every fixed axis coset modulo $S^3$ \textup{(}and $O(C + \log n)$ top digits\textup{)}, and every indicator function $f_0 : \mathcal{B}_{U_0} \to \{0, 1\}$ with density $\alpha := \E_{U \in \mathcal{B}_{U_0}}[f_0(U)] \ge \beta$, the random variable $Z(w) := \E_{U \in \mathcal{B}_{U_0}}[f_0(U) f_1(U + b_* + w)]$ satisfies
 \begin{equation}
 \label{eq:parseval-conc}
-\Pr_{\pi \in \Omega_r}\!\left(Z_\pi < \frac{3}{4}\alpha\right) \;\ll_{C,h}\; \frac{3^{-c_2 n}}{\alpha}.
+\Pr_{w \in \Lambda_r}\!\left(Z(w) < \frac{3}{4}\alpha\right) \;\ll_q\; q^{-c_2 n}.
 \end{equation}
+Consequently, averaging over all boxes and axis cosets by Fubini without any union bound over boxes, the same bound holds for $\E_{\mathrm{box}} \Pr_{\pi \in \Omega_r}(Z_\pi < \frac{3}{4}\alpha)$.
 \end{proposition}
 
 \begin{proof}
-Because $\Omega_r$ has density $2/3$ in $\M_r$, it suffices to prove~\eqref{eq:parseval-conc} for uniform $\pi \in \M_r$, conditioned on each fixed coset $p \bmod Q_*^3$.
-On such a coset, write $Z(w) := \E_{u \in G}[F_0(u) F_1(u + w)]$, where $F_0(u) := f_0(U_0 + u)$ and $F_1(u) := f_1(V_0 + u)$, with $w$ uniform in $\Lambda_r$.
-Decompose $G$ into cosets $c + \Lambda_r$ ($c \in G/\Lambda_r$), and let $\widehat{F_{i,c}}(\gamma) := \E_{y \in \Lambda_r}[F_i(c + y) \overline{\gamma(y)}]$ be the normalized Fourier transform on $\Lambda_r$ for $\gamma \in \widehat{\Lambda_r}$.
-By Fourier inversion on $\Lambda_r$,
-\[
-\widehat{Z}(\gamma) = \E_{c \in G/\Lambda_r}\bigl[\overline{\widehat{F_{0,c}}(\gamma)}\,\widehat{F_{1,c}}(\gamma)\bigr].
-\]
-Since $0 \le \widehat{F_{0,c}}(0) \le 1$ and $\E_c[\widehat{F_{0,c}}(0)] = \alpha$, Cauchy--Schwarz yields
+Write $F_0(u) := f_0(U_0 + u)$ and $F_1(u) := f_1(V_0 + u)$ for $u \in G$.
+Decomposing $G$ into cosets $c + \Lambda_r$ and letting $\widehat{F_{i,c}}(\gamma) := \E_{y \in \Lambda_r}[F_i(c + y) \overline{\gamma(y)}]$ for $\gamma \in \widehat{\Lambda_r}$, Fourier inversion on $\Lambda_r$ gives $\widehat{Z}(\gamma) = \E_c[\overline{\widehat{F_{0,c}}(\gamma)} \widehat{F_{1,c}}(\gamma)]$.
+Since $0 \le \widehat{F_{0,c}}(0) \le 1$, $\E_c[\widehat{F_{0,c}}(0)] = \alpha$, and $\sum_\gamma \E_c|\widehat{F_{0,c}}(\gamma)|^2 = \alpha$, Cauchy--Schwarz and Parseval yield
 \begin{equation}
 \label{eq:Z-mean}
 \bigl|\E_{w \in \Lambda_r}[Z(w)] - \alpha\bigr|^2
-= \bigl|\E_c\bigl[\widehat{F_{0,c}}(0)\bigl(\widehat{F_{1,c}}(0) - 1\bigr)\bigr]\bigr|^2
-\;\le\; \alpha\,\E_c\bigl|\widehat{F_{1,c}}(0) - 1\bigr|^2.
+\;\le\; \alpha\,\E_c\bigl|\widehat{F_{1,c}}(0) - 1\bigr|^2,
 \end{equation}
-Similarly, by Parseval on $\Lambda_r$, Cauchy--Schwarz on each $\gamma \neq 0$, and $\sum_{\gamma \in \widehat{\Lambda_r}} \E_c |\widehat{F_{0,c}}(\gamma)|^2 = \E_u F_0(u)^2 = \alpha$,
 \begin{equation}
 \label{eq:Z-var}
 \Var_{w \in \Lambda_r}(Z)
-= \sum_{\gamma \neq 0} |\widehat{Z}(\gamma)|^2
 \;\le\; \alpha \max_{\gamma \neq 0} \E_c\bigl|\widehat{F_{1,c}}(\gamma)\bigr|^2.
 \end{equation}
 
-Expanding $|\widehat{F_{1,c}}(\gamma)|^2$ and substituting $u = c + y_1$, $w = y_2 - y_1$ gives
+Expanding $|\widehat{F_{1,c}}(\gamma)|^2$ gives
 \[
 \E_{c \in G/\Lambda_r}\bigl|\widehat{F_{1,c}}(\gamma)\bigr|^2
-= \E_{w \in \Lambda_r} \gamma(w)\,\E_{u \in G}\bigl[F_1(u) F_1(u + w)\bigr].
+= \E_{w \in \Lambda_r} \gamma(w)\,\frac{1}{p_1^2} \sum_{\deg P_1, \deg P_2 \in J} \frac{\mathcal{N}_{P_1, P_2}(w)}{q^K}.
 \]
-Expanding $F_1$ via~\eqref{eq:f1-def} yields
-\[
-\E_{u \in G}\bigl[F_1(u) F_1(u + w)\bigr]
-= \frac{1}{p_1^2} \sum_{\deg P_1, \deg P_2 \in J} \frac{\mathcal{N}_{P_1, P_2}(w)}{3^K}.
-\]
-We split into diagonal ($P_1 = P_2$) and off-diagonal ($P_1 \neq P_2$) pairs.
-If $P_1 = P_2 = P$, then $P \mid (V_0 + u)$ and $P \mid (V_0 + u + w)$ imply $P \mid w$.
-Since $\deg w \le r + \deg h - 1 < (\frac{1}{3} - 2\delta)n \le \deg P$, this occurs if and only if $w = 0$.
-At $w = 0$, every $P \in J$ satisfies $2\deg P < 3\min(k_1, k_2) - O(1)$ (as $\deg P < \frac{1}{3}n$), so $\mathcal{N}_{P,P}(0)/3^K = 1/|P|$ exactly by Proposition~\ref{prop:cubic-poisson}(ii).
-Hence the diagonal contributes $p_1^{-1}\mathbf{1}_{w=0}$, whose Fourier transform is $(p_1 |\Lambda_r|)^{-1} = O_{C,h}(3^{-\frac{2}{3}\varepsilon_r n})$ at every $\gamma \in \widehat{\Lambda_r}$ by~\eqref{eq:subgroup-dim}.
+Because $\deg S \le 2\theta_0 n \ll \min J$, every prime $P$ with $\deg P \in J$ is automatically coprime to $S$.
+On the diagonal $P_1 = P_2 = P$, divisibility by $P$ of both $V_0 + u$ and $V_0 + u + w$ forces $P \mid w$.
+Since $\deg w \le r + \deg h - 1 < 0.09 n < (\frac{1}{3} - 2\delta)n \le \deg P$, this occurs only when $w = 0$.
+At $w = 0$, every $P \in J$ satisfies $2\deg P < 3\min(k_1, k_2) - O(1)$, so $\mathcal{N}_{P,P}(0)/q^K = 1/|P|$ exactly by Proposition~\ref{prop:cubic-poisson}(ii).
+Hence the diagonal contributes $p_1^{-1}\mathbf{1}_{w=0}$, whose Fourier transform at every $\gamma \in \widehat{\Lambda_r}$ is $(p_1 |\Lambda_r|)^{-1} \ll_q q^{-\frac{1}{2}\varepsilon n}$ by~\eqref{eq:subgroup-dim}.
 
-For off-diagonal pairs $P_1 \neq P_2$, we have $(P_1 P_2, Q_*) = 1$ (for large $n$) and $\deg(P_1 P_2) \le (\frac{2}{3} - 2\delta)n < K$.
-By Proposition~\ref{prop:cubic-poisson}(ii),
+For off-diagonal pairs $P_1 \neq P_2$, we have $\deg(P_1 P_2) \le (\frac{2}{3} - 2\delta)n < K - \delta n$ by~\eqref{eq:K-dim}.
+Proposition~\ref{prop:cubic-poisson}(ii) gives
 \[
-\frac{1}{p_1^2} \sum_{\substack{P_1 \neq P_2 \\ \deg P_i \in J}} \frac{\mathcal{N}_{P_1, P_2}(w)}{3^K}
-= 1 - \frac{1}{p_1^2}\sum_{\deg P \in J} \frac{1}{|P|^2} + O_{C}\bigl(3^{-2\delta n + o(n)}\bigr),
+\frac{1}{p_1^2} \sum_{\substack{P_1 \neq P_2 \\ \deg P_i \in J}} \frac{\mathcal{N}_{P_1, P_2}(w)}{q^K}
+= 1 - \frac{1}{p_1^2}\sum_{\deg P \in J} \frac{1}{|P|^2} + O_q\bigl(q^{-\delta n + o(n)}\bigr),
 \]
 uniformly in $w \in \Lambda_r$.
-The constant main term vanishes under $\E_{w \in \Lambda_r}[\gamma(w)]$ for every $\gamma \neq 0$.
-At $\gamma = 0$, since $\E_u[F_1(u)] = 1$ exactly (every single $P \in J$ is individually surjective by Proposition~\ref{prop:cubic-poisson}(ii)), we obtain
+The constant main term vanishes for $\gamma \neq 0$, while at $\gamma = 0$ we have $\E_u[F_1(u)] = 1$ exactly, giving
 \[
-\E_c\bigl|\widehat{F_{1,c}}(0) - 1\bigr|^2
-= \E_c\bigl|\widehat{F_{1,c}}(0)\bigr|^2 - 1
-\;\ll_{C,h}\; 3^{-\min(\frac{2}{3}\varepsilon_r, 2\delta)n + o(n)},
+\E_c\bigl|\widehat{F_{1,c}}(0) - 1\bigr|^2 \;\ll_q\; q^{-\frac{1}{2}\varepsilon n},
+\qquad
+\max_{\gamma \neq 0} \E_c\bigl|\widehat{F_{1,c}}(\gamma)\bigr|^2 \;\ll_q\; q^{-\frac{1}{2}\varepsilon n}.
 \]
-and the same bound holds for $\max_{\gamma \neq 0} \E_c |\widehat{F_{1,c}}(\gamma)|^2$.
-Inserting these estimates into~\eqref{eq:Z-mean}--\eqref{eq:Z-var} and applying Chebyshev's inequality yields~\eqref{eq:parseval-conc}.
+Applying Chebyshev's inequality with $\alpha \ge \beta = 7/10000$ yields~\eqref{eq:parseval-conc} with an absolute $c_2 > 0$.
+Because the bound~\eqref{eq:parseval-conc} is uniform across every box and every axis coset, averaging over boxes and cosets by Fubini (and passing from $\M_r$ to $\Omega_r$ at a factor $(1 - q^{-1})^{-1} \le 3/2$) preserves the same exponential bound without multiplying by the number of boxes.
 \end{proof}
 
-\section{Bad row-$1$ weights: prime-power rank and Selberg upper-bound sieve}
+\section{Exact Euler cancellation, prime-power rank, and Selberg sieve}
 \label{sec:selberg}
 
-Let $\mathcal{B}_{V_0} = V_0 + Q_*^3(V_{k_1}^3 - T V_{k_2}^3)$ be any shifted cubic box.
-Define the bad event $\mathcal{E}_{\mathrm{bad}} \subset \mathcal{B}_{V_0}$ to consist of those $V \in \mathcal{B}_{V_0}$ whose simple prime factors of degree greater than $a$ have total degree exceeding $b$ (in particular, either at least one prime $> b$, or at least two primes $> a$), while having repeated-prime radical of degree at most $H$.
-Set $f_1^{\mathrm{bad}}(V) := f_1(V) \mathbf{1}_{\mathcal{E}_{\mathrm{bad}}}(V)$ and put $\Delta := 3\delta$.
+Let $\mathcal{B}_{V_0} = V_0 + S^3(V_{k_1}^3 - T V_{k_2}^3)$ be any shifted cubic box with $Q_* \mid S$ and $\deg S \le 2\theta_0 n$.
+Define the bad event $\mathcal{E}_{\mathrm{bad}} \subset \mathcal{B}_{V_0}$ to consist of those $V \in \mathcal{B}_{V_0}$ whose simple prime factors of degree greater than $a$ have total degree exceeding $b$, while having repeated-prime radical of degree at most $H$.
+Set $f_1^{\mathrm{bad}}(V) := f_1(V) \mathbf{1}_{\mathcal{E}_{\mathrm{bad}}}(V)$ and $\Delta := 3\delta$.
 
-\subsection{Powerful tail excision and exact small-modulus prime-power rank}
-\label{subsec:prime-power}
+\subsection{Exact Euler-product residue cancellation}
+\label{subsec:euler}
 
-Recall that a monic polynomial $B \in \F_3[T]$ is \emph{powerful} if $v_q(B) \ge 2$ for every irreducible $q \mid B$.
-
-\begin{lemma}[Global powerful tail and exact small-modulus rank]
-\label{lem:prime-power}
-Let $\mathcal{B}_{V_0}$ be a cubic box as in~\eqref{eq:cubic-box}.
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item Let $V \in \mathcal{B}_{V_0}$ be written in the global derivative image as $V = x_0^3 - T y_0^3$, and set $g(V) := \gcd(x_0, y_0)$.
-Then $V = g(V)^3 V_1$ with $V_1$ squarefree; consequently the powerful part of $V$ has degree at most $4\deg g(V)$.
-Moreover,
+For each monic irreducible $p \in \mathcal{P}$, set $j_p := \deg p$, $b_p := q^{-j_p}$, and $a_p := b_p/(1 - b_p)$.
+For any nonzero polynomial $Q \in \F_q[T]$, define
 \begin{equation}
-\label{eq:gcd-tail}
-\Pr_{V \in \mathcal{B}_{V_0}}\!\bigl(\deg g(V) > H/4\bigr) \;\ll_C\; 3^{-H/4},
+\label{eq:LQ-GQ-def}
+\begin{aligned}
+L(Q) &:= \prod_{p \mid Q} (1 - b_p)^{-1},
 \qquad
-\E_{V \in \mathcal{B}_{V_0}}\bigl[\deg g(V)\bigr] \;\ll_C\; 1,
+F_Q(u) := \prod_{p \nmid Q} (1 + a_p u^{j_p}), \\
+G_Q(w) &:= \sum_{j=0}^{w} [u^j] F_Q(u)
+= \sum_{\substack{\deg A \le w \\ (A, Q) = 1}} \frac{\mu^2(A)\,L(A)}{|A|}.
+\end{aligned}
 \end{equation}
-and the event that the repeated-prime radical of $V$ exceeds $H$ likewise has probability $O_C(3^{-H})$.
-\item Let $B \in \F_3[T]$ be a monic powerful polynomial with $(B, Q_*) = 1$ and $\deg B \le H$, and put
+
+\begin{lemma}[Exact small-prime Euler cancellation]
+\label{lem:euler-cancel}
+Let $Q \in \F_q[T]$ be nonzero and let $H_Q(u) := L(Q)(1 - u) F_Q(u) = \sum_{j \ge 0} h_j u^j$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item As formal power series,
 \begin{equation}
-\label{eq:JB-def}
-J_B := \prod_{q^k \parallel B} q^{\lceil k/3 \rceil}.
+\label{eq:HQ-euler}
+H_Q(u) = \prod_{p \nmid Q} \bigl(1 + a_p b_p(u^{j_p} - u^{2 j_p})\bigr) \prod_{p \mid Q} \frac{1 - b_p u^{j_p}}{1 - b_p},
 \end{equation}
-Then $2\deg J_B \le \deg B \le H$, the set $\{V \in \mathcal{B}_{V_0} : B \mid V\}$ is a union of equal-sized product sub-boxes modulo $J_B$ of free dimension $K_B := K - 2\deg J_B \ge K - H$ with translation directions $Q_*^3 J_B^3(V_{k_1 - \deg J_B}^3 - T V_{k_2 - \deg J_B}^3)$, and its density in $\mathcal{B}_{V_0}$ satisfies
+with $\sum_{j \ge 0} |h_j| < \infty$, $\sum_{j \ge 0} j |h_j| < \infty$, and $H_Q(1) = 1$ exactly.
+Consequently, for every integer $w \ge 0$,
 \begin{equation}
-\label{eq:rho-B}
-\rho(B) := \Pr_{V \in \mathcal{B}_{V_0}}(B \mid V) \;\le\; \prod_{q^k \parallel B} |q|^{-\lceil (k-1)/3\rceil - \lceil k/3\rceil} \;\le\; |B|^{-3/5}.
+\label{eq:LQ-GQ-bound}
+L(Q) G_Q(w) = \sum_{j=0}^{w} (w - j + 1) h_j,
+\qquad
+\bigl|L(Q) G_Q(w) - (w + 1)\bigr| \;\le\; \sum_{j \ge 0} j |h_j|.
+\end{equation}
+\item If every prime factor $p \mid Q$ satisfies $\deg p \le C$, then $\sum_{j \ge 0} j |h_j| \le 100(C + 1)^2 (C + 3)$.
+More generally, if $Q = D Q_*$ where $D \in \F_q[T]$ is any nonzero polynomial of degree at most $n$, then
+\begin{equation}
+\label{eq:HQ-general-S}
+\sum_{j \ge 0} j |h_j| \;\ll_q\; (1 + \log n)^3,
+\qquad
+\sum_{p \mid Q} j_p b_p \;\ll_q\; 1 + \log n.
 \end{equation}
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-For (i), write $x_0 = g x_1$ and $y_0 = g y_1$ with $(x_1, y_1) = 1$, so $V = g^3 V_1$ where $V_1 = x_1^3 - T y_1^3$.
-Differentiating gives $V_1' = -y_1^3$.
-Any repeated irreducible $q$ of $V_1$ divides both $V_1$ and $V_1'$, hence divides $y_1$ and therefore $x_1$, contradicting $(x_1, y_1) = 1$.
-Thus $V_1$ is squarefree, and every prime power $q^k \parallel V$ with $k \ge 2$ satisfies $k \le 3 v_q(g) + 1 \le 4 v_q(g)$, giving total powerful degree at most $4\deg g$.
-Over the full affine derivative image $\mathcal{A}$ (where one of the two slots $x_0, y_0$ carries a fixed nonzero leading digit and the two slot lengths differ by $O(1)$), requiring a monic $g$ of degree $j$ to divide both $x_0$ and $y_0$ imposes $2j + O(1)$ independent linear conditions for $j$ up to the non-leading slot length.
-Summing $3^j \cdot 3^{-2j + O(1)}$ over $j > H/4$ gives $O(3^{-H/4})$ on $\mathcal{A}$ (and $\E_{\mathcal{A}}[\deg g] = O(1)$); conditioning on the fixed box $\mathcal{B}_{V_0}$ multiplies by at most $3^{O_C(1)}$, yielding~\eqref{eq:gcd-tail}.
-The repeated-prime radical of $V$ divides $g$, so its tail above $H$ is bounded identically.
+By the Euler product of the polynomial zeta function $(1 - u)^{-1} = \prod_{p \in \mathcal{P}}(1 - b_p u^{j_p})^{-1}$, we have
+\[
+H_Q(u) = \prod_{p \nmid Q} (1 - b_p u^{j_p})(1 + a_p u^{j_p}) \prod_{p \mid Q} \frac{1 - b_p u^{j_p}}{1 - b_p}.
+\]
+Because $a_p - b_p = a_p b_p$, each factor for $p \nmid Q$ equals $1 + a_p b_p(u^{j_p} - u^{2 j_p})$, establishing~\eqref{eq:HQ-euler}.
+Using $I_q(j) \le q^j/j$ and $q \ge 3$, we compute
+\[
+\sum_{p \in \mathcal{P}} 2 a_p b_p \le 2 \sum_{j \ge 1} \frac{q^j}{j} \cdot \frac{1}{q^j(q^j - 1)} \le \frac{3}{2},
+\qquad
+\sum_{p \in \mathcal{P}} 3 j_p a_p b_p \le 3 \sum_{j \ge 1} \frac{1}{q^j - 1} \le \frac{9}{4}.
+\]
+Thus the infinite product over $p \nmid Q$ has coefficient $\ell^1$-norm at most $e^{3/2}$ and relative first moment at most $9/4$.
+In particular $H_Q(u)$ converges absolutely with finite first moment at $u = 1$, where every factor in~\eqref{eq:HQ-euler} equals $1$, so $H_Q(1) = 1$.
+Since $L(Q) F_Q(u) = H_Q(u)/(1 - u)$, summing coefficients up to degree $w$ gives $L(Q) G_Q(w) = \sum_{j \le w} (w - j + 1) h_j$; subtracting $(w + 1) = (w + 1) \sum_{j \ge 0} h_j$ yields $|L(Q) G_Q(w) - (w + 1)| \le \sum_{j \ge 0} j |h_j|$, proving (i).
 
-For (ii), fix $q^k \parallel B$ ($k \ge 2$, $q \nmid Q_*$) and choose $\gamma \in \F_3[T]$ with $\gamma^3 \equiv T \pmod{q}$.
-Since $(T - \gamma^3)' = 1$, the polynomial $T - \gamma^3$ is not divisible by $q^2$, so $v_q(T - \gamma^3) = 1$.
-Writing $X^3 - T Y^3 = (X - \gamma Y)^3 - (T - \gamma^3) Y^3$, the two terms have $q$-adic valuations congruent to $0$ and $1$ modulo $3$ respectively, so
+For (ii), for each $p \mid Q$, the factor $(1 - b_p u^{j_p})/(1 - b_p)$ has coefficient $\ell^1$-norm $(1 + b_p)/(1 - b_p)$ and relative first moment $j_p b_p/(1 + b_p) \le j_p b_p$.
+If $p \mid Q \implies j_p \le C$, then $\sum_{p \mid Q} \log\frac{1 + b_p}{1 - b_p} \le \sum_{j=1}^{C} \frac{2}{j} + \sum_{j \ge 1} \frac{2}{3 j q^{2j}} \le 2\log(C + 1) + 2 + \frac{9}{32}$ and $\sum_{p \mid Q} j_p b_p \le C$, whence multiplying the $\ell^1$-norm by the sum of relative first moments yields $\sum_{j \ge 0} j |h_j| \le 100(C + 1)^2(C + 3)$.
+When $Q = D Q_*$ with $\deg D \le n$, set $B_0 := \lceil 2\log_q(n + 2) \rceil$: primes of degree $\le B_0$ contribute $\ll_q (1 + \log n)^3$ by the same calculation (noting $C \le B_0$), while primes $p \mid D$ with $j_p > B_0$ satisfy $\sum_{p \mid D,\, j_p > B_0} j_p b_p \le n q^{-B_0} \le n^{-1}$, yielding~\eqref{eq:HQ-general-S}.
+\end{proof}
+
+\begin{remark}
+\label{rem:euler-direction}
+Even for $Q = 1$, one has $G_1(1) = 1 + q/(q - 1) \neq 2$, so $G_1(w)$ is not identically $w + 1$.
+Grouping monic polynomials of degree $\le z$ by their squarefree radical gives the one-sided lower bound $G_1(z) \ge z + 1$ (used in the Selberg denominator~\eqref{eq:GM-bound} below), whereas bounding $L(Q) G_Q(w)$ from above without losing $L(Q)$ requires the exact residue identity $H_Q(1) = 1$ of Lemma~\ref{lem:euler-cancel}.
+\end{remark}
+
+\subsection{Powerful tail excision and boxwise prime-power rank}
+\label{subsec:prime-power}
+
+Recall that a monic polynomial $B \in \F_q[T]$ is \emph{powerful} if $v_p(B) \ge 2$ for every irreducible $p \mid B$.
+
+\begin{lemma}[Global powerful tail, small-modulus rank, and boxwise first moment]
+\label{lem:prime-power}
+Let $\mathcal{B}_{V_0}$ be a cubic box~\eqref{eq:cubic-box} with modulus $S$ satisfying $Q_* \mid S$ and $\deg S \le 2\theta_0 n$, let $g_0 := \gcd(V_0, S^3)$, and write $\widetilde V := V / g_0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Writing $V = x_0^3 - T y_0^3$ in $\mathcal{A}$ and $g(V) := \gcd(x_0, y_0)$, we have $V = g(V)^3 V_1$ with $V_1$ squarefree, so the powerful part of $V$ has degree at most $4\deg g(V)$.
+On the conditioned box $\mathcal{B}_{V_0}$,
+\begin{equation}
+\label{eq:gcd-tail}
+\Pr_{V \in \mathcal{B}_{V_0}}\!\bigl(\deg g(V) > H/4\bigr) \;\ll_q\; q^{-H/8},
+\end{equation}
+and the event that the repeated-prime radical of $V$ exceeds $H$ likewise has probability $O_q(q^{-H/8})$.
+\item Let $B \in \F_q[T]$ be a monic powerful polynomial with $(B, S) = 1$ and $\deg B \le H$, and put
+\begin{equation}
+\label{eq:JB-def}
+J_B := \prod_{p^j \parallel B} p^{\lceil j/3 \rceil}.
+\end{equation}
+Then $2\deg J_B \le \deg B \le H$, the set $\{V \in \mathcal{B}_{V_0} : B \mid V\}$ is a union of equal-sized product sub-boxes modulo $J_B$ of free dimension $K_B := K - 2\deg J_B \ge K - H$ with translation directions $S^3 J_B^3(V_{k_1 - \deg J_B}^3 - T V_{k_2 - \deg J_B}^3)$, and
+\begin{equation}
+\label{eq:rho-B}
+\rho(B) := \Pr_{V \in \mathcal{B}_{V_0}}(B \mid V) \;\le\; \prod_{p^j \parallel B} |p|^{-\lceil(j - 1)/3\rceil - \lceil j/3\rceil} \;\le\; |B|^{-3/5}.
+\end{equation}
+\item Uniformly over all boxes $\mathcal{B}_{V_0}$ with $\deg S \le 2\theta_0 n$, the repeated-prime degree mass of $\widetilde V$ satisfies
+\begin{equation}
+\label{eq:sigma2-boxwise}
+\E_{V \in \mathcal{B}_{V_0}}\!\left[\sum_{p \in \mathcal{P}} \bigl(v_p(\widetilde V) - 1\bigr)_+\,\deg p\right] \;\ll_q\; 1.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), write $x_0 = g x_1$ and $y_0 = g y_1$ with $(x_1, y_1) = 1$, so $V = g^3 V_1$ with $V_1 = x_1^3 - T y_1^3$.
+Since $V_1' = -y_1^3$, any repeated prime of $V_1$ divides both $y_1$ and $x_1$, impossible.
+Thus $V_1$ is squarefree, and every $p^j \parallel V$ with $j \ge 2$ satisfies $j \le 3 v_p(g) + 1 \le 4 v_p(g)$, so the powerful degree is at most $4\deg g$.
+Over the full affine image $\mathcal{A}$, requiring $g \mid x_0$ and $g \mid y_0$ imposes $2\deg g + O(1)$ independent linear conditions, giving $\Pr_{\mathcal{A}}(\deg g > H/4) \ll q^{-H/4 + O(1)}$.
+Conditioning on $\mathcal{B}_{V_0}$ multiplies by at most $q^{2\deg S + O(C + \log n)} \le q^{5\theta_0 n} \ll q^{H/8}$ (since $\theta_0 = 10^{-6}\varepsilon$), proving~\eqref{eq:gcd-tail}; the repeated-prime radical divides $g$ and obeys the same bound.
+
+For (ii), fix $p^j \parallel B$ ($j \ge 2$, $p \nmid S$) and choose $\gamma \in \F_q[T]$ with $\gamma^3 \equiv T \pmod{p}$.
+Since $(T - \gamma^3)' = 1$, we have $v_p(T - \gamma^3) = 1$.
+Writing $X^3 - T Y^3 = (X - \gamma Y)^3 - (T - \gamma^3) Y^3$, the two terms have $p$-adic valuations congruent to $0$ and $1 \pmod{3}$, so
 \begin{equation}
 \label{eq:local-val}
-v_q(X^3 - T Y^3) = \min\!\bigl(3 v_q(X - \gamma Y),\; 1 + 3 v_q(Y)\bigr)
+v_p(X^3 - T Y^3) = \min\!\bigl(3 v_p(X - \gamma Y),\; 1 + 3 v_p(Y)\bigr)
 \end{equation}
-holds identically (including at $q = T$, where $\gamma = 0$).
-Consequently, for $k \ge 2$ with $\lceil k/3\rceil \deg q \le \min(k_1, k_2)$, the linear map $(X, Y) \mapsto X^3 - T Y^3 \bmod q^k$ has kernel given by $v_q(X - \gamma Y) \ge \lceil k/3\rceil$ and $v_q(Y) \ge \lceil (k - 1)/3\rceil$, which has codimension $(\lceil (k-1)/3\rceil + \lceil k/3\rceil)\deg q$.
-An affine translate $V_0 + Q_*^3(X^3 - T Y^3) \equiv 0 \pmod{q^k}$ either is empty or has the same codimension.
-Checking all residue classes of $k \ge 2$ modulo $3$ gives $5(\lceil (k-1)/3\rceil + \lceil k/3\rceil) \ge 3k$ (with equality at $k = 5$) and $2\lceil k/3\rceil \le k$ (with equality at $k = 2, 4, 6$).
-Since $2\deg J_B \le \deg B \le H \ll \min(k_1, k_2)$, Chinese remaindering across all $q^k \parallel B$ proves~\eqref{eq:rho-B}.
-Moreover, reducing $X$ and $Y$ modulo $J_B$ completely determines $Q_*^3(X^3 - T Y^3) \bmod B$ (even when $k \equiv 1 \pmod{3}$, where $X - \gamma Y \bmod q^{\lceil k/3\rceil}$ couples the two slots non-rectangularly), so the solution set splits into equal-sized product sub-boxes of dimension $K_B = K - 2\deg J_B \ge K - H$.
+holds identically (including at $p = T$, where $\gamma = 0$).
+For $\lceil j/3\rceil \deg p \le \min(k_1, k_2)$, the kernel of $(X, Y) \mapsto X^3 - T Y^3 \bmod p^j$ has $\F_q$-codimension $(\lceil(j - 1)/3\rceil + \lceil j/3\rceil)\deg p$, and any affine translate either is empty or has the same codimension.
+Checking $j \ge 2 \pmod{3}$ gives $5(\lceil(j - 1)/3\rceil + \lceil j/3\rceil) \ge 3j$ and $2\lceil j/3\rceil \le j$.
+Since $2\deg J_B \le \deg B \le H \ll \min(k_1, k_2)$, CRT across $p^j \parallel B$ proves~\eqref{eq:rho-B}, and reducing $(X, Y) \bmod J_B$ decomposes the solution set into equal-sized product sub-boxes of dimension $K_B = K - 2\deg J_B \ge K - H$.
+
+For (iii), we do not multiply a global first moment by $q^{2\deg S}$.
+Instead, observe that for each prime $p \mid S$, if $v_p(V_0) < 3 v_p(S)$ (unsaturated), then $v_p(\widetilde V) = 0$ identically on $\mathcal{B}_{V_0}$; if $v_p(V_0) \ge 3 v_p(S)$ (saturated), then dividing by $p^{3 v_p(S)}$ leaves a unit direction multiplier modulo $p$ on the stripped box $\widetilde V$.
+Hence~\eqref{eq:local-val} applies to every prime $p \in \mathcal{P}$ (including saturated $p \mid S$) for all $j \ge 2$ with $j \deg p \le H$, giving $\Pr_{\mathcal{B}_{V_0}}(p^j \mid \widetilde V) \le |p|^{-3j/5}$.
+Splitting the sum in~\eqref{eq:sigma2-boxwise} at $j \deg p \le H$ gives
+\[
+\sum_{\substack{p \in \mathcal{P},\; j \ge 2 \\ j \deg p \le H}} (\deg p)\,\Pr_{\mathcal{B}_{V_0}}(p^j \mid \widetilde V)
+\;\le\; \sum_{p \in \mathcal{P}} \sum_{j \ge 2} (\deg p)\,|p|^{-3j/5}
+\;\ll_q\; 1,
+\]
+while the tail $j \deg p > H$ forces $\deg g(V) > H/4$, contributing at most $N \cdot \Pr_{\mathcal{B}_{V_0}}(\deg g > H/4) \ll_q n q^{-H/8} = o(1)$ by~\eqref{eq:gcd-tail}.
 \end{proof}
 
 \begin{remark}
 \label{rem:short-box-warning}
-The small-modulus hypothesis $\deg B \le H$ in Lemma~\ref{lem:prime-power}(ii) cannot be removed.
-For $Q_* = T + 1$ and $V = T^{3s} + (T + 1)^3(X^3 - T Y^3)$ with $(X, Y) \in V_{s-1}^2$ ($s \ge 2$), the unique multiple of $T^{3s}$ in the box is $T^{3s}$ itself, giving actual probability $3^{-2s+2} > 3^{-2s}$.
-This rank saturation for high-degree moduli is avoided here by excising $\deg B > H$ via~\eqref{eq:gcd-tail} before applying~\eqref{eq:rho-B}.
+The small-modulus cap $\deg B \le H$ in Lemma~\ref{lem:prime-power}(ii) is essential: for $S = T + 1$ and $V = T^{3s} + (T + 1)^3(X^3 - T Y^3)$ on $V_{s-1}^2$ ($s \ge 2$), the unique multiple of $T^{3s}$ is $T^{3s}$ itself, giving actual probability $q^{-2s+2} > q^{-2s}$.
+Excising $\deg B > H$ via~\eqref{eq:gcd-tail} avoids this short-box rank saturation cleanly.
 \end{remark}
 
 \subsection{One-dimensional Selberg upper-bound sieve}
 \label{subsec:selberg}
 
-\begin{proposition}[Upper bound on bad row-$1$ weights]
+\begin{proposition}[Uniform upper bound on bad row-$1$ weights]
 \label{prop:bad-row1}
-For every fixed $C \ge 1$, every shifted cubic box $\mathcal{B}_{V_0}$, and all sufficiently large $n$,
+For all sufficiently large $n$, every modulus $S$ of the form $S = D Q_*$ \textup{(}with $\deg D \le \theta_0 n$, or $S = s Q_*$ with $\deg s = O(\log n)$\textup{)}, and every shifted cubic box $\mathcal{B}_{V_0}$,
 \begin{equation}
 \label{eq:bad-row1}
 \E_{V \in \mathcal{B}_{V_0}}\bigl[f_1^{\mathrm{bad}}(V)\bigr] \;<\; \frac{\beta}{4}.
@@ -729,66 +809,52 @@ For every fixed $C \ge 1$, every shifted cubic box $\mathcal{B}_{V_0}$, and all 
 \end{proposition}
 
 \begin{proof}
-By Lemma~\ref{lem:prime-power}(i) and the pointwise bound $f_1(V) \le 3/p_1$, the contribution to $\E[f_1^{\mathrm{bad}}]$ from $V$ having powerful part of degree $> H$ (or repeated-prime radical $> H$) is $O_{C}(3^{-H/4})$.
-We may therefore restrict to $V \in \mathcal{E}_{\mathrm{bad}}$ whose powerful part has degree at most $H$.
-
-Let $P \in \mathcal{P}$ with $\deg P \in J$ divide such a $V$.
-Since $\deg P > H$, $P$ is simple in $V$, and $\deg P < a$ by~\eqref{eq:basic-ineqs}.
-Because the simple primes of $V$ exceeding $a$ have total degree greater than $b$, removing $P$, all primes exceeding $a$, and all prime divisors dividing $Q_*$ leaves a cofactor $W = A B$ coprime to $P Q_*$ (where $A$ is monic squarefree, $B$ is monic powerful, $(A, B) = 1$, and $\deg B \le H$) satisfying
+By Lemma~\ref{lem:prime-power}(i) and $f_1(V) \le 3/p_1$, the contribution from $V$ with powerful part or repeated-prime radical of degree $> H$ is $O_q(q^{-H/8})$.
+Restricting to the complement, let $P \in \mathcal{P}$ with $\deg P \in J$ divide $V \in \mathcal{E}_{\mathrm{bad}}$.
+Because $\deg P > H$, $P$ is simple in $V$, and $\deg P < a$ by~\eqref{eq:basic-ineqs}.
+Removing $P$, all simple primes exceeding $a$ (total degree $> b$), and all prime factors dividing $S$ leaves a cofactor $W = A B$ coprime to $P S$ ($A$ monic squarefree, $B$ monic powerful, $(A, B) = 1$, $\deg B \le H$) with
 \[
-\deg(A B) \le N - \Bigl(\frac{1}{3} - 2\delta\Bigr)n - b = \Bigl(2\delta + \frac{7}{3}\varepsilon_r + 6\varepsilon_H + \eta\Bigr)n + O(1) \le \Delta n
+\deg(A B) \le N - \Bigl(\frac{1}{3} - 2\delta\Bigr)n - b
+\le \bigl(2\delta + 12\varepsilon\bigr)n + O_q(\log n) \le \Delta n = 3\delta n
 \]
-for large $n$ (using $\Delta = 3\delta$).
-Moreover, the quotient $V/(P A B)$ has no irreducible factor of degree at most $a$ that is coprime to $M := P A B Q_*$.
+for large $n$, such that $V/(P A B)$ has no irreducible factor of degree $\le a$ coprime to $M := P A B S$.
 
-Set $z := \lfloor (\frac{1}{3} - \Delta - 10^{-4})n / 2 \rfloor$, so $n/7 < z < a$ for large $n$.
-For each fixed triple $(P, A, B)$, let $(\lambda_d)$ be the standard Selberg upper-bound sieve weights \cite{FriedlanderIwaniec2010} supported on squarefree monic $d$ with $\deg d \le z$, $(d, M) = 1$, and $\lambda_1 = 1$, minimizing
-\[
-\sum_{d, e} \frac{\lambda_d \lambda_e}{|[d, e]|} = \frac{1}{G_M(z)},
-\qquad
-G_M(z) := \sum_{\substack{\deg j \le z \\ (j, M) = 1}} \frac{\mu^2(j)}{\varphi(j)}.
-\]
-The standard M\"obius inversion gives $|\lambda_d| \le 1$ for every $d$.
-Grouping all monic polynomials of degree at most $z$ by their squarefree radical yields $G_1(z) \ge \sum_{\deg f \le z} |f|^{-1} = z + 1$; separating prime factors dividing $M$ gives
+Put $z := \lfloor (\frac{1}{3} - \Delta - 10^{-4})n / 2 \rfloor$, so $n/7 < z < a$.
+For each fixed $(P, A, B)$, let $(\lambda_d)$ be the Selberg upper-bound sieve weights \cite{FriedlanderIwaniec2010} supported on squarefree monic $d$ with $\deg d \le z$, $(d, M) = 1$, $\lambda_1 = 1$, and $|\lambda_d| \le 1$, satisfying
 \begin{equation}
 \label{eq:GM-bound}
-\frac{1}{G_M(z)} \le \frac{1}{z + 1} L(M), \qquad L(D) := \prod_{q \mid D} \bigl(1 - |q|^{-1}\bigr)^{-1}.
+\sum_{d, e} \frac{\lambda_d \lambda_e}{|[d, e]|}
+= \frac{1}{G_M(z)}
+\;\le\; \frac{L(M)}{z + 1}
+= \frac{L(P) L(A) L(B) L(S)}{z + 1},
 \end{equation}
-
-Hence
+using $G_1(z) \ge z + 1$ from Remark~\ref{rem:euler-direction}.
+Consequently,
 \begin{align*}
 \E_{V \in \mathcal{B}_{V_0}}\bigl[f_1^{\mathrm{bad}}(V)\bigr]
-\;\le\; \frac{1}{p_1} \sum_{\deg P \in J} &\sum_{\substack{\deg(AB) \le \Delta n \\ (AB, Q_*) = 1,\; \deg B \le H}} \\
-&\sum_{\substack{\deg d, \deg e \le z \\ (de, PABQ_*) = 1}} \lambda_d \lambda_e \Pr_{V \in \mathcal{B}_{V_0}}\bigl(P A B [d, e] \mid V\bigr) + O_C(3^{-H/4}).
+\;\le\; \frac{1}{p_1} \sum_{\deg P \in J} &\sum_{\substack{\deg(AB) \le \Delta n \\ (AB, S) = 1,\; \deg B \le H}} \\
+&\sum_{\substack{\deg d, \deg e \le z \\ (de, PABS) = 1}} \lambda_d \lambda_e \Pr_{V \in \mathcal{B}_{V_0}}\bigl(P A B [d, e] \mid V\bigr) + O_q(q^{-H/8}).
 \end{align*}
-Fix $B$ with $\deg B \le H$ and decompose $\{V \in \mathcal{B}_{V_0} : B \mid V\}$ into equal-sized sub-boxes modulo $J_B$ via Lemma~\ref{lem:prime-power}(ii).
-On each sub-box, the free dimension is $K_B \ge K - H$, the scaling factor $Q_*^3 J_B^3$ is invertible modulo the squarefree modulus $R := P A [d, e]$, and
+For each fixed $B$ ($\deg B \le H$), decompose $\{V \in \mathcal{B}_{V_0} : B \mid V\}$ into sub-boxes modulo $J_B$ by Lemma~\ref{lem:prime-power}(ii).
+On each sub-box, the free dimension is $K_B \ge K - H$, the scaling factor $S^3 J_B^3$ is invertible modulo $R := P A [d, e]$, and
 \[
 \deg R \le \Bigl(\frac{1}{3} - \delta\Bigr)n + \Delta n + 2z \le \Bigl(\frac{2}{3} - \delta - 10^{-4}\Bigr)n < K - 2H.
 \]
-Each $R$ arises from at most $\tau(R)^{O(1)} = 3^{o(n)}$ tuples $(P, A, d, e)$, and $|\lambda_d \lambda_e| \le 1$.
-Applying Proposition~\ref{prop:cubic-poisson}(ii) on each sub-box and summing over $B$ weighted by $\rho(B) \le |B|^{-3/5}$ (using $\sum_{B\text{ powerful}} |B|^{-3/5} < \infty$) bounds the total CRT error by $O_C(3^{-10^{-4}n + o(n)})$.
+Proposition~\ref{prop:cubic-poisson}(ii) summed against $\rho(B) \le |B|^{-3/5}$ bounds the total CRT error by $O_q(q^{-10^{-4} n + o(n)})$.
 
-For the main term, $\sum_{\deg P \in J} |P|^{-1} = p_1$ cancels $p_1^{-1}$, and $L(M) = L(P) L(A) L(B) L(Q_*)$ with $L(P) \le 2$.
-We bound the three remaining factors elementarily:
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item Using $I_3(j) \le 3^j/j$ from~\eqref{eq:prime-poly} and $-\log(1 - x) \le x + x^2$ for $0 \le x \le 1/3$,
+In the main term, $\sum_{\deg P \in J} |P|^{-1} = p_1$ cancels $p_1^{-1}$ and $L(P) \le 2$.
+Dropping $(A, P B) = 1$ (an upper bound) while keeping $(A, S) = 1$ pairs $L(S)$ directly with $G_S(\lfloor \Delta n \rfloor)$: by Lemma~\ref{lem:euler-cancel}(ii),
 \[
-\log L(Q_*) = \sum_{\deg q \le C} -\log(1 - |q|^{-1}) \le \sum_{j=1}^{C} \frac{1}{j} + \sum_{j=1}^{\infty} \frac{1}{j 3^j} \le \log(C + 1) + 1 + \frac{3}{4},
+L(S) \sum_{\substack{\deg A \le \Delta n \\ (A, S) = 1}} \frac{\mu^2(A)\,L(A)}{|A|}
+= L(S)\,G_S(\lfloor \Delta n \rfloor)
+\;\le\; \Delta n + 1 + O_q\bigl((1 + \log n)^3\bigr).
 \]
-so $L(Q_*) \le 9(C + 1)$.
-\item Expanding $L(A) = \sum_{d \mid A} \mu^2(d)\prod_{q \mid d} (|q| - 1)^{-1}$ gives, for each degree $w \ge 0$,
-\[
-\sum_{\substack{\deg A = w \\ \mu^2(A) = 1}} \frac{L(A)}{|A|}
-\le \prod_{q \in \mathcal{P}} \left(1 + \frac{1}{|q|(|q| - 1)}\right) \le e^{3/4} < 3,
-\]
-and therefore $\sum_{\deg A \le \Delta n} \mu^2(A) L(A)/|A| \le 3(\lfloor \Delta n \rfloor + 1)$.
-\item Over all monic powerful polynomials $B$, the Euler factor at $q$ exceeds $1$ by at most $6 |q|^{-6/5}$, and $\sum_{q \in \mathcal{P}} |q|^{-6/5} \le \sum_{j \ge 1} 3^{-j/5} < 5$, whence $\sum_{B\text{ powerful}} L(B)|B|^{-3/5} \le e^{30} < 3^{30}$.
-\end{enumerate}
-Combining these bounds with $(z + 1)^{-1} < 7/n$, $\Delta = 3\delta$, and $\delta = 10^{-30}/(C + 1)$ gives
+For powerful $B$, the Euler factor at $p$ exceeds $1$ by at most $6 |p|^{-6/5}$ (monotone decreasing in $q \ge 3$), so $\sum_{B\text{ powerful}} L(B)|B|^{-3/5} \le 3^{30}$.
+Combining these bounds with $(z + 1)^{-1} < 7/n$, $\Delta = 3\delta$, and $\delta = 10^{-40}$ yields
 \[
 \E_{V \in \mathcal{B}_{V_0}}\bigl[f_1^{\mathrm{bad}}(V)\bigr]
-\;\le\; 7 \cdot 2 \cdot 3 \cdot 3^{30} \cdot 9(C + 1)\bigl(3\delta + n^{-1}\bigr) + O_{C}(3^{-c(C)n}) \;<\; \frac{\beta}{4}
+\;\le\; 14 \cdot 3^{30} \Bigl(3\delta + O_q\bigl((1 + \log n)^3 / n\bigr)\Bigr) + O_q(q^{-c n})
+\;<\; \frac{\beta}{4}
 \]
 for all sufficiently large $n$.
 \end{proof}
@@ -796,17 +862,17 @@ for all sufficiently large $n$.
 \section{Single-row smoothness below level $2/3$ via a rational dual certificate}
 \label{sec:certificate}
 
-Fix a source cubic box $\mathcal{B}_{U_0} = U_0 + Q_*^3(V_{k_1}^3 - T V_{k_2}^3)$.
-Let $g_0 := \gcd(U_0, Q_*^3)$, and for each $U \in \mathcal{B}_{U_0}$ put $\widetilde U := U / g_0$, which has constant degree $N' := N - \deg g_0 = N - O_C(1)$.
+Fix a source cubic box $\mathcal{B}_{U_0} = U_0 + S^3(V_{k_1}^3 - T V_{k_2}^3)$ with $Q_* \mid S$ and $\deg S \le 2\theta_0 n$.
+Let $g_0 := \gcd(U_0, S^3)$, and for each $U \in \mathcal{B}_{U_0}$ put $\widetilde U := U / g_0$, which has constant degree $N' := N - \deg g_0 \ge (1 - 6\theta_0)N$.
 Define the row-$0$ event
 \begin{equation}
 \label{eq:S0-def}
 \mathcal{S}_0 := \bigl\{U \in \mathcal{B}_{U_0} : 0.10 N' < P^+(\widetilde U) \le 0.330 N'\bigr\}.
 \end{equation}
 
-\begin{proposition}[Uniform positive smoothness density below $K$]
+\begin{proposition}[Uniform positive smoothness density over every $\F_{3^k}{[T]}$]
 \label{prop:single-row-smooth}
-For every fixed $C \ge 1$, every non-empty cubic box $\mathcal{B}_{U_0}$, and all sufficiently large $n$,
+For all sufficiently large $n$, every modulus $S$ of the form $S = D Q_*$ \textup{(}$\deg D \le \theta_0 n$\textup{)} or $S = s Q_*$ \textup{(}$\deg s = O(\log n)$\textup{)}, and every non-empty cubic box $\mathcal{B}_{U_0}$,
 \begin{equation}
 \label{eq:single-row-smooth}
 \Pr_{U \in \mathcal{B}_{U_0}}(U \in \mathcal{S}_0) \;\ge\; \beta = \frac{7}{10000}.
@@ -819,138 +885,312 @@ Partition $(0.10, 1]$ into $36$ half-open intervals $I_j = (\mathrm{lo}_j, \math
 \mathrm{lo}_j = \frac{270 + 69j}{2700} \quad (0 \le j \le 8), \qquad
 \mathrm{lo}_{9 + i} = \frac{891 + 67i}{2700} \quad (0 \le i \le 26),
 \]
-with $\mathrm{hi}_j = \mathrm{lo}_{j+1}$ and $\mathrm{hi}_{35} = 1$.
-Note that $\mathrm{hi}_8 = \mathrm{lo}_9 = 891/2700 = 0.330$ is an exact cutpoint.
-Put $w_j := \log(\mathrm{hi}_j / \mathrm{lo}_j)$ for $0 \le j \le 35$.
+with $\mathrm{hi}_j = \mathrm{lo}_{j+1}$, $\mathrm{hi}_{35} = 1$, and exact cutpoint $\mathrm{hi}_8 = \mathrm{lo}_9 = 891/2700 = 0.330$.
+Put $w_j := \log(\mathrm{hi}_j / \mathrm{lo}_j)$.
 
-Excise the exceptional event that $\widetilde U$ is divisible by the square of some irreducible of degree $> 0.10 N'$; by Lemma~\ref{lem:prime-power}(i), this event has probability $O_C(3^{-0.10 N'})$.
-For every remaining $U \in \mathcal{B}_{U_0}$, let $t(U)$ be the nondecreasing multiset of bin indices $j \in \{0, \dots, 35\}$ corresponding to all irreducible factors $P \mid \widetilde U$ with $\deg P / N' \in I_j$ (all of which are simple), and define the small-prime degree mass
+Excise the exceptional event that $\widetilde U$ is divisible by the square of a prime of degree $> 0.10 N'$, which has probability $O_q(q^{-H/8})$ by Lemma~\ref{lem:prime-power}(i).
+For remaining $U \in \mathcal{B}_{U_0}$, let $t(U)$ be the nondecreasing multiset of bin indices $j \in \{0, \dots, 35\}$ corresponding to all irreducible factors $P \mid \widetilde U$ with $\deg P / N' \in I_j$, and define the small-prime degree mass
 \begin{equation}
 \label{eq:sigma-def}
-\sigma(U) := \frac{1}{N'} \sum_{\substack{q \in \mathcal{P} \\ \deg q \le 0.10 N'}} v_q(\widetilde U)\,\deg q \;\in\; [0, 1].
+\sigma(U) := \frac{1}{N'} \sum_{\substack{p \in \mathcal{P} \\ \deg p \le 0.10 N'}} v_p(\widetilde U)\,\deg p \;\in\; [0, 1].
 \end{equation}
-Since $\sum_{P \mid \widetilde U,\; \deg P > 0.10 N'} \deg P / N' + \sigma(U) = 1$, the pair $(t(U), \sigma(U))$ necessarily lies in the relaxed domain
+Since $\sum_{P \mid \widetilde U,\, \deg P > 0.10 N'} \deg P / N' + \sigma(U) = 1$, the pair $(t(U), \sigma(U))$ lies in the relaxed domain
 \begin{equation}
 \label{eq:relaxed-domain}
 \sum_{j \in t} \mathrm{lo}_j \le 1, \qquad
-\sigma_{\mathrm{lo}}(t) := \max\!\Bigl(0,\; 1 - \sum_{j \in t} \mathrm{hi}_j\Bigr) \le \sigma \le 1 - \sum_{j \in t} \mathrm{lo}_j =: \sigma_{\mathrm{hi}}(t).
+\sigma_{\mathrm{lo}}(t) := \max\!\Bigl(0,\; 1 - \sum_{j \in t} \mathrm{hi}_j\Bigr) \le \sigma \le 1 - \sum_{j \in t} \mathrm{lo}_j =: \sigma_{\mathrm{hi}}(t),
 \end{equation}
-Moreover, $U \in \mathcal{S}_0$ holds if and only if $t(U) \neq \varnothing$ and $\max t(U) < 9$.
+and $U \in \mathcal{S}_0$ holds if and only if $t(U) \neq \varnothing$ and $\max t(U) < 9$.
 
-For any nondecreasing multiset $\mu$ of indices in $\{0, \dots, 35\}$ of length $|\mu| \le 4$, write $c_\mu(t) := \prod_{j=0}^{35} \binom{t_j}{\mu_j}$ for the number of sub-multisets of $t$ equal to $\mu$ (where $t_j$ and $\mu_j$ are multiplicities), and define the theoretical Poisson--Dirichlet moment
-\[
-b_\mu := \prod_{j=0}^{35} \frac{w_j^{\mu_j}}{\mu_j!}.
-\]
-Let $\mathcal{F}_0$ be the collection of all $213$ multisets $\mu$ with $|\mu| \le 4$ and $\sum_{j \in \mu} \mathrm{hi}_j \le 1782/2700 = 0.660$, and let $\mathcal{F}_1 \subset \mathcal{F}_0$ be the subcollection of $104$ multisets with $\sum_{j \in \mu} \mathrm{hi}_j \le 1512/2700 = 0.560$.
+For any nondecreasing multiset $\mu$ in $\{0, \dots, 35\}$ of length $|\mu| \le 4$, write $c_\mu(t) := \prod_{j=0}^{35} \binom{t_j}{\mu_j}$ and $b_\mu := \prod_{j=0}^{35} w_j^{\mu_j}/\mu_j!$.
+Let $\mathcal{F}_0$ be the $213$ multisets with $|\mu| \le 4$ and $\sum_{j \in \mu} \mathrm{hi}_j \le 0.660$, and $\mathcal{F}_1 \subset \mathcal{F}_0$ the $104$ multisets with $\sum_{j \in \mu} \mathrm{hi}_j \le 0.560$.
+Observe that because $I_q(j) = q^j/j + O(q^{j/2}/j)$ in~\eqref{eq:prime-poly}, the harmonic sum over each bin satisfies $\sum_{\deg P / N' \in I_j} |P|^{-1} = w_j + O_q(1/N')$, independently of $q = 3^k$.
 
-We transfer the asymptotic expectations of $c_\mu(t(U))$ and $\sigma(U) c_\mu(t(U))$ from the polynomial ring to $b_\mu$:
+We transfer both moment families directly in the stripped degree $N'$:
 \begin{enumerate}[label=\textup{(\arabic*)}]
 \item \emph{Macroscopic moments ($\mu \in \mathcal{F}_0$).}
-On the non-exceptional set, $c_\mu(t(U))$ counts unordered squarefree products $R = \prod_{s=1}^{|\mu|} P_s$ dividing $\widetilde U$ with $\deg P_s / N' \in I_{\mu_s}$.
-For large $n$, every such $P_s$ has degree $> 0.10 N' > \deg Q_*$, so $(R, Q_*) = 1$, $R \mid \widetilde U \iff R \mid U$, and $\deg R \le 0.660 N' < K$ with a linear margin.
-Applying Proposition~\ref{prop:cubic-poisson}(ii) and~\eqref{eq:prime-poly} (where collisions of equal primes inside a bin contribute $O(3^{-0.10 N'})$) gives
+Every prime in $I_j$ has degree $> 0.10 N' > \deg S$, so $(R, S) = 1$, $R \mid \widetilde U \iff R \mid U$, and $\deg R \le 0.660 N' < K$ with a linear margin by~\eqref{eq:K-dim}.
+Proposition~\ref{prop:cubic-poisson}(ii) and~\eqref{eq:prime-poly} yield
 \begin{equation}
 \label{eq:mom-0}
-\E_{U \in \mathcal{B}_{U_0}}\bigl[c_\mu(t(U))\bigr] = b_\mu + O_C(n^{-1}).
+\E_{U \in \mathcal{B}_{U_0}}\bigl[c_\mu(t(U))\bigr] = b_\mu + O_q(n^{-1}).
 \end{equation}
 \item \emph{Small-prime first moments ($\mu \in \mathcal{F}_1$).}
 Split $\sigma(U) = \sigma_1(U) + \sigma_{\ge 2}(U)$, where
 \[
-\sigma_1(U) := \frac{1}{N'} \sum_{\deg q \le 0.10 N'} \deg(q)\,\mathbf{1}_{q \mid \widetilde U},
+\sigma_1(U) := \frac{1}{N'} \sum_{\deg p \le 0.10 N'} \deg(p)\,\mathbf{1}_{p \mid \widetilde U},
 \qquad
-\sigma_{\ge 2}(U) := \frac{1}{N'} \sum_{\deg q \le 0.10 N'} \bigl(v_q(\widetilde U) - 1\bigr)_+\,\deg q.
+\sigma_{\ge 2}(U) := \frac{1}{N'} \sum_{\deg p \le 0.10 N'} \bigl(v_p(\widetilde U) - 1\bigr)_+\,\deg p.
 \]
-For $\sigma_1(U) c_\mu(t(U))$, the prime $q$ has degree $\le 0.10 N'$ and is therefore automatically distinct from every macroscopic prime in $R$.
-The $O_C(1)$ primes $q \mid Q_*$ contribute at most $O_C(n^{-1})$ pointwise (since $c_\mu$ is bounded by $\binom{10}{4} = 210$).
-For $q \nmid Q_*$, the squarefree modulus $q R$ is coprime to $Q_*$ and has degree at most $(0.560 + 0.100)N' = 0.660 N' < K$.
-By Proposition~\ref{prop:cubic-poisson}(ii) and the prime polynomial estimate $\sum_{\deg q \le 0.10 N'} \deg(q)/|q| = 0.10 N' + O(1)$ from~\eqref{eq:prime-poly}, we obtain $\E[\sigma_1(U) c_\mu(t(U))] = 0.10\, b_\mu + O_C(n^{-1})$.
-For $\sigma_{\ge 2}(U)$, stripping $g_0$ does not increase the powerful part of $U$, whose degree is at most $4\deg g(U)$ by Lemma~\ref{lem:prime-power}(i).
-Since $c_\mu(t(U)) \le 210$ and $\E_{\mathcal{B}_{U_0}}[\deg g(U)] = O_C(1)$ by~\eqref{eq:gcd-tail}, we have $\E[\sigma_{\ge 2}(U) c_\mu(t(U))] = O_C(n^{-1})$, and therefore
+For $\sigma_1(U) c_\mu(t(U))$, any prime $p \mid S$ contributes at most $\deg(p)/|p|$ when saturated and $0$ when unsaturated; summing over $p \mid S$ costs at most $O_q((1 + \log n)/N')$ by~\eqref{eq:HQ-general-S} (since $c_\mu \le \binom{10}{4} = 210$).
+For $p \nmid S$, the squarefree modulus $p R$ is coprime to $S$ and has degree at most $0.660 N' < K$.
+By Proposition~\ref{prop:cubic-poisson}(ii) and $\sum_{\deg p \le 0.10 N'} \deg(p)/|p| = 0.10 N' + O(1)$, we obtain $\E[\sigma_1(U) c_\mu(t(U))] = 0.10\, b_\mu + O_q((1 + \log n)/n)$.
+For $\sigma_{\ge 2}(U)$, Lemma~\ref{lem:prime-power}(iii) and $c_\mu \le 210$ give $\E[\sigma_{\ge 2}(U) c_\mu(t(U))] = O_q(n^{-1})$, whence
 \begin{equation}
 \label{eq:mom-1}
-\E_{U \in \mathcal{B}_{U_0}}\bigl[\sigma(U)\, c_\mu(t(U))\bigr] = \frac{1}{10}\, b_\mu + O_C(n^{-1}).
+\E_{U \in \mathcal{B}_{U_0}}\bigl[\sigma(U)\, c_\mu(t(U))\bigr] = \frac{1}{10}\, b_\mu + O_q\!\left(\frac{1 + \log n}{n}\right).
 \end{equation}
 \end{enumerate}
 
-Consider the explicit rational coefficients $a_\mu \in 10^{-6}\Z$ ($\mu \in \mathcal{F}_0$) and $d_\mu \in 10^{-6}\Z$ ($\mu \in \mathcal{F}_1$) given by the $317$-entry table in Section~\ref{sec:verification} (specifically in the companion verification script), and define the linear functional
+Let $a_\mu \in 10^{-6}\Z$ ($\mu \in \mathcal{F}_0$) and $d_\mu \in 10^{-6}\Z$ ($\mu \in \mathcal{F}_1$) be the $317$ explicit rational coefficients verified in Section~\ref{sec:verification}, and set
 \begin{equation}
 \label{eq:phi-dual}
 \Phi(t, \sigma) := \sum_{\mu \in \mathcal{F}_0} a_\mu c_\mu(t) + \sigma \sum_{\mu \in \mathcal{F}_1} d_\mu c_\mu(t).
 \end{equation}
-For every fixed multiset $t$ satisfying $\sum_{j \in t} \mathrm{lo}_j \le 1$, the function $\sigma \mapsto \Phi(t, \sigma)$ is affine on the closed interval $[\sigma_{\mathrm{lo}}(t), \sigma_{\mathrm{hi}}(t)]$, so its maximum is attained at one of the two endpoints.
-There are exactly $3{,}882$ such multisets $t$ (all of length at most $10$, since $\mathrm{lo}_0 = 1/10$), yielding $7{,}762$ distinct endpoints $(t, \sigma)$.
-Exact integer verification over all $7{,}762$ endpoints (Section~\ref{sec:verification}) establishes
+Because $\sigma \mapsto \Phi(t, \sigma)$ is affine on $[\sigma_{\mathrm{lo}}(t), \sigma_{\mathrm{hi}}(t)]$, checking all $3{,}882$ relaxed multisets $t$ reduces to $7{,}762$ endpoints.
+Exact integer verification (Section~\ref{sec:verification}) establishes
 \begin{equation}
 \label{eq:cert-pointwise}
 \Phi(t, \sigma) \;\le\; \mathbf{1}_{\{t \neq \varnothing,\; \max t < 9\}} - \frac{1}{100000}
 \end{equation}
-for every $(t, \sigma)$ in the relaxed domain~\eqref{eq:relaxed-domain}.
-
-To certify the main-term expectation in exact rational arithmetic without floating-point logarithms, write $x_j := (\mathrm{hi}_j - \mathrm{lo}_j)/(\mathrm{hi}_j + \mathrm{lo}_j) \in (0, 1/5)$.
-The convergent series $\log(\mathrm{hi}_j/\mathrm{lo}_j) = 2\sum_{k=0}^{\infty} x_j^{2k+1}/(2k+1)$ yields the strict rational enclosure
-\[
-L_j := 2\sum_{k=0}^{7} \frac{x_j^{2k+1}}{2k + 1} \;<\; w_j \;<\; L_j + \frac{2 x_j^{17}}{17(1 - x_j^2)} =: U_j.
-\]
-Propagating $[L_j, U_j]$ by sign through every term $a_\mu b_\mu$ and $\frac{1}{10} d_\mu b_\mu$ in exact rational arithmetic (Section~\ref{sec:verification}) establishes
+on the entire relaxed domain~\eqref{eq:relaxed-domain}, while exact rational Taylor enclosure of $w_j = \log(\mathrm{hi}_j/\mathrm{lo}_j)$ certifies
 \begin{equation}
 \label{eq:cert-main}
 \frac{769}{10^6} \;<\; \sum_{\mu \in \mathcal{F}_0} a_\mu b_\mu + \frac{1}{10}\sum_{\mu \in \mathcal{F}_1} d_\mu b_\mu \;<\; \frac{771}{10^6}.
 \end{equation}
-Because $|\Phi(t(U), \sigma(U))|$ is absolutely bounded on the $O_C(3^{-0.10 N'})$ exceptional set, combining~\eqref{eq:mom-0}, \eqref{eq:mom-1}, \eqref{eq:cert-pointwise}, and~\eqref{eq:cert-main} yields
+Combining~\eqref{eq:mom-0}--\eqref{eq:cert-main} yields
 \[
 \Pr_{U \in \mathcal{B}_{U_0}}(U \in \mathcal{S}_0)
-\;\ge\; \E_{U \in \mathcal{B}_{U_0}}\bigl[\Phi(t(U), \sigma(U))\bigr] - O_C(3^{-0.10 N'})
-\;>\; \frac{769}{10^6} - O_C(n^{-1})
+\;\ge\; \frac{769}{10^6} - O_q\!\left(\frac{1 + \log n}{n}\right)
 \;\ge\; \frac{7}{10000} = \beta
 \]
 for all sufficiently large $n$.
 \end{proof}
 
-\section{Assembly of the proof of Theorem~\ref{thm:main}}
+\section{Quantitative assembly for the M\"obius function}
 \label{sec:assembly}
 
-We now combine Links~1--4 to establish Theorem~\ref{thm:main}.
+We now assemble Links~1--4 via Fubini averaging to prove Theorem~\ref{thm:main} for $a = \mu$.
 
-\begin{proof}[Proof of Theorem~\ref{thm:main}]
-Fix a nonzero shift $h \in \F_3[T] \setminus \{0\}$ and an integer complexity cutoff $C \ge 1$.
-Set the parameters~\eqref{eq:global-params}--\eqref{eq:window-J} and put $c_0(C) := \beta \delta / 10$.
-Consider any sufficiently large $n$.
+\begin{proof}[Proof of Theorem~\ref{thm:main} for $a = \mu$]
+Fix $q = 3^k$ and let $n$ be sufficiently large.
+Take $S = Q_*$, set the parameters~\eqref{eq:global-params}--\eqref{eq:window-J}, and put $c_0 := \beta \delta / 20$ (an absolute positive constant).
+Let $h \in \F_q[T] \setminus \{0\}$ satisfy $\deg h \le 0.08 n$.
 
-Each non-empty ray class $\mathcal{C} \subset \mathcal{A}$ is a disjoint union of $O_C(1)$ equal-sized cubic boxes $\mathcal{B}_{U_0}$.
-On every source cubic box $\mathcal{B}_{U_0}$, set $f_0 := \mathbf{1}_{\mathcal{S}_0}$ with $\mathcal{S}_0$ as in~\eqref{eq:S0-def}; by Proposition~\ref{prop:single-row-smooth}, its density satisfies $\alpha := \E_{\mathcal{B}_{U_0}}[f_0] \ge \beta$.
-By Proposition~\ref{prop:subgroup-parseval}, Lemma~\ref{lem:surjectivity}(iii), and a union bound over the $O_C(1)$ cubic boxes, outside an exceptional set of axes $\pi \in \Omega_r$ of probability $O_{C,h}(3^{-c_2(C)n})$ we have both $b_\pi \neq 0$ and
+Each non-empty ray class $\mathcal{C} \subset \mathcal{A}$ is a disjoint union of equal-sized cubic boxes $\mathcal{B}_{U_0}$ modulo $Q_*^3$ and top $O(C)$ digits.
+Call a box--axis pair $(\mathcal{B}_{U_0}, \pi)$ \emph{good} if $b_\pi \neq 0$ and
 \begin{equation}
 \label{eq:asm-lower}
-\E_{U \in \mathcal{B}_{U_0}}\bigl[f_0(U)\,f_1(U + b_\pi)\bigr] \;\ge\; \frac{3}{4}\alpha \;\ge\; \frac{3}{4}\beta
+\E_{U \in \mathcal{B}_{U_0}}\bigl[f_0(U)\,f_1(U + b_\pi)\bigr] \;\ge\; \frac{3}{4}\beta,
 \end{equation}
-simultaneously on every non-empty cubic box $\mathcal{B}_{U_0}$.
+where $f_0 := \mathbf{1}_{\mathcal{S}_0}$.
+By Proposition~\ref{prop:single-row-smooth}, every box satisfies $\E_{\mathcal{B}_{U_0}}[f_0] \ge \beta$.
+By Proposition~\ref{prop:subgroup-parseval} and Lemma~\ref{lem:surjectivity}(iii), the Fubini average over all boxes $\mathcal{B}_{U_0}$ and all $\pi \in \Omega_r$ satisfies
+\begin{equation}
+\label{eq:fubini-bad-box}
+\E_{\pi \in \Omega_r} \Pr_{\mathrm{box}}\bigl((\mathcal{B}_{U_0}, \pi)\text{ is not good}\bigr) \;\ll_q\; q^{-c_2 n}.
+\end{equation}
 
-Fix any such good axis $\pi \in \Omega_r$ and any source cubic box $\mathcal{B}_{U_0}$.
-For every $U \in \mathcal{S}_0$, the polynomial $U$ has a prime factor $P_{\mathrm{anc}} \mid \widetilde U$ of degree $> 0.10 N' > 0.09 n$, and all prime factors of $U$ have degree at most $\max(0.330 N', \deg Q_*) < a$.
-Consequently, a point $U \in \mathcal{S}_0$ can fail to belong to $\mathcal{S}_{\mathrm{BW},\pi}$ only if:
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item $U$ or $V := U + b_\pi$ has repeated-prime radical of degree exceeding $H$ (which also ensures that $P_{\mathrm{anc}}$ is simple in $U$ outside this event); or
-\item $V \in \mathcal{E}_{\mathrm{bad}}$, i.e., $V$ has simple prime factors of degree exceeding $a$ with total degree exceeding $b$.
+On any good pair $(\mathcal{B}_{U_0}, \pi)$, every $U \in \mathcal{S}_0$ has a prime factor $P_{\mathrm{anc}} \mid \widetilde U$ of degree $> 0.10 N' > 0.09 n$, and all prime factors of $U$ have degree at most $\max(0.330 N', \deg Q_*) < a$.
+Hence $U \in \mathcal{S}_0$ fails to belong to $\mathcal{S}_{\mathrm{BW},\pi}$ only if $U$ or $V := U + b_\pi$ has repeated-prime radical $> H$ (contributing $O_q(q^{-H/8})$ by Lemma~\ref{lem:prime-power}(i)), or $V \in \mathcal{E}_{\mathrm{bad}}$ (contributing $< \beta/4$ by Proposition~\ref{prop:bad-row1}).
+Subtracting both bounds from~\eqref{eq:asm-lower} and using $0 \le f_1 \le 3/p_1$ gives
+\[
+\Pr_{U \in \mathcal{B}_{U_0}}\bigl(U \in \mathcal{S}_{\mathrm{BW},\pi}\bigr)
+\;\ge\; \frac{p_1}{3}\left(\frac{3}{4}\beta - \frac{1}{4}\beta - O_q(q^{-H/8})\right)
+\;\ge\; \frac{\beta p_1}{9}
+\;\ge\; 2 c_0.
+\]
+Consequently, a ray class $\mathcal{C}$ can satisfy $p_\pi(\mathcal{C}) < c_0$ only if at least half of its constituent cubic boxes fail to be good for $\pi$.
+By Markov's inequality and~\eqref{eq:fubini-bad-box},
+\[
+\E_{\pi \in \Omega_r} \Pr_{\mathrm{ray}}\bigl(p_\pi(\mathcal{C}) < c_0\bigr)
+\;\le\; 2\,\E_{\pi \in \Omega_r} \Pr_{\mathrm{box}}\bigl((\mathcal{B}_{U_0}, \pi)\text{ is not good}\bigr)
+\;\ll_q\; q^{-c_2 n}.
+\]
+Substituting this bound and $C = \lfloor \frac{1}{2}\log_q n \rfloor$ into Corollary~\ref{cor:l2-reduction} and applying Cauchy--Schwarz to $C_2(n; h; \mu) = \E[W\mu\mu_h] + \E[(1 - W)\mu\mu_h]$ gives
+\[
+\bigl|C_2(n; h; \mu)\bigr|
+\;\ll_q\; q^{-c_{\mathrm{BW}} n} + \Bigl(q^{-C/120} + q^{-r} + q^{-c_2 n}\Bigr)^{1/2}
+\;\ll_q\; n^{-1/480}
+\;\ll_q\; n^{-1/500},
+\]
+uniformly in $h$ with $\deg h \le 0.08 n$.
+\end{proof}
+
+\section{Extension to the Liouville function}
+\label{sec:liouville}
+
+We now prove Theorem~\ref{thm:main} for $a = \lambda$ by peeling square parts and aligning the two rows onto a common cube-completed derivative coordinate.
+
+\begin{proposition}[Cube-completion axis alignment for Liouville blocks]
+\label{prop:liouville-align}
+Let $A, B \in \F_q[T]$ be monic polynomials with $g := \gcd(A, B)$, $g^2 \mid h$, $h_1 := h/g^2$, $A_1 := A/g$, $B_1 := B/g$, and $s := A_1 B_1$.
+Suppose $F = A^2 F_0$ and $F + h = B^2 F_1$ with $F \in \M_n$, and parametrize solutions via CRT by
+\begin{equation}
+\label{eq:liouville-crt}
+F_0 = B_1^2 G + \alpha_0, \qquad
+F_1 = A_1^2 G + \alpha_1, \qquad
+B_1^2 \alpha_1 - A_1^2 \alpha_0 = h_1, \qquad
+G \in \M_{n'},
+\end{equation}
+where $n' := n - 2\deg\lcm(A, B)$, $\deg \alpha_0 < 2\deg B_1$, and $\alpha_1 := (A_1^2 \alpha_0 + h_1)/B_1^2 \in \F_q[T]$.
+For any monic squarefree axis $\pi$, set $U := (\pi G)'$, $C_0 := (B_1 \pi F_0)'$, and $C_1 := (A_1 \pi F_1)'$, and define the rescaled derivatives
+\begin{equation}
+\label{eq:liouville-R01}
+R_0 := A_1^3 C_0, \qquad R_1 := B_1^3 C_1.
+\end{equation}
+Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item We have the exact common-multiplier identities
+\begin{equation}
+\label{eq:liouville-ids}
+R_0 = s^3 U + (A_1^3 B_1 \pi \alpha_0)', \qquad
+R_1 = s^3 U + (B_1^3 A_1 \pi \alpha_1)', \qquad
+R_1 - R_0 = (\pi s h_1)'.
+\end{equation}
+\item Along the fibre $G \mapsto G + \pi^2 x^3$, the rows shift by $F_i \mapsto F_i + L_i^2 \pi^2 x^3$ \textup{(}where $L_0 = B_1$, $L_1 = A_1$\textup{)}, leaving $U, C_0, C_1, R_0, R_1$ invariant.
+If no prime dividing $L_i \pi$ divides $F_i$ to square multiplicity, then stripping $g_i := \gcd(F_i, \rad(L_i \pi))$ yields $J_i := F_i / g_i$ coprime to $L_i \pi$ with
+\begin{equation}
+\label{eq:liouville-res}
+\Res(J_i, C_i) = \Res(J_i, L_i \pi g_i)\,\Res(J_i, J_i'),
+\end{equation}
+where the first factor is nonzero and constant along the fibre.
 \end{enumerate}
-Because $0 \le f_0(U) \le 1$ and $0 \le f_1(V) \le 3/p_1$, Lemma~\ref{lem:prime-power}(i) bounds the contribution of (a) to $\E_{U \in \mathcal{B}_{U_0}}[f_0(U) f_1(U + b_\pi)]$ by $O_C(3^{-H})$, while Proposition~\ref{prop:bad-row1} (applied to the shifted cubic box $\mathcal{B}_{U_0 + b_\pi}$) bounds the contribution of (b) by $\E_{V \in \mathcal{B}_{U_0 + b_\pi}}[f_1^{\mathrm{bad}}(V)] < \beta/4$.
-Subtracting both bounds from~\eqref{eq:asm-lower} gives, for large $n$,
-\[
-\frac{3}{p_1} \Pr_{U \in \mathcal{B}_{U_0}}\bigl(U \in \mathcal{S}_{\mathrm{BW},\pi}\bigr)
-\;\ge\; \E_{U \in \mathcal{B}_{U_0}}\bigl[\mathbf{1}_{\mathcal{S}_{\mathrm{BW},\pi}}(U)\, f_1(U + b_\pi)\bigr]
-\;\ge\; \frac{3}{4}\beta - \frac{1}{4}\beta - O_C(3^{-H})
-\;\ge\; \frac{\beta}{3}.
-\]
-Hence $\Pr_{U \in \mathcal{B}_{U_0}}(U \in \mathcal{S}_{\mathrm{BW},\pi}) \ge \beta p_1 / 9 \ge \beta \delta / 10 = c_0(C)$ on every cubic box $\mathcal{B}_{U_0}$, and averaging over the boxes comprising any non-empty ray class $\mathcal{C}$ yields $p_\pi(\mathcal{C}) \ge c_0(C)$.
+\end{proposition}
 
-Thus $\E_{\pi \in \Omega_r} \Pr_{\mathrm{ray}}(p_\pi(\mathcal{C}) < c_0(C)) \ll_{C,h} 3^{-c_2(C)n} \to 0$ as $n \to \infty$.
-Applying Cauchy--Schwarz to $C_2(n; h) = \E[W\mu\mu_h] + \E[(1 - W)\mu\mu_h]$ together with Corollary~\ref{cor:l2-reduction} and $c_0(C) = \beta \delta / 10 \asymp (C + 1)^{-1}$ gives
+\begin{proof}
+Because $(A_1^3)' = (B_1^3)' = 0$ in characteristic three, we obtain
 \[
-\limsup_{n \to \infty} \bigl|C_2(n; h)\bigr|
-\;\le\; \limsup_{n \to \infty} \Bigl(\E_F\bigl|1 - W(F)\bigr|^2\Bigr)^{1/2}
-\;\ll\; \sqrt{(C + 1)\,3^{-c_1 C}},
+C_0 = (B_1^3 \pi G + B_1 \pi \alpha_0)' = B_1^3 U + (B_1 \pi \alpha_0)',
+\qquad
+C_1 = (A_1^3 \pi G + A_1 \pi \alpha_1)' = A_1^3 U + (A_1 \pi \alpha_1)'.
 \]
-where $c_1 > 0$ and the implied constant are absolute.
-Letting $C \to \infty$ completes the proof of Theorem~\ref{thm:main}.
+Multiplying $C_0$ by $A_1^3$ and $C_1$ by $B_1^3$ yields the initial two identities of~\eqref{eq:liouville-ids}.
+Subtracting and using $B_1^2 \alpha_1 - A_1^2 \alpha_0 = h_1$ yields
+\[
+R_1 - R_0 = \bigl(A_1 B_1 \pi(B_1^2 \alpha_1 - A_1^2 \alpha_0)\bigr)' = (\pi s h_1)'.
+\]
+For (ii), substituting $G \mapsto G + \pi^2 x^3$ shifts $F_i$ by $L_i^2 \pi^2 x^3$, which fixes the residue class of $F_i \bmod \rad(L_i \pi)^2$ and leaves $U$ and $C_i$ unchanged.
+At every root of $J_i$, differentiating $L_i \pi F_i = L_i \pi g_i J_i$ gives $C_i = L_i \pi g_i J_i'$, yielding~\eqref{eq:liouville-res}.
+Since $J_i$ is coprime to $L_i \pi g_i$ and its residue class modulo every $p \mid L_i \pi$ is fixed along the fibre, $\Res(J_i, L_i \pi g_i)$ is nonzero and fibre-constant.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for $a = \lambda$]
+Checking prime by prime gives the exact identity $\lambda(F) = \sum_{A^2 \mid F} \mu(F/A^2)$ (only the unique squarefree quotient $F/A^2$ contributes).
+Set $L := \lceil \log_q n \rceil$.
+The contribution to $C_2(n; h; \lambda)$ from $F \in \M_n$ having a square divisor $A^2 \mid F$ or $B^2 \mid (F + h)$ with $\deg A > L$ or $\deg B > L$ is at most $O_q(q^{-L}) = O_q(n^{-1})$.
+
+Fix any feasible monic pair $(A, B)$ with $\deg A, \deg B \le L$ and $g^2 \mid h$, where $g = \gcd(A, B)$.
+By CRT, the density of $F \in \M_n$ satisfying $A^2 \mid F$ and $B^2 \mid (F + h)$ is exactly $|\lcm(A, B)|^{-2}$, parametrized by $G \in \M_{n'}$ in~\eqref{eq:liouville-crt}, with $n' = n - 2\deg\lcm(A, B) = n - O(\log n)$.
+We keep all $G \in \M_{n'}$ without additional squarefree sieving (since $\mu(F_0)\mu(F_1)$ vanishes automatically when non-squarefree).
+Note that $\deg \alpha_0 < 2L$ while $\deg \alpha_1$ may reach $0.08 n + O(L)$, still well below the leading degree $n'$; the relative shift $s h_1$ is nonzero of degree at most $0.08 n + O(L)$, so $\deg(\pi s h_1)' < 0.09 n$.
+
+Apply the four-link method of Sections~\ref{sec:fibre}--\ref{sec:assembly} in the common coordinate $U = (\pi G)'$ with $r \in \{\lfloor \varepsilon n \rfloor, \lfloor \varepsilon n \rfloor + 1\}$ chosen so that $3 \nmid (n' + r)$.
+We freeze the axis $\pi$ modulo $(s Q_*)^3$ and freeze the $U$-ray modulo $Q_*^3$ together with its top $O(C + \log n)$ digits (also freezing $\rad(s)$ inside the fibre at cost $O(\log n)$ so that $R_i$ and $C_i$ share identical prime valuations outside $\rad(s)$).
+As $\pi$ varies within a fixed axis class modulo $(s Q_*)^3$, the change in the moving origin $(A_1^3 B_1 \pi \alpha_0)'$ is $(A_1^3 B_1 \Delta\pi\, \alpha_0)'$, which lies inside the common free direction $s^3 Q_*^3(V_{k_1}^3 - T V_{k_2}^3)$ and has degree strictly below the frozen top digits.
+Therefore, in the $R_0$-coordinate, every source cubic box $\mathcal{B}_{R_0}$ is constant across the axis class, while the row-$1$ shift $R_1 - R_0 = (\pi s h_1)'$ varies uniformly over the subgroup $(s Q_*)^3\{(\tilde p s h_1)'\}$.
+Because $\deg s \le 2L = O(\log n)$, the modulus $S = s Q_*$ satisfies $\deg S \le 2\theta_0 n$, the fibre dimension is $m' = (\frac{1}{3} - \frac{2}{3}\varepsilon)n - O(\log n) \ge a + 3H$, and Proposition~\ref{prop:liouville-align}(ii) makes Pellet's formula and Proposition~\ref{prop:fibre-bw} apply verbatim to the fibre $G \mapsto G + \pi^2 x^3$.
+Hence every individual block $(A, B)$ with $\deg A, \deg B \le L$ satisfies
+\[
+\frac{1}{q^{n'}}\left|\sum_{G \in \M_{n'}} \mu(F_0)\,\mu(F_1)\right| \;\ll_q\; n^{-1/500},
+\]
+uniformly in $(A, B)$ and $h$.
+Summing over all monic pairs $(A, B)$ weighted by the exact CRT mass $|\lcm(A, B)|^{-2}$, and writing $A = g A_1$, $B = g B_1$ so that $|\lcm(A, B)| = |g||A_1||B_1|$, gives total weight
+\[
+\sum_{A, B\text{ monic}} |\lcm(A, B)|^{-2}
+\;\le\; \left(\sum_{E\text{ monic}} |E|^{-2}\right)^3
+= \bigl(1 - q^{-1}\bigr)^{-3}.
+\]
+Adding the truncation tail $O_q(n^{-1})$ completes the proof of Theorem~\ref{thm:main} for $a = \lambda$.
+\end{proof}
+
+\section{Linear-level arithmetic progressions}
+\label{sec:ap}
+
+We now prove Theorem~\ref{thm:ap} for a squarefree monic modulus $D \in \F_q[T]$ of degree $d \le \theta_0 n$ and an arbitrary residue class $A \bmod D$.
+Restrict to the set of \emph{coprime squarefree axes}
+\begin{equation}
+\label{eq:omega-rD}
+\Omega_{r,D} := \bigl\{\pi \in \Omega_r : (\pi, D) = 1\bigr\}.
+\end{equation}
+Choose the unique representative $A_0 \in \M_n$ with $A_0 \equiv A \pmod{D}$ whose lower $n - d$ coefficients above $D$ are fixed by writing $F = A_0 + D G$ with $G \in V_{n-d}$ (so $F$ ranges bijectively over $\{F \in \M_n : F \equiv A \pmod{D}\}$).
+Define the linear part $\Phi_{\pi,D} : V_{n-d} \to V$ by $\Phi_{\pi,D}(G) := (\pi D G)'$, and set $m_D := \lceil (n - 3d - 2r)/3 \rceil$ and $u := n - 3d$.
+
+\begin{lemma}[Coprime-axis kernel and shortened-space Fourier pullback]
+\label{lem:ap-pullback}
+Let $D \in \F_q[T]$ be monic squarefree of degree $d \le \theta_0 n$, and let $\pi \in \Omega_{r,D}$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The kernel of $\Phi_{\pi,D}$ on $V_{n-d}$ is exactly $\pi^2 D^2 V_{m_D}^3$, and the affine map $F \mapsto (\pi F)'$ maps $\{F \in \M_n : F \equiv A \pmod{D}\}$ surjectively onto the full affine derivative image $\mathcal{A}$.
+Along each fibre, $F$ shifts by $\pi^2 D^3 x^3$ \textup{(}$x \in V_{m_D}$\textup{)}, preserving the residue class of $F$ and $F + h$ modulo $D^2$.
+\item Let $\eta := \Phi_{\pi,D}^*\xi \in V_{n-d}^*$ for $\xi \in V^*$, and define the shortened functional $\xi_D \in \partial(V_{u+r})^*$ by $\xi_D(U) := \xi(D^3 U)$.
+Then for every $Z \in V_u$,
+\begin{equation}
+\label{eq:ap-pullback}
+\eta(D^2 Z) = \xi\bigl((\pi D^3 Z)'\bigr) = \xi_D\bigl((\pi Z)'\bigr).
+\end{equation}
+Consequently, for any $\tau \in \Omega_{r,D}$, the orthogonality condition $\eta \perp \tau^2 D^2 V_{m_D}^3$ is identical to the original conic--Parseval test $\Phi_{\pi,u}^* \xi_D \perp \tau^2 V_{m_D}^3$ on $V_u$.
+Moreover, if $\xi_D = 0$ or $\Phi_{\pi,u}^* \xi_D$ has complexity at most $C$ on $V_u$, then $\xi$ vanishes on all variations in $(D Q_*)^3(V_{k_1}^3 - T V_{k_2}^3)$ with frozen top $O(C)$ digits.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), $(\pi D G)' = 0$ holds if and only if $\pi D G = Z^3$.
+Because $\pi$ and $D$ are squarefree and coprime, $\pi D$ is squarefree, so $\pi D \mid Z$ and $G = \pi^2 D^2 x^3$ with $\deg x < (n - 3d - 2r)/3$, i.e., $x \in V_{m_D}$.
+Moreover,
+\[
+n - d - m_D = n - d - \left\lceil \frac{n - 3d - 2r}{3} \right\rceil = n - \left\lceil \frac{n - 2r}{3} \right\rceil = \dim_{\F_q} V,
+\]
+so the affine map $F \mapsto (\pi F)'$ maps $\{F \in \M_n : F \equiv A \pmod{D}\}$ surjectively onto $\mathcal{A}$, and $F = A_0 + D G$ shifts by $\pi^2 D^3 x^3$ along each fibre.
+
+For (ii), since $(D^3)' = 0$, we have $(\pi D^3 Z)' = D^3(\pi Z)'$, which immediately gives~\eqref{eq:ap-pullback} for all $Z \in V_u$.
+Restricting to $Z \in \tau^2 V_{m_D}^3 \subset V_u$ identifies $\eta \perp \tau^2 D^2 V_{m_D}^3$ with $\Phi_{\pi,u}^* \xi_D \perp \tau^2 V_{m_D}^3$ on $V_u$ (without requiring $\eta \mapsto \eta|_{D^2 V_u}$ to be injective).
+If $\xi_D = 0$ or has complexity at most $C$ on $V_u$, then by Proposition~\ref{prop:conic-parseval}(ii) applied on $V_u$, $\xi_D$ annihilates every $W \in Q_*^3(V_{k_1}^3 - T V_{k_2}^3)$ of degree below the top $O(C)$ cutoff.
+Any variation $U = D^3 W \in (D Q_*)^3(V_{k_1}^3 - T V_{k_2}^3)$ divides cleanly by $D^3$ while preserving the three $\F_q[T^3]$-slots, so $\xi(U) = \xi_D(W) = 0$.
+\end{proof}
+
+\begin{remark}
+\label{rem:ap-coprime-warning}
+Restricting to axes with $(\pi, D) = 1$ is strictly necessary.
+At $D = \pi = T$ and $n = 4$, the element $G = T \in V_3$ satisfies $(\pi D G)' = (T^3)' = 0$, whereas $\pi^2 D^2 = T^4$ produces zero kernel in $V_3$.
+In general, for $E := (\pi, D)$, the true kernel factor is $\pi^2 D^2 / E^3$.
+\end{remark}
+
+\begin{lemma}[Uniform density of coprime squarefree axes]
+\label{lem:coprime-axis-density}
+Uniformly over all squarefree monic polynomials $D \in \F_q[T]$ of degree at most $n$ and all sufficiently large $n$ \textup{(}with $r \asymp \varepsilon n$\textup{)},
+\begin{equation}
+\label{eq:coprime-axis-density}
+\frac{|\Omega_{r,D}|}{q^r} \;\gg_q\; \frac{1}{1 + \log n}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The generating function of $|\Omega_{r,D}|/q^r$ is
+\[
+\sum_{r \ge 0} \frac{|\Omega_{r,D}|}{q^r} u^r
+= \prod_{p \nmid D} \bigl(1 + (u/q)^{j_p}\bigr)
+= \frac{1 - u^2/q}{1 - u} \prod_{p \mid D} \bigl(1 + (u/q)^{j_p}\bigr)^{-1}
+=: \frac{K_D(u)}{1 - u}.
+\]
+Set $R_0 := 1 + 1/\log(n + 2)$ and split the product $K_D(u)$ at $B_0 := \lceil 2\log_q(n + 2) \rceil$.
+At $|u| = R_0$, primes with $j_p \le B_0$ satisfy $(R_0/q)^{j_p} \le 1/2$ (for large $n$), and using $I_q(j) \le q^j/j$ with $R_0^{B_0} \ll_q 1$, the $\ell^1$-norm of the coefficient sequence of $\prod_{p \mid D,\, j_p \le B_0}(1 + (u/q)^{j_p})^{-1}$ at radius $R_0$ is bounded by $(\log n)^{O_q(1)}$.
+Primes $p \mid D$ with $j_p > B_0$ number at most $n/B_0$ and each satisfies $(R_0/q)^{j_p} \ll_q n^{-2}$, contributing $O_q(1)$ to the $\ell^1$-norm at radius $R_0$.
+Thus $[u^r] K_D(u)/(1 - u) = K_D(1) + O_q\bigl(R_0^{-r}(\log n)^{O_q(1)}\bigr)$.
+Since $R_0^{-r} \ll \exp(-c \varepsilon n / \log n)$ and
+\[
+K_D(1) = (1 - q^{-1}) \prod_{p \mid D} (1 + b_p)^{-1} \;\gg_q\; \frac{1}{1 + \log n}
+\]
+by~\eqref{eq:HQ-general-S}, we obtain~\eqref{eq:coprime-axis-density}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ap}]
+Set $S := D Q_*$, so $\deg S \le \theta_0 n + O_q(n^{1/2}) \le 2\theta_0 n$ for large $n$.
+Choose $r \in \{\lfloor \varepsilon n \rfloor, \lfloor \varepsilon n \rfloor + 1\}$ with $3 \nmid (n + r)$, and average over coprime squarefree axes $\pi \in \Omega_{r,D}$.
+On each fibre $F \mapsto F + \pi^2 D^3 x^3$ ($x \in V_{m_D}$), the fibre dimension is $m_D = (\frac{1}{3} - \frac{2}{3}\varepsilon)n - d + O(1) \ge a + 3H$ (since $d \le \theta_0 n = 10^{-6}\varepsilon n$), all local characters at $p \mid D$ are fibre-constant, and no giant prime of degree $> a$ divides $D$; thus Proposition~\ref{prop:fibre-bw} yields uniform exponential cancellation $O_q(q^{-c_{\mathrm{BW}} n})$ on every good fibre.
+
+Partition $\mathcal{A}$ into cubic boxes $\mathcal{B}_{U_0}$ modulo $S^3 = (D Q_*)^3$ and top $O(C)$ digits, and define $g_\pi$ by normalizing on each box (rather than only modulo $Q_*$) with the same absolute threshold $c_0 = \beta \delta / 20$.
+By Lemma~\ref{lem:ap-pullback}(ii), subtracting box means annihilates every frequency $\xi$ whose shortened pullback $\Phi_{\pi,u}^* \xi_D$ is zero or has complexity at most $C$ on $V_u$.
+For every remaining high-complexity frequency, Proposition~\ref{prop:conic-parseval}(i) on $V_u$ (where $r/u \le 0.01$) bounds the collision probability over $\M_r$ by $O_q(q^{-C/120})$; conditioning on $\Omega_{r,D}$ multiplies by $q^r/|\Omega_{r,D}| \ll_q 1 + \log n$ via Lemma~\ref{lem:coprime-axis-density}.
+
+Likewise, Propositions~\ref{prop:subgroup-parseval}, \ref{prop:bad-row1}, and~\ref{prop:single-row-smooth} apply verbatim with $S = D Q_*$ (with the coprime-axis conditioning multiplying the Fubini bad-box rate by $O_q(1 + \log n)$, still $O_q(q^{-c_2 n/2})$).
+Inserting both bounds into the $L^2$ reduction on $\{F \in \M_n : F \equiv A \pmod{D}\}$ and taking the square root yields
+\begin{align*}
+\frac{1}{q^{n-d}} \left|\sum_{\substack{F \in \M_n \\ F \equiv A \pmod{D}}} \mu(F)\,\mu(F + h)\right|
+&\;\ll_q\; q^{-c_{\mathrm{BW}} n} + \Bigl(q^{-C/120}(1 + \log n) + q^{-c_2 n/2}\Bigr)^{1/2} \\
+&\;\ll_q\; n^{-1/480}(1 + \log n)^{1/2}
+\;\ll_q\; n^{-1/500},
+\end{align*}
+uniformly in $h$, $D$, and $A$.
 \end{proof}
 
 % audit:fv-start
@@ -960,52 +1200,56 @@ Letting $C \to \infty$ completes the proof of Theorem~\ref{thm:main}.
 \subsection{Exact certificate and finite verification scripts}
 \label{subsec:scripts}
 
-The proof of Proposition~\ref{prop:single-row-smooth} relies on an explicit $317$-term rational linear-programming dual certificate; all other steps in Sections~\ref{sec:fibre}--\ref{sec:assembly} are purely analytic.
-To make the rational certificate and all auxiliary algebraic identities independently reproducible without third-party software, the companion repository \texttt{fq-char3-two-point-chowla} provides three standalone Python~3.14 standard-library scripts (\texttt{fractions}, \texttt{math}, \texttt{itertools}, \texttt{hashlib}).
-Each script was executed cleanly with \texttt{py -3.14 -I -B}:
+The proof of Proposition~\ref{prop:single-row-smooth} uses an explicit $317$-term rational linear-programming dual certificate; all other steps in Sections~\ref{sec:fibre}--\ref{sec:ap} are purely analytic.
+To make the rational certificate and all auxiliary algebraic identities independently reproducible without third-party software, the companion repository \texttt{fq-char3-two-point-chowla} provides four standalone Python~3.14 standard-library scripts (\texttt{fractions}, \texttt{math}, \texttt{itertools}, \texttt{hashlib}).
+Each script was executed cleanly with \texttt{py -3.14 -I -B}, passing all $98{,}289$ assertions with zero failures:
 
 \begin{table}[ht]
 \centering
 \small
 \caption{Standalone Python~3.14 standard-library verification scripts.}
 \label{tab:scripts}
-\begin{tabular}{@{}lrrp{5.5cm}@{}}
+\begin{tabular}{@{}lrrp{5.2cm}@{}}
 \toprule
 Script & Checks & Failures & Verified scope \\
 \midrule
 \texttt{verify\_conic\_parseval\_engine.py} & 23{,}134 & 0 & Conic $3$-rank local counts, Laurent identities \\
 \texttt{verify\_cubic\_box\_poisson.py} & 2{,}702 & 0 & Exact cubic-box Poisson identities (incl.\ $T \mid R$) \\
 \texttt{verify\_four\_link\_certificate.py} & 13{,}836 & 0 & All $7{,}762$ dual endpoints, rational $\log$ enclosure, ranks \\
+\texttt{verify\_char3\_upgrades\_fq\_liouville\_ap.py} & 58{,}617 & 0 & Euler cancellation, $\F_9[T]$ Pellet/conic/ranks, Liouville, AP \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The SHA-256 digests of the three verified scripts are:
+The SHA-256 digests of the four verified scripts are:
 \begin{itemize}
 \item \texttt{verify\_conic\_parseval\_engine.py}:\\
   {\footnotesize\nolinkurl{78bf633da3449ea8fa626bec3f35b0b176ffa9f29579bbf23b32904ef68f37a6}};
 \item \texttt{verify\_cubic\_box\_poisson.py}:\\
   {\footnotesize\nolinkurl{ae076015bfb6f35807387b96abd7d9399fe5a4eb118dc9d13708312f013b0312}};
 \item \texttt{verify\_four\_link\_certificate.py}:\\
-  {\footnotesize\nolinkurl{9da84a7edd9e5e7507ec9a09fe4669a0a06bdcfa8c1aa8a7122f0f41f7d4db0a}}.
+  {\footnotesize\nolinkurl{9da84a7edd9e5e7507ec9a09fe4669a0a06bdcfa8c1aa8a7122f0f41f7d4db0a}};
+\item \texttt{verify\_char3\_upgrades\_fq\_liouville\_ap.py}:\\
+  {\footnotesize\nolinkurl{64076e8c92aece575bbcba52a0ca206fdab6f37358a86c812871a36fbc88c1f3}}.
 \end{itemize}
-In particular, \texttt{verify\_four\_link\_certificate.py} stores the $317$ integer numerators (denominator $10^6$), generates all $3{,}882$ relaxed partition types and $7{,}762$ endpoints independently, verifies~\eqref{eq:cert-pointwise} in exact integer arithmetic with maximum slack $-1/100000$, verifies the rational main-term enclosure $(769, 771)/10^6$ in~\eqref{eq:cert-main} using \texttt{fractions.Fraction}, checks the local prime-power ranks~\eqref{eq:local-val} for $2 \le k \le 12$ and the short-box counterexample family of Remark~\ref{rem:short-box-warning}, checks the subgroup Parseval inequalities~\eqref{eq:Z-mean}--\eqref{eq:Z-var}, and verifies the parameter ledger of Proposition~\ref{prop:bad-row1} across $C \le 10^4$.
+In particular, \texttt{verify\_four\_link\_certificate.py} stores the $317$ integer numerators (denominator $10^6$), generates all $3{,}882$ relaxed partition types and $7{,}762$ endpoints independently, certifies~\eqref{eq:cert-pointwise} in exact integer arithmetic with maximum slack $-1/100000$, and certifies the rational main-term enclosure $(769, 771)/10^6$ in~\eqref{eq:cert-main} using \texttt{fractions.Fraction}.
+In addition, \texttt{verify\_char3\_upgrades\_fq\_liouville\_ap.py} checks the finite Euler identities of Lemma~\ref{lem:euler-cancel} (and $G_1(1) \neq 2$ of Remark~\ref{rem:euler-direction}) over $q \in \{3, 9, 27\}$, exact Pellet discriminants, conic determinants, and prime-power ranks over $\F_9[T]$, exhaustive Liouville square peeling and cube-completion identities~\eqref{eq:liouville-ids} over $\F_3[T]$, axis-class normalization with zero-denominator isolation (Remark~\ref{rem:class-norm}), and the exact AP kernel rank, shortened pullback~\eqref{eq:ap-pullback}, and overlap witness of Remark~\ref{rem:ap-coprime-warning}.
 
 \subsection{Scope boundaries}
 \label{subsec:scope}
 
-Theorem~\ref{thm:main} is established by a written mathematical proof combined with the exact rational certificate verified in \texttt{verify\_four\_link\_certificate.py}.
-It uses the classical one-dimensional mixed Bombieri--Weil character-sum bound on curves over finite fields \cite{Weil1948,Bombieri1966}.
-No formal proof in Lean~4 has been completed for the characteristic-three results of this paper; formalization is left to future work.
-Theorem~\ref{thm:main} is stated and proved for each fixed nonzero shift $h \in \F_3[T] \setminus \{0\}$; quantitative decay rates, extensions to general $\F_{3^k}[T]$, and the Liouville function are not claimed here.
+Theorems~\ref{thm:main} and~\ref{thm:ap} are established by a written mathematical proof combined with the exact rational dual certificate verified in \texttt{verify\_four\_link\_certificate.py}.
+They rely on the classical one-dimensional mixed Bombieri--Weil character-sum bound on curves over finite fields \cite{Weil1948,Bombieri1966}.
+No formal proof in Lean~4 has yet been completed for these characteristic-three results; formalization is left to future work.
+All implied constants depend on the fixed field size $q = 3^k$; uniformity in varying $q$, extensions of Theorem~\ref{thm:ap} to $\lambda$ or non-squarefree moduli, and optimality of the exponents $1/500$ and $10^{-48}$ are not claimed.
 
 \subsection{Tool and computational resource disclosure}
 \label{subsec:disclosure}
 
 This work was developed with substantial assistance from AI systems (Google Antigravity / Gemini and OpenAI GPT models).
-\emph{Ideas:} the conic--Parseval axis average, the zero-gap four-link decoupling below $K = \frac{2}{3}n$, and the small-prime degree moment linear-programming dual were formulated interactively with AI assistance and reviewed by the author.
-\emph{Calculations:} the initial linear-programming dual search, the exact integer/rational certificate replay, and all finite algebraic checks were executed using Python~3.14; the standalone verification scripts are archived in the companion repository \texttt{fq-char3-two-point-chowla}.
-\emph{Proofs:} the written proofs in Sections~\ref{sec:fibre}--\ref{sec:assembly} were drafted and adversarially audited with AI assistance, catching and repairing the high-degree short-box rank saturation noted in Remark~\ref{rem:short-box-warning}; no Lean~4 formalization has yet been completed.
+\emph{Ideas:} the conic--Parseval axis average, the four-link decoupling below $K = \frac{2}{3}n$, the small-prime degree moment linear-programming dual, the exact Euler cancellation in the Selberg sieve, the cube-completion Liouville alignment, and the shortened-space AP pullback were formulated interactively with AI assistance and reviewed by the author.
+\emph{Calculations:} the linear-programming dual search, the exact integer/rational certificate replay, and all $98{,}289$ finite algebraic checks were executed using Python~3.14; the standalone verification scripts are archived in the companion repository \texttt{fq-char3-two-point-chowla}.
+\emph{Proofs:} the written proofs in Sections~\ref{sec:fibre}--\ref{sec:ap} were drafted and adversarially audited with AI assistance, catching and repairing the high-degree short-box rank saturation of Remark~\ref{rem:short-box-warning}, the Euler bound direction of Remark~\ref{rem:euler-direction}, the Liouville moving-origin alignment of Proposition~\ref{prop:liouville-align}, and the coprime-axis requirement of Remark~\ref{rem:ap-coprime-warning}; no Lean~4 formalization has yet been completed.
 \emph{Writing:} the English and Chinese LaTeX manuscripts were prepared with AI assistance and checked by the author.
 The author takes full responsibility for the mathematical content of this paper.
 
