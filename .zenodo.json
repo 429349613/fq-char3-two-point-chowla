@@ -1,0 +1,36 @@
+{
+  "title": "Part IV: Quantitative Two-Point Chowla Conjecture and Progressions over F_{3^k}[T] (Characteristic Three)",
+  "description": "Unconditional quantitative two-point Chowla bounds O_q(n^{-1/500}) for both the Mobius and Liouville functions over every fixed finite field of characteristic three F_{3^k}[T] (k >= 1), linear-level squarefree arithmetic progressions (deg D <= 10^{-48} n), four standalone zero-float Python 3.14 verification scripts (98,289 checks including the 317-term exact rational linear-programming dual certificate), and the bilingual joint preprint (with Zhengwang Luo and HY Wang, hexagon:2612.02389).",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Du, Changlong",
+      "affiliation": "Independent Researcher",
+      "orcid": "0000-0002-2506-2270"
+    }
+  ],
+  "keywords": [
+    "Chowla conjecture",
+    "Mobius function",
+    "Liouville function",
+    "function fields",
+    "characteristic three",
+    "Bombieri-Weil bound",
+    "Selberg sieve",
+    "arithmetic progressions",
+    "rational linear-programming certificate"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://hexagonmath.org/abs/2612.02389",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25012626",
+      "relation": "continues",
+      "scheme": "doi"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 # Part IV: Quantitative Two-Point Chowla Conjecture in Characteristic Three ($\mathbb{F}_{3^k}[T]$)
 
 **Author:** Changlong Du (Independent Researcher, ORCID: [0000-0002-2506-2270](https://orcid.org/0000-0002-2506-2270))  
+**Joint Preprint (Two Independent Proofs, with Zhengwang Luo & HY Wang):** [`hexagon:2612.02389`](https://hexagonmath.org/abs/2612.02389) (`paper/joint-two-proofs/main.pdf`, `paper/joint-two-proofs/main_zh.pdf`)  
 **Series:** Part IV of the finite-field Chowla research series (following Part I [`CappuChira/fq-char2-full-chowla-collapse`](https://github.com/CappuChira/fq-char2-full-chowla-collapse), Part II [`CappuChira/fq-char2-chowla-monodromy`](https://github.com/CappuChira/fq-char2-chowla-monodromy), Part III [`429349613/fq-char2-superpoly-chowla`](https://github.com/429349613/fq-char2-superpoly-chowla), and odd-characteristic companion [`CappuChira/fq-char3-chowla-legendre`](https://github.com/CappuChira/fq-char3-chowla-legendre))  
 **License:** MIT
 
@@ -58,4 +59,6 @@ py -3.14 -I -B python/verify_char3_upgrades_fq_liouville_ap.py
 - `paper/derivation_zh.md`: Standalone Chinese derivation manuscript.
 - `paper/refs.bib`: Shared BibTeX bibliography.
 - `paper/claim_ledger.md`: Theorem-by-theorem verification ledger.
+- `paper/joint-two-proofs/`: Bilingual joint preprint (*Two Independent Proofs of the Two-Point Chowla Conjecture in Characteristic Three*, with Zhengwang Luo and HY Wang; Hexagon Math [`2612.02389v1`](https://hexagonmath.org/abs/2612.02389)).
 - `python/`: Standalone stdlib-only Python 3.14 verification scripts (`98,289` total checks).
+- `.zenodo.json`: Zenodo metadata for automatic DOI archiving upon GitHub Release.
