@@ -1,6 +1,7 @@
 # Part IV: Quantitative Two-Point Chowla Conjecture in Characteristic Three ($\mathbb{F}_{3^k}[T]$)
 
 **Author:** Changlong Du (Independent Researcher, ORCID: [0000-0002-2506-2270](https://orcid.org/0000-0002-2506-2270))  
+**Zenodo DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25242478.svg)](https://doi.org/10.5281/zenodo.25242478) (Concept DOI: `10.5281/zenodo.25242478`; `v0.1.0`: [`10.5281/zenodo.25242479`](https://doi.org/10.5281/zenodo.25242479))  
 **Joint Preprint (Two Independent Proofs, with Zhengwang Luo & HY Wang):** [`hexagon:2612.02389`](https://hexagonmath.org/abs/2612.02389) (`paper/joint-two-proofs/main.pdf`, `paper/joint-two-proofs/main_zh.pdf`)  
 **Series:** Part IV of the finite-field Chowla research series (following Part I [`CappuChira/fq-char2-full-chowla-collapse`](https://github.com/CappuChira/fq-char2-full-chowla-collapse), Part II [`CappuChira/fq-char2-chowla-monodromy`](https://github.com/CappuChira/fq-char2-chowla-monodromy), Part III [`429349613/fq-char2-superpoly-chowla`](https://github.com/429349613/fq-char2-superpoly-chowla), and odd-characteristic companion [`CappuChira/fq-char3-chowla-legendre`](https://github.com/CappuChira/fq-char3-chowla-legendre))  
 **License:** MIT

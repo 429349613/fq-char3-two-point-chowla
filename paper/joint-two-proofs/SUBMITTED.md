@@ -27,5 +27,5 @@
 ## Companion Repositories
 
 - Part I: https://github.com/OurGoldbachProofs/fq-char3-exp-two-point-chowla
-- Part II: https://github.com/429349613/fq-char3-two-point-chowla
+- Part II: https://github.com/429349613/fq-char3-two-point-chowla (Release `v0.1.0`; Zenodo Concept DOI `10.5281/zenodo.25242478`, `v0.1.0` DOI `10.5281/zenodo.25242479`)
 - Community Lean 4.36 formalization desk: https://www.goldbach.tech
