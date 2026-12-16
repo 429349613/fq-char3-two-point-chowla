@@ -32,7 +32,7 @@ Unlike characteristic $2$ where $\ker(\partial) = \mathbb{F}_q[T^2]$ has dimensi
 
 - **Written proof:** Complete, self-contained English and Chinese preprints (`paper/main.pdf`, `paper/main_zh.pdf`), standalone Chinese derivation (`paper/derivation_zh.md`), and claim-by-claim ledger (`paper/claim_ledger.md`). Uses the classical 1D mixed Bombieri--Weil character-sum bound on curves over finite fields.
 - **Exact rational certificate & finite checks:** All four standalone Python 3.14 standard-library scripts in `python/` pass with `0` failures (**`98,289` total exact assertions**).
-- **Lean 4.36 formalization:** **Not yet formalized** (planned next in `Char3Chowla2/`, starting with explicit `BombieriWeil1DInputs` and targeting eventual Stepanov--Bombieri discharge).
+- **Lean 4.36 formalization:** **11/11 modular community tasks accepted on `goldbach.tech`** (`desk=twin-primes`, `route_id: fq-char3-conic-parseval-quant-two-point-chowla`, totaling `819,183` bytes across 11 submissions including the end-to-end main assembly `Conjectures.TwinPrimes.FqChar3ConicQuantChowlaAndApMain`, every manifest reporting axioms strictly within `{propext, Classical.choice, Quot.sound}` and `rests_on = []`; public API manifests archived in `lean_desk_manifests/part2_goldbach_desk_11_verified.json`, raw community `.lean` source files hosted on `goldbach.tech` pending archival mirror).
 - **Boundaries:** Implied constants depend on fixed $q = 3^k$; uniformity in varying $q$, extensions of Theorem 1.2 to $\lambda$ or non-squarefree moduli, and optimality of $1/500$ or $10^{-48}$ are not claimed.
 
 ## Reproducing All Exact Checks
@@ -60,6 +60,7 @@ py -3.14 -I -B python/verify_char3_upgrades_fq_liouville_ap.py
 - `paper/derivation_zh.md`: Standalone Chinese derivation manuscript.
 - `paper/refs.bib`: Shared BibTeX bibliography.
 - `paper/claim_ledger.md`: Theorem-by-theorem verification ledger.
-- `paper/joint-two-proofs/`: Bilingual joint preprint (*Two Independent Proofs of the Two-Point Chowla Conjecture in Characteristic Three*, with Zhengwang Luo and HY Wang; Hexagon Math [`2612.02389v1`](https://hexagonmath.org/abs/2612.02389)).
+- `paper/joint-two-proofs/`: Bilingual joint preprint (*Two Independent Proofs of the Two-Point Chowla Conjecture in Characteristic Three*, with Zhengwang Luo and HY Wang; Hexagon Math [`2612.02389`](https://hexagonmath.org/abs/2612.02389), updated with all 19/19 accepted Lean 4.36.0 community task manifests).
+- `lean_desk_manifests/`: Public Goldbach Research Platform (`goldbach.tech`) API verification manifests and SHA-256 digests for all 11 accepted Part II Lean 4.36.0 tasks (`819,183` bytes).
 - `python/`: Standalone stdlib-only Python 3.14 verification scripts (`98,289` total checks).
 - `.zenodo.json`: Zenodo metadata for automatic DOI archiving upon GitHub Release.

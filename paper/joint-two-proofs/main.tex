@@ -410,7 +410,7 @@ In odd characteristic $p \ge 5$, one has $2\ell \approx \frac{2}{p}n$ whereas $K
 
 \medskip
 Section~\ref{sec:discussion} records open problems suggested by both methods.
-Section~\ref{sec:verification} documents the exact zero-float computational verification suites for both parts, the Lean~4 formalization boundary for Part~I, the scope of all machine checks, and tool disclosure.
+Section~\ref{sec:verification} documents the exact zero-float computational verification suites and the Lean~4 formalization status and boundaries for both parts, together with tool disclosure.
 
 
 \part{Exponential Correlations and Bilinear Divisor Bounds over $\mathbb{F}_3[T]$}
@@ -2449,7 +2449,7 @@ At the same time, comparing the two frameworks clarifies three concrete frontier
 \section{Computational verification, formalization, and disclosure}
 \label{sec:verification}
 
-Both parts of this paper are accompanied by standalone, zero-float Python standard-library verification suites, and Part~I is further accompanied by a Lean~4 formalization framework.
+Both parts of this paper are accompanied by standalone, zero-float Python standard-library verification suites and Lean~4 formalization campaigns on the Goldbach Research Platform (\url{https://www.goldbach.tech}).
 We record their exact scope, verified checksums, and boundaries below.
 
 \subsection{Part~I: exact verification and Lean~4 formalization boundary}
@@ -2475,12 +2475,33 @@ The Lean~\texttt{v4.36.0} development in \texttt{fq-char3-exp-two-point-chowla} 
 \end{itemize}
 
 {\sloppy
-The analytic reductions of Part~I are proved on paper in Sections~\ref{p1:sec:wronskian}--\ref{p1:sec:liouville}, and both parts of this paper are organized for collaborative community formalization in Lean~\texttt{v4.36.0} on the Goldbach Research Platform (\url{https://www.goldbach.tech}).
+The analytic reductions of Part~I are proved on paper in Sections~\ref{p1:sec:wronskian}--\ref{p1:sec:liouville}, and both parts of this paper were decomposed for collaborative community formalization in Lean~\texttt{v4.36.0} on the Goldbach Research Platform (\url{https://www.goldbach.tech}).
 In \texttt{Interfaces.lean}, the structure \texttt{FqChar3ExpChowla.\allowbreak AnalyticCoreInputs} takes seven explicit typed hypotheses (Table~\ref{tab:lean-inputs}); \texttt{MainAssembly.lean} takes this bundle as an explicit argument, and \texttt{Community/\allowbreak GlueAssembly.lean} proves the unconditional equivalence \texttt{community\_\allowbreak harvest\_\allowbreak iff\_\allowbreak analytic\_\allowbreak core} between an eight-task community interface bundle on the \texttt{twin-primes} desk (\texttt{route\_id: f3-exp-two-point-chowla}) and these seven inputs.
-At the time of writing, two of these eight tasks on that route (the Frobenius--Wronskian short-box dual and the two-group witness variance with shared primes) have been proved on the platform, one task (the classical nondegenerate Laurent torus bound of Adolphson--Sperber and Denef--Loeser) is no longer listed as an active desk task, and the remaining five analytic tasks remain open.
+All eight community tasks on that route have now passed the platform's automated Lean~\texttt{v4.36.0} verifier and are recorded as accepted (Table~\ref{tab:p1-desk}), totaling $3{,}714{,}536$ bytes across eight submissions, each reporting axioms strictly within \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\} and empty \texttt{rests\_on}.
 In \texttt{MainAssembly.lean}, \texttt{pointwise\_\allowbreak coprime\_\allowbreak two\_\allowbreak point\_\allowbreak moebius\_\allowbreak exp\_\allowbreak bound} proves the implication from the macroscopic input at $\eta = 1/2$ to $d = e = 0$ with $J_h$ retained; the general joint weight, removal of $J_h$, and the analytic estimate of Theorem~\ref{p1:thm:singlerow}(a) are paper arguments.
-An axiom report for the Lean project does not discharge these seven typed hypotheses.\par
+Because the platform public API exposes verified task statements, CI acceptance manifests, axiom lists, and file SHA-256 digests while the raw community \texttt{.lean} proof files reside on \texttt{goldbach.tech} pending archival mirroring into \texttt{fq-char3-exp-two-point-chowla}, the standalone local \texttt{lake} build of that repository still carries \texttt{AnalyticCoreInputs} as typed parameters.\par
 }
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Accepted Lean~\texttt{v4.36.0} community tasks for Part~I on \texttt{goldbach.tech} (\texttt{desk=twin-primes}, \texttt{route\_id=f3-exp-two-point-chowla}). Every submission reports axioms strictly within \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\} and empty \texttt{rests\_on}.}
+\label{tab:p1-desk}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Module (\texttt{Conjectures.TwinPrimes.*}) & Sub.\ ID & Bytes & Entry SHA-256 \\
+\midrule
+\texttt{F3ChowlaWronskianFrobeniusBasisAndShortBoxDual} & \texttt{sub\_6a959bde} & 5{,}146 & \texttt{1b75c4fee5af} \\
+\texttt{F3ChowlaTwoGroupWitnessVarianceAndSharedPrimes} & \texttt{sub\_8bbeb6a1} & 2{,}443 & \texttt{a938953fbb46} \\
+\texttt{F3ChowlaLinWanLaurentTorusAndJetFourier} & \texttt{sub\_62fbadbb} & 24{,}142 & \texttt{6e981abd8233} \\
+\texttt{F3ChowlaPelletDiscriminantAndCubicShiftCharacter} & \texttt{sub\_68db5f8c} & 912{,}465 & \texttt{73948e559e86} \\
+\texttt{F3ChowlaMacroscopic18deAndSingleRowFourBranches} & \texttt{sub\_9bccb6ea} & 1{,}594{,}068 & \texttt{8c792c947f0a} \\
+\texttt{F3ChowlaSmallSlopeLinearFormsAndGcdStripping} & \texttt{sub\_b7820a24} & 932{,}973 & \texttt{1ef768350b93} \\
+\texttt{F3ChowlaLiouvilleSquareSieveAndTauSquaredTail} & \texttt{sub\_61ce4768} & 102{,}059 & \texttt{0e278cc33ec7} \\
+\texttt{F3ChowlaRetainedMatrixSchurNormAndBesselGram} & \texttt{sub\_54e399f1} & 141{,}240 & \texttt{fc92b8ec1442} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{table}[ht]
 \centering
@@ -2541,14 +2562,44 @@ The SHA-256 digests of the four verified Part~II scripts are:
 \end{itemize}
 
 In particular, \texttt{verify\_four\_link\_certificate.py} stores the $317$ integer numerators (denominator $10^6$), generates all $3{,}882$ relaxed partition types and $7{,}762$ endpoints independently, certifies~\eqref{p2:eq:cert-pointwise} in exact integer arithmetic with maximum slack $-1/100000$, and certifies the rational main-term enclosure $(769, 771)/10^6$ in~\eqref{p2:eq:cert-main} using \texttt{fractions.Fraction}.
-No formal Lean~4 proof of Part~II has yet been completed; its Lean~\texttt{v4.36.0} decomposition is currently being packaged for collaborative community formalization on the Goldbach Research Platform (\url{https://www.goldbach.tech}).
+
+{\sloppy
+In addition, all eleven modular Lean~\texttt{v4.36.0} tasks decomposing Part~II on the Goldbach Research Platform (\texttt{desk=twin-primes}, \texttt{route\_id}: \nolinkurl{fq-char3-conic-parseval-quant-two-point-chowla}) have passed the platform's automated Lean~\texttt{v4.36.0} verifier and are recorded as accepted (Table~\ref{tab:p2-desk}), totaling $819{,}183$ bytes across eleven submissions.
+Every accepted manifest reports axioms strictly within \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\} and empty \texttt{rests\_on}.
+In particular, the top-level accepted theorem \texttt{Conjectures.\allowbreak TwinPrimes.\allowbreak FqChar3ConicQuantChowlaAndApMain} directly states both Theorem~\ref{p2:thm:main} (for both $\mu$ and $\lambda_{\mathrm{L}}$ over every finite field $\F_{3^k}$ with $\deg h \le 0.08n$) and Theorem~\ref{p2:thm:ap} (for $\mu$ in squarefree progressions with $\deg D \le 10^{-48}n$) without an external Bombieri--Weil hypothesis.
+As with Part~I, the platform API exposes the verified theorem statements, CI acceptance manifests, axiom lists, and file SHA-256 digests, while the community \texttt{.lean} source files remain hosted on \texttt{goldbach.tech} pending archival mirroring into \texttt{429349613/fq-char3-two-point-chowla}.\par
+}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Accepted Lean~\texttt{v4.36.0} community tasks for Part~II on \texttt{goldbach.tech} (\texttt{desk=twin-primes}, \texttt{route\_id}: \nolinkurl{fq-char3-conic-parseval-quant-two-point-chowla}). Every submission reports axioms strictly within \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\} and empty \texttt{rests\_on}.}
+\label{tab:p2-desk}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Module (\texttt{Conjectures.TwinPrimes.*}) & Sub.\ ID & Bytes & Entry SHA-256 \\
+\midrule
+\texttt{F3ConicRationalDualCertificate} & \texttt{sub\_1a65382c} & 33{,}988 & \texttt{fe56a4f53748} \\
+\texttt{FqChar3ConicCubicBoxPoissonCrt} & \texttt{sub\_db8ad11d} & 74{,}752 & \texttt{033a39352e6f} \\
+\texttt{FqChar3ConicDerivativeSurjectivityAndPellet} & \texttt{sub\_90595233} & 13{,}952 & \texttt{699637b0b7da} \\
+\texttt{FqChar3ConicSubgroupParsevalPairing} & \texttt{sub\_d0a52452} & 126{,}874 & \texttt{364a9ffd9e9f} \\
+\texttt{FqChar3ConicParsevalThreeRankAndLaurent} & \texttt{sub\_e6479d22} & 82{,}288 & \texttt{1b53b91b703e} \\
+\texttt{FqChar3ConicGoodFibreBombieriWeil} & \texttt{sub\_f46fbd0e} & 72{,}134 & \texttt{c3de12abc1ab} \\
+\texttt{FqChar3ConicEulerCancelAndPrimePowerRankV2} & \texttt{sub\_f8314444} & 124{,}142 & \texttt{a9d52fd45155} \\
+\texttt{FqChar3ConicLiouvilleCubeAlignmentV2} & \texttt{sub\_ca03731d} & 25{,}613 & \texttt{f88cc0d34497} \\
+\texttt{FqChar3ConicApPullbackAndAxisDensityV2} & \texttt{sub\_062ba44c} & 43{,}961 & \texttt{c88fe0ed698c} \\
+\texttt{FqChar3ConicSelbergBadRow1AndSmoothnessV2} & \texttt{sub\_2b4ae57e} & 99{,}600 & \texttt{2db01eb0702d} \\
+\texttt{FqChar3ConicQuantChowlaAndApMain} & \texttt{sub\_a25ff53f} & 121{,}879 & \texttt{92e7af5ab7a3} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Tool and AI assistance disclosure}
 \label{subsec:disclosure}
 
 Both parts of this joint work were developed with substantial assistance from AI systems (including OpenAI GPT models and Google Antigravity / Gemini).
 \emph{Ideas and proofs:} the moving-Wronskian two-group witness, four-dimensional jet completion, and four-branch single-row assembly of Part~I, as well as the conic--Parseval axis average, four-link decoupling below $K = \frac{2}{3}n$, small-prime degree moment linear-programming dual, exact Euler cancellation, cube-completion Liouville alignment, and shortened-space arithmetic-progression pullback of Part~II, were formulated, drafted, and adversarially audited interactively with AI assistance and reviewed by the authors.
-\emph{Calculations:} all zero-float Python verification suites (both \texttt{verify.py} for Part~I and the four scripts totaling $98{,}289$ checks for Part~II) and the linear-programming dual search were executed in Python~3.14; the Lean~4 support modules of Part~I were machine-checked with Lean~\texttt{v4.36.0}.
+\emph{Calculations:} all zero-float Python verification suites (both \texttt{verify.py} for Part~I and the four scripts totaling $98{,}289$ checks for Part~II) and the linear-programming dual search were executed in Python~3.14; the Lean~4 support modules of Part~I were machine-checked locally in Lean~\texttt{v4.36.0}, and all $19$ community Lean~\texttt{v4.36.0} tasks ($8$ for Part~I, $11$ for Part~II) passed automated Lean~\texttt{v4.36.0} verification on \texttt{goldbach.tech}.
 \emph{Writing:} the unified LaTeX manuscript integrating both independent proofs was prepared with AI assistance and checked by the authors.
 The authors take full responsibility for the mathematical content, accuracy, and presentation of this paper.
 

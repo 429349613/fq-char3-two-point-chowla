@@ -409,7 +409,7 @@ Fubini 组装即在速率 $O_q(n^{-1/500})$ 下证明 $\mu$ 情形的定理~\ref
 \end{remark}
 
 \medskip
-第~\ref{sec:discussion}~节归纳由两套方法引出的开放问题。第~\ref{sec:verification}~节记录两部分的零浮点精确计算验证套件、第一部分的 Lean~4 形式化边界、各项机器检验的适用范围以及工具披露说明。
+第~\ref{sec:discussion}~节归纳由两套方法引出的开放问题。第~\ref{sec:verification}~节记录两部分的零浮点精确计算验证套件、Lean~4 形式化进展与边界以及工具披露说明。
 
 \part{固定 $\mathbb{F}_3[T]$ 上的指数级相关与双线性除数界}
 
@@ -2248,7 +2248,7 @@ K_D(1) = (1 - q^{-1}) \prod_{p \mid D} (1 + b_p)^{-1} \;\gg_q\; \frac{1}{1 + \lo
 \section{计算验证、形式化与方法披露}
 \label{sec:verification}
 
-本文两部分均配有仅使用标准库的零浮点 Python 独立验证套件，其中第一部分还配有 Lean~4 形式化框架。以下逐项说明其准确范围、校验摘要与形式化边界。
+本文两部分均配有仅使用标准库的零浮点 Python 独立验证套件，并已在 Goldbach 研究平台（\url{https://www.goldbach.tech}）完成 Lean~4 社区协同形式化。以下逐项说明其准确范围、校验摘要与形式化边界。
 
 \subsection{第一部分：精确验证与 Lean~4 形式化边界}
 \label{subsec:fv-p1}
@@ -2274,8 +2274,29 @@ K_D(1) = (1 - q^{-1}) \prod_{p \mid D} (1 + b_p)^{-1} \;\gg_q\; \frac{1}{1 + \lo
 \end{itemize}
 
 {\sloppy
-第一部分的解析归约在第~\ref{p1:sec:wronskian}--\ref{p1:sec:liouville}~节以书面证明给出；本文两部分均已规划在 Goldbach 研究平台（\url{https://www.goldbach.tech}）开展 Lean~\texttt{v4.36.0} 社区协同形式化。在 \texttt{Interfaces.lean} 中，结构体 \texttt{FqChar3ExpChowla.\allowbreak AnalyticCoreInputs} 显式声明了七项类型化假设（表~\ref{tab:lean-inputs}）；\texttt{MainAssembly.lean} 将该输入包作为显式参数接收，而 \texttt{Community/\allowbreak GlueAssembly.lean} 无条件证明了 \texttt{twin-primes} 研究台（\texttt{route\_id: f3-exp-two-point-chowla}）八任务社区接口包与这七项输入之间的双向等价定理 \texttt{community\_\allowbreak harvest\_\allowbreak iff\_\allowbreak analytic\_\allowbreak core}。截至本文定稿时，该路线的八项任务中已有两项（Frobenius--Wronskian 短盒对偶与两组见证方差及共享素因子）在平台获证，一项（Adolphson--Sperber 与 Denef--Loeser 的经典非退化 Laurent 环面界）不再列为平台在研任务，其余五项解析任务仍在开放进行中。在 \texttt{MainAssembly.lean} 中，\texttt{pointwise\_\allowbreak coprime\_\allowbreak two\_\allowbreak point\_\allowbreak moebius\_\allowbreak exp\_\allowbreak bound} 证明了由 $\eta = 1/2$ 的宏观输入推出 $d = e = 0$ 且保留 $J_h$ 情形的蕴涵；一般联合权、去除 $J_h$ 以及定理~\ref{p1:thm:singlerow}(a) 的单行解析估计为书面证明。Lean 工程的公理审计报告并不消解这七项类型化假设。\par
+第一部分的解析归约在第~\ref{p1:sec:wronskian}--\ref{p1:sec:liouville}~节以书面证明给出；本文两部分均已拆题至 Goldbach 研究平台（\url{https://www.goldbach.tech}）开展 Lean~\texttt{v4.36.0} 社区协同形式化。在 \texttt{Interfaces.lean} 中，结构体 \texttt{FqChar3ExpChowla.\allowbreak AnalyticCoreInputs} 显式声明了七项类型化假设（表~\ref{tab:lean-inputs}）；\texttt{MainAssembly.lean} 将该输入包作为显式参数接收，而 \texttt{Community/\allowbreak GlueAssembly.lean} 无条件证明了 \texttt{twin-primes} 研究台（\texttt{route\_id: f3-exp-two-point-chowla}）八任务社区接口包与这七项输入之间的双向等价定理 \texttt{community\_\allowbreak harvest\_\allowbreak iff\_\allowbreak analytic\_\allowbreak core}。目前该路线的全部八项社区任务均已通过平台的 Lean~\texttt{v4.36.0} 自动核验并获接受（表~\ref{tab:p1-desk}），八份提交合计 $3{,}714{,}536$ 字节，每份清单报告的公理均严格限于 \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\} 且 \texttt{rests\_on} 为空。在 \texttt{MainAssembly.lean} 中，\texttt{pointwise\_\allowbreak coprime\_\allowbreak two\_\allowbreak point\_\allowbreak moebius\_\allowbreak exp\_\allowbreak bound} 证明了由 $\eta = 1/2$ 的宏观输入推出 $d = e = 0$ 且保留 $J_h$ 情形的蕴涵；一般联合权、去除 $J_h$ 以及定理~\ref{p1:thm:singlerow}(a) 的单行解析估计为书面证明。由于平台公开接口提供已核验的定理声明、CI 验收清单、公理集合与文件 SHA-256 摘要，而社区提交的原始 \texttt{.lean} 证明正文托管于 \texttt{goldbach.tech}、尚未归档镜像至 \texttt{fq-char3-exp-two-point-chowla}，因此该仓库本机独立的 \texttt{lake} 构建仍保留 \texttt{AnalyticCoreInputs} 作为类型化参数。\par
 }
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{第一部分在 \texttt{goldbach.tech} 上已获接受的 Lean~\texttt{v4.36.0} 社区任务（\texttt{desk=twin-primes}，\texttt{route\_id=f3-exp-two-point-chowla}）。每份提交报告的公理均严格限于 \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\} 且 \texttt{rests\_on} 为空。}
+\label{tab:p1-desk}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+模块（\texttt{Conjectures.TwinPrimes.*}） & 提交编号 & 字节数 & 入口 SHA-256 \\
+\midrule
+\texttt{F3ChowlaWronskianFrobeniusBasisAndShortBoxDual} & \texttt{sub\_6a959bde} & 5{,}146 & \texttt{1b75c4fee5af} \\
+\texttt{F3ChowlaTwoGroupWitnessVarianceAndSharedPrimes} & \texttt{sub\_8bbeb6a1} & 2{,}443 & \texttt{a938953fbb46} \\
+\texttt{F3ChowlaLinWanLaurentTorusAndJetFourier} & \texttt{sub\_62fbadbb} & 24{,}142 & \texttt{6e981abd8233} \\
+\texttt{F3ChowlaPelletDiscriminantAndCubicShiftCharacter} & \texttt{sub\_68db5f8c} & 912{,}465 & \texttt{73948e559e86} \\
+\texttt{F3ChowlaMacroscopic18deAndSingleRowFourBranches} & \texttt{sub\_9bccb6ea} & 1{,}594{,}068 & \texttt{8c792c947f0a} \\
+\texttt{F3ChowlaSmallSlopeLinearFormsAndGcdStripping} & \texttt{sub\_b7820a24} & 932{,}973 & \texttt{1ef768350b93} \\
+\texttt{F3ChowlaLiouvilleSquareSieveAndTauSquaredTail} & \texttt{sub\_61ce4768} & 102{,}059 & \texttt{0e278cc33ec7} \\
+\texttt{F3ChowlaRetainedMatrixSchurNormAndBesselGram} & \texttt{sub\_54e399f1} & 141{,}240 & \texttt{fc92b8ec1442} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{table}[ht]
 \centering
@@ -2333,12 +2354,40 @@ K_D(1) = (1 - q^{-1}) \prod_{p \mid D} (1 + b_p)^{-1} \;\gg_q\; \frac{1}{1 + \lo
   {\footnotesize\nolinkurl{64076e8c92aece575bbcba52a0ca206fdab6f37358a86c812871a36fbc88c1f3}}。
 \end{itemize}
 
-特别地，\texttt{verify\_four\_link\_certificate.py} 存储了全部 $317$ 个整数分子（分母为 $10^6$），独立生成全部 $3{,}882$ 个松弛分拆类型及 $7{,}762$ 个端点，在精确整数算术下核验~\eqref{p2:eq:cert-pointwise}（最大松弛度为 $-1/100000$），并用 \texttt{fractions.Fraction} 核验~\eqref{p2:eq:cert-main} 的有理主项包络 $(769, 771)/10^6$。第二部分尚未完成 Lean~4 形式化，其 Lean~\texttt{v4.36.0} 拆题包正在整理并拟发布至 Goldbach 研究平台（\url{https://www.goldbach.tech}）开展社区协同形式化。
+特别地，\texttt{verify\_four\_link\_certificate.py} 存储了全部 $317$ 个整数分子（分母为 $10^6$），独立生成全部 $3{,}882$ 个松弛分拆类型及 $7{,}762$ 个端点，在精确整数算术下核验~\eqref{p2:eq:cert-pointwise}（最大松弛度为 $-1/100000$），并用 \texttt{fractions.Fraction} 核验~\eqref{p2:eq:cert-main} 的有理主项包络 $(769, 771)/10^6$。
+
+{\sloppy
+此外，第二部分在 Goldbach 研究平台（\texttt{desk=twin-primes}，\texttt{route\_id: fq-char3-conic-parseval-quant-two-point-chowla}）的全部十一项模块化 Lean~\texttt{v4.36.0} 任务均已通过平台自动核验并获接受（表~\ref{tab:p2-desk}），十一份提交合计 $819{,}183$ 字节。每份已验收清单报告的公理均严格限于 \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\} 且 \texttt{rests\_on} 为空。特别地，顶层验收定理 \texttt{Conjectures.\allowbreak TwinPrimes.\allowbreak FqChar3ConicQuantChowlaAndApMain} 直接陈述并建立了定理~\ref{p2:thm:main}（全部固定特征三有限域 $\F_{3^k}$ 上的 $\mu$ 与 $\lambda_{\mathrm{L}}$，$\deg h \le 0.08n$）以及定理~\ref{p2:thm:ap}（$\deg D \le 10^{-48}n$ 的无平方因子等差级数），不附带任何外部 Bombieri--Weil 假设。与第一部分相同，平台公开接口提供已核验的定理声明、CI 验收清单、公理集合与文件 SHA-256 摘要，社区 \texttt{.lean} 源码文件目前托管于 \texttt{goldbach.tech}，待归档镜像至 \texttt{429349613/fq-char3-two-point-chowla}。\par
+}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{第二部分在 \texttt{goldbach.tech} 上已获接受的 Lean~\texttt{v4.36.0} 社区任务（\texttt{desk=twin-primes}，\texttt{route\_id=fq-char3-conic-parseval-quant-two-point-chowla}）。每份提交报告的公理均严格限于 \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\} 且 \texttt{rests\_on} 为空。}
+\label{tab:p2-desk}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+模块（\texttt{Conjectures.TwinPrimes.*}） & 提交编号 & 字节数 & 入口 SHA-256 \\
+\midrule
+\texttt{F3ConicRationalDualCertificate} & \texttt{sub\_1a65382c} & 33{,}988 & \texttt{fe56a4f53748} \\
+\texttt{FqChar3ConicCubicBoxPoissonCrt} & \texttt{sub\_db8ad11d} & 74{,}752 & \texttt{033a39352e6f} \\
+\texttt{FqChar3ConicDerivativeSurjectivityAndPellet} & \texttt{sub\_90595233} & 13{,}952 & \texttt{699637b0b7da} \\
+\texttt{FqChar3ConicSubgroupParsevalPairing} & \texttt{sub\_d0a52452} & 126{,}874 & \texttt{364a9ffd9e9f} \\
+\texttt{FqChar3ConicParsevalThreeRankAndLaurent} & \texttt{sub\_e6479d22} & 82{,}288 & \texttt{1b53b91b703e} \\
+\texttt{FqChar3ConicGoodFibreBombieriWeil} & \texttt{sub\_f46fbd0e} & 72{,}134 & \texttt{c3de12abc1ab} \\
+\texttt{FqChar3ConicEulerCancelAndPrimePowerRankV2} & \texttt{sub\_f8314444} & 124{,}142 & \texttt{a9d52fd45155} \\
+\texttt{FqChar3ConicLiouvilleCubeAlignmentV2} & \texttt{sub\_ca03731d} & 25{,}613 & \texttt{f88cc0d34497} \\
+\texttt{FqChar3ConicApPullbackAndAxisDensityV2} & \texttt{sub\_062ba44c} & 43{,}961 & \texttt{c88fe0ed698c} \\
+\texttt{FqChar3ConicSelbergBadRow1AndSmoothnessV2} & \texttt{sub\_2b4ae57e} & 99{,}600 & \texttt{2db01eb0702d} \\
+\texttt{FqChar3ConicQuantChowlaAndApMain} & \texttt{sub\_a25ff53f} & 121{,}879 & \texttt{92e7af5ab7a3} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{工具与 AI 辅助披露}
 \label{subsec:disclosure}
 
-本合著工作的两部分均在交互式 AI 系统（包括 OpenAI GPT 模型与 Google Antigravity / Gemini）的实质性辅助下完成。在研究思路与证明方面，第一部分的移动 Wronskian 两组见证、四维喷流完备化与四分支单行组装，以及第二部分的圆锥--Parseval 轴平均、低于 $K = \frac{2}{3}n$ 的四环解耦、小素数次数矩线性规划对偶、精确 Euler 抵消、立方补全 Liouville 对齐与缩短空间等差级数拉回，均在 AI 辅助下交互构思、起草并开展对抗性审计，并经作者复核。在计算方面，全部零浮点 Python 验证套件（第一部分的 \texttt{verify.py} 与第二部分总计 $98{,}289$ 项检查的四份脚本）及线性规划对偶搜索均在 Python~3.14 下执行；第一部分的 Lean~4 支撑模块已由 Lean~\texttt{v4.36.0} 机器检验。在文稿撰写方面，整合两种独立证明的统一 LaTeX 手稿在 AI 辅助下准备并经作者审定。作者对本文的数学内容、准确性与表述负全部责任。
+本合著工作的两部分均在交互式 AI 系统（包括 OpenAI GPT 模型与 Google Antigravity / Gemini）的实质性辅助下完成。在研究思路与证明方面，第一部分的移动 Wronskian 两组见证、四维喷流完备化与四分支单行组装，以及第二部分的圆锥--Parseval 轴平均、低于 $K = \frac{2}{3}n$ 的四环解耦、小素数次数矩线性规划对偶、精确 Euler 抵消、立方补全 Liouville 对齐与缩短空间等差级数拉回，均在 AI 辅助下交互构思、起草并开展对抗性审计，并经作者复核。在计算方面，全部零浮点 Python 验证套件（第一部分的 \texttt{verify.py} 与第二部分总计 $98{,}289$ 项检查的四份脚本）及线性规划对偶搜索均在 Python~3.14 下执行；第一部分的 Lean~4 支撑模块已由 Lean~\texttt{v4.36.0} 本机机器检验，两部分在 \texttt{goldbach.tech} 上的全部 $19$ 项社区 Lean~\texttt{v4.36.0} 任务（第一部分 $8$ 项、第二部分 $11$ 项）均已通过平台自动验证。在文稿撰写方面，整合两种独立证明的统一 LaTeX 手稿在 AI 辅助下准备并经作者审定。作者对本文的数学内容、准确性与表述负全部责任。
 
 \section*{致谢}
 
