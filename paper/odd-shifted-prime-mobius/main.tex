@@ -1,0 +1,1866 @@
+\documentclass[11pt,reqno]{amsart}
+
+\ifdefined\XeTeXrevision\else\ifdefined\luatexversion\else\usepackage[utf8]{inputenc}\fi\fi
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{array}
+\setlength{\emergencystretch}{2em}
+\usepackage{xurl}
+\usepackage[unicode,hidelinks,pdfauthor={Changlong Du, HY Wang, and Zihao Shen},pdfcreator={}]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\Pset}{\mathcal{P}}
+\newcommand{\V}{\mathcal{V}}
+\newcommand{\Tball}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\lambdaL}{\lambda_{\mathrm{L}}}
+
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\lc}{lc}
+\DeclareMathOperator{\kl}{Kl}
+
+\title[Uniform Shifted-Prime M\"obius Cancellation over Fixed Odd Finite Fields]{Uniform Shifted-Prime M\"obius Cancellation and Bilinear Factor Operators over Fixed Odd Finite Fields}
+
+\author[Changlong Du]{Changlong Du}
+\address{Independent Researcher \textup{(ORCID: \texttt{0000-0002-2506-2270})}}
+\email{duchanglong666@gmail.com}
+
+\author[HY Wang]{HY Wang}
+\address{Northeast Agricultural University (NEAU)}
+\email{mianyuanchaofanhenhaochi@neau.edu.cn}
+
+\author[Zihao Shen]{Zihao Shen}
+\address{University of Oxford \textup{(ORCID: \texttt{0009-0004-8224-569X})}}
+\email{zihao.shen@bnc.ox.ac.uk}
+
+\subjclass[2020]{Primary 11T55; Secondary 11N37, 11L05, 11T23}
+\keywords{M\"obius function, Liouville function, shifted primes, Goldbach reflection, finite fields, determinant-moment amplification, Hayes characters}
+
+\begin{document}
+\hypersetup{pdftitle={Uniform Shifted-Prime Mobius Cancellation and Bilinear Factor Operators over Fixed Odd Finite Fields}}
+\ifdefined\XeTeXrevision\special{pdf:docinfo << /Producer () >>}\fi
+\raggedbottom
+
+\begin{abstract}
+We prove uniform quantitative cancellation for shifted-prime and Goldbach-reflection M\"obius and Liouville sums over every fixed finite field $\F_q$ of odd characteristic.
+Specifically, for $f \in \{\mu, \lambdaL\}$ and every $\varepsilon > 0$,
+\[
+\sup_{\lambda_0, h} \frac{1}{\pi_q(n)} \left|\sum_{P \in \Pset_n} f(\lambda_0 P + h)\right|
+\;\ll_{q,\varepsilon}\; n^{-1/2+\varepsilon},
+\]
+uniformly over all admissible positive shifts ($\lambda_0 = 1$, $0 \ne h \in \V_n$) and affine reflections ($\lambda_0 \in \F_q^\times \setminus \{1\}$, $h \in (1 - \lambda_0)T^n + \V_n$, including binary Goldbach reflections $h - P$).
+The same method cancels the rough four- and five-prime layers separately and yields the operator-norm and off-diagonal Schatten-$4$ bounds $\|K_h\|_{\mathrm{op}} \ll_{q,c,\varepsilon} q^{n/2} n^{-1/2+\varepsilon}$ and $Q_a \ll_{q,c,\varepsilon} q^{2n} n^{-2+\varepsilon}$ for the unweighted bilinear factor matrix $K_h(A, B) = f(\lambda_0 AB + h)$ on macroscopic shells $cn \le a \le (1/2 - c)n$.
+The proof adapts determinant-moment amplification to $\F_q[T]$ via hybrid Hayes major arcs, relative-primitive rank-two lattices, spectral Jensen compression, and an elementary odd-characteristic Kloosterman fourth moment, relying solely on the Weil--Rhin Riemann hypothesis for mixed Hayes $L$-functions.
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+\section{Introduction and main results}
+\label{sec:intro}
+
+Let $\F_q$ be a fixed finite field of odd characteristic $p \ge 3$, and let $R := \F_q[T]$.
+For each integer $j \ge 0$, write $\V_j := \{x \in R : \deg x < j\}$ (with $\V_0 := \{0\}$ and $\deg 0 := -\infty$), $\M_j := T^j + \V_j$ for the set of monic polynomials of degree $j$, and $\Pset_j \subset \M_j$ for the set of monic irreducibles of degree $j$, with $\pi_q(j) := \#\Pset_j$.
+Set $\M := \bigcup_{j \ge 0} \M_j$ and $\Pset := \bigcup_{j \ge 1} \Pset_j$.
+All divisors and prime factors are taken monic unless stated otherwise, with norm $|F| := q^{\deg F}$ for $F \ne 0$ (and $|0| := 0$).
+Let $\mu$ denote the polynomial M\"obius function, $\lambdaL(F) := (-1)^{\Omega(F)}$ the polynomial Liouville function (counting prime factors with multiplicity), and $p^-(F) := \min\{\deg P : P \in \Pset,\ P \mid F\}$ (with $p^-(1) := +\infty$).
+
+For a degree parameter $n \ge 2$, we consider shifted-prime and binary Goldbach-reflection targets of the form
+\begin{equation}
+\label{eq:intro-G}
+G(F) := \lambda_0 F + h = \lambda_0(F - H), \qquad H := -\lambda_0^{-1} h,
+\end{equation}
+where either $\lambda_0 = 1$ and $0 \ne h \in \V_n$ (positive shifts of arbitrary degree $< n$), or $\lambda_0 \in \F_q^\times \setminus \{1\}$ and $h \in (1 - \lambda_0)T^n + \V_n$ (subsuming binary Goldbach reflections $\lambda_0 = -1$, $h \in 2T^n + \V_n$, for which $h - P \in \M_n$ whenever $P \in \M_n$).
+In both cases $F \mapsto G(F)$ permutes $\M_n$ bijectively, and $H \in R$ is nonzero of degree at most $n$.
+Notice that $h$ is not assumed fixed, squarefree, or coprime to $T$; it may vary arbitrarily with $n$.
+Throughout the paper, implied constants and $o(1)$ terms are uniform over all admissible targets $(\lambda_0, h)$, and we say that a quantity is super-polynomially small relative to a stated scale if it is $O_D(n^{-D})$ times that scale for every fixed $D > 0$.
+
+Over function fields, multiplicative correlations have been established in the large-$q$ regime by geometric monodromy methods: Carmon and Rudnick~\cite{CarmonRudnick2014} proved two-point Chowla correlations as $q \to \infty$ with $n$ fixed, and Sawin and Shusterman~\cite{SawinShusterman2022} proved the Chowla and twin-prime conjectures in $\F_q[T]$ once $q$ exceeds an explicit threshold depending on $p$.
+Over fixed characteristic-three fields $\F_{3^k}[T]$ ($k \ge 1$), two independent unconditional proofs of the two-point Chowla conjecture for $\mu$ and $\lambdaL$ were recently given in~\cite{LuoDuWang2026}.
+Along \emph{shifted primes} $P \in \Pset_n$ (and in particular along Goldbach reflections $h - P$), however, parity cancellation over fixed odd $\F_q[T]$ remained open even qualitatively.
+Over the integers, Hughes~\cite{Hughes2026} recently introduced a determinant-moment amplification method for fixed-shift multiplicative correlations at shifted primes.
+Adapting this approach to $\F_q[T]$ with arbitrary moving shifts and reflections of degree up to $n$ yields our two main theorems.
+
+\begin{theorem}[Uniform shifted-prime and Goldbach-reflection cancellation]
+\label{thm:main-odd}
+Let $\F_q$ be a fixed finite field of odd characteristic, and let $f \in \{\mu, \lambdaL\}$.
+For every $\varepsilon > 0$, uniformly over all admissible targets $(\lambda_0, h)$ as in~\eqref{eq:intro-G},
+\begin{equation}
+\label{eq:intro-main-odd}
+\sup_{\lambda_0, h} \frac{1}{\pi_q(n)} \left|\sum_{P \in \Pset_n} f(\lambda_0 P + h)\right|
+\;\ll_{q,\varepsilon}\; n^{-1/2 + \varepsilon}.
+\end{equation}
+Furthermore, for each fixed $\kappa > 0$ and $j \in \{4, 5\}$, let $T_j(\kappa)$ denote the sum of $f(G(F))$ over squarefree $F \in \M_n$ with $\Omega(F) = j$ and $p^-(F) > \kappa n$ (the outermost rough parity strata arising in binary Goldbach sieves).
+Then both rough layers cancel separately:
+\begin{equation}
+\label{eq:intro-t45}
+\sup_{\lambda_0, h} \bigl(|T_4(\kappa)| + |T_5(\kappa)|\bigr)
+\;\ll_{q,\kappa,\varepsilon}\; \pi_q(n)\, n^{-1/2 + \varepsilon}.
+\end{equation}
+\end{theorem}
+
+The same determinant-moment method, augmented with a finite-rank congruence projection on the longer variable and a non-primitive short-divisor decomposition, controls the unweighted bilinear factor matrix
+\[
+K_h(A, B) := f(\lambda_0 AB + h) \qquad (A \in \M_a,\; B \in \M_{n-a}).
+\]
+Write $Q_a := \operatorname{tr}\bigl((K_h K_h^*)^2\bigr) - \sum_{A \in \M_a} \bigl(\sum_{B \in \M_{n-a}} |K_h(A,B)|^2\bigr)^2$ for its off-diagonal fourth moment.
+
+\begin{theorem}[Unweighted bilinear factor operator]
+\label{thm:kh-op}
+Let $\F_q$ be a fixed finite field of odd characteristic, let $f \in \{\mu, \lambdaL\}$, and fix $0 < c < 1/4$ and $\varepsilon > 0$.
+Uniformly over all integers $a$ with $cn \le a \le (1/2 - c)n$ and all admissible targets $(\lambda_0, h)$,
+\begin{equation}
+\label{eq:intro-kh}
+\|K_h\|_{\mathrm{op}} \;\ll_{q,c,\varepsilon}\; q^{n/2}\, n^{-1/2 + \varepsilon},
+\qquad
+Q_a \;\ll_{q,c,\varepsilon}\; q^{2n}\, n^{-2 + \varepsilon}.
+\end{equation}
+Moreover, for every fixed $A \ge 1$ there is a threshold $K = O_{q,c,\varepsilon,A}(\log n / \log\log n)$ and a decomposition $K_h = K_{\mathrm{hit}} + K_{\mathrm{low}}$ according to whether $G(AB)$ hits at least $K$ small-prime degree segments such that $\|K_{\mathrm{hit}}\|_{\mathrm{op}} \ll_{q,c,\varepsilon,A} q^{n/2} n^{-A}$, while the unhit component satisfies $\|K_{\mathrm{low}}\|_{\mathrm{op}} \ll_{q,c,\varepsilon} q^{n/2} n^{-1/2+\varepsilon}$ and $\|K_{\mathrm{low}}\|_{S_4}^4 \ll_{q,c,\varepsilon} q^{2n} n^{-2+\varepsilon}$.
+\end{theorem}
+
+\begin{remark}
+\label{rem:intro-odd-char}
+Both theorems rely solely on the classical Weil--Rhin Riemann hypothesis for mixed Hayes $L$-functions~\cite{Weil1948,Hayes1965,Rhin1972,Gorodetsky2020}; no higher-dimensional cohomology, two-dimensional torus estimates, or characteristic-specific derivative fibres are used.
+Odd characteristic enters in two places: Goldbach reflections $h \in 2T^n + \V_n$ require $2 \ne 0$, and our elementary fourth-moment proof of the composite-modulus Kloosterman bound in Section~\ref{p1:sec:lattice-root} uses the invertibility of $\det = 2$ in $\F_q$.
+Replacing that single elementary step with prime-power Kloosterman bounds in characteristic two would extend~\eqref{eq:intro-main-odd} and~\eqref{eq:intro-kh} for positive shifts $\lambda_0 = 1$ to $\F_{2^k}[T]$ as well.
+\end{remark}
+
+\subsection{Proof overview and organization}
+\label{subsec:intro-overview}
+
+We apply a rough-semigroup Vaughan decomposition to the source and extract $K$ small-prime factors $a \in \mathcal{A}_{I, y}$ directly from the target $G(mk)$.
+Applying Cauchy--Schwarz in the common cofactor $L = G(mk)/a \in \M_{n-y}$ produces pairs of factorizations $G(mk)/a = G(rs)/b$ with $(a, b) = 1$, which are algebraically equivalent to the determinant equation
+\begin{equation}
+\label{eq:intro-det}
+\det\begin{pmatrix} bm & ar \\ s & k \end{pmatrix} = H(b - a).
+\end{equation}
+To treat arbitrary moving shifts and reflections of degree up to $n$ without losing factors of $|H|$, we introduce four polynomial-ring mechanisms:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Hybrid Hayes major arcs} (Section~\ref{p1:sec:vaughan-major}): projecting~\eqref{eq:intro-det} onto a major arc $\mathfrak{M}$ of denominators of degree $\le L = \lceil A_0 \log_q n \rceil$ is detected by the mixed Hayes group $\Gamma = \mathcal{H}(H f_1, n - \deg H + L)$, whose quotient $\Gamma_0 = \mathcal{H}(H, n - \deg H)$ is injective on units of $\M_n$.
+Thus a single Fourier orthogonality on $\Gamma$ absorbs arbitrary $H$ uniformly.
+\item \emph{Relative-primitive lattices and spectral compression} (Section~\ref{p1:sec:lattice-root}): the minor-arc difference is encoded by a real symmetric matrix $\mathbf{K}$ on primitive vectors in rank-two lattices $\Lambda_P = \{Q : H \mid \det(P, Q)\}$ of determinant $H$, partitioned into disjoint ultrametric slope balls.
+Spectral Jensen compression $\operatorname{tr}(\mathbf{A}^{2R_0}) \le \operatorname{tr}(P_0 \widetilde{\mathbf{A}}^{2R_0} P_0)$ relaxes primitivity to relative primitivity only after passing to the root diagonal, avoiding invalid termwise relaxations along signed paths.
+\item \emph{Variable-determinant root equidistribution} (Section~\ref{p1:sec:lattice-root}): an elementary fourth-moment bound for composite-modulus Kloosterman sums over odd-characteristic $\F_q[T]$ proves uniform equidistribution of primitive roots $(u, v)$ in $\Lambda_P$ for arbitrary nonzero $H$ (even with high prime-power factors), reducing the trace to a local random-line high moment.
+\item \emph{Local high-moment estimation and widened segments} (Sections~\ref{p1:sec:local-moments}--\ref{p1:sec:kh}): tensor lifting, polynomial lattice reduction, a Hankel rank lemma, and Schur bounds control the local moment for arbitrary fixed $K$.
+Widening the extraction segments up to $n^{1/2-\delta}$ achieves the near-square-root unhit-target saving $n^{-1/2+\varepsilon}$, proving Theorem~\ref{thm:main-odd} and cancelling $T_4(\kappa), T_5(\kappa)$ directly.
+Combining this method with a finite-rank congruence projection on the longer factor, short-divisor non-primitive bounds, and growing $K = O(\log n / \log\log n)$ proves Theorem~\ref{thm:kh-op}.
+\end{enumerate}
+
+Sections~\ref{p1:sec:prelim}--\ref{p1:sec:local-moments} prove Theorem~\ref{thm:main-odd}, and Section~\ref{p1:sec:kh} proves Theorem~\ref{thm:kh-op}.
+Section~\ref{sec:discussion} records open problems, and Section~\ref{sec:verification} documents our exact zero-float Python~3.14 finite checks, formalization status, and AI disclosure.
+
+\section{Mixed Hayes characters, M\"obius twists, and Rankin tails}\label{p1:sec:prelim}
+
+\subsection{Mixed Hayes characters and M\"obius twists}\label{p1:subsec:hayes}
+
+For any nonzero $F \in R$, set $F^*(X) = X^{\deg F} F(X^{-1}) \in \F_q[X]$; if $F$ is monic then $F^*(0) = 1$.
+For each integer $\ell \ge 0$, let
+\begin{equation*}
+  U_\ell = (1 + X\F_q[[X]]) / (1 + X^{\ell+1}\F_q[[X]]),
+\end{equation*}
+which is a finite abelian group of order $q^\ell$.
+For a monic modulus $D \in R$ (allowing $D = 1$) and an integer $\ell \ge 0$, define the mixed Hayes group
+\begin{equation*}
+  \mathcal{H}(D, \ell) = (R/DR)^\times \times U_\ell,
+\end{equation*}
+of cardinality $\phi(D) q^\ell$, where $\phi(D) = |D| \prod_{P \mid D}(1 - |P|^{-1})$.
+Every monic $F \in R$ with $(F, D) = 1$ maps to $(F \bmod D, F^* \bmod X^{\ell+1}) \in \mathcal{H}(D, \ell)$, and every character $\chi \in \widehat{\mathcal{H}}(D, \ell)$ is extended to all monic polynomials by setting $\chi(F) = 0$ when $(F, D) \ne 1$.
+The associated $L$-function is
+\begin{equation*}
+  L(z, \chi) = \sum_{F \in \M} \chi(F) z^{\deg F} = \prod_{P \in \Pset} (1 - \chi(P) z^{\deg P})^{-1}.
+\end{equation*}
+By the theorem of Weil, Hayes, and Rhin~\cite{Weil1948,Hayes1965,Rhin1972} (see also~\cite[Section~3.1]{Gorodetsky2020}), if $\chi$ is non-principal then $L(z, \chi)$ is a polynomial in $z$ of degree at most $\deg D + \ell - 1$ whose inverse roots have modulus at most $q^{1/2}$, whereas for the principal character $\chi_0$ one has $L(z, \chi_0) = (1 - qz)^{-1} \prod_{P \mid D}(1 - z^{\deg P})$.
+
+\begin{lemma}[Weil--Rhin prime sum]\label{p1:lem:hayes-primes}
+Let $D \in \M$ and $\ell \ge 0$ satisfy $\deg D + \ell \le C n$ for a fixed constant $C > 0$.
+Then for every non-principal character $\chi \in \widehat{\mathcal{H}}(D, \ell)$ and every integer $m \ge 1$,
+\begin{equation}\label{p1:eq:weil-rhin}
+  \left|\sum_{P \in \Pset_m} \chi(P)\right| \ll_{q, C} (n + 1) q^{m/2}.
+\end{equation}
+In particular, the number of monic irreducibles $P \in \Pset_n$ lying in a fixed invertible residue class modulo $D$ and having prescribed top $\ell$ coefficients is $\pi_q(n)/(\phi(D) q^\ell) + O_{q, C}((n + 1) q^{n/2})$, and $n \pi_q(n) = q^n + O_q(n q^{n/2})$.
+\end{lemma}
+
+\begin{proof}
+Write $L(z, \chi) = \prod_{j=1}^d (1 - \alpha_j z)$ with $d \le \deg D + \ell - 1 \le C n$ and $|\alpha_j| \le q^{1/2}$.
+Comparing the coefficient of $z^m$ in the logarithmic derivative $z L'(z, \chi)/L(z, \chi)$ gives
+\begin{equation*}
+  \sum_{r \mid m} r \sum_{P \in \Pset_r} \chi(P)^{m/r} = -\sum_{j=1}^d \alpha_j^m.
+\end{equation*}
+The right-hand side has modulus at most $d q^{m/2} \le C n q^{m/2}$.
+The contribution of proper prime powers ($r \mid m$, $r < m$) is bounded by $\sum_{r \le m/2} r \pi_q(r) \ll_q q^{m/2}$, and dividing by $m$ yields~\eqref{p1:eq:weil-rhin}.
+The second assertion follows by character orthogonality on $\mathcal{H}(D, \ell)$ together with the prime polynomial theorem~\cite[Theorem~2.2]{Rosen2002}.
+\end{proof}
+
+\begin{lemma}[M\"obius and Liouville twists with forbidden primes]\label{p1:lem:mobius-twist}
+Fix $C > 0$ and let $f \in \{\mu, \lambdaL\}$.
+Let $D, W \in \M$ and $\ell \ge 0$ satisfy $\deg D + \deg W + \ell \le C n$.
+Then for every character $\chi \in \widehat{\mathcal{H}}(D, \ell)$ (including the principal character) and every integer $0 \le m \le n$,
+\begin{equation}\label{p1:eq:mobius-twist}
+  \left|\sum_{\substack{F \in \M_m \\ (F, W) = 1}} f(F) \chi(F)\right| \ll_{q, C} q^{m/2 + o_{q, C}(n)}.
+\end{equation}
+Furthermore, if $\chi \in \widehat{\mathcal{H}}(D, \ell)$ is non-principal, then the untwisted coefficient sum obeys the same bound
+\begin{equation}\label{p1:eq:L-coeff}
+  \left|\sum_{F \in \M_m} \chi(F)\right| \ll_{q, C} q^{m/2 + o_{q, C}(n)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $D' = \lcm(D, W)$ and let $\chi' \in \widehat{\mathcal{H}}(D', \ell)$ be the character induced by $\chi$.
+Then $\deg D' + \ell \le C n$, and the generating series of the sum in~\eqref{p1:eq:mobius-twist} is
+\begin{equation*}
+  G_f(z) = \sum_{m \ge 0} \left(\sum_{\substack{F \in \M_m \\ (F, W) = 1}} f(F)\chi(F)\right) z^m =
+  \begin{cases}
+    L(z, \chi')^{-1}, & f = \mu,\\
+    L(z^2, (\chi')^2) / L(z, \chi'), & f = \lambdaL.
+  \end{cases}
+\end{equation*}
+Fix $0 < \delta < 1/4$ and consider the circle $|z| = q^{-1/2 - \delta}$.
+First suppose $\chi'$ is non-principal, with inverse roots $\alpha_1, \dots, \alpha_d$ ($d \le C n$, $|\alpha_j| \le q^{1/2}$).
+Then
+\begin{equation*}
+  \log L(z, \chi') = -\sum_{r \ge 1} \frac{z^r}{r} \sum_{j=1}^d \alpha_j^r.
+\end{equation*}
+Put $j_0 = \lfloor \log_q(n + 2) \rfloor$.
+For $1 \le r \le j_0$, we express $-\sum_{j=1}^d \alpha_j^r = \sum_{a \mid r} a \sum_{P \in \Pset_a} \chi'(P)^{r/a}$ and bound its modulus trivially by $q^r + O_q(q^{r/2}) \ll_q q^r$; hence the terms $1 \le r \le j_0$ contribute
+\begin{equation*}
+  \ll_q \sum_{r=1}^{j_0} \frac{q^r}{r} q^{-r(1/2 + \delta)} \ll_{q, \delta} q^{j_0(1/2 - \delta)} \ll_{q, \delta} n^{1/2 - \delta}.
+\end{equation*}
+For $r > j_0$, we use $|\sum_{j=1}^d \alpha_j^r| \le d q^{r/2} \le C n q^{r/2}$, obtaining
+\begin{equation*}
+  \sum_{r > j_0} \frac{C n}{r} q^{-r\delta} \ll_{q, C, \delta} n q^{-j_0 \delta} \ll_{q, C, \delta} n^{1 - \delta}.
+\end{equation*}
+Thus $|\log L(z, \chi')| = o_{q, C, \delta}(n)$ uniformly on $|z| = q^{-1/2 - \delta}$.
+In particular, both $|L(z, \chi')|$ and $|L(z, \chi')^{-1}|$ are $q^{o_{q, C, \delta}(n)}$ on this circle.
+
+Next suppose $\chi'$ is principal, so $L(z, \chi')^{-1} = (1 - qz) \prod_{P \mid D'} (1 - z^{\deg P})^{-1}$.
+On $|z| = q^{-1/2 - \delta}$, we have $|1 - qz| \ll_q 1$ and
+\begin{equation*}
+  \sum_{P \mid D'} \log \frac{1}{1 - |z|^{\deg P}} \ll_q \sum_{r \ge 1} \#\{P \mid D' : \deg P = r\}\, q^{-r(1/2 + \delta)}.
+\end{equation*}
+Since $\#\{P \mid D' : \deg P = r\} \le \min(q^r, (\deg D')/r)$, splitting at $r = j_0$ gives
+\begin{equation*}
+  \sum_{r \le j_0} q^{r(1/2 - \delta)} + \sum_{r > j_0} \frac{C n}{r} q^{-r(1/2 + \delta)} \ll_{q, C, \delta} n^{1/2 - \delta}.
+\end{equation*}
+Hence $|L(z, \chi')^{-1}| \le q^{o_{q, C, \delta}(n)}$ in the principal case as well.
+
+When $f = \lambdaL$, the numerator $L(z^2, (\chi')^2)$ converges absolutely on $|z| = q^{-1/2 - \delta}$ because
+\begin{equation*}
+  |L(z^2, (\chi')^2)| \le \sum_{F \in \M} |z|^{2 \deg F} = \sum_{r \ge 0} q^r q^{-r(1 + 2\delta)} = (1 - q^{-2\delta})^{-1} = O_{q, \delta}(1).
+\end{equation*}
+Therefore $|G_f(z)| \le q^{o_{q, C, \delta}(n)}$ on $|z| = q^{-1/2 - \delta}$ in all cases.
+Cauchy's coefficient inequality gives
+\begin{equation*}
+  \left|\sum_{\substack{F \in \M_m \\ (F, W) = 1}} f(F) \chi(F)\right| \le q^{(1/2 + \delta)m + o_{q, C, \delta}(n)}.
+\end{equation*}
+Letting $\delta \downarrow 0$ along a sequence slowly enough yields~\eqref{p1:eq:mobius-twist}, and the same contour bound applied directly to $L(z, \chi)$ gives~\eqref{p1:eq:L-coeff}.
+\end{proof}
+
+By character orthogonality on $\mathcal{H}(D, \ell)$, summing~\eqref{p1:eq:mobius-twist} over all $\chi \in \widehat{\mathcal{H}}(D, \ell)$ averages rather than multiplies by the group order, so restricting $F \in \M_m$ to a fixed invertible residue class modulo $D$ and fixed top $\ell$ coefficients satisfies the same bound $q^{m/2 + o(n)}$ without paying $\phi(D) q^\ell$.
+We record the affine consequence used repeatedly below.
+
+\begin{corollary}\label{p1:cor:affine-ap}
+Fix $C > 0$ and let $f \in \{\mu, \lambdaL\}$.
+Let $D, t \in \M$ with $\deg D + \deg t \le C n$ and $(t, h) = 1$, let $r_0 \in R$, and let $\ell \ge 0$ with $\ell \le C n$ and $\omega \in U_\ell$.
+Then
+\begin{equation}\label{p1:eq:affine-ap}
+  \left|\sum_{\substack{F \in \M_n \\ F \equiv r_0 \bmod D,\ t \mid G(F) \\ F^* \equiv \omega \bmod X^{\ell+1}}} f(G(F))\right| \ll_{q, C} q^{(n - \deg t)/2 + o_{q, C}(n)}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Since $G(F) = \lambda_0 F + h$ is an affine permutation of $\M_n$, the congruence $F \equiv r_0 \bmod D$ is equivalent to $G(F) \equiv \lambda_0 r_0 + h \bmod D$, and the map $F \mapsto G(F)$ induces an invertible affine bijection on the top $\ell$ coefficients (as $(G(F))^* = F^* + X^{n - \deg h} h^*$ when $\lambda_0 = 1$, and $(G(F))^* = \lambda_0 F^* + h^*$ when $\lambda_0 \ne 1$).
+If the system $G \equiv \lambda_0 r_0 + h \bmod D$ and $t \mid G$ has no solution, the sum is zero.
+Otherwise, set $D_1 = \lcm(D, t)$, so the two congruences combine into a single congruence $G \equiv s_0 \bmod D_1$ with $t \mid s_0$.
+Put $g_1 = (D_1, s_0)$, so $t \mid g_1$; if $\deg g_1 > n$ the sum is empty, and otherwise write $G = g_1 F_1$ with $F_1 \in \M_{n - \deg g_1}$.
+Then $G \equiv s_0 \bmod D_1$ becomes $F_1 \equiv (s_0/g_1) \bmod (D_1/g_1)$, an invertible residue class modulo $D_1/g_1$, while dividing $G^*$ by $g_1^*$ preserves exact determination of the top $\ell$ coefficients of $F_1$.
+For $f = \mu$ we have $\mu(g_1 F_1) = \mu(g_1) \mu(F_1) \mathbf{1}_{(g_1, F_1) = 1}$, and for $f = \lambdaL$ we have $\lambdaL(g_1 F_1) = \lambdaL(g_1) \lambdaL(F_1)$.
+Applying Lemma~\ref{p1:lem:mobius-twist} with modulus $D_1/g_1$, forbidden factor $W = g_1$ (for $f = \mu$) or $W = 1$ (for $f = \lambdaL$), and character orthogonality on $\mathcal{H}(D_1/g_1, \ell)$ bounds the sum by $q^{(n - \deg g_1)/2 + o_{q, C}(n)} \le q^{(n - \deg t)/2 + o_{q, C}(n)}$.
+\end{proof}
+
+\subsection{Divisor moments and Rankin exponential tails}\label{p1:subsec:rankin}
+
+Let $\tau_j(F)$ denote the number of ordered factorizations of a monic $F \in R$ into $j$ monic factors, with $\tau = \tau_2$.
+For every fixed integer $b \ge 1$, the elementary inequality $\tau(F)^b \le \tau_{2^b}(F)$ holds (verified on prime powers by assigning each $b$-tuple of initial segments of $\{1, \dots, a\}$ to a $2^b$-composition of $a$), so
+\begin{equation}\label{p1:eq:div-moment}
+  \E_{F \in \M_m} \tau(F)^b \le \E_{F \in \M_m} \tau_{2^b}(F) = \binom{m + 2^b - 1}{2^b - 1} \ll_b (m + 1)^{2^b - 1}.
+\end{equation}
+Moreover, $\tau_j(F) \le q^{o_j(n)}$ uniformly for $\deg F \ll n$, obtained by separating irreducible factors of degree at most $\frac{1}{2} \log_q(n + 2)$ from the remaining $O(n / \log(n + 2))$ irreducible factors counted with multiplicity.
+
+For any parameter $z \ge 1$ and any finite set $\mathcal{E}$ of monic irreducibles, define
+\begin{equation*}
+  S_{z, \mathcal{E}}(F) = \sum_{\substack{P \in \Pset \\ \deg P \le z \text{ or } P \in \mathcal{E}}} v_P(F) \deg P,
+\end{equation*}
+where $v_P(F)$ is the $P$-adic valuation of $F$.
+We write $S_z(F) = S_{z, \varnothing}(F)$.
+
+\begin{lemma}[Rankin exponential tail]\label{p1:lem:rankin}
+Let $z \ge 1$ and let $\mathcal{E} \subset \Pset$ be a set of monic irreducibles with $\#\{P \in \mathcal{E} : \deg P > z\} \le C n$ for a fixed constant $C > 0$.
+Assume that $z \ge 10 \log_q(n + 2)$ whenever $\mathcal{E}$ contains primes of degree exceeding $z$.
+Then for every $m \ge 1$,
+\begin{equation}\label{p1:eq:rankin-avg}
+  \E_{F \in \M_m} \exp\bigl(S_{z, \mathcal{E}}(F) / z\bigr)
+  \le \prod_{\substack{\deg P \le z \text{ or } P \in \mathcal{E}}} \frac{1 - |P|^{-1}}{1 - e^{\deg P / z} |P|^{-1}}
+  \ll_{q, C} 1.
+\end{equation}
+Similarly, summing over all monic polynomials $D$ whose prime factors satisfy $\deg P \le z$ or $P \in \mathcal{E}$ (called $(z, \mathcal{E})$-smooth), one has
+\begin{equation}\label{p1:eq:rankin-div}
+  \sum_{D \text{ $(z, \mathcal{E})$-smooth}} \frac{\exp(\deg D / z)}{|D|}
+  \le \prod_{\substack{\deg P \le z \text{ or } P \in \mathcal{E}}} \left(1 - \frac{e^{\deg P / z}}{|P|}\right)^{-1}
+  \ll_{q, C} z.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The multiplicative function $g(F) = \exp(S_{z, \mathcal{E}}(F) / z)$ can be written as the Dirichlet convolution $g = 1 * g_1$, where $g_1$ is supported on $(z, \mathcal{E})$-smooth polynomials and $g_1(P^a) = e^{a \deg P / z} - e^{(a - 1)\deg P / z} \ge 0$ for every prime $P$ with $\deg P \le z$ or $P \in \mathcal{E}$.
+Notice that $e^{1/z} / q \le e / 3 < 1$ for every $z \ge 1$ since $q \ge 3$, so $e^{\deg P / z} |P|^{-1} \le (e^{1/z}/q)^{\deg P} < 1$ for every $P \in \Pset$.
+Because the probability that $D \mid F$ for $F \in \M_m$ is $|D|^{-1}$ when $\deg D \le m$ and $0$ otherwise, we obtain
+\begin{equation*}
+  \E_{F \in \M_m} g(F) \le \sum_{D \text{ $(z, \mathcal{E})$-smooth}} \frac{g_1(D)}{|D|}
+  = \prod_{\deg P \le z \text{ or } P \in \mathcal{E}} \left(1 + \sum_{a \ge 1} \frac{e^{a \deg P / z} - e^{(a-1)\deg P / z}}{|P|^a}\right),
+\end{equation*}
+which simplifies to the Euler product in~\eqref{p1:eq:rankin-avg}.
+For $\deg P \le z$, the logarithm of the product is
+\begin{equation*}
+  \sum_{j = 1}^{\lfloor z \rfloor} \pi_q(j) \log\left(1 + \frac{(e^{j/z} - 1) q^{-j}}{1 - e^{j/z} q^{-j}}\right)
+  \ll_q \sum_{j=1}^{\lfloor z \rfloor} \frac{e^{j/z} - 1}{j} \ll 1.
+\end{equation*}
+For $P \in \mathcal{E}$ with $\deg P > z$, we have $e^{\deg P / z} |P|^{-1} \le e q^{-z} \le e (n + 2)^{-10}$, so the at most $C n$ such primes contribute $O(C n (n+2)^{-10}) = o(1)$ to the logarithm.
+This proves~\eqref{p1:eq:rankin-avg}.
+For~\eqref{p1:eq:rankin-div}, omit the numerator factors $1 - |P|^{-1}$; by Mertens' estimate in $\F_q[T]$~\cite[Proposition~2.5]{Rosen2002}, $\prod_{\deg P \le z} (1 - |P|^{-1})^{-1} \ll_q z$, and the extra factors from $\mathcal{E}$ again contribute $1 + o(1)$.
+\end{proof}
+
+When bounding linear-degree smooth truncation tails in the sequel, we combine Lemma~\ref{p1:lem:rankin} with Cauchy--Schwarz and~\eqref{p1:eq:div-moment}, allowing divisor weights on both $F$ and $G(F)$ simultaneously because $G$ is a bijection on $\M_n$.
+
+\section{Factor extraction, rough-semigroup Vaughan decomposition, and hybrid major arcs}\label{p1:sec:vaughan-major}
+
+\subsection{Widened prime segments and unbiased factor extraction}\label{p1:subsec:segments}
+
+Fix parameters $0 < \delta < 1/8$ and an integer $C_2 \ge 3$.
+Set
+\begin{equation}\label{p1:eq:seg-params}
+  U = \lfloor n/8 \rfloor, \qquad Z = \lfloor n^{3/5} \rfloor, \qquad
+  w_i = (8 C_2)^i \lceil n^\delta \rceil \quad (i = 0, 1, \dots,\ C_2 w_i \le n^{1/2 - \delta}).
+\end{equation}
+Let $m_0$ denote the number of indices $i$ satisfying $C_2 w_i \le n^{1/2 - \delta}$, and define the $i$-th prime segment
+\begin{equation*}
+  \mathcal{B}_i = \{P \in \Pset : w_i \le \deg P \le C_2 w_i,\ P \nmid h\}.
+\end{equation*}
+Because $w_{i+1} = 8 C_2 w_i > C_2 w_i$, the segments $\mathcal{B}_i$ are pairwise disjoint.
+Write
+\begin{equation*}
+  v_i = \sum_{P \in \mathcal{B}_i} \frac{1}{|P|}, \qquad
+  \nu_i(L) = \#\{P \in \mathcal{B}_i : P \mid L\}, \qquad
+  r(L) = \#\{i : \nu_i(L) > 0\}.
+\end{equation*}
+By the prime polynomial theorem and the fact that $h$ has at most $n/w_0$ prime factors of degree at least $w_0 = \lceil n^\delta \rceil$, we have uniformly over $0 \le i < m_0$ that
+\begin{equation}\label{p1:eq:seg-mass}
+  v_i = \log C_2 + o(1), \qquad
+  m_0 = \left(\frac{1/2 - 2\delta}{\log(8 C_2)} + o(1)\right) \log n, \qquad
+  \sum_{i=0}^{m_0 - 1} v_i = (\sigma + o(1)) \log n,
+\end{equation}
+where
+\begin{equation}\label{p1:eq:sigma-def}
+  \sigma = \left(\frac{1}{2} - 2\delta\right) \frac{\log C_2}{\log(8 C_2)}.
+\end{equation}
+Replacing $|P|^{-1}$ by $(|P| - 1)^{-1}$ changes each $v_i$ by $O(q^{-w_0})$.
+Since $C_2 \ge 3$, we have $v_i > 1$ for all sufficiently large $n$, and by choosing $\delta$ small and $C_2$ large we can bring $\sigma$ arbitrarily close to $1/2$ from below.
+
+Let $K \ge 1$ be a parameter, which is fixed in Sections~\ref{p1:sec:vaughan-major}--\ref{p1:sec:local-moments} and allowed to grow as $O(\log n / \log\log n)$ in Section~\ref{p1:sec:kh}.
+For each $K$-element subset $I \subset \{0, 1, \dots, m_0 - 1\}$, let $\mathcal{A}_I$ be the set of products $a = \prod_{i \in I} P_i$ with $P_i \in \mathcal{B}_i$, and put $\mathcal{A}_{I, y} = \mathcal{A}_I \cap \M_y$.
+Since the segments are disjoint, every $a \in \mathcal{A}_I$ uniquely determines its prime factors $P_i \in \mathcal{B}_i$.
+Define the normalized cofactor weight
+\begin{equation*}
+  \gamma_I(L) = \frac{f(L)}{\binom{K + \#\{i \notin I : \nu_i(L) > 0\}}{K} \prod_{i \in I} (1 + \nu_i(L))}.
+\end{equation*}
+Notice that $|\gamma_I(L)| \le 1$ for all $L \in \M$.
+
+\begin{lemma}[Unbiased factor extraction]\label{p1:lem:extract-id}
+Suppose $G \in \M_n$ is not divisible by $P^2$ for any $P \in \bigcup_{i=0}^{m_0 - 1} \mathcal{B}_i$.
+Then
+\begin{equation}\label{p1:eq:extract-id}
+  f(G) \mathbf{1}_{r(G) \ge K}
+  = (-1)^K \sum_{|I| = K} \sum_{\substack{a \in \mathcal{A}_I \\ a \mid G}} \gamma_I(G/a).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $r(G) < K$, then no $a \in \mathcal{A}_I$ with $|I| = K$ can divide $G$, so both sides vanish.
+Suppose $r(G) \ge K$ and let $I_0 = \{i : \nu_i(G) > 0\}$, so $|I_0| = r(G)$.
+An index set $I$ with $|I| = K$ contributes to the right-hand side if and only if $I \subset I_0$.
+For each such $I$ and each $a \in \mathcal{A}_I$ with $a \mid G$, because $G$ is squarefree at every segment prime, dividing $G$ by $a$ removes exactly one prime from each segment $i \in I$ and none from segments outside $I$.
+Hence $f(G/a) = (-1)^K f(G)$ for both $f = \mu$ and $f = \lambdaL$, $\nu_i(G/a) = \nu_i(G) - 1$ for $i \in I$, and $\nu_i(G/a) = \nu_i(G)$ for $i \notin I$.
+In particular, $\#\{i \notin I : \nu_i(G/a) > 0\} = r(G) - K$, and the number of divisors $a \in \mathcal{A}_I$ of $G$ is $\prod_{i \in I} \nu_i(G) = \prod_{i \in I}(1 + \nu_i(G/a))$.
+Summing over all $a \in \mathcal{A}_I$ dividing $G$ therefore yields $f(G) / \binom{r(G)}{K}$ for each of the $\binom{r(G)}{K}$ subsets $I \subset I_0$ of size $K$, and summing over $I$ recovers $f(G)$.
+\end{proof}
+
+For any $G \in \M_n$, the proportion divisible by $P^2$ for some segment prime $P$ is at most $\sum_{\deg P \ge w_0} |P|^{-2} \ll q^{-w_0}$.
+Bounding the right-hand side of~\eqref{p1:eq:extract-id} in absolute value by $\tau(G)$ and multiplying by any fixed power of divisor functions, Cauchy--Schwarz and~\eqref{p1:eq:div-moment} yield an error of size $O(q^n n^{O(1)} q^{-w_0/2})$, which is super-polynomially small.
+
+\begin{lemma}[Missing segments on true primes]\label{p1:lem:missing-primes}
+For fixed $K \ge 1$,
+\begin{equation}\label{p1:eq:missing-primes}
+  \#\{P \in \Pset_n : r(G(P)) < K\} \ll_{q, \delta, C_2, K} \pi_q(n) n^{-\sigma + o(1)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $r(G(P)) < K$, then there exists a set of at most $K - 1$ segments containing all segment primes dividing $G(P)$, so $G(P)$ is coprime to the union $\mathcal{B}$ of the remaining segments.
+There are at most $\sum_{j < K} \binom{m_0}{j} \ll_K (\log n)^K$ choices of $\mathcal{B}$.
+For each fixed $\mathcal{B}$, inclusion-exclusion writes
+\begin{equation*}
+  \mathbf{1}_{(G(P), \mathcal{B}) = 1} = \sum_{\substack{t \mid G(P) \\ P' \mid t \Rightarrow P' \in \mathcal{B}}} \mu(t).
+\end{equation*}
+Truncate this sum at $\deg t \le n/32$.
+For the tail $\deg t > n/32$, bound the indicator of $P \in \Pset_n$ trivially by $1$ on $\M_n$ and apply Rankin's bound (Lemma~\ref{p1:lem:rankin}) with $z = n^{1/2 - \delta}$ and Cauchy--Schwarz with~\eqref{p1:eq:div-moment}: the contribution of all $F \in \M_n$ having a $\mathcal{B}$-smooth divisor $t \mid G(F)$ of degree exceeding $n/32$ is bounded by
+\begin{equation*}
+  \sum_{\substack{F \in \M_n \\ S_{n^{1/2-\delta}}(G(F)) > n/32}} \tau(G(F))
+  \ll_q q^n n^{O(1)} \exp\bigl(-\tfrac{1}{64} n^{1/2 + \delta}\bigr),
+\end{equation*}
+which is super-polynomially small on the scale $\pi_q(n)$.
+For each squarefree $\mathcal{B}$-smooth $t$ with $\deg t \le n/32$, since $(t, h) = 1$, the condition $t \mid G(P)$ restricts $P \in \Pset_n$ to a single invertible residue class modulo $t$.
+By Lemma~\ref{p1:lem:hayes-primes}, the number of such primes is $\pi_q(n)/\phi(t) + O_q(n q^{n/2})$.
+Summing the error term over $\deg t \le n/32$ gives $O_q(n q^{n/2 + n/32})$, which is exponentially smaller than $\pi_q(n)$.
+For the main term, extending $\sum_{\deg t \le n/32} \mu(t)/\phi(t)$ to all $\mathcal{B}$-smooth $t$ incurs an error bounded by~\eqref{p1:eq:rankin-div} (using $\phi(t)^{-1} \ll |t|^{-1} \exp(\deg t / (2 n^{1/2-\delta}))$ since $\deg P \ge w_0$), which is again $\exp(-\Omega(n^{1/2+\delta}))$.
+The extended sum equals
+\begin{equation*}
+  \prod_{P' \in \mathcal{B}} \left(1 - \frac{1}{|P'| - 1}\right)
+  \le \exp\left(-\sum_{P' \in \mathcal{B}} \frac{1}{|P'|}\right)
+  = n^{-\sigma + o(1)}
+\end{equation*}
+by~\eqref{p1:eq:seg-mass}.
+Summing over the $O_K((\log n)^K)$ choices of $\mathcal{B}$ establishes~\eqref{p1:eq:missing-primes}.
+\end{proof}
+
+\subsection{Vaughan's identity in the rough semigroup}\label{p1:subsec:vaughan}
+
+Define the completely multiplicative rough-semigroup indicator
+\begin{equation*}
+  R_Z(F) = \mathbf{1}_{p^-(F) > Z,\ (F, h) = 1}.
+\end{equation*}
+At most one irreducible $P \in \Pset_n$ fails to satisfy $R_Z(P) = 1$ (namely, if $h$ itself is divisible by an irreducible of degree $n$).
+Let $\Lambda$ be the polynomial von Mangoldt function ($\Lambda(P^j) = \deg P$ for $P \in \Pset$, $j \ge 1$, and $\Lambda(F) = 0$ otherwise) and set $L(F) = \deg F$.
+For any arithmetic function $g$, write $g_R = g \cdot R_Z$, and let subscripts $\le U$ and $> U$ denote truncation to polynomials of degree at most $U$ and strictly greater than $U$, respectively.
+Because $R_Z$ is completely multiplicative, we have $\mu_R * R_Z = \delta_1$ and $R_Z * \Lambda_R = L_R$, whence the exact Vaughan identity (compare~\cite[Section~13.4]{IwaniecKowalski2004})
+\begin{equation}\label{p1:eq:vaughan}
+  \Lambda_R = \mu_{R, \le U} * L_R - \mu_{R, \le U} * R_Z * \Lambda_{R, \le U}
+  + \Lambda_{R, \le U} + \mu_{R, > U} * R_Z * \Lambda_{R, > U}.
+\end{equation}
+
+\begin{proposition}[Reduction to rough bilinear sums]\label{p1:prop:vaughan-reduction}
+Fix $K \ge 1$ and $0 < \delta < 1/8$, $C_2 \ge 3$.
+Suppose that for every $U < M \le N$ with $M + N = n$, every $K$-element subset $I \subset \{0, \dots, m_0 - 1\}$, every $y$ with $w_0 \le y \le K n^{1/2 - \delta}$, every $\gamma : \M_{n-y} \to \C$ with $|\gamma| \le 1$, and every pair of sequences $\alpha : \M_M \to \C$, $\beta : \M_N \to \C$ supported on $R_Z = 1$ with $|\alpha|, |\beta| \le n$ such that one of $\alpha, \beta$ equals $\mu R_Z$, the bilinear sum
+\begin{equation}\label{p1:eq:T-def}
+  \mathcal{T} = \sum_{\substack{m \in \M_M,\ k \in \M_N \\ a \in \mathcal{A}_{I, y},\ a \mid G(mk)}}
+  \alpha_m \beta_k\, \gamma(G(mk)/a)
+\end{equation}
+satisfies $|\mathcal{T}| \ll q^n n^{-10}$.
+Then
+\begin{equation}\label{p1:eq:prime-from-T}
+  \frac{1}{\pi_q(n)} \left|\sum_{P \in \Pset_n} f(G(P))\right|
+  \ll_{q, \delta, C_2, K} n^{-\sigma + o(1)}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since proper prime powers in $\M_n$ contribute $O_q(n q^{n/2})$ to $\sum_{F \in \M_n} \Lambda_R(F) f(G(F))$ and at most one prime of degree $n$ divides $h$, Lemma~\ref{p1:lem:missing-primes} reduces~\eqref{p1:eq:prime-from-T} to showing that
+\begin{equation}\label{p1:eq:vaughan-hit}
+  \sum_{F \in \M_n} \Lambda_R(F) f(G(F)) \mathbf{1}_{r(G(F)) \ge K} \ll q^n n^{-5}.
+\end{equation}
+Multiply~\eqref{p1:eq:vaughan} by $f(G(F)) \mathbf{1}_{r(G(F)) \ge K}$ and sum over $F \in \M_n$.
+The third term $\Lambda_{R, \le U}$ vanishes on $\M_n$ because $U = \lfloor n/8 \rfloor < n$.
+
+Combine the first two terms into
+\begin{equation*}
+  \sum_{F \in \M_n} R_Z(F) \left(\sum_{\substack{D \mid F \\ \deg D \le 2U}} c(D)\right) f(G(F)) \mathbf{1}_{r(G(F)) \ge K},
+\end{equation*}
+where $c(D) = (n - \deg D)\mu_{\le U}(D) - (\mu_{\le U} * \Lambda_{\le U})(D)$ satisfies $|c(D)| \le 2n$.
+We do not apply Lemma~\ref{p1:lem:extract-id} to these Type~I terms.
+Instead, write
+\begin{equation*}
+  \mathbf{1}_{r(G) \ge K} = 1 - \sum_{j = 0}^{K - 1} \sum_{|J| = j} \left(\prod_{i \in J} (1 - \mathbf{1}_{\nu_i(G) = 0})\right) \prod_{i \notin J} \mathbf{1}_{\nu_i(G) = 0},
+\end{equation*}
+which expresses $\mathbf{1}_{r(G) \ge K}$ as a signed sum of at most $1 + \sum_{j < K} \binom{m_0}{j} 2^j \ll_K 2^K (1 + \log n)^K$ indicators $\mathbf{1}_{(G, \mathcal{B}) = 1}$ of forbidden segment unions $\mathcal{B}$.
+For each fixed $\mathcal{B}$, expand $\mathbf{1}_{(G(F), \mathcal{B}) = 1} = \sum_{t \mid G(F)} \mu(t)$ (over $\mathcal{B}$-smooth $t$) truncated to $\deg t \le n/32$, and expand $R_Z(F) = \sum_{e \mid F} \mu(e)$ (over primes of degree $\le Z$ or dividing $h$) truncated to $\deg e \le n/32$.
+By Lemma~\ref{p1:lem:rankin} (with $z = n^{1/2 - \delta}$ for $t$ and $z = Z = \lfloor n^{3/5} \rfloor$ for $e$), Cauchy--Schwarz, and~\eqref{p1:eq:div-moment}, both truncation tails contribute $O_A(q^n n^{-A})$ for every fixed $A > 0$.
+For each remaining triple $(D, e, t)$ with $\deg D \le 2U$ and $\deg e, \deg t \le n/32$, the source condition is $\lcm(D, e) \mid F$ and the target condition is $t \mid G(F)$ with $(t, h) = 1$.
+By Corollary~\ref{p1:cor:affine-ap}, each triple contributes at most $q^{n/2 + o(n)}$ (with $|c(D)| \le 2n$).
+Summing over all triples $(D, e, t)$ yields
+\begin{equation}\label{p1:eq:typeI-bound}
+  \ll_{q, K} q^{n/2 + 2U + 2(n/32) + o(n)} \le q^{13n/16 + o(n)},
+\end{equation}
+which is exponentially smaller than $q^n$.
+
+For the fourth term $\mu_{R, > U} * R_Z * \Lambda_{R, > U}$ in~\eqref{p1:eq:vaughan}, partition $F = mk$ by degrees $M = \deg m$, $N = \deg k$ with $M + N = n$ and $M, N > U$.
+One factor carries $\mu R_Z$ and the other carries $k \mapsto R_Z(k) \sum_{\ell \mid k,\ \deg \ell > U} \Lambda(\ell)$, which has modulus at most $n$.
+By symmetry between $m$ and $k$ we may enforce $M \le N$, allowing $\mu R_Z$ to sit on either side.
+Applying Lemma~\ref{p1:lem:extract-id} (discarding the super-polynomially small square-exception layer) expresses this fourth term as a sum of at most $O_K(n^2 (1 + \log n)^K)$ bilinear sums of the form~\eqref{p1:eq:T-def}.
+By hypothesis each such sum is $O(q^n n^{-10})$, so their total is $O_K(q^n n^{-8} (1 + \log n)^K) \ll q^n n^{-5}$, establishing~\eqref{p1:eq:vaughan-hit}.
+\end{proof}
+
+\subsection{Bilinear cancellation with one oscillating factor}\label{p1:subsec:bilinear-statement}
+
+We now state the main bilinear cancellation result for sums of the shape~\eqref{p1:eq:T-def}.
+Its proof occupies the remainder of Section~\ref{p1:sec:vaughan-major}, Section~\ref{p1:sec:lattice-root}, and Section~\ref{p1:sec:local-moments}.
+
+\begin{proposition}[Bilinear cancellation with one oscillating factor]\label{p1:prop:bilinear}
+Fix $0 < c < 1/2$, $0 < \delta < 1/8$, $C_2 \ge 3$, $B_0 \ge 1$, and $D_* > 0$.
+Let $c n \le M \le N$ with $M + N = n$, let $\alpha : \M_M \to \C$ and $\beta : \M_N \to \C$ be supported on $R_Z = 1$ with $|\alpha|, |\beta| \le n^{B_0}$, and let $\gamma : \M_{n - y} \to \C$ satisfy $|\gamma| \le 1$.
+Suppose that one of the two sequences, say $a_\ell$ on $\M_{l_0}$ ($l_0 \in \{M, N\}$), satisfies the character cancellation condition
+\begin{equation}\label{p1:eq:char-cancel}
+  q^{-l_0} \left|\sum_{\ell \in \M_{l_0}} a_\ell\, \chi(\ell)\right| \ll_A n^{-A}
+\end{equation}
+for every fixed $A > 0$ and every character $\chi \in \widehat{\mathcal{H}}(D, j)$ (including the principal character) with $\deg D + j \le 3n$.
+Then there exists a fixed integer $K_0 = K_0(\delta, B_0, D_*)$ such that for every fixed $K \ge K_0$, every $K$-element subset $I \subset \{0, \dots, m_0 - 1\}$, and every $y$ with $w_0 \le y \le K n^{1/2 - \delta}$, the bilinear sum $\mathcal{T}$ in~\eqref{p1:eq:T-def} satisfies
+\begin{equation}\label{p1:eq:T-bound}
+  |\mathcal{T}| \ll_{q, c, \delta, C_2, B_0, D_*, K} q^n n^{-D_*},
+\end{equation}
+where the implied constant depends on the sequences $\alpha, \beta$ only through the implied constants in~\eqref{p1:eq:char-cancel}.
+\end{proposition}
+
+Before beginning the proof of Proposition~\ref{p1:prop:bilinear}, we verify that $\mu R_Z$ satisfies~\eqref{p1:eq:char-cancel}.
+Write $\mu R_Z = \mu * \mathbf{1}_{\mathrm{sm}}$, where $\mathbf{1}_{\mathrm{sm}}$ is the indicator of $(Z, \{P : P \mid h\})$-smooth polynomials.
+Indeed, on any prime $P$ with $\deg P \le Z$ or $P \mid h$, $(\mu * \mathbf{1}_{\mathrm{sm}})(P^a) = \mu(P^a) + \mu(P^{a-1}) + \dots + 1 = 0$ for all $a \ge 1$, while on primes outside this set it equals $\mu(P^a)$.
+Therefore, for any $\chi \in \widehat{\mathcal{H}}(D, j)$ with $\deg D + j \le 3n$,
+\begin{equation*}
+  \sum_{\ell \in \M_{l_0}} (\mu R_Z)(\ell) \chi(\ell)
+  = \sum_{\substack{d \text{ $(Z, h)$-smooth} \\ \deg d \le l_0}} \chi(d) \sum_{r \in \M_{l_0 - \deg d}} \mu(r) \chi(r).
+\end{equation*}
+For $\deg d \le l_0 / 2$, Lemma~\ref{p1:lem:mobius-twist} bounds the inner sum by $q^{(l_0 - \deg d)/2 + o(n)}$, so summing over $\deg d \le l_0 / 2$ yields $q^{3 l_0 / 4 + o(n)}$.
+For $\deg d > l_0 / 2$, bounding the inner sum trivially by $q^{l_0 - \deg d}$ and applying~\eqref{p1:eq:rankin-div} gives $O_q(q^{l_0} Z \exp(-l_0 / (2Z))) = O_q(q^{l_0} \exp(-\Omega_c(n^{2/5})))$.
+Dividing by $q^{l_0}$ confirms~\eqref{p1:eq:char-cancel} for $\mu R_Z$.
+
+We now fix $I$ of cardinality $K$ and relabel the selected segments $\mathcal{B}_i$ and their parameters $v_i, w_i$ in increasing order as $i = 1, \dots, K$, so that $w_{i+1} \ge 8 C_2 w_i$ and $w_0 = \lceil n^\delta \rceil$ continues to denote the global lower cutoff.
+Put $V_I = \prod_{i=1}^K v_i$, $Y = q^y$, and $X_0 = q^n$.
+
+\begin{lemma}[Cauchy--Schwarz and common-cofactor determinant]\label{p1:lem:cauchy-det}
+With the notation of Proposition~\ref{p1:prop:bilinear}, one has
+\begin{equation}\label{p1:eq:cauchy-Q}
+  |\mathcal{T}|^2 \le (X_0 / Y) V_I^2 Q,
+\end{equation}
+where
+\begin{equation*}
+  Q = V_I^{-2} \sum_{a, b \in \mathcal{A}_{I, y}}
+  \sum_{\substack{m, r \in \M_M,\ k, s \in \M_N \\ G(mk)/a = G(rs)/b \in \M_{n - y}}}
+  \alpha_m \overline{\alpha_r} \beta_k \overline{\beta_s}.
+\end{equation*}
+Restricting $Q$ to coprime pairs $(a, b) = 1$ incurs an error of at most $O_q(K X_0 Y n^{4B_0 + 3} q^{-w_0})$ (super-polynomially small on the scale $X_0 Y$), and for $(a, b) = 1$ the common-cofactor equation $G(mk)/a = G(rs)/b \in \M_{n-y}$ is equivalent to
+\begin{equation}\label{p1:eq:det-eq}
+  b m k - a r s = H (b - a).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Applying Cauchy--Schwarz in the variable $L = G(mk)/a \in \M_{n-y}$ and using $|\gamma(L)| \le 1$ gives~\eqref{p1:eq:cauchy-Q}.
+For fixed $a \in \mathcal{A}_{I, y}$, every $L \in \M_{n-y}$ determines $F = H + \lambda_0^{-1} a L \in \M_n$.
+We claim that uniformly in $a$,
+\begin{equation}\label{p1:eq:tau2-prog}
+  \sum_{L \in \M_{n-y}} \tau(H + \lambda_0^{-1} a L)^2 \ll_q (X_0 / Y) n^3.
+\end{equation}
+Indeed, $\tau(F)^2 \le \tau_4(F)$; deleting the largest of four monic factors of $F$ leaves a divisor $d \mid F$ of degree at most $3n/4 < n - y$ with multiplicity at most $\tau_3(d)$.
+Any solution to $d \mid (H + \lambda_0^{-1} a L)$ with $(d, a) = 1$ restricts $L \in \M_{n-y}$ to a single residue class modulo $d$, giving $q^{n - y - \deg d}$ solutions (and if $P \mid (d, a)$, then $P \mid H$, impossible since $(a, H) = 1$).
+Summing over $\deg d \le 3n/4$ yields $\sum_{\deg d \le 3n/4} \tau_3(d) / |d| \ll_q n^3$, proving~\eqref{p1:eq:tau2-prog}.
+Now the number of pairs $(a, b) \in \mathcal{A}_{I, y}^2$ with $(a, b) > 1$ is at most $K Y^2 q^{-w_0}$ (since sharing a prime in segment $i$ fixes that prime of degree at least $w_0$).
+Using $|\alpha_m \beta_k| \le n^{2 B_0}$ and Cauchy--Schwarz over $L \in \M_{n-y}$ for each pair $(a, b)$ with $(a, b) > 1$, together with~\eqref{p1:eq:tau2-prog} and $V_I \ge 1$, bounds the contribution of $(a, b) > 1$ to $Q$ by $O_q(K X_0 Y n^{4 B_0 + 3} q^{-w_0})$.
+
+Finally, assume $(a, b) = 1$.
+If $G(mk)/a = G(rs)/b \in \M_{n-y}$, multiplying by $\lambda_0^{-1} ab$ gives $b(mk - H) = a(rs - H)$, which is~\eqref{p1:eq:det-eq}.
+Conversely, if~\eqref{p1:eq:det-eq} holds, then $b(mk - H) = a(rs - H)$.
+Since $(a, b) = 1$, it follows that $a \mid (mk - H) = \lambda_0^{-1} G(mk)$ and $b \mid (rs - H) = \lambda_0^{-1} G(rs)$; dividing by $ab$ and multiplying by $\lambda_0$ gives $G(mk)/a = G(rs)/b$, which lies in $\M_{n-y}$ because $G(mk), G(rs) \in \M_n$ and $a, b \in \M_y$.
+\end{proof}
+
+\subsection{Hybrid major arcs for arbitrary shift degree}\label{p1:subsec:major-arcs}
+
+On the local field $K_\infty = \F_q((T^{-1}))$, let $[x] \in R$ denote the polynomial part of $x$, let $\{x\} = x - [x] \in \Tball := T^{-1}\F_q[[T^{-1}]]$, and set $\|x\| = |\{x\}|$.
+Define the standard nontrivial additive character $\psi : K_\infty \to \C^\times$ by
+\begin{equation}\label{p1:eq:psi-def}
+  \psi(x) = \exp\left(\frac{2\pi i}{p} \Tr_{\F_q/\F_p}\bigl([T^{-1}] x\bigr)\right),
+\end{equation}
+where $[T^{-1}] x \in \F_q$ is the coefficient of $T^{-1}$ in $x$.
+The dual group $\V_y^\vee$ is identified with $\Tball / T^{-y-1}\F_q[[T^{-1}]]$ via $(t, \xi) \mapsto \psi(\xi t)$, and we represent each $\xi \in \V_y^\vee$ by its truncated Laurent series $\sum_{r=1}^y \xi_r T^{-r}$.
+
+Let $A_0 > 0$ be a parameter (fixed in Sections~\ref{p1:sec:vaughan-major}--\ref{p1:sec:local-moments} and $O(\log n / \log\log n)$ in Section~\ref{p1:sec:kh}), and set
+\begin{equation*}
+  L = \lceil A_0 \log_q n \rceil.
+\end{equation*}
+Define the major-arc frequency set $\mathfrak{M} \subset \V_y^\vee$ to consist of all $\xi \in \V_y^\vee$ whose first $y - L$ Laurent coefficients $\xi_1, \dots, \xi_{y - L}$ agree with those of some proper rational function $c_1 / f_1$ (including $0/1$), where $f_1 \in \M$, $\deg f_1 \le L$, and $c_1 \in \V_{\deg f_1}$.
+The final $L$ coefficients $\xi_{y - L + 1}, \dots, \xi_y$ are unconstrained, so
+\begin{equation*}
+  \#\mathfrak{M} \le q^L \sum_{d = 0}^L q^{2d} \le q^{3L + 1}.
+\end{equation*}
+Note that $\mathfrak{M}$ is closed under negation $\xi \mapsto -\xi$.
+Define the major-arc kernel $W$ and the minor-arc projection $\Psi$ on $\V_y$ by
+\begin{equation}\label{p1:eq:W-Psi}
+  W(t) = Y^{-1} \sum_{\xi \in \mathfrak{M}} \psi(\xi t), \qquad
+  \Psi(t; a, b) = \mathbf{1}_{t = b - a} - W(t - b + a) \qquad (t \in \V_y),
+\end{equation}
+and set $\Psi(t; a, b) = 0$ for $t \notin \V_y$.
+
+Define the major-arc comparison sum $Q_{\mathrm{maj}}$ by replacing the condition $G(mk)/a = G(rs)/b$ in $Q$ with the conditions $H \mid (bmk - ars)$, $t := (bmk - ars)/H \in \V_y$, and the weight $W(t - b + a)$:
+\begin{equation}\label{p1:eq:Qmaj-def}
+  Q_{\mathrm{maj}} = V_I^{-2} \sum_{a, b \in \mathcal{A}_{I, y}}
+  \sum_{\substack{m, r \in \M_M,\ k, s \in \M_N \\ H \mid bmk - ars,\ t = (bmk - ars)/H \in \V_y}}
+  \alpha_m \overline{\alpha_r} \beta_k \overline{\beta_s}\, W(t - b + a).
+\end{equation}
+Observe that for any fixed $a, b \in \mathcal{A}_{I, y}$ (even if $(a, b) > 1$), the relation $b F - a F' = H t$ with $t \in \V_y$ induces a bijection between $F \in \M_n$ and $F' \in \M_n$: putting $g_1 = (a, b)$, since $(g_1, H) = 1$, we must have $t = g_1 t'$ with $t' \in \V_{y - \deg g_1}$, and $(b/g_1) F \equiv H t' \pmod{a/g_1}$ uniquely determines $t'$ from $F$, whereupon $F' = ((b/g_1) F - H t')/(a/g_1)$ belongs to $\M_n$ because $\deg(H t') \le n + y - \deg g_1 - 1 < n + y - \deg g_1 = \deg((b/g_1) F)$.
+Since $|W| \le \#\mathfrak{M}/Y$, each pair $(a, b)$ contributes at most $O_q(n^{4 B_0 + 3} X_0 \#\mathfrak{M} / Y)$ to $Q_{\mathrm{maj}}$ by Cauchy--Schwarz and~\eqref{p1:eq:div-moment}.
+Hence removing $(a, b) > 1$ from $Q_{\mathrm{maj}}$ costs $O_q(K X_0 Y \#\mathfrak{M} n^{4B_0 + 3} q^{-w_0})$, which is super-polynomially small on the scale $X_0 Y$.
+Consequently, up to a super-polynomially small error, $Q - Q_{\mathrm{maj}}$ equals the $\Psi$-weighted sum over $(a, b) = 1$.
+
+\begin{proposition}[Hybrid major-arc bound]\label{p1:prop:major-arcs}
+Under the hypotheses of Proposition~\ref{p1:prop:bilinear}, for every fixed $A > 0$,
+\begin{equation}\label{p1:eq:Qmaj-bound}
+  |Q_{\mathrm{maj}}| \ll_{q, K, A_0, B_0, A} X_0 Y n^{-A}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Expand $W(t - b + a) = Y^{-1} \sum_{\xi \in \mathfrak{M}} \psi(\xi(t - b + a))$ in~\eqref{p1:eq:Qmaj-def}.
+Fix a frequency $\xi \in \mathfrak{M}$ and write $\xi \equiv c_1 / f_1 + \eta \pmod{T^{-y-1}\F_q[[T^{-1}]]}$, where $f_1 \in \M$, $\deg f_1 \le L$, $c_1 \in \V_{\deg f_1}$, and the first $y - L$ Laurent coefficients of $\eta$ vanish.
+Put $h_* = \deg H \le n$ and $j = n - h_* \ge 0$, and introduce the three mixed Hayes groups
+\begin{equation*}
+  \Gamma = \mathcal{H}(H f_1, j + L), \qquad
+  \Gamma_0 = \mathcal{H}(H, j), \qquad
+  S = \mathcal{H}(f_1, L).
+\end{equation*}
+Because $L < w_0 \le \deg P$ for every segment prime $P \in \mathcal{B}_i$, and $Z > L$ while $\alpha, \beta$ are supported on $R_Z = 1$, all variables $a, b, m, r, k, s$ are coprime to $H f_1$ and thus map into $\Gamma$.
+
+Set $F_1 = bmk \in \M_{n+y}$ and $F_2 = ars \in \M_{n+y}$.
+The conditions $H \mid (F_1 - F_2)$ and $t := (F_1 - F_2)/H \in \V_y$ are equivalent to $\Gamma_0(F_1) = \Gamma_0(F_2)$: congruence modulo $H$ gives divisibility by $H$, while $\deg(F_1 - F_2) < h_* + y = n + y - j$ is equivalent to $F_1^* \equiv F_2^* \pmod{x^{j+1}}$.
+Moreover, on the support $\Gamma_0(F_1) = \Gamma_0(F_2)$, the phase $\psi(\xi t)$ depends only on the pair $(\Gamma(F_1), \Gamma(F_2))$.
+Indeed, $F_1 - F_2 \bmod H f_1$ uniquely determines $t = (F_1 - F_2)/H \bmod f_1$ (valid even when $(f_1, H) > 1$), which determines $\psi((c_1/f_1) t)$ because multiples of $f_1$ contribute polynomial terms to $(c_1/f_1) t$.
+At the infinite place, the identity
+\begin{equation}\label{p1:eq:inf-digits}
+  F_1^*(x) - F_2^*(x) = x^j H^*(x) \bigl(x^y t(x^{-1})\bigr)
+\end{equation}
+together with $H^*(0) = \lc(H) \in \F_q^\times$ shows that $F_1^* \bmod x^{j + L + 1}$ and $F_2^* \bmod x^{j + L + 1}$ determine $x^y t(x^{-1}) \bmod x^{L+1}$, hence the top $L$ coefficients of $t$; since $\eta$ vanishes on the first $y - L$ Laurent digits, these top $L$ coefficients uniquely determine $\psi(\eta t)$.
+
+The kernel of the natural surjection $\Gamma \to \Gamma_0$ has cardinality at most $|f_1| q^L \le q^{2L}$.
+Hence the kernel matrix $M_\xi(g, g') = \mathbf{1}_{\pi(g) = \pi(g')} \psi(\xi t(g, g'))$ on $\Gamma \times \Gamma$ (where $\pi : \Gamma \to \Gamma_0$ is the projection) has at most $q^{2L}$ nonzero entries in each row and column, so $\|M_\xi\|_{\mathrm{op}} \le q^{2L}$ by Schur's test.
+Defining the pushforward vector on $\Gamma$,
+\begin{equation*}
+  F_\xi(g) = \sum_{\substack{b \in \mathcal{A}_{I, y},\ m \in \M_M,\ k \in \M_N \\ \Gamma(bmk) = g}} \psi(-\xi b) \alpha_m \beta_k,
+\end{equation*}
+we deduce that the contribution of $\xi$ to $Q_{\mathrm{maj}}$ has modulus at most $V_I^{-2} Y^{-1} q^{2L} \|F_\xi\|_2^2$.
+
+By Parseval on the finite abelian group $\Gamma$, writing $A_\chi = \sum_{m \in \M_M} \alpha_m \chi(m)$ and $B_\chi = \sum_{k \in \M_N} \beta_k \chi(k)$, we obtain
+\begin{equation}\label{p1:eq:Fxi-parseval}
+  \|F_\xi\|_2^2 = |\Gamma|^{-1} \sum_{\chi \in \widehat{\Gamma}} |A_\chi B_\chi|^2 \left|\sum_{b \in \mathcal{A}_{I, y}} \psi(-\xi b) \chi(b)\right|^2.
+\end{equation}
+Note that $\Gamma_0$ maps units in $\M_n$ injectively into $\Gamma_0$: if $F, F' \in \M_n$ satisfy $\Gamma_0(F) = \Gamma_0(F')$, then $H \mid (F - F')$ and $\deg(F - F') < n - j = h_* = \deg H$, forcing $F = F'$.
+Hence Parseval on $\Gamma$ yields
+\begin{equation*}
+  |\Gamma|^{-1} \sum_{\chi \in \widehat{\Gamma}} |A_\chi B_\chi|^2
+  = \sum_{g \in \Gamma} \left|\sum_{\Gamma(mk) = g} \alpha_m \beta_k\right|^2
+  \le n^{4 B_0} \sum_{F \in \M_n} \tau(F)^2 \ll_q n^{4 B_0 + 3} X_0.
+\end{equation*}
+Next, for $b \in \M_y$, the phase $\psi(-\xi b)$ depends only on $b \bmod f_1$ and the top $L$ coefficients of $b$ (since $b$ is monic of fixed degree $y$, the leading term $T^y$ contributes a fixed phase), so $\psi(-\xi b)$ is a function on $S = \mathcal{H}(f_1, L)$.
+Expanding it in the character basis of $S$ gives $\psi(-\xi b) = \sum_{\omega \in \widehat{S}} \hat{c}_\omega \omega(b)$ with $|S| \le q^{2L}$ terms and $|\hat{c}_\omega| \le 1$.
+For a given $\chi \in \widehat{\Gamma}$, if every product character $\chi \omega \in \widehat{\Gamma}$ is non-principal, then fixing the degrees $(y_1, \dots, y_K)$ of the prime factors $P_i \in \mathcal{B}_i$ of $b$ (at most $(n + 1)^K$ tuples) and applying Lemma~\ref{p1:lem:hayes-primes} to each factor (deleting primes dividing $h$ costs at most $n$ per factor) yields
+\begin{equation*}
+  \left|\sum_{b \in \mathcal{A}_{I, y}} \psi(-\xi b) \chi(b)\right|
+  \le q^{2L} (C_q n^2)^K Y^{1/2}.
+\end{equation*}
+On the other hand, there are at most $|S| \le q^{2L}$ exceptional characters $\chi \in \widehat{\Gamma}$ for which some $\chi \omega$ is principal.
+For each such exceptional $\chi$, we bound the $b$-sum trivially by $Y$, bound the non-oscillating factor among $A_\chi, B_\chi$ trivially by $n^{B_0} q^{n - l_0}$, and apply the hypothesis~\eqref{p1:eq:char-cancel} to the oscillating factor $a_\ell$ (noting that $\deg(H f_1) + j + L = n + \deg f_1 + L \le 3n$), giving $|A_\chi B_\chi| \ll_{A'} X_0 n^{B_0 - A'}$ for any prescribed $A' > 0$.
+Since $\phi(H) / |H| = \prod_{P \mid H} (1 - |P|^{-1}) \gg_q (n + 1)^{-1}$ (as $H$ has at most $n$ prime factors), we have $|\Gamma| \ge |\Gamma_0| = \phi(H) q^j \gg_q X_0 (n + 1)^{-1}$.
+Substituting both cases into~\eqref{p1:eq:Fxi-parseval} yields
+\begin{equation*}
+  \|F_\xi\|_2^2 \ll_q q^{4L} (C_q n^2)^{2K} n^{4 B_0 + 3} X_0 Y
+  + O_{q, A'}\bigl(q^{2L} X_0 Y^2 n^{2 B_0 + 1 - 2 A'}\bigr).
+\end{equation*}
+Multiplying by $V_I^{-2} Y^{-1} q^{2L}$ and summing over the at most $q^{3L + 1}$ frequencies $\xi \in \mathfrak{M}$, the first term is bounded by $O_{q, K, A_0, B_0}(X_0 n^{O_{K, A_0, B_0}(1)})$, which is super-polynomially small compared to $X_0 Y$ because $Y \ge q^{w_0} = q^{\lceil n^\delta \rceil}$.
+Choosing $A'$ sufficiently large in terms of $A, A_0, B_0$ makes the second term $O(X_0 Y n^{-A})$, completing the proof of~\eqref{p1:eq:Qmaj-bound}.
+\end{proof}
+
+\section{Relative-primitive lattices, spectral compression, and variable-determinant equidistribution}\label{p1:sec:lattice-root}
+
+\subsection{From cross-products to a self-adjoint arithmetic operator}\label{p1:subsec:matrix}
+
+To control the minor-arc difference $Q - Q_{\mathrm{maj}}$, we lift the determinant equation~\eqref{p1:eq:det-eq} to a self-adjoint operator on pairs of polynomials augmented by unordered prime lists from the $K$ selected segments, adapting the determinant amplification framework of Hughes~\cite[Sections~4--8]{Hughes2026} to the polynomial ring $R = \F_q[T]$.
+Set
+\begin{equation}\label{p1:eq:J-R0}
+  J = \lfloor n^{\delta / 2} \rfloor, \qquad
+  R_0 = \lceil n^{1/2} \rceil, \qquad
+  C_*^2 = \prod_{i=1}^K (J + 1)!\, v_i^{-(J + 1)}.
+\end{equation}
+Let $\mathbf{G} = (G_1, \dots, G_K)$ denote a tuple of subsets $G_i \subset \mathcal{B}_i$ each of cardinality $J + 1$, and write $P_{\mathbf{G}} = \prod_{i=1}^K \prod_{P \in G_i} P$.
+We call two lists $\mathbf{G}$ and $\mathbf{G}'$ adjacent if $|G_i \cap G_i'| = J$ for every $i = 1, \dots, K$; in that case we write
+\begin{equation*}
+  D = \prod_{i=1}^K \prod_{P \in G_i \cap G_i'} P, \qquad
+  b = \prod_{i=1}^K b_i, \qquad a = \prod_{i=1}^K a_i,
+\end{equation*}
+where $\{b_i\} = G_i \setminus G_i'$ and $\{a_i\} = G_i' \setminus G_i$, so that $P_{\mathbf{G}} = D b$, $P_{\mathbf{G}'} = D a$, and $(a, b) = 1$.
+
+Fix a degree $d = \deg D$ (for which $d \le K J n^{1/2 - \delta} \le K n^{1/2 - \delta/2}$), and put
+\begin{equation*}
+  s_0 = d + y, \qquad U_1 = M + s_0, \qquad U_2 = N.
+\end{equation*}
+Note that $s_0 = O(K n^{1/2 - \delta/2}) = o(n)$ and $U_1, U_2 \ge c n$, while $U_2 = N \ge M = U_1 - s_0 = U_1 - o(n)$.
+Define the state space $\Omega_d$ to consist of all pairs $(P, \mathbf{G})$ where $P = (u, v)^t \in \M_{U_1} \times \M_{U_2}$ satisfies $(u, v) = 1$, $\deg P_{\mathbf{G}} = s_0$, and $P_{\mathbf{G}} \mid u$.
+Define the operator $\mathbf{K}$ on $\C^{\Omega_d}$ by
+\begin{equation}\label{p1:eq:K-def}
+  \mathbf{K}\bigl((P, \mathbf{G}), (Q, \mathbf{G}')\bigr)
+  = \left(\prod_{i=1}^K \frac{1}{v_i (J + 1)}\right)
+    \Psi\left(\frac{\det(P, Q)}{H D};\, a, b\right)
+\end{equation}
+whenever $\mathbf{G}, \mathbf{G}'$ are adjacent with $\deg D = d$, $\deg a = \deg b = y$, $H D \mid \det(P, Q)$, and $\det(P, Q)/(H D) \in \V_y$, and set $\mathbf{K}((P, \mathbf{G}), (Q, \mathbf{G}')) = 0$ otherwise.
+Here $\det(P, Q) = u_P v_Q - v_P u_Q$.
+Because $\mathfrak{M}$ is closed under negation, $W(-t) = \overline{W(t)} = W(t)$ is real and even, so $\Psi(-t; b, a) = \Psi(t; a, b)$ and the matrix $\mathbf{K}$ is real symmetric.
+Equip $\C^{\Omega_d}$ with the weighted inner product $\langle f_1, f_2 \rangle_* = C_*^2 \sum_{x \in \Omega_d} f_1(x) \overline{f_2(x)}$, and define the arithmetic test vector
+\begin{equation*}
+  e(P, \mathbf{G}) = \alpha_{u / P_{\mathbf{G}}} \overline{\beta_v} \qquad \bigl(P = (u, v)^t\bigr).
+\end{equation*}
+
+\begin{lemma}[Operator representation]\label{p1:lem:matrix-setup}
+Under the hypotheses of Proposition~\ref{p1:prop:bilinear}, one has
+\begin{equation}\label{p1:eq:Q-as-K}
+  Q - Q_{\mathrm{maj}} = \sum_{d} q^{-d} \langle \mathbf{K} e, e \rangle_* + O_q\bigl(K (J + 1)^2 X_0 Y \#\mathfrak{M}\, n^{4 B_0 + 3} q^{-w_0}\bigr),
+\end{equation}
+and for every $d$,
+\begin{equation}\label{p1:eq:state-norm}
+  C_*^2 \#\Omega_d \le q^{U_1 + U_2}, \qquad
+  \|e\|_*^2 \le n^{4 B_0} q^{U_1 + U_2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $P = (D b m, s)^t$ and $Q = (D a r, k)^t$, we have $\det(P, Q) = D(b m k - a r s)$, so $\det(P, Q)/(H D) = (b m k - a r s)/H$ and $e(P, \mathbf{G}) \overline{e(Q, \mathbf{G}')} = \alpha_m \overline{\alpha_r} \beta_k \overline{\beta_s}$.
+We check that restricting $(P, \mathbf{G}), (Q, \mathbf{G}')$ to primitive vectors $(u, v) = 1$ drops no nonzero endpoint term.
+Suppose $t = (bmk - ars)/H \in \V_y$ and $\alpha_m \overline{\alpha_r} \beta_k \overline{\beta_s} \ne 0$.
+If $t = 0$, then $bmk = ars$; since $(a, b) = 1$, we get $a \mid mk$, which is impossible because every prime factor of $a$ has degree at most $n^{1/2 - \delta} < Z$ whereas $p^-(mk) > Z$.
+If $t \ne 0$ and a prime $P_0$ divides $(D b m, s)$, then $R_Z(s) = 1$ forces $\deg P_0 > Z$ and $P_0 \nmid H$; hence $P_0 \nmid D b$, so $P_0 \mid (m, s)$, and therefore $P_0 \mid (bmk - ars) = H t$, which implies $P_0 \mid t$, contradicting $\deg t < y < Z < \deg P_0$.
+By symmetry $(D a r, k) = 1$ as well.
+
+To match the combinatorial weights in~\eqref{p1:eq:Q-as-K}, observe that for each fixed coprime pair $a, b \in \mathcal{A}_{I, y}$, selecting an unordered list $D$ of $J$ distinct primes per segment avoiding $a_i, b_i$ with weight $q^{-d} C_*^2 \prod_{i=1}^K (v_i(J+1))^{-1}$ equals
+\begin{equation*}
+  V_I^{-2} \prod_{i=1}^K \left(J!\, v_i^{-J} \sum_{\substack{S_i \subset \mathcal{B}_i \setminus \{a_i, b_i\} \\ |S_i| = J}} \prod_{P \in S_i} |P|^{-1}\right).
+\end{equation*}
+Viewed as $J$ independent draws from $\mathcal{B}_i$ with probability $(v_i |P|)^{-1}$ each, requiring all $J$ draws to be distinct and disjoint from $\{a_i, b_i\}$ excludes a probability of at most $O((J + 1)^2 q^{-w_0})$ per segment.
+Thus the product over $i = 1, \dots, K$ equals $1 + O(K (J + 1)^2 q^{-w_0})$.
+Combining this with the absolute bound $O_q(n^{4B_0 + 3} X_0 Y \#\mathfrak{M})$ on the $(a, b) = 1$ comparison and original sums (and the $(a, b) > 1$ discard from Section~\ref{p1:sec:vaughan-major}) gives~\eqref{p1:eq:Q-as-K}.
+
+Finally, for~\eqref{p1:eq:state-norm}, summing over all $\mathbf{G}$ with $\deg P_{\mathbf{G}} = s_0$ and all $(u, v) \in \M_{U_1} \times \M_{U_2}$ with $P_{\mathbf{G}} \mid u$ gives
+\begin{equation*}
+  C_*^2 \#\Omega_d \le C_*^2 \sum_{\mathbf{G}} q^{U_1 - s_0} q^{U_2}
+  = q^{U_1 + U_2} \prod_{i=1}^K \left((J+1)!\, v_i^{-(J+1)} \sum_{\substack{G_i \subset \mathcal{B}_i \\ |G_i| = J+1}} \prod_{P \in G_i} |P|^{-1}\right)
+  \le q^{U_1 + U_2},
+\end{equation*}
+where the last inequality relaxes distinctness of the $J + 1$ draws in each segment.
+Since $|e| \le n^{2 B_0}$, the bound on $\|e\|_*^2$ follows immediately.
+\end{proof}
+
+\subsection{Relative-primitive lattice blocks and spectral compression}\label{p1:subsec:lattice}
+
+For any primitive vector $P = (u, v)^t \in \M_{U_1} \times \M_{U_2}$, there exists a unique matrix
+\begin{equation}\label{p1:eq:gP-def}
+  g_P = \begin{pmatrix} u & c_P \\ v & e_P \end{pmatrix}, \qquad
+  u e_P - v c_P = H, \qquad \deg c_P < U_1,
+\end{equation}
+obtained by taking $c_P \in \V_{U_1}$ to be the unique representative of $-H v^{-1} \bmod u$ and setting $e_P = (H + v c_P)/u \in R$.
+Set $\rho = c_P / u \in \Tball$.
+The column lattice $\Lambda_P = g_P R^2$ coincides with $\{Q \in R^2 : H \mid \det(P, Q)\}$, because $P$ is primitive and $\det g_P = H$.
+Moreover, if $Q \in \Lambda_P$ is itself primitive, then $\Lambda_Q = \Lambda_P$: in the quotient $R^2 / R Q \simeq R$, there is a unique $R$-submodule of index ideal $(H)$.
+
+Because the ultrametric norm on $K_\infty$ obeys the strong triangle inequality, we partition each lattice $\Lambda_P$ into disjoint open slope balls of radius $|H| q^{s_0 - 2 U_1}$ in the variable $v/u \in K_\infty$: if $\mathbf{K}((P, \mathbf{G}), (Q, \mathbf{G}')) \ne 0$, then $|\det(P, Q)| = |H D t| < |H| q^{s_0}$, so $|v_P/u_P - v_Q/u_Q| = |\det(P, Q)/(u_P u_Q)| < |H| q^{s_0 - 2 U_1}$.
+Thus every nonzero edge of $\mathbf{K}$ stays within a single slope-ball block $\mathcal{C}$.
+Fix a primitive root $P = (u, v)^t \in \mathcal{C}$ and write any $Q = (Q_1, Q_2)^t \in \Lambda_P$ as $Q = g_P z$ with $z = (z_1, z_2)^t \in R^2$.
+Define $\tau(z) = z_1 + \rho z_2$.
+Then $Q_1 / u = \tau(z)$ and
+\begin{equation}\label{p1:eq:block-coords}
+  z_2 = \frac{\det(P, Q)}{H} \in \V_{s_0}, \qquad
+  \tau(z) \in 1 + \Tball, \qquad
+  \frac{Q_2}{v} = \tau(z) + \frac{H z_2}{u v}.
+\end{equation}
+Because $\deg(H z_2) < n + s_0 = U_1 + U_2 = \deg(u v)$, the final term $H z_2 / (u v)$ has norm strictly less than $1$ even when $\deg H = n$.
+Conversely, the first two conditions in~\eqref{p1:eq:block-coords} imply $Q_1 \in \M_{U_1}$, $Q_2 \in \M_{U_2}$, and $|Q_2/Q_1 - v/u| < |H| q^{s_0 - 2 U_1}$.
+For each $z_2 \in \V_{s_0}$, the condition $\tau(z) \in 1 + \Tball$ uniquely determines $z_1 = 1 - [\rho z_2]$.
+Since $P_{\mathbf{G}} \mid Q_1$ chooses $K(J + 1)$ prime factors from the at most $U_1 \le 2n$ irreducible factors of $Q_1$, each block $\mathcal{C}$ contains at most
+\begin{equation}\label{p1:eq:block-size}
+  \#\mathcal{C} \le q^{s_0} (2n)^{K(J + 1)}
+\end{equation}
+states.
+
+We now relax the condition that $Q = g_P z$ be primitive in $R^2$ to the weaker condition that $z$ be primitive in $R^2$, meaning $(z_1, z_2) = 1$ (relative primitivity in the lattice $\Lambda_P$).
+This relaxed state set $\widetilde{\mathcal{C}}$ is independent of the choice of primitive root $P \in \mathcal{C}$: replacing $P$ by another primitive root $P' \in \mathcal{C}$ gives $g_{P'} = g_P U$ with $U \in \mathrm{SL}_2(R)$, which left-multiplies $z$ by $U^{-1}$ (preserving $(z_1, z_2) = 1$ and determinants) and scales $\tau(z)$ by the constant $u/u'$.
+For each relatively primitive $z$, choose a complement $w_z \in R^2$ with $\det(z, w_z) = 1$, and define
+\begin{equation}\label{p1:eq:rz-def}
+  r_z = \{\tau(w_z) / \tau(z)\} \in \Tball.
+\end{equation}
+Changing $w_z$ by an $R$-multiple of $z$ shifts $\tau(w_z)/\tau(z)$ by a polynomial, leaving $r_z$ unchanged, and replacing the root $P$ by $P'$ multiplies both $\tau(w_z)$ and $\tau(z)$ by $u/u'$, so $r_z$ is invariant under change of root.
+When $Q = g_P z$ is itself primitive in $R^2$, the vector $g_P w_z$ has determinant $H$ with $Q$, so $r_z = \{c_Q / Q_1\}$.
+For each segment prime $P_0 \in \mathcal{B}_i$, since $P_0 \nmid H$, the row vector $(u, c_P) \bmod P_0$ is nonzero and defines a unique line $\ell_{P_0} = \ker(u, c_P) \bmod P_0 \in \mathbb{P}^1(R/P_0)$.
+The divisibility condition $P_{\mathbf{G}} \mid Q_1$ then reads $[z]_{P_0} = \ell_{P_0}$ for all $P_0 \in \bigcup_{i=1}^K G_i$, where $[z]_{P_0} \in \mathbb{P}^1(R/P_0)$ is the line spanned by $z \bmod P_0$.
+Finally, $\det(Q, Q') / (H D) = \det(z, z') / D$.
+
+\begin{definition}[Good states]\label{p1:def:good-state}
+A relaxed state $(z, \mathbf{G}) \in \widetilde{\mathcal{C}}$ is called \emph{good} if, for every product $D$ obtained by deleting one prime per segment from $\mathbf{G}$ with $\deg D = d$, the following two Diophantine conditions hold:
+\begin{enumerate}
+  \item[(i)] For every nonzero $l \in \V_{\lceil y/5 \rceil}$, $\|l D r_z\| > q^{-\lfloor 7y/10 \rfloor}$.
+  \item[(ii)] For every nonempty index set $I' \subset \{1, \dots, K\}$ with $i_* = \max I'$, let $T_f = \prod_{i \notin I'} b_i$ be sampled by drawing each $b_i \in \mathcal{B}_i$ independently with probability $(v_i |b_i|)^{-1}$.
+  Then outside an exceptional set of $T_f$ of total probability at most $q^{-w_{i_*}/4}$, one has
+  \begin{equation}\label{p1:eq:good-test-2}
+    \|(D Z_1 - D' Z_1') T_f r_z\| > q^{-w_{i_*}}
+    \qquad (D Z_1 \ne D' Z_1')
+  \end{equation}
+  for all products $D, D'$ obtained by deleting one prime per segment from $\mathbf{G}$ and all products $Z_1, Z_1'$ formed by picking one prime from $\mathcal{B}_i$ for each $i \in I' \setminus \{i_*\}$ (with empty product equal to $1$).
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Haar probability of bad states]\label{p1:lem:good-prob}
+Assume $1 \le K \le C \log n / \log\log n$ for a fixed constant $C > 0$, and let $n$ be sufficiently large.
+For any fixed list $\mathbf{G}$, if $r_z$ is distributed according to probability Haar measure on $\Tball$, then the probability that $(z, \mathbf{G})$ fails Definition~\ref{p1:def:good-state} is at most $q^{-w_0/3}$.
+\end{lemma}
+
+\begin{proof}
+For any nonzero polynomial $M_0 \in R$, the map $r \mapsto \{M_0 r\}$ preserves Haar measure on $\Tball$ because multiplication by $M_0$ acts as a surjective upper-triangular linear map on the Laurent tail.
+Thus for any fixed $D$ and nonzero $l \in \V_{\lceil y/5 \rceil}$, the probability that $\|l D r_z\| \le q^{-\lfloor 7y/10 \rfloor}$ is $q^{-\lfloor 7y/10 \rfloor}$.
+There are at most $(J + 1)^K$ choices of $D$ and $q^{\lceil y/5 \rceil}$ choices of $l$.
+Since $(J + 1)^K \le (2 n^{\delta / 2})^K = \exp(O(\log^2 n / \log\log n)) \le q^{w_0 / 40}$ for large $n$ and $y \ge w_0$, the union bound for condition~(i) is at most
+\begin{equation*}
+  (J + 1)^K q^{\lceil y/5 \rceil - \lfloor 7y/10 \rfloor}
+  \le q^{w_0/40 - y/2 + 2} \le \tfrac{1}{2} q^{-w_0/3}.
+\end{equation*}
+For condition~(ii), fix a nonempty $I'$ and $i_* = \max I'$.
+Because $w_{i+1} \ge 8 C_2 w_i$ and $C_2 \ge 3$, the degrees of primes in segments $i < i_*$ satisfy
+\begin{equation*}
+  \sum_{i < i_*} C_2 w_i \le C_2 w_{i_*} \sum_{r=1}^\infty (8 C_2)^{-r}
+  = \frac{C_2}{8 C_2 - 1} w_{i_*} \le \frac{3}{23} w_{i_*}.
+\end{equation*}
+Hence the number of distinct products $D Z_1$ is at most
+\begin{equation*}
+  (J + 1)^K \prod_{i < i_*} q^{C_2 w_i} \le q^{(1/40 + 3/23) w_{i_*}} \le q^{w_{i_*}/6}.
+\end{equation*}
+For any fixed $T_f$, the union bound over all at most $q^{w_{i_*}/3}$ pairs $(D Z_1, D' Z_1')$ with $D Z_1 \ne D' Z_1'$ gives failure probability at most $q^{-2 w_{i_*}/3}$ for~\eqref{p1:eq:good-test-2}.
+By Markov's inequality over $T_f$, the probability over $r_z$ that the $T_f$-exception probability exceeds $q^{-w_{i_*}/4}$ is at most $q^{-5 w_{i_*}/12}$.
+Summing over the $2^K - 1$ nonempty subsets $I'$ adds at most $2^K q^{-5 w_0 / 12} \le \frac{1}{2} q^{-w_0/3}$, completing the proof.
+\end{proof}
+
+Restricting $\mathbf{K}$ on both sides to good states in $\Omega_d$ produces a real symmetric matrix $\mathbf{A}$, while defining the same formula~\eqref{p1:eq:K-def} on good states in the relaxed blocks $\widetilde{\mathcal{C}}$ produces a block-diagonal real symmetric matrix $\widetilde{\mathbf{A}}$ of which $\mathbf{A}$ is a principal compression.
+
+\begin{lemma}[Spectral Jensen compression]\label{p1:lem:jensen-compress}
+Let $P_0$ denote the orthogonal projection from the relaxed space $\bigsqcup \widetilde{\mathcal{C}}$ onto the original state space $\Omega_d$.
+Then for every positive integer $R_0$,
+\begin{equation}\label{p1:eq:jensen-trace}
+  \operatorname{tr}(\mathbf{A}^{2 R_0}) \le \operatorname{tr}(P_0 \widetilde{\mathbf{A}}^{2 R_0} P_0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Because $\mathbf{A} = P_0 \widetilde{\mathbf{A}} P_0$ is real symmetric, we may choose an orthonormal eigenbasis $\{u_j\}$ of $\mathbf{A}$ on the range of $P_0$, with real eigenvalues $\lambda_j = \langle \widetilde{\mathbf{A}} u_j, u_j \rangle$.
+For each $j$, let $\mu_j$ be the spectral probability measure of the self-adjoint operator $\widetilde{\mathbf{A}}$ at the unit vector $u_j$.
+Since $x \mapsto x^{2 R_0}$ is convex on $\R$, Jensen's inequality gives
+\begin{equation*}
+  \lambda_j^{2 R_0}
+  = \left(\int_\R x\, d\mu_j(x)\right)^{2 R_0}
+  \le \int_\R x^{2 R_0}\, d\mu_j(x)
+  = \langle \widetilde{\mathbf{A}}^{2 R_0} u_j, u_j \rangle.
+\end{equation*}
+Summing over $j$ yields~\eqref{p1:eq:jensen-trace}.
+\end{proof}
+
+\begin{remark}\label{p1:rem:jensen}
+In the trace expansion of $\operatorname{tr}(\mathbf{A}^{2 R_0})$, the matrix entries carry signed values $\Psi$.
+Consequently, one cannot simply relax the global primitivity condition $(Q_1, Q_2) = 1$ to relative primitivity along intermediate vertices of a closed walk by termwise monotonicity.
+Lemma~\ref{p1:lem:jensen-compress} circumvents this obstruction by spectral convexity, preserving global primitivity solely at the root of each closed walk while permitting every intermediate step to move freely in the relative-primitive lattice.
+\end{remark}
+
+\subsection{Elementary Kloosterman fourth moments and root equidistribution}\label{p1:subsec:kloosterman}
+
+For any monic modulus $u \in R$ and $r, t \in R/uR$, define the polynomial Kloosterman sum
+\begin{equation*}
+  \kl_u(r, t) = \sum_{x \bmod u}^* \psi\left(\frac{r x + t x^{-1}}{u}\right),
+\end{equation*}
+where the sum runs over $x \in (R/uR)^\times$ and $x^{-1}$ denotes the inverse of $x$ modulo $u$.
+We first prove an elementary bound valid for arbitrary composite moduli $u$ in odd characteristic.
+
+\begin{lemma}[Elementary Kloosterman fourth-moment bound]\label{p1:lem:kl-fourth}
+Let $q = p^k$ with $p \ge 3$.
+For every monic $u \in R$ with $\deg u = O(n)$ and all $r, t \in R/uR$,
+\begin{equation}\label{p1:eq:kl-fourth}
+  |\kl_u(r, t)| \le q^{o(n)} |u|^{3/4} |(r, t, u)|^{1/4}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By additive character orthogonality on $(R/uR)^2$,
+\begin{equation*}
+  \sum_{r, t \bmod u} |\kl_u(r, t)|^4
+  = |u|^2 \cdot \#\left\{(x, y, z, w) \in ((R/uR)^\times)^4 :
+  \begin{aligned}
+    x + y &\equiv z + w \pmod u,\\
+    x^{-1} + y^{-1} &\equiv z^{-1} + w^{-1} \pmod u
+  \end{aligned}\right\}.
+\end{equation*}
+Substituting $w \equiv x + y - z \pmod u$ and clearing denominators by the unit $x y z w$ transforms the second congruence into
+\begin{equation*}
+  0 \equiv (x + y)(z w - x y) \equiv -(x + y)(z - x)(z - y) \pmod u.
+\end{equation*}
+Define the linear change of variables $A = x + y$, $B = z - x$, $C = z - y$ on $(R/uR)^3$.
+Its matrix has determinant $2 \in \F_q^\times$ (since $p \ge 3$), with explicit inverse $x = 2^{-1}(A - B + C)$, $y = 2^{-1}(A + B - C)$, $z = 2^{-1}(A + B + C)$, so $(x, y, z) \mapsto (A, B, C)$ is a bijection on $(R/uR)^3$.
+Whenever $u \mid A B C$, choosing $d_1 = (A, u)$, $d_2 = (B, u/d_1)$, and $d_3 = u / (d_1 d_2)$ yields an ordered factorization $u = d_1 d_2 d_3$ with $d_1 \mid A$, $d_2 \mid B$, $d_3 \mid C$.
+For each such triple $(d_1, d_2, d_3)$, there are $(|u|/|d_1|)(|u|/|d_2|)(|u|/|d_3|) = |u|^2$ triples $(A, B, C) \in (R/uR)^3$.
+Summing over the $\tau_3(u)$ factorizations gives
+\begin{equation*}
+  \sum_{r, t \bmod u} |\kl_u(r, t)|^4 \le \tau_3(u) |u|^4.
+\end{equation*}
+Now fix $(r, t) \in (R/uR)^2$ and let $g = (r, t, u)$.
+For every $a \in (R/uR)^\times$, substituting $x \mapsto a^{-1} x$ shows that $\kl_u(a r, a^{-1} t) = \kl_u(r, t)$.
+Two units $a_1, a_2 \in (R/uR)^\times$ give the same pair $(a_1 r, a_1^{-1} t) \equiv (a_2 r, a_2^{-1} t) \pmod u$ if and only if $(a_1 - a_2) r \equiv (a_1 - a_2) t \equiv 0 \pmod u$, which is equivalent to $a_1 \equiv a_2 \pmod{u/g}$.
+Because $(R/uR)^\times \to (R/(u/g)R)^\times$ is surjective, the orbit of $(r, t)$ has size $\phi(u/g)$, whence
+\begin{equation*}
+  \phi(u/g) |\kl_u(r, t)|^4 \le \tau_3(u) |u|^4.
+\end{equation*}
+Since $|u/g|/\phi(u/g) \ll_q \deg u + 1$ and $\tau_3(u) = q^{o(n)}$, taking fourth roots yields~\eqref{p1:eq:kl-fourth}.
+\end{proof}
+
+\begin{remark}\label{p1:rem:odd-char}
+The linear bijection $(x, y, z) \mapsto (x + y, z - x, z - y)$ used in Lemma~\ref{p1:lem:kl-fourth} has determinant $2$, which is invertible in $\F_q$ precisely because $\operatorname{char}(\F_q)$ is odd.
+In characteristic $2$, one has $(x + y) + (z - x) + (z - y) = 0$, so this elementary fourth-moment bijection degenerates and one must instead invoke Weil's bound for prime moduli together with local $P$-adic stationary-phase evaluation for prime powers (or twisted Kloosterman factorizations) to treat composite moduli.
+This is the single point where odd characteristic enters the proof.
+\end{remark}
+
+We now establish root equidistribution for arbitrary nonzero determinant $H$ of degree at most $n$, allowing $H$ to have arbitrary prime-power factors.
+
+\begin{proposition}[Variable-determinant root equidistribution]\label{p1:prop:root-equidist}
+Let $U_1, U_2 \gg_c n$ satisfy $U_2 \ge U_1 - o(n)$ and $U_1 + U_2 = n + o(n)$.
+Let $S_0 \in \M$ be squarefree with $(S_0, H) = 1$ and $s = \deg S_0$, let a line $\ell_P \in \mathbb{P}^1(R/P)$ be prescribed for each $P \mid S_0$, and let the first $j_0$ negative Laurent coefficients of $\rho = c_P / u$ be prescribed, with $s + j_0 = o(n)$.
+Then there exists a constant $c_0 = c_0(c) > 0$ such that the number of primitive roots $P = (u, v)^t \in \M_{U_1} \times \M_{U_2}$ satisfying $\ker(u, c_P) \bmod P = \ell_P$ for all $P \mid S_0$ and matching the prescribed $j_0$-digit prefix of $\rho$ equals
+\begin{equation}\label{p1:eq:root-count}
+  (1 - q^{-1}) q^{U_1 + U_2 - j_0} \prod_{P \mid S_0} \frac{1}{|P| + 1}
+  + O_{q, c}\bigl(q^{U_1 + U_2 - c_0 n}\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Factor $S_0 = S_1 S_2$, where $S_2$ is the product of all $P \mid S_0$ with $\ell_P = [1 : 0]$ and $S_1 = S_0 / S_2$.
+For $P \mid S_2$, the condition $\ker(u, c_P) \bmod P = [1 : 0]$ is equivalent to $P \mid u$ (which together with $u e_P - v c_P = H$ and $P \nmid H$ automatically forces $P \nmid c_P$ and $P \nmid v$).
+For $P \mid S_1$, write $\ell_P = [\alpha_P : 1]$; then $\ker(u, c_P) \bmod P = \ell_P$ is equivalent to $u \alpha_P + c_P \equiv 0 \pmod P$, which forces $P \nmid u$ (otherwise $P \mid c_P$ and hence $P \mid H$, impossible) and uniquely prescribes $c_P \equiv r_u \pmod{S_1}$ in terms of $u$.
+
+Fix $u \in \M_{U_1}$ with $S_2 \mid u$ and $(S_1, u) = 1$, and let $\rho_0 \in \Tball$ represent the prescribed $j_0$-digit prefix of $c_P / u$.
+Detecting $c_P \equiv r_u \pmod{S_1}$ and $c_P / u \equiv \rho_0 \pmod{T^{-j_0 - 1}\F_q[[T^{-1}]]}$ by additive characters gives
+\begin{equation*}
+  \frac{q^{-j_0}}{|S_1|} \sum_{A \in \V_{\deg S_1}} \sum_{B \in \V_{j_0}}
+  \psi\left(-\frac{A r_u}{S_1} - B \rho_0\right)
+  \sum_{\substack{v \in \M_{U_2} \\ (v, u) = 1}} \psi\left(\frac{A c_P}{S_1} + \frac{B c_P}{u}\right).
+\end{equation*}
+Write $A u / S_1 = [A u / S_1] + \{A u / S_1\}$ and put $b = [A u / S_1] + B \in R$.
+Because $\deg(\{A u / S_1\}) \le -1$ and $\deg(c_P / u) \le -1$, the product $\{A u / S_1\} (c_P / u)$ has degree at most $-2$, so its $T^{-1}$-coefficient vanishes and
+\begin{equation*}
+  \psi\left(\frac{A c_P}{S_1} + \frac{B c_P}{u}\right) = \psi\left(\frac{b c_P}{u}\right)
+  = \psi\left(\frac{-b H v^{-1}}{u}\right).
+\end{equation*}
+Whenever $(A, B) \ne (0, 0)$, write $A u = S_1 [A u / S_1] + R_1$ with $R_1 \in \V_{\deg S_1}$; then $S_1 b - A u = S_1 B - R_1$ is nonzero (if $B \ne 0$ then $\deg(S_1 B) \ge \deg S_1 > \deg R_1$, while if $B = 0$ and $A \ne 0$ then $S_1 \nmid A u$ because $(S_1, u) = 1$ and $\deg A < \deg S_1$).
+Since $(b, u)$ divides $S_1 b - A u$, we deduce that
+\begin{equation*}
+  \deg(b, u) \le \deg(S_1 B - R_1) < s + j_0 = o(n).
+\end{equation*}
+
+We complete the sum over $v \in \M_{U_2}$ modulo $u$.
+Let $w(x) = \#\{v \in \M_{U_2} : v \equiv x \pmod u\}$ on $R/uR$ and expand $w(x) = \sum_{r \bmod u} \widehat{w}(r) \psi(r x / u)$.
+If $U_2 \ge U_1$, then $w(x) = q^{U_2 - U_1}$ is constant, so only $r = 0$ survives and $\sum_{r \bmod u} |\widehat{w}(r)| = q^{U_2 - U_1}$.
+If $U_2 < U_1$, then $\M_{U_2} = T^{U_2} + \V_{U_2}$ embeds as an affine $\F_q$-subspace of $R/uR$ of size $q^{U_2}$; its Fourier transform is supported on the annihilator $\V_{U_2}^\perp$ of size $q^{U_1 - U_2}$ with constant modulus $q^{U_2} / q^{U_1}$, so $\sum_{r \bmod u} |\widehat{w}(r)| = 1$.
+In both cases, $\sum_{r \bmod u} |\widehat{w}(r)| = q^{(U_2 - U_1)_+}$.
+Applying Lemma~\ref{p1:lem:kl-fourth} to each $\kl_u(r, -b H)$ and noting that
+\begin{equation*}
+  |(r, -b H, u)|^{1/4} \le |(b H, u)|^{1/4} \le |(b, u)|^{1/4} |(H, u)|^{1/4}
+\end{equation*}
+with $|(b, u)|^{1/4} \le q^{(s + j_0)/4} = q^{o(n)}$ absorbed into $q^{o(n)}$, we bound every nonzero frequency $(A, B) \ne (0, 0)$ for fixed $u$ by
+\begin{equation*}
+  q^{(U_2 - U_1)_+ + 3 U_1 / 4 + o(n)} |(H, u)|^{1/4}.
+\end{equation*}
+Summing over $u \in \M_{U_1}$ gives
+\begin{equation*}
+  \sum_{u \in \M_{U_1}} |(H, u)|^{1/4}
+  \le \sum_{d \mid H} |d|^{1/4} \frac{q^{U_1}}{|d|}
+  \le q^{U_1} \tau(H) = q^{U_1 + o(n)}.
+\end{equation*}
+Since $U_1 \gg_c n$ and $U_2 \ge U_1 - o(n)$, we have $(U_2 - U_1)_+ + 7 U_1 / 4 = U_1 + U_2 - U_1 / 4 + o(n)$ in both regimes $U_2 \ge U_1$ and $U_2 < U_1$.
+Averaging over $(A, B) \ne (0, 0)$ (at most $q^{s + j_0} = q^{o(n)}$ pairs) therefore contributes at most $O_{q, c}(q^{U_1 + U_2 - c_0 n})$ for $c_0 > 0$ depending only on $c$.
+
+It remains to evaluate the zero frequency $(A, B) = (0, 0)$, which equals
+\begin{equation*}
+  \frac{q^{-j_0}}{|S_1|} \sum_{\substack{u \in \M_{U_1} \\ S_2 \mid u,\ (S_1, u) = 1}}
+  \sum_{\substack{v \in \M_{U_2} \\ (u, v) = 1}} 1.
+\end{equation*}
+Because $S_2 \mid u$ and $(S_1, u) = 1$, the condition $(u, v) = 1$ is equivalent to $(S_2, v) = 1$ together with $(u, v)$ having no prime factor outside $S_0$.
+Write $\mathbf{1}_{(u, v) = 1} = \mathbf{1}_{(S_2, v) = 1} \sum_{d \mid (u, v),\ (d, S_0) = 1} \mu(d)$, and truncate $d$ to $\deg d \le D_{\mathrm{cut}} := \min(U_1, U_2) - s$.
+The tail $\deg d > D_{\mathrm{cut}}$ is bounded by $\sum_{D_{\mathrm{cut}} < j \le \min(U_1, U_2)} q^j q^{U_1 + U_2 - 2j} \ll q^{U_1 + U_2 + s - \min(U_1, U_2)} = O(q^{U_1 + U_2 - c_0 n})$.
+For $\deg d \le D_{\mathrm{cut}}$ with $(d, S_0) = 1$, we have $\deg(d S_0) \le \min(U_1, U_2)$, so the counts over $u \in \M_{U_1}$ and $v \in \M_{U_2}$ are exact:
+\begin{equation*}
+  \frac{q^{U_1}}{|d| |S_2|} \prod_{P \mid S_1} (1 - |P|^{-1})
+  \cdot \frac{q^{U_2}}{|d|} \prod_{P \mid S_2} (1 - |P|^{-1}).
+\end{equation*}
+Extending $\sum_{(d, S_0) = 1,\ \deg d \le D_{\mathrm{cut}}} \mu(d)/|d|^2$ to all $(d, S_0) = 1$ incurs the same $O(q^{U_1 + U_2 - c_0 n})$ error and produces
+\begin{equation*}
+  \sum_{(d, S_0) = 1} \frac{\mu(d)}{|d|^2} = \prod_{P \nmid S_0} (1 - |P|^{-2})
+  = (1 - q^{-1}) \prod_{P \mid S_0} (1 - |P|^{-2})^{-1}.
+\end{equation*}
+Multiplying by $q^{U_1 + U_2 - j_0} / (|S_1| |S_2|)$ and the local factors $\prod_{P \mid S_0} (1 - |P|^{-1})$ yields~\eqref{p1:eq:root-count}, since $|P|^{-1}(1 - |P|^{-1})/(1 - |P|^{-2}) = (|P| + 1)^{-1}$.
+\end{proof}
+
+We now pass from the trace of $\mathbf{A}^{2 R_0}$ and the bad-state edges of $\mathbf{K}$ to a purely local random-line model.
+Fix $\rho \in \Tball$, consider all relatively primitive vectors $z \in R^2$ satisfying~\eqref{p1:eq:block-coords}, and let $(\ell_P)_{P \in \bigcup_i \mathcal{B}_i}$ be independent uniform random lines in $\mathbb{P}^1(R/P)$.
+Let $A$ denote the local good-state matrix (defined by~\eqref{p1:eq:K-def} with quotient $\det(z, z')/D$ and Definition~\ref{p1:def:good-state}, before imposing line matching), let $\Pi_\ell$ be the diagonal projection onto states $(z, \mathbf{G})$ satisfying $[z]_P = \ell_P$ for every $P \in \bigcup_{i=1}^K G_i$, and put $A_\ell = \Pi_\ell A \Pi_\ell$.
+Writing $e_1 = (1, 0)^t$, define the local moment
+\begin{equation}\label{p1:eq:M-rho-def}
+  \mathcal{M}(\rho) = C_*^2 \sum_{\mathbf{G}} \E_\ell \bigl((A_\ell^{2 R_0})_{(e_1, \mathbf{G}), (e_1, \mathbf{G})}\bigr),
+\end{equation}
+where the sum runs over all lists $\mathbf{G}$ with $\deg P_{\mathbf{G}} = s_0$.
+
+\begin{proposition}[Reduction to the random-line model]\label{p1:prop:trace-reduction}
+Assume $1 \le K \le C \log n / \log\log n$ and $A_0 \le C \log n / \log\log n$ for a fixed constant $C > 0$.
+Then there exists $c_1 = c_1(c) > 0$ such that
+\begin{equation}\label{p1:eq:trace-to-M}
+  C_*^2 \operatorname{tr}(\mathbf{A}^{2 R_0})
+  \le q^{U_1 + U_2} \left((1 - q^{-1}) \int_{\Tball} \mathcal{M}(\rho)\, d\rho + O_{q, c}(q^{-c_1 n})\right),
+\end{equation}
+where $d\rho$ is probability Haar measure on $\Tball$.
+Furthermore, the contribution of all edges of $\mathbf{K}$ having at least one bad endpoint obeys
+\begin{equation}\label{p1:eq:bad-edges}
+  C_*^2 \sum_{\substack{u_*, v_* \in \Omega_d \\ \text{at least one bad}}} |\mathbf{K}(u_*, v_*)|
+  \ll_{q, c} q^{U_1 + U_2} \bigl((1 + \#\mathfrak{M}) q^{-w_0 / 3} + q^{-c_1 n}\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{p1:lem:jensen-compress}, $\operatorname{tr}(\mathbf{A}^{2 R_0}) \le \operatorname{tr}(P_0 \widetilde{\mathbf{A}}^{2 R_0} P_0)$.
+For each primitive root $(P, \mathbf{G}) \in \Omega_d$, express the block containing $P$ in coordinates relative to $P$ itself, so that $P$ sits at $e_1 = (1, 0)^t$ and $\rho = c_P / u$.
+Expand the diagonal entry $(\widetilde{\mathbf{A}}^{2 R_0})_{(e_1, \mathbf{G}), (e_1, \mathbf{G})}$ into closed walks of length $2 R_0$ starting and ending at $(e_1, \mathbf{G})$.
+Every closed walk visits at most $K(J + 1 + 2 R_0)$ distinct segment primes, so their squarefree product $S_0$ has degree
+\begin{equation*}
+  s = \deg S_0 \le K(J + 1 + 2 R_0) n^{1/2 - \delta} \ll K n^{1 - \delta} = o(n).
+\end{equation*}
+If two steps of a walk require two different lines $[z]_P \ne [z']_P$ at the same prime $P$, that walk vanishes in both $\widetilde{\mathbf{A}}^{2 R_0}$ and $A_\ell^{2 R_0}$; otherwise the walk imposes a single prescribed line $\ell_P \in \mathbb{P}^1(R/P)$ for each $P \mid S_0$.
+
+To determine how many digits of $\rho$ are read along a walk, note first that the positions $z$ are determined by $z_2 \in \V_{s_0}$ and $z_1 = 1 - [\rho z_2]$, which depends only on the first $s_0$ digits of $\rho$.
+If $\rho, \rho' \in \Tball$ share their first $s_0$ digits, then for every position $z$ and complement $w_z$ with $\det(z, w_z) = 1$,
+\begin{equation*}
+  \frac{\tau_{\rho'}(w_z)}{\tau_{\rho'}(z)} - \frac{\tau_\rho(w_z)}{\tau_\rho(z)}
+  = \frac{\rho' - \rho}{\tau_{\rho'}(z) \tau_\rho(z)}.
+\end{equation*}
+Since $|\tau_\rho(z)| = |\tau_{\rho'}(z)| = 1$, the difference has norm $|\rho' - \rho|$.
+In Definition~\ref{p1:def:good-state}, the polynomials multiplying $r_z$ have degree at most $d + K n^{1/2 - \delta}$ (where $d = s_0 - y$), while the thresholds in~(i) and~(ii) are $q^{-\lfloor 7y/10 \rfloor}$ and $q^{-w_{i_*}}$ (with $w_{i_*} \le n^{1/2 - \delta}$), so fixing the first $j_0 = s_0 + (K + 2) n^{1/2 - \delta} = O(K n^{1/2 - \delta/2}) = o(n)$ digits of $\rho$ simultaneously fixes all positions and all good-state indicators along the entire walk.
+Hence $s + j_0 = o(n)$ and Proposition~\ref{p1:prop:root-equidist} applies to every individual walk and prefix.
+
+Moreover, enumerating all $q^{j_0}$ prefixes of $\rho$, all initial lists $\mathbf{G}$ (at most $q^{K(J+1) n^{1/2 - \delta}}$), and at each of the $2 R_0$ steps all choices of dropped primes ($(J+1)^K$), new primes ($q^{K n^{1/2 - \delta}}$), and next position $z_2 \in \V_{s_0}$ ($q^{s_0}$), together with $C_*^2 = q^{O(K J \log n)}$ and step weights at most $2$, yields a total absolute combinatorial weight whose base-$q$ logarithm is at most
+\begin{equation*}
+  O\bigl(j_0 + K J n^{1/2 - \delta} + R_0(K n^{1/2 - \delta} + s_0 + K \log n)\bigr)
+  = O(K n^{1 - \delta/2}) = o(n).
+\end{equation*}
+Thus the equidistribution error $O(q^{U_1 + U_2 - c_0 n})$ from Proposition~\ref{p1:prop:root-equidist} may be summed termwise over all walks and prefixes, leaving $O(q^{U_1 + U_2 - c_1 n})$ with $c_1 = c_0 / 2$ and proving~\eqref{p1:eq:trace-to-M}.
+
+For~\eqref{p1:eq:bad-edges}, symmetry of $\mathbf{K}$ allows us to restrict to edges where the first endpoint $u_* = (P, \mathbf{G})$ is bad, and taking absolute values allows us to relax the second endpoint $v_* = (Q, \mathbf{G}')$ to relative primitivity.
+Applying Proposition~\ref{p1:prop:root-equidist} to each length-$1$ walk (which uses $s + j_0 = O(K n^{1/2 - \delta/2}) = o(n)$ and combinatorial log-weight $o(n)$) replaces the root count by the independent random-line model plus $O(q^{U_1 + U_2 - c_1 n})$.
+In the independent model, the root list $\mathbf{G}$ carries probability $\prod_{P_0 \in \mathbf{G}} (|P_0| + 1)^{-1}$, whose sum against $C_*^2$ is at most $1$.
+Given $\mathbf{G}$, the average over deleted primes is paid by $(J + 1)^{-K}$; shared primes automatically agree on their lines because $D \mid \det(z, z')$ with $z, z'$ primitive; and each newly inserted prime $P_0 \in \mathcal{B}_i$ carries weight $(v_i(|P_0| + 1))^{-1}$, which sums to at most $1$ per segment.
+Given both lists, the original term in $\Psi$ permits at most one position $z_2$ (fixing $\det(e_1, z') = D(b - a)$), while the comparison term permits at most $Y$ values of $z_2$ each weighted by at most $\#\mathfrak{M}/Y$.
+Finally, Lemma~\ref{p1:lem:good-prob} bounds the probability that the root $(e_1, \mathbf{G})$ is bad by $q^{-w_0/3}$, establishing~\eqref{p1:eq:bad-edges}.
+\end{proof}
+
+\section{Local random-line moments and proof of Theorem~\ref{thm:main-odd}}\label{p1:sec:local-moments}
+
+\subsection{Tensor representation and Hankel rank reduction}\label{p1:subsec:tensor}
+
+Fix $\rho \in \Tball$.
+We follow the tensor decomposition strategy of~\cite[Sections~5--7]{Hughes2026} to bound $\mathcal{M}(\rho)$.
+For each segment prime $P \in \bigcup_{i=1}^K \mathcal{B}_i$, let $\mathcal{L}_P = L^2(\mathbb{P}^1(R/P), \mathrm{unif})$, with constant unit vector $o_P$ and orthonormal line-basis vectors $e_\ell = (|P| + 1)^{1/2} \mathbf{1}_{\{\ell\}}$ ($\ell \in \mathbb{P}^1(R/P)$).
+Setting $c_P = (|P| + 1)^{-1/2}$, we have $\langle o_P, e_\ell \rangle = c_P$.
+At a local state $(z, \mathbf{G})$, fixing the tensor coordinates at all $P \in \bigcup_{i=1}^K G_i$ to $e_{[z]_P}$ and leaving all other coordinates free embeds the direct integral of the projected random-line spaces isometrically into the direct sum of free tensor spaces over $(z, \mathbf{G})$.
+
+Under this identification, the operator $\mathcal{A}$ corresponding to $A_\ell$ maps a column state $(z', \mathbf{G}')$ to a row state $(z, \mathbf{G})$ (adjacent with $b_i \in G_i \setminus G_i'$, $a_i \in G_i' \setminus G_i$) by multiplying the scalar entry of $A$ by the tensor action that takes the inner product against $e_{[z]_{b_i}}$ in each coordinate $b_i$, inserts $e_{[z']_{a_i}}$ in each coordinate $a_i$, and acts as the identity on all remaining free coordinates (shared primes in $D$ automatically satisfy $[z]_P = [z']_P$ because $D \mid \det(z, z')$ and $z, z'$ are primitive).
+At a root state $(e_1, \mathbf{G})$, projecting the global constant tensor yields $\prod_{P \in \mathbf{G}} c_P$ times the constant vector on the free coordinates; hence $\mathcal{M}(\rho)$ is the weighted sum of $\|\mathcal{A}^{R_0} u_{\mathbf{G}}\|^2$ over root lists $\mathbf{G}$ with weights $C_*^2 \prod_{P \in \mathbf{G}} c_P^2$, whose total weight is at most $1$.
+
+Decompose each local space orthogonally as $\mathcal{L}_P = \C o_P \oplus \mathcal{L}_P^0$, where $\mathcal{L}_P^0 = \{o_P\}^\perp$ is the zero-mean subspace, with orthogonal projection $Q_P$ onto $\mathcal{L}_P^0$.
+Each elementary tensor is indexed by the set $E$ of free coordinates lying in $\mathcal{L}_P^0$.
+Starting from $E = \varnothing$, each application of $\mathcal{A}$ increases $\#E$ by at most $K$, so over $R_0$ steps only sectors with $\#E \le B := K R_0$ are visited.
+Let a subscript $B$ denote compression on both sides to $\#E \le B$.
+Inserting $I = P_{o_P} + Q_P$ in each coordinate $a_i$ (output) and $b_i$ (input) decomposes $\mathcal{A} = \sum_{S, I' \subset \{1, \dots, K\}} \mathcal{A}_{S, I'}$, where $S$ records the indices $i$ for which the output coordinate $a_i$ is projected to $\mathcal{L}_{a_i}^0$ and $I'$ records the indices $i$ for which the input coordinate $b_i$ comes from $\mathcal{L}_{b_i}^0$.
+By the triangle inequality,
+\begin{equation}\label{p1:eq:M-triangle}
+  \mathcal{M}(\rho)^{1/(2 R_0)} \le \sum_{S, I' \subset \{1, \dots, K\}} \|(\mathcal{A}_{S, I'})_B\|_{\mathrm{op}}.
+\end{equation}
+
+We next establish two geometric lemmas for the local lattice blocks and Hankel bilinear forms.
+
+\begin{lemma}[Ultrametric lattice box]\label{p1:lem:lattice-box}
+Fix a squarefree product $D$ of degree $d$ and prescribed lines $\ell_P$ for each $P \mid D$.
+Suppose there exists a good state $z_*$ having $D$ as a deleted-prime product and satisfying $[z_*]_P = \ell_P$ for all $P \mid D$.
+Then every relatively primitive $z$ satisfying~\eqref{p1:eq:block-coords} and $[z]_P = \ell_P$ for all $P \mid D$ lies in a linear image $z = B_D x$ with
+\begin{equation}\label{p1:eq:lattice-box}
+  x \in \V_{l_1} \times \V_{l_2}, \qquad
+  l_1 + l_2 = y + 1, \qquad
+  \min(l_1, l_2) \ge y/5 - O(1), \qquad
+  \det B_D = D.
+\end{equation}
+In particular, $\det(z, z') / D = \det(x, x') \in \V_y$ for all $x, x' \in \V_{l_1} \times \V_{l_2}$.
+\end{lemma}
+
+\begin{proof}
+Let $w = w_{z_*}$ satisfy $\det(z_*, w) = 1$, and write $z = h_1 z_* + m w$ with $h_1, m \in R$.
+Then $m = \det(z_*, z) = \tau(z_*) z_2 - \tau(z) (z_*)_2$ has degree strictly less than $s_0 = d + y$, and $D \mid m$ because $[z]_P = [z_*]_P = \ell_P$ for all $P \mid D$.
+Hence $m = l D$ with $l \in \V_y$.
+Furthermore, $\tau(z)/\tau(z_*) = h_1 + l \alpha \in 1 + \Tball$, where $\alpha = D \tau(w) / \tau(z_*)$, so every such $(h_1, l)$ lies in the relaxed convex body
+\begin{equation*}
+  \max\bigl(|T^{-y} l|,\, |T^{-1}(h_1 + l \alpha)|\bigr) < 1.
+\end{equation*}
+Consider the $R$-lattice $\Lambda \subset K_\infty^2$ generated by the columns of $\begin{pmatrix} 0 & T^{-y} \\ T^{-1} & T^{-1} \alpha \end{pmatrix}$, which has determinant norm $q^{-y - 1}$.
+Repeatedly subtracting a monomial multiple of the shorter basis vector from the longer one to cancel linearly dependent leading coefficient vectors reduces the sum of log-norms at each step (bounded below by $\log|\det \Lambda|$) and therefore terminates in a reduced $R$-basis $\{v_1, v_2\}$ whose leading coefficient vectors are linearly independent over $\F_q$.
+For such a reduced basis, $|c_1 v_1 + c_2 v_2|_\infty = \max(|c_1| |v_1|_\infty, |c_2| |v_2|_\infty)$ for all $c_1, c_2 \in R$, and $|v_1|_\infty |v_2|_\infty = q^{-y - 1}$.
+
+We bound the shortest nonzero vector of $\Lambda$ from below.
+If $l = 0$ and $h_1 \ne 0$, then $|T^{-1} h_1| \ge q^{-1}$.
+If $\deg l \ge \lceil y/5 \rceil$, then $|T^{-y} l| \ge q^{-4y/5}$.
+If $0 \ne l \in \V_{\lceil y/5 \rceil}$, then writing $\alpha = D[\tau(w)/\tau(z_*)] + D r_{z_*}$ shows that $|T^{-1}(h_1 + l \alpha)| \ge q^{-1} \|l D r_{z_*}\| > q^{-1 - \lfloor 7y/10 \rfloor}$ by condition~(i) of Definition~\ref{p1:def:good-state} at the good state $z_*$.
+Hence every nonzero vector of $\Lambda$ has norm at least $q^{-4y/5 - 1}$, so both $|v_1|_\infty, |v_2|_\infty$ lie in $[q^{-4y/5 - 1}, q^{-y/5}]$.
+Setting $q^{-l_j} = |v_j|_\infty$ (shifted by $O(1)$ to match strict inequality $< 1$) gives $l_1 + l_2 = y + 1$ and $\min(l_1, l_2) \ge y/5 - O(1)$.
+Writing $B_D$ for the change-of-basis matrix from the reduced coordinates $x = (x_1, x_2) \in \V_{l_1} \times \V_{l_2}$ back to $z = h_1 z_* + l D w$ (scaling one column by a unit in $\F_q^\times$ if needed) gives $\det B_D = D$.
+Finally, for all $x, x' \in \V_{l_1} \times \V_{l_2}$, $\deg(x_1 x_2' - x_2 x_1') \le (l_1 - 1) + (l_2 - 1) = y - 1$, so $\det(x, x') \in \V_y$.
+\end{proof}
+
+\begin{lemma}[Hankel rank criterion]\label{p1:lem:hankel}
+For $\xi \in \V_y^\vee$ and $1 \le i \le y$, let $d_i$ denote the $\F_q$-rank of the bilinear form $(u, w) \mapsto [T^{-1}](\xi u w)$ on $\V_i \times \V_{y + 1 - i}$.
+If $l_1 + l_2 = y + 1$ with $\min(l_1, l_2) > L$ and $\xi \notin \mathfrak{M}$, then
+\begin{equation}\label{p1:eq:hankel-rank}
+  d_{l_1} > L.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By symmetry of multiplication, $d_i = d_{y + 1 - i}$.
+Let $K_i \subset \V_i$ be the left kernel of $(u, w) \mapsto [T^{-1}](\xi u w)$ on $\V_i \times \V_{y + 1 - i}$, so $\dim_{\F_q} K_i = i - d_i$.
+If $d_i < i$, then $K_i \ne \{0\}$, and for every $u \in K_i$ both $u$ and $T u$ lie in $K_{i+1}$ (since $(T u) \V_{y - i} = u (T \V_{y - i}) \subset u \V_{y + 1 - i}$).
+Hence $K_{i+1} \supset K_i + T K_i$; because the polynomial of largest degree in $K_i$ maps to a polynomial of strictly larger degree under multiplication by $T$, we have $\dim_{\F_q}(K_i + T K_i) \ge \dim_{\F_q} K_i + 1$, and therefore $d_{i+1} = (i + 1) - \dim_{\F_q} K_{i+1} \le i - \dim_{\F_q} K_i = d_i$.
+By induction, once $d_i < i$, the sequence $d_j$ is non-increasing for all $j \ge i$.
+
+Suppose for contradiction that $d_{l_1} \le L$.
+Since $l_1 > L$, we have $d_{l_1} < l_1$, so $d_j \le L$ for all $j \ge l_1$; in particular, $d_{y - L} \le L$ because $y - L = (l_1 + l_2 - 1) - L \ge l_1$.
+By symmetry, $d_{L + 1} = d_{y - L} \le L < L + 1$, so $K_{L + 1} \ne \{0\}$.
+Pick a nonzero monic polynomial $f_1 \in K_{L + 1}$, so $\deg f_1 \le L$ and $[T^{-1}](\xi f_1 u) = 0$ for all $u \in \V_{y - L}$.
+Taking $u = T^r$ ($0 \le r < y - L$) shows that the first $y - L$ Laurent coefficients of $\{f_1 \xi\}$ vanish.
+Writing $c_1 = [f_1 \xi] \in \V_{\deg f_1}$, we obtain $f_1 \xi = c_1 + \tilde{\eta}$ with $\tilde{\eta} \in T^{-(y - L + 1)}\F_q[[T^{-1}]]$, hence $\xi = c_1/f_1 + \tilde{\eta}/f_1$ agrees with the proper fraction $c_1 / f_1$ in its first $y - L$ digits.
+Thus $\xi \in \mathfrak{M}$, a contradiction.
+\end{proof}
+
+\subsection{Bounding the local random-line moment}\label{p1:subsec:local-bound}
+
+We now bound each operator norm $\|(\mathcal{A}_{S, I'})_B\|_{\mathrm{op}}$ in~\eqref{p1:eq:M-triangle}, tracking the $K$-dependence explicitly so that the resulting bound applies directly in both Section~\ref{p1:sec:local-moments} (fixed $K$) and Section~\ref{p1:sec:kh} ($K = O(\log n / \log\log n)$).
+
+\begin{lemma}[Constant sector]\label{p1:lem:const-sector}
+Assume $1 \le K \le C \log n / \log\log n$, $C_2 \ge 3$, and $L < y/5 - O(1)$.
+Then for sufficiently large $n$,
+\begin{equation}\label{p1:eq:const-sector}
+  \|(\mathcal{A}_{\varnothing, \varnothing})_B\|_{\mathrm{op}}
+  \le q^{-L} + K (1 + \#\mathfrak{M}) q^{-w_0}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+When $S = I' = \varnothing$, the set $E$ of zero-mean coordinates is preserved and the operator acts as the identity on $\bigotimes_{P \in E} \mathcal{L}_P^0$.
+Thus it suffices to bound the scalar compression on states with $\mathbf{G}$ disjoint from a fixed $E$.
+Define $m(a) = \prod_{i=1}^K (v_i(|a_i| + 1))^{-1}$ for $a = \prod_{i=1}^K a_i \in \mathcal{A}_{I, y}$.
+Since $\langle o_P, e_\ell \rangle = c_P = (|P| + 1)^{-1/2}$, the scalar entry of $\mathcal{A}_{\varnothing, \varnothing}$ from $(z', \mathbf{G}')$ to $(z, \mathbf{G})$ is
+\begin{equation*}
+  (J + 1)^{-K} \sqrt{m(a) m(b)}\, \mathbf{1}_{\mathrm{good}}(z, \mathbf{G}) \mathbf{1}_{\mathrm{good}}(z', \mathbf{G}')\, \Psi\bigl(\det(z, z')/D;\, a, b\bigr).
+\end{equation*}
+Lift each unordered $(J + 1)$-element list $G_i$ to all $(J + 1)!$ ordered lists by an isometry of factor $((J+1)!)^{-K/2}$.
+In the lifted space, the operator that keeps the first $J$ ordered primes in each segment fixed and replaces only the $(J + 1)$-st prime $a_i$ by $b_i$ (omitting the $(J + 1)^{-K}$ factor) projects back to $\mathcal{A}_{\varnothing, \varnothing}$, because the shared $J$-element sets admit $(J!)^K$ identical orderings.
+It therefore suffices to fix the first $J$ ordered primes in each segment (hence fixing $D$) and further decompose into orthogonal blocks according to the shared lines $[z]_P = \ell_P$ for $P \mid D$.
+
+First relax the condition $a_i \ne b_i$ for all $i = 1, \dots, K$, retaining only that $a_i$ and $b_i$ avoid the fixed $J$ primes in segment $i$.
+To bound the difference where $a_{i_0} = b_{i_0}$ for some $i_0 \in \{1, \dots, K\}$, apply Schur's test with row weight $\sqrt{m(b)}$ and column weight $\sqrt{m(a)}$.
+For a fixed row $(z, b)$ and fixed $i_0$, summing $m(a) |\Psi|$ over $(z', a)$ with $a_{i_0} = b_{i_0}$ fixes $a_{i_0}$ (contributing $(v_{i_0}(|b_{i_0}| + 1))^{-1} \le q^{-w_0}$ since $v_{i_0} \ge 1$) while the remaining $a_i$ sum to $\prod_{i \ne i_0} \sum_{P \in \mathcal{B}_i} (v_i(|P| + 1))^{-1} \le 1$.
+For any fixed $(z, a, b)$ and fixed determinant $t = \det(z, z')/D$, there is at most one solution $z'$: the difference of two solutions would be an $R$-multiple $\lambda z$ of the primitive vector $z$, forcing $|\lambda| = |\lambda \tau(z)| = |\tau(z') - \tau(z'')| < 1$ and hence $\lambda = 0$.
+Thus the original term in $\Psi$ gives at most $1$ solution $z'$, while the comparison term gives at most $Y$ values of $t$ each weighted by at most $\#\mathfrak{M}/Y$.
+Summing over $i_0 = 1, \dots, K$ bounds the relaxation difference in operator norm by $K(1 + \#\mathfrak{M}) q^{-w_0}$.
+
+For the relaxed block, we may assume it contains at least one good point $z_*$ (otherwise the block vanishes).
+Since $Y m(a) = \prod_{i=1}^K \frac{|a_i|}{v_i(|a_i| + 1)} \le V_I^{-1} \le 1$ (as $v_i \ge 1$ for $C_2 \ge 3$), we have $\sqrt{m(a) m(b)} \le Y^{-1}$.
+Restricting to good states and valid lists is a diagonal contraction on both sides, so by Lemma~\ref{p1:lem:lattice-box} the operator norm is at most that of the kernel
+\begin{equation*}
+  Y^{-1} \Psi\bigl(\det(x, x');\, a, b\bigr)
+\end{equation*}
+on $(\V_{l_1} \times \V_{l_2} \times \M_y) \times (\V_{l_1} \times \V_{l_2} \times \M_y)$.
+Performing the unitary Fourier transform in $a - T^y, b - T^y \in \V_y$ diagonalizes the kernel by~\eqref{p1:eq:W-Psi} into blocks $Y^{-1} \psi(\xi \det(x, x'))$ indexed by $\xi \in \V_y^\vee \setminus \mathfrak{M}$.
+Fix $\xi \notin \mathfrak{M}$, write $x = (x_1, x_2)$ and $x' = (x_1', x_2')$, and let $M_{x_1, x_2'} = \psi(\xi x_1 x_2')$ on $\V_{l_1} \times \V_{l_2}$.
+After swapping the column indices $(x_1', x_2') \mapsto (x_2', x_1')$, the matrix $\psi(\xi \det(x, x')) = \psi(\xi x_1 x_2') \overline{\psi(\xi x_1' x_2)}$ is the tensor product $M \otimes M^*$.
+The Gram matrix $(M M^*)_{u_1, u_2} = \sum_{w \in \V_{l_2}} \psi(\xi(u_1 - u_2) w)$ equals $q^{l_2}$ when $u_1 - u_2$ lies in the left kernel $K_{l_1}$ of $(u, w) \mapsto [T^{-1}](\xi u w)$ (of $\F_q$-dimension $l_1 - r$, where $r = d_{l_1}$) and $0$ otherwise, because $\Tr_{\F_q/\F_p}$ is a nonzero $\F_p$-linear functional on $\F_q$.
+Hence $M M^*$ has nonzero eigenvalue $q^{l_2} \cdot q^{l_1 - r} = q^{l_1 + l_2 - r}$, so $\|M\|_{\mathrm{op}}^2 = q^{l_1 + l_2 - r} = q^{y + 1 - r}$.
+Dividing by $Y = q^y$ gives $\|Y^{-1} M \otimes M^*\|_{\mathrm{op}} = q^{1 - r} \le q^{-L}$ by Lemma~\ref{p1:lem:hankel}, completing the proof of~\eqref{p1:eq:const-sector}.
+\end{proof}
+
+\begin{lemma}[Non-constant sectors]\label{p1:lem:nonconst-sector}
+Assume $2 \le K \le C \log n / \log\log n$ and $C_2 \ge 3$, and let $(S, I') \ne (\varnothing, \varnothing)$.
+Then for sufficiently large $n$,
+\begin{equation}\label{p1:eq:nonconst-sector}
+  \|(\mathcal{A}_{S, I'})_B\|_{\mathrm{op}}
+  \le \sqrt{\frac{B}{(J + 1)^K}} + q B^{K/2} (1 + \#\mathfrak{M})\, q^{-w_0/8}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $\sum_{\ell \in \mathbb{P}^1(R/P)} Q_P e_\ell e_\ell^* Q_P = Q_P$, the map $e_\ell \mapsto Q_P e_\ell$ is a contraction on each coordinate $P$.
+We may therefore lift $(\mathcal{A}_{S, I'})_B$ to the orthonormal basis indexed by tuples $(z, \mathbf{G}, E, (\lambda_P)_{P \in E})$ where $E$ is disjoint from $\mathbf{G}$, $\#E \le B$, and $\lambda_P \in \mathbb{P}^1(R/P)$, and bound the lifted operator norm.
+In the lifted basis, a nonzero transition from column $(z', \mathbf{G}', E', \lambda')$ to row $(z, \mathbf{G}, E, \lambda)$ requires
+\begin{align*}
+  b_i \in E' &\iff i \in I', & \lambda'_{b_i} &= [z]_{b_i} \quad (i \in I'),\\
+  E &= (E' \setminus \{b_i : i \in I'\}) \cup \{a_i : i \in S\}, & \lambda_{a_i} &= [z']_{a_i} \quad (i \in S),
+\end{align*}
+with $\lambda_P = \lambda'_P$ on all unchanged coordinates $P \in E \cap E'$.
+Its scalar entry equals the entry of $A$ multiplied by $\prod_{i \notin I'} c_{b_i} \prod_{i \notin S} c_{a_i}$.
+
+We apply Schur's test with positive weight $g(z, \mathbf{G}, E, \lambda) = \prod_{P \in \mathbf{G} \cup E} c_P$, separating the original term $\mathbf{1}_{t = b - a}$ and the comparison term $-W(t - b + a)$ in $\Psi$.
+For a fixed column $(z', \mathbf{G}', E', \lambda')$, multiplying the modulus of an entry by $g_{\mathrm{row}} / g_{\mathrm{col}}$ gives
+\begin{equation}\label{p1:eq:schur-entry}
+  |\Psi| (J + 1)^{-K} \prod_{i \in I'} v_i^{-1} \prod_{i \notin I'} \bigl(v_i(|b_i| + 1)\bigr)^{-1}
+  \le |\Psi| (J + 1)^{-K} \prod_{i \notin I'} \bigl(v_i(|b_i| + 1)\bigr)^{-1},
+\end{equation}
+because $v_i \ge 1$ for $C_2 \ge 3$.
+Once the deleted primes $a_i \in G_i'$, the inserted primes $b_i$, and the position $z$ are chosen, all remaining row data $(E, \lambda)$ are uniquely determined.
+
+We estimate the fixed-column sum of~\eqref{p1:eq:schur-entry} for the original term.
+If $I' = \varnothing$, then summing over the $(J + 1)^K$ choices of deleted primes cancels $(J + 1)^{-K}$, summing over $b_i \in \mathcal{B}_i$ gives at most $1$ per segment, and fixing $a, b$ uniquely determines $z$ from $\det(z', z) = D(a - b)$; hence the column sum is at most $1$.
+Suppose now that $I' \ne \varnothing$, and set $i_* = \max I'$.
+Fix $T_f = \prod_{i \notin I'} b_i$ and $p_* = b_{i_*} \in E'$ (at most $B$ choices).
+Write $P' = P_{\mathbf{G}'}$ and $Z_1 = \prod_{i \in I' \setminus \{i_*\}} b_i$, so that
+\begin{equation*}
+  j' := \det(z', z) = P' - D p_* Z_1 T_f \equiv P' \not\equiv 0 \pmod{p_*}
+\end{equation*}
+because $p_* \in E'$ is disjoint from $\mathbf{G}'$.
+Expanding $z = h_1 z' + j' w_{z'}$ in the $R$-basis $\{z', w_{z'}\}$, the lifted line condition $[z]_{p_*} = \lambda'_{p_*}$ either admits no solution or uniquely determines $h_1 \bmod p_*$ independently of $D$ and $Z_1$ (since $j' \equiv P' \not\equiv 0 \pmod{p_*}$ is fixed).
+If two valid rows for the same $T_f$ and $p_*$ had $D Z_1 \ne D' Z_1'$, then their coordinates $h_1, h_1'$ would satisfy $p_* \mid (h_1 - h_1')$, while subtracting $\tau(z)/\tau(z') = h_1 + j' \tau(w_{z'})/\tau(z') \in 1 + \Tball$ for the two rows and dividing by $p_*$ would yield
+\begin{equation*}
+  \|(D Z_1 - D' Z_1') T_f r_{z'}\| < |p_*|^{-1} \le q^{-w_{i_*}}.
+\end{equation*}
+Because $(z', \mathbf{G}')$ is good, condition~(ii) of Definition~\ref{p1:def:good-state} forces $T_f$ into the exceptional set of probability at most $q^{-w_{i_*}/4}$.
+For every non-exceptional $T_f$, the product $D Z_1$ is therefore uniquely determined; since $D$ is built from $\mathbf{G}'$ and $Z_1$ from the disjoint set $E'$, unique factorization recovers $D, Z_1, a, b$, and hence $z$.
+Thus non-exceptional $T_f$ contribute at most $B (J + 1)^{-K}$, while exceptional $T_f$ (allowing all $(J + 1)^K$ choices of $D$ and at most $B^K$ choices of $\{b_i : i \in I'\} \subset E'$) contribute at most $B^K q^{-w_0/4}$.
+In total, for $I' \ne \varnothing$, the fixed-column sum of the original term is at most $B (J + 1)^{-K} + B^K q^{-w_0/4}$.
+
+Next we estimate the fixed-column sum of~\eqref{p1:eq:schur-entry} for the comparison term.
+If $I' = \varnothing$, each choice of $a, b$ admits at most $Y$ values of $t \in \V_y$ (each giving at most one $z$), multiplied by $|W| \le \#\mathfrak{M}/Y$, giving at most $\#\mathfrak{M}$.
+If $I' \ne \varnothing$, fix the deleted primes (cancelling $(J + 1)^{-K}$), the primes $b_i \in E'$ for $i \in I'$ (at most $B^K$ choices), and $T_f$ (weight summing to at most $1$).
+Using the good column state $z'$ as the base point $z_*$ in Lemma~\ref{p1:lem:lattice-box}, every valid $z$ lies in the box $z = B_D x$ with $x \in \V_{l_1} \times \V_{l_2}$, $l_1 + l_2 = y + 1$, $\min(l_1, l_2) \ge y/5 - O(1)$, and $\det B_D = D$.
+Since $p_* \in E'$ is disjoint from $\mathbf{G}'$, we have $p_* \nmid D = \det B_D$, so $[B_D x]_{p_*} = \lambda'_{p_*}$ pulls back to a nontrivial linear congruence modulo $p_*$ on $(x_1, x_2) \in \V_{l_1} \times \V_{l_2}$.
+Fixing one coordinate restricts the other to a single residue class modulo $p_*$, leaving at most $q^{y + 1 - \min(\deg p_*, l_1, l_2)}$ valid positions $z$.
+Multiplying by $|W| \le \#\mathfrak{M}/Y$ yields at most $q B^K \#\mathfrak{M}\, q^{-\min(w_0, y/5 - O(1))}$.
+
+For the fixed-row sum, the identical computation applies with $(S, I')$ and $(a, b)$ interchanged.
+Because $(S, I') \ne (\varnothing, \varnothing)$, at least one of $I'$ and $S$ is nonempty, and when $\mathcal{A}_{I, y} \ne \varnothing$ with $K \ge 2$ we have $y \ge w_1 + w_2 > 8 C_2 w_0 \ge 24 w_0$, so $\min(w_0, y/5 - O(1)) = w_0$ for large $n$.
+Taking the geometric mean of the column and row bounds gives at most $\sqrt{B/(J + 1)^K} + B^{K/2} q^{-w_0/8}$ for the original term and at most $q^{1/2} B^{K/2} \#\mathfrak{M}\, q^{-w_0/2}$ for the comparison term, whose sum obeys~\eqref{p1:eq:nonconst-sector}.
+\end{proof}
+
+Combining~\eqref{p1:eq:M-triangle} with Lemmas~\ref{p1:lem:const-sector} and~\ref{p1:lem:nonconst-sector} (for $K \ge 2$ and $\mathcal{A}_{I, y} \ne \varnothing$, where $y \ge w_1 + w_2 > 8 C_2 w_0$ guarantees $L < y/5 - O(1)$ and $\min(w_0, y/5 - O(1)) = w_0$) immediately yields the local moment estimate.
+
+\begin{proposition}[Local random-line moment bound]\label{p1:prop:local-moment}
+Assume $2 \le K \le C \log n / \log\log n$, $A_0 \le C \log n / \log\log n$, $C_2 \ge 3$, and $\mathcal{A}_{I, y} \ne \varnothing$.
+Then uniformly for every $\rho \in \Tball$ and all sufficiently large $n$,
+\begin{equation}\label{p1:eq:local-moment}
+  \mathcal{M}(\rho)^{1/(2 R_0)}
+  \le q^{-L} + 4^K \sqrt{\frac{K R_0}{(J + 1)^K}}
+  + 4^K q (K R_0)^{K/2} (1 + \#\mathfrak{M})\, q^{-w_0/8}.
+\end{equation}
+\end{proposition}
+
+\subsection{Proof of Proposition~\ref{p1:prop:bilinear} and Theorem~\ref{thm:main-odd}}\label{p1:subsec:proof-main}
+
+\begin{proof}[Proof of Proposition~\ref{p1:prop:bilinear}]
+Given $D_* > 0$, $B_0 \ge 1$, and $0 < \delta < 1/8$, choose fixed parameters
+\begin{equation*}
+  E_* = 2 D_* + 4 B_0 + 5, \qquad
+  A_0 = E_* + 3, \qquad
+  K_0 = \left\lceil \frac{4(E_* + 2)}{\delta} \right\rceil + 2.
+\end{equation*}
+Fix any $K \ge K_0$.
+Because $R_0 = \lceil n^{1/2} \rceil$ and $J + 1 > n^{\delta/2}$, we have $q^{-L} \le n^{-A_0} = n^{-E_* - 3}$ and
+\begin{equation*}
+  4^K \sqrt{\frac{K R_0}{(J + 1)^K}} \ll_K n^{1/4 - \delta K / 4} \ll_K n^{-E_* - 7/4},
+\end{equation*}
+while the final term of~\eqref{p1:eq:local-moment} is $O_{q, K, A_0}(n^{O_{K, A_0}(1)} q^{-n^\delta / 8})$.
+Thus $\mathcal{M}(\rho)^{1/(2 R_0)} \le n^{-E_*}$ uniformly in $\rho \in \Tball$ for large $n$.
+Since $2 R_0 E_* \log n = O(n^{1/2} \log n) = o(n)$, the exponential error $q^{-c_1 n}$ in~\eqref{p1:eq:trace-to-M} is absorbed into $n^{-2 R_0 E_*}$, yielding
+\begin{equation}\label{p1:eq:trA-bound}
+  C_*^2 \operatorname{tr}(\mathbf{A}^{2 R_0}) \ll_q q^{U_1 + U_2} n^{-2 R_0 E_*}.
+\end{equation}
+
+Write $\mathbf{A} = \bigoplus_i \mathbf{A}_i$ for the decomposition of $\mathbf{A}$ into slope-ball blocks $\mathcal{C}_i$, and let $e_i$ be the restriction of $e$ to $\mathcal{C}_i$.
+On each block, $\|\mathbf{A}_i\|_{\mathrm{op}} \le (\operatorname{tr} \mathbf{A}_i^{2 R_0})^{1/(2 R_0)}$ and $\|e_i\|_*^2 \le n^{4 B_0} C_*^2 \#\mathcal{C}_i$.
+Splitting $\|e_i\|_*^2 = (\|e_i\|_*^2)^{1 - 1/(2 R_0)} (\|e_i\|_*^2)^{1/(2 R_0)}$ and applying H\"older's inequality over $i$ gives
+\begin{align*}
+  |\langle \mathbf{A} e, e \rangle_*|
+  &\le \sum_i \|e_i\|_*^2 \bigl(\operatorname{tr} \mathbf{A}_i^{2 R_0}\bigr)^{1/(2 R_0)} \\
+  &\le \|e\|_*^{2 - 1/R_0} \left(n^{4 B_0} \Bigl(\max_i \#\mathcal{C}_i\Bigr) C_*^2 \operatorname{tr}(\mathbf{A}^{2 R_0})\right)^{1/(2 R_0)}.
+\end{align*}
+By~\eqref{p1:eq:block-size}, $(\max_i \#\mathcal{C}_i)^{1/(2 R_0)} \le q^{s_0 / (2 R_0)} (2n)^{K(J+1)/(2 R_0)} = q^{O(K n^{-\delta/2})} = O(1)$.
+Combining this with~\eqref{p1:eq:state-norm},~\eqref{p1:eq:trA-bound}, and~\eqref{p1:eq:bad-edges} (noting $|\langle (\mathbf{K} - \mathbf{A}) e, e \rangle_*| \le n^{4 B_0} C_*^2 \sum_{\text{bad}} |\mathbf{K}|$) yields
+\begin{equation*}
+  |\langle \mathbf{K} e, e \rangle_*| \ll_{q, c, K} q^{U_1 + U_2} n^{4 B_0 - E_*}.
+\end{equation*}
+Multiplying by $q^{-d}$ (recall $U_1 + U_2 - d = n + y$) and summing over the at most $O_K(n)$ values of $d$ in Lemma~\ref{p1:lem:matrix-setup} gives
+\begin{equation*}
+  |Q - Q_{\mathrm{maj}}| \ll_{q, c, K} X_0 Y n^{4 B_0 + 1 - E_*}.
+\end{equation*}
+Combining this with Proposition~\ref{p1:prop:major-arcs} (with $A = E_*$) and Lemma~\ref{p1:lem:cauchy-det} gives
+\begin{equation*}
+  |\mathcal{T}|^2 \ll_{q, c, \delta, C_2, B_0, D_*, K} X_0^2 n^{4 B_0 + 1 - E_*} = X_0^2 n^{-2 D_* - 4},
+\end{equation*}
+establishing~\eqref{p1:eq:T-bound}.
+\end{proof}
+
+We now complete the proof of Theorem~\ref{thm:main-odd}.
+For the first assertion (uniform shifted-prime and Goldbach-reflection cancellation), fix $\varepsilon > 0$.
+Choose $0 < \delta < 1/8$ sufficiently small and an integer $C_2 \ge 3$ sufficiently large so that $\sigma = (1/2 - 2\delta)\frac{\log C_2}{\log(8 C_2)} > 1/2 - \varepsilon/2$.
+Applying Proposition~\ref{p1:prop:bilinear} with $c = 1/9$, $B_0 = 1$, and $D_* = 10$ produces a fixed $K \ge K_0$ such that every bilinear sum~\eqref{p1:eq:T-def} in Proposition~\ref{p1:prop:vaughan-reduction} satisfies $|\mathcal{T}| \ll q^n n^{-10}$.
+Proposition~\ref{p1:prop:vaughan-reduction} then gives
+\begin{equation*}
+  \sup_{\lambda_0, h} \frac{1}{\pi_q(n)} \left|\sum_{P \in \Pset_n} f(G(P))\right|
+  \ll_{q, \varepsilon} n^{-\sigma + o(1)} \ll_{q, \varepsilon} n^{-1/2 + \varepsilon}.
+\end{equation*}
+
+To prove the second assertion of Theorem~\ref{thm:main-odd} (separate cancellation of the rough four- and five-prime layers), recall that for fixed $\kappa > 0$ and $j \in \{4, 5\}$,
+\begin{equation*}
+  T_j(\kappa) = \sum_{\substack{F \in \M_n \\ \mu^2(F) = 1,\ p^-(F) > \kappa n,\ \Omega(F) = j}} f(G(F)).
+\end{equation*}
+
+\begin{proposition}[Separate cancellation of rough four- and five-prime layers]\label{p1:prop:four-five}
+For every fixed $\kappa > 0$, every $\varepsilon > 0$, and $j \in \{4, 5\}$,
+\begin{equation}\label{p1:eq:T4-T5}
+  |T_j(\kappa)| \ll_{q, \kappa, \varepsilon} \pi_q(n) n^{-1/2 + \varepsilon}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Choose $0 < \delta < 1/8$ and $C_2 \ge 3$ so that $\sigma > 1/2 - \varepsilon/2$.
+Fix an ordered $j$-tuple of degrees $(m_1, \dots, m_j)$ satisfying $\kappa n < m_1 \le m_2 \le \dots \le m_j$ and $m_1 + \dots + m_j = n$.
+Put $M = m_1 \in (\kappa n, n/j]$ and $N = n - M \ge (1 - 1/j)n \ge 3n/4$, so that $\kappa n < M \le N$.
+Consider first the ordered $j$-tuples $(P_1, \dots, P_j) \in \Pset_{m_1} \times \dots \times \Pset_{m_j}$, allowing repeated primes.
+Deleting tuples for which some $P_i$ divides $h$ removes at most $\kappa^{-1}$ primes in each degree $m_i$, incurring a relative error $O_{\kappa, j}(q^{-\kappa n})$ of $\prod_{i=1}^j \pi_q(m_i)$.
+
+Define $\alpha_m = \mathbf{1}_{m \in \Pset_M,\ m \nmid h}$ and
+\begin{equation*}
+  \beta_0(k) = \#\bigl\{(P_2, \dots, P_j) \in \Pset_{m_2} \times \dots \times \Pset_{m_j} : P_2 \cdots P_j = k,\ (k, h) = 1\bigr\},
+\end{equation*}
+so that $0 \le \beta_0(k) \le (j - 1)!$ and both $\alpha, \beta_0$ are supported on $R_Z = 1$ for large $n$ (as $Z = \lfloor n^{3/5} \rfloor < \kappa n$).
+Center $\beta_0$ against $R_Z$ by setting
+\begin{equation*}
+  c_N = \frac{\sum_{k \in \M_N} \beta_0(k)}{\sum_{k \in \M_N} R_Z(k)}, \qquad
+  \beta(k) = \beta_0(k) - c_N R_Z(k).
+\end{equation*}
+By inclusion-exclusion and Lemma~\ref{p1:lem:rankin}, $\sum_{k \in \M_N} R_Z(k) = q^N \prod_{\deg P \le Z \text{ or } P \mid h}(1 - |P|^{-1}) + O_A(q^N n^{-A}) \asymp_q q^N / Z$, while $\sum_{k \in \M_N} \beta_0(k) \asymp_{q, \kappa, j} q^N n^{1 - j}$.
+Hence $0 \le c_N \ll_{q, \kappa, j} Z n^{1 - j} \le 1$ (since $Z = \lfloor n^{3/5} \rfloor$ and $j \ge 4$), so $|\beta(k)| \ll_{q, \kappa, j} 1$.
+
+We verify that $\beta$ obeys the character cancellation hypothesis~\eqref{p1:eq:char-cancel} on every mixed Hayes group $\mathcal{H}(D, \ell)$ with $\deg D + \ell \le 3n$, with implied constants depending only on $q, \kappa, j, A$ and not on the degree tuple $(m_1, \dots, m_j)$.
+If $\chi = \chi_0$ is the principal character modulo $D$, then every prime dividing $D$ of degree at most $Z$ or dividing $h$ is already coprime to the support of $\beta$; the remaining at most $3n/Z$ primes dividing $D$ of degree exceeding $Z$ delete at most $O_{\kappa, j}(q^N q^{-\kappa n})$ from $\sum \beta_0$ and at most $O(q^N n q^{-Z})$ from $\sum R_Z$, while $\sum_{k \in \M_N} \beta(k) = 0$ identically, so $q^{-N} |\sum \beta \chi_0| \ll_{q, \kappa, j, A} n^{-A}$ uniformly in $(m_1, \dots, m_j)$.
+If $\chi \in \widehat{\mathcal{H}}(D, \ell)$ is non-principal, then $\sum_{k \in \M_N} \beta_0(k) \chi(k) = \prod_{i=2}^j \sum_{P \in \Pset_{m_i},\ P \nmid h} \chi(P)$ has modulus at most $O_{q, \kappa, j}(n^{j - 1} q^{N/2})$ by Lemma~\ref{p1:lem:hayes-primes}.
+For $c_N R_Z$, expand $R_Z(k) = \sum_{d \mid k} \mu(d) \mathbf{1}_{\mathrm{sm}(d)}$ truncated at $\deg d \le N/2$; the tail $\deg d > N/2$ is $O_q(q^N Z \exp(-N/(2Z)))$ by Lemma~\ref{p1:lem:rankin}, while for $\deg d \le N/2$ the bound~\eqref{p1:eq:L-coeff} gives $|\sum_{r \in \M_{N - \deg d}} \chi(r)| \ll_q q^{(N - \deg d)/2 + o(n)}$, summing to $q^{3N/4 + o(n)}$.
+Multiplying by $c_N \ll_{q, \kappa, j} 1$ confirms~\eqref{p1:eq:char-cancel} for $\beta$ with constants depending only on $q, \kappa, j, A$ and not on $(m_1, \dots, m_j)$.
+
+Applying Proposition~\ref{p1:prop:bilinear} with $c = \kappa$, $B_0 = 1$, and $D_* = j + 10$ gives a fixed $K \ge K_0$ such that, after factor extraction via Lemma~\ref{p1:lem:extract-id} (discarding the super-polynomially small square-exception layer),
+\begin{equation}\label{p1:eq:centered-hit}
+  \sum_{m \in \M_M,\ k \in \M_N} \alpha_m \beta_k\, f(G(mk)) \mathbf{1}_{r(G(mk)) \ge K}
+  \ll_{q, \kappa, j, \varepsilon} q^n n^{-j - 5}.
+\end{equation}
+
+We now remove the missing-segment condition $r(G(mk)) < K$ separately for the original weights $\alpha_m \beta_0(k)$ and for the centering weights $c_N \alpha_m R_Z(k)$.
+For $\alpha_m \beta_0(k)$, fix $P_1, \dots, P_{j-1}$ (none dividing $h$) and vary $P_j \in \Pset_{m_j}$ ($P_j \nmid h$).
+Because every segment prime has degree at most $n^{1/2 - \delta} < \kappa n < m_i$, every forbidden segment prime is coprime to $P_1 \cdots P_{j-1}$.
+Repeating the proof of Lemma~\ref{p1:lem:missing-primes} on $P_j \in \Pset_{m_j}$ with truncation $\deg t \le \kappa n / 8$ (controlling the tail on $\M_n$ via Lemma~\ref{p1:lem:rankin} since each $F \in \M_n$ has at most $j!$ ordered $j$-prime factorizations) gives
+\begin{equation*}
+  \sum_{\substack{m \in \M_M,\ k \in \M_N \\ r(G(mk)) < K}} \alpha_m \beta_0(k)
+  \ll_{q, \kappa, j, \varepsilon} n^{-\sigma + o(1)} \prod_{i=1}^j \pi_q(m_i).
+\end{equation*}
+For the centering term $c_N \alpha_m R_Z(k)$, fix $m \in \Pset_M$ ($m \nmid h$) and a forbidden segment union $\mathcal{B}$ (omitting at most $K - 1$ segments).
+For each prime $P \in \mathcal{B}$, we have $\deg P \le n^{1/2 - \delta} < Z$ and $P \nmid m H$, so the conditions $P \nmid k$ (from $R_Z(k) = 1$) and $P \nmid G(mk)$ exclude two disjoint residue classes $0$ and $m^{-1} H$ modulo $P$.
+Expand both $R_Z(k) = \sum_{e \mid k} \mu(e) \mathbf{1}_{\mathrm{sm}(e)}$ and $\mathbf{1}_{(G(mk), \mathcal{B}) = 1} = \sum_{t \mid G(mk)} \mu(t)$ truncated at $\deg e \le n/16$ and $\deg t \le n/16$.
+Both tails are super-polynomially small by Lemma~\ref{p1:lem:rankin} (for $t$, embedding $F = mk \in \M_n$ with multiplicity at most $\tau(F)$ and applying Cauchy--Schwarz with~\eqref{p1:eq:div-moment}).
+For $\deg e, \deg t \le n/16$, any common prime $P \mid (e, t)$ gives zero solutions by disjointness of the two residue classes, while for $(e, t) = 1$ we have $\deg(et) \le n/8 < N$, so the Chinese remainder theorem gives the exact count $q^N / (|e| |t|)$.
+Extending the main sum over $(e, t) = 1$ to all degrees (with tails again controlled by~\eqref{p1:eq:rankin-div}) yields
+\begin{equation*}
+  q^N \prod_{\deg P \le Z \text{ or } P \mid h} (1 - |P|^{-1}) \prod_{P \in \mathcal{B}} \left(1 - \frac{1}{|P| - 1}\right)
+  \ll_{q, \varepsilon} \frac{q^N}{Z} n^{-\sigma + o(1)}.
+\end{equation*}
+Multiplying by $c_N \ll_{q, \kappa, j} Z n^{1 - j}$, summing over $m \in \Pset_M$, and summing over the $O_K((\log n)^K)$ choices of $\mathcal{B}$ yields the same bound $O_{q, \kappa, j, \varepsilon}(n^{-\sigma + o(1)} \prod_{i=1}^j \pi_q(m_i))$.
+
+Finally, evaluate the un-extracted centering sum $\sum_{m, k} c_N \alpha_m R_Z(k) f(G(mk))$.
+Expanding $R_Z(k) = \sum_{e \mid k} \mu(e) \mathbf{1}_{\mathrm{sm}(e)}$ truncated to $\deg e \le n/16$ (with super-polynomially small tail) and applying Corollary~\ref{p1:cor:affine-ap} to $G(mk)$ in the residue class modulo $m e$ for each fixed $m \in \Pset_M$ and $e$ bounds this sum by
+\begin{equation*}
+  c_N q^{M + n/16 + n/2 + o(n)} \le c_N q^{13n/16 + o(n)}
+\end{equation*}
+since $M \le n/4$.
+Combining this with~\eqref{p1:eq:centered-hit} and the two missing-segment bounds shows that for every ordered degree tuple $(m_1, \dots, m_j)$,
+\begin{equation*}
+  \left|\sum_{P_1 \in \Pset_{m_1}} \cdots \sum_{P_j \in \Pset_{m_j}} f(G(P_1 \cdots P_j))\right|
+  \ll_{q, \kappa, j, \varepsilon} n^{-\sigma + o(1)} \prod_{i=1}^j \pi_q(m_i)
+  \ll_{q, \kappa, j, \varepsilon} q^n n^{-j - \sigma + o(1)}.
+\end{equation*}
+Deleting tuples with repeated primes costs $O_{q, \kappa, j}(q^{n - \kappa n})$, dividing each ordered degree type by the exact factorial multiplicity of repeated degrees recovers the unordered squarefree contribution, and summing over the $O_j(n^{j - 1})$ degree types gives $|T_j(\kappa)| \ll_{q, \kappa, j, \varepsilon} q^n n^{-1 - \sigma + o(1)} \ll_{q, \kappa, \varepsilon} \pi_q(n) n^{-1/2 + \varepsilon}$.
+\end{proof}
+
+Proposition~\ref{p1:prop:four-five} completes the proof of Theorem~\ref{thm:main-odd}.
+
+\section{The unweighted bilinear factor operator}\label{p1:sec:kh}
+
+Throughout this section, fix $0 < c < 1/4$ and integers $a, b \ge 1$ with $a + b = n$ and
+\begin{equation*}
+  c n \le a \le (1/2 - c) n.
+\end{equation*}
+Let $K_h : \C^{\M_b} \to \C^{\M_a}$ denote the unweighted bilinear factor operator with entries $K_h(A, B) = f(G(AB))$, and let
+\begin{equation*}
+  Q_a = \sum_{\substack{A_1, A_2 \in \M_a \\ A_1 \ne A_2}} \left|\sum_{B \in \M_b} K_h(A_1, B) \overline{K_h(A_2, B)}\right|^2
+\end{equation*}
+denote its off-diagonal Schatten-$4$ moment.
+Note that $\|K_h\|_{S_4}^4 = \operatorname{tr}((K_h K_h^*)^2) = Q_a + \sum_{A \in \M_a} (\sum_{B \in \M_b} |K_h(A, B)|^2)^2$, so $Q_a \le \|K_h\|_{S_4}^4 \le Q_a + q^{2n - a}$.
+
+\subsection{Splitting the unweighted operator and the unhit matrix}\label{p1:subsec:kh-split}
+
+Fix $\varepsilon > 0$, choose $0 < \delta < 1/8$ and an integer $C_2 \ge 3$ so that $\sigma = (1/2 - 2\delta)\frac{\log C_2}{\log(8 C_2)} > 1/2 - \varepsilon/4$, and retain the widened segment system $\mathcal{B}_0, \dots, \mathcal{B}_{m_0 - 1}$ of Section~\ref{p1:subsec:segments}.
+Write $\mathcal{L} = \log n / \log\log n$.
+For a threshold $K = O(\mathcal{L})$ to be chosen below, decompose
+\begin{equation}\label{p1:eq:Kh-split}
+  K_h = K_{\mathrm{low}} + K_{\mathrm{hit}}, \quad
+  K_{\mathrm{low}}(A, B) = K_h(A, B) \mathbf{1}_{r(G(AB)) < K}, \quad
+  K_{\mathrm{hit}}(A, B) = K_h(A, B) \mathbf{1}_{r(G(AB)) \ge K}.
+\end{equation}
+
+\begin{proposition}[Support bounds for $K_{\mathrm{low}}$]\label{p1:prop:klow}
+Assume $1 \le K \le C \mathcal{L}$ for a fixed constant $C > 0$.
+Then
+\begin{equation}\label{p1:eq:klow-bounds}
+  \|K_{\mathrm{low}}\|_{\mathrm{op}} \le q^{n/2} n^{-\sigma + o(1)}, \qquad
+  \|K_{\mathrm{low}}\|_F^2 \le q^n n^{-\sigma + o(1)}, \qquad
+  \|K_{\mathrm{low}}\|_{S_4}^4 \le q^{2n} n^{-4\sigma + o(1)}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Because $m_0 \asymp \log n$ and $K \le C \mathcal{L}$, Stirling's bound gives $\sum_{j < K} \binom{m_0}{j} 2^j \le (2 e m_0 / K)^K = n^{o(1)}$, and removing at most $K - 1$ segments reduces the harmonic mass $\sum_i v_i$ by at most $O(K) = o(\log n)$.
+
+To prove the first two bounds in~\eqref{p1:eq:klow-bounds}, fix a row $A \in \M_a$ and a forbidden segment union $\mathcal{B}$ omitting at most $K - 1$ segments.
+Let $\mathcal{B}' = \{P \in \mathcal{B} : P \nmid A\}$; since $A$ has at most $n/w_0$ prime factors of degree at least $w_0$, $\sum_{P \in \mathcal{B}'} |P|^{-1} = (\sigma + o(1)) \log n$.
+For each $P \in \mathcal{B}'$, we have $P \nmid A H$, so $P \mid G(AB)$ is a single residue class for $B \in \M_b$ modulo $P$.
+Apply the even-order Bonferroni upper bound of order $2 r_0$ with $r_0 = \lceil (\log n)^2 \rceil$: any product of $2 r_0$ distinct primes in $\mathcal{B}'$ has degree at most $2 r_0 n^{1/2 - \delta} = o(n) < b$, so the Chinese remainder theorem evaluates every intersection count on $\M_b$ exactly.
+Let $S_r = \sum_{\{P_1, \dots, P_r\} \subset \mathcal{B}'} \prod_{j=1}^r |P_j|^{-1}$.
+Comparing $\sum_{r=0}^{2 r_0} (-1)^r S_r$ with the alternating expansion of $\prod_{P \in \mathcal{B}'}(1 - |P|^{-1})$ gives
+\begin{align*}
+  q^{-b} \#\{B \in \M_b : (G(AB), \mathcal{B}') = 1\}
+  &\le \prod_{P \in \mathcal{B}'} (1 - |P|^{-1}) + S_{2 r_0 + 1} \\
+  &\le n^{-\sigma + o(1)} + \frac{(O(\log n))^{2 r_0 + 1}}{(2 r_0 + 1)!}
+  = n^{-\sigma + o(1)}.
+\end{align*}
+Summing over the $n^{o(1)}$ choices of $\mathcal{B}$ shows that every row sum of $|K_{\mathrm{low}}|$ is at most $q^b n^{-\sigma + o(1)}$.
+The identical calculation with $A$ and $B$ reversed (using $a \ge cn > 2 r_0 n^{1/2 - \delta}$) shows that every column sum of $|K_{\mathrm{low}}|$ is at most $q^a n^{-\sigma + o(1)}$.
+Schur's test gives $\|K_{\mathrm{low}}\|_{\mathrm{op}} \le q^{n/2} n^{-\sigma + o(1)}$, and summing row sums over $A \in \M_a$ gives $\|K_{\mathrm{low}}\|_F^2 \le q^n n^{-\sigma + o(1)}$.
+
+For the Schatten-$4$ bound, expand $\operatorname{tr}((K_{\mathrm{low}} K_{\mathrm{low}}^*)^2)$ and take absolute values:
+\begin{equation*}
+  \|K_{\mathrm{low}}\|_{S_4}^4
+  \le \sum_{A_1, A_2 \in \M_a} \sum_{B_1, B_2 \in \M_b}
+  \prod_{i=1}^2 \prod_{j=1}^2 \mathbf{1}_{r(G(A_i B_j)) < K}.
+\end{equation*}
+For each of the four pairs $(i, j) \in \{1, 2\}^2$, choose at most $K - 1$ allowed segments, leaving a forbidden prime set $\mathcal{B}_{ij}$; there are at most $(n^{o(1)})^4 = n^{o(1)}$ quadruples $(\mathcal{B}_{ij})$.
+Fix one quadruple.
+For each prime $P \in \mathcal{U} := \bigcup_{i, j} \mathcal{B}_{ij}$, let $j_P \in \{1, 2, 3, 4\}$ be the number of pairs $(i, j)$ with $P \in \mathcal{B}_{ij}$, and let $E_P$ be the event on $(R/PR)^4$ that $A_i B_j \equiv H \pmod P$ for at least one $(i, j)$ with $P \in \mathcal{B}_{ij}$.
+For a single edge $(i, j)$, since $P \nmid H$, the condition $A_i B_j \equiv H \pmod P$ holds with probability $(|P| - 1)/|P|^2$.
+For any two distinct edges $(i, j) \ne (i', j')$, the intersection probability is $(|P| - 1)^2 / |P|^4 \le |P|^{-2}$ if the edges are disjoint, and $(|P| - 1)/|P|^3 \le |P|^{-2}$ if they share one coordinate (which must be nonzero modulo $P$ and uniquely forces the two remaining coordinates).
+By the second-order Bonferroni lower bound on the union $E_P$,
+\begin{equation*}
+  \mathbb{P}(E_P) \ge \frac{j_P(|P| - 1)}{|P|^2} - \binom{j_P}{2} \frac{1}{|P|^2}
+  = \frac{j_P}{|P|} - O(|P|^{-2}),
+\end{equation*}
+so $1 - \mathbb{P}(E_P) \le 1 - j_P/|P| + O(|P|^{-2})$.
+Applying even-order Bonferroni of order $2 r_0$ across the distinct primes $P \in \mathcal{U}$, every product of $2 r_0$ primes has degree $o(n) < \min(a, b)$, so the four-variable Chinese remainder theorem is exact on $\M_a^2 \times \M_b^2$ (including tuples with $A_1 = A_2$ or $B_1 = B_2$).
+Comparing with the independent product $\prod_{P \in \mathcal{U}}(1 - \mathbb{P}(E_P))$ as above bounds the surviving proportion of $(A_1, A_2, B_1, B_2)$ by
+\begin{equation*}
+  \prod_{P \in \mathcal{U}} \bigl(1 - j_P / |P| + O(|P|^{-2})\bigr) + \frac{(O(\log n))^{2 r_0 + 1}}{(2 r_0 + 1)!}
+  \le \exp\left(-\sum_{P \in \mathcal{U}} \frac{j_P}{|P|} + O(1)\right) + o(n^{-10})
+  = n^{-4\sigma + o(1)},
+\end{equation*}
+because $\sum_{P \in \mathcal{U}} j_P/|P| = \sum_{i, j} \sum_{P \in \mathcal{B}_{ij}} |P|^{-1} = (4\sigma + o(1)) \log n$.
+Summing over the $n^{o(1)}$ quadruples yields the third inequality in~\eqref{p1:eq:klow-bounds}.
+\end{proof}
+
+\subsection{Smooth extraction, $L^2$-projection, and short-divisor bounds}\label{p1:subsec:kh-reduction}
+
+To prove arbitrary power savings on $K_{\mathrm{hit}}$, we assemble four auxiliary lemmas.
+
+\begin{lemma}[$L^2$-to-$L^\infty$ truncation]\label{p1:lem:l2-trunc}
+Let $M : \C^{\M_b} \to \C^{\M_a}$ be a matrix with $|M(A, B)| \le 1$ for all $(A, B) \in \M_a \times \M_b$.
+If $\sup_{|\alpha|, |\beta| \le 1} q^{-n} |\langle M \beta, \alpha \rangle| \le \eta$ for some $\eta \in (0, 1]$, then
+\begin{equation}\label{p1:eq:l2-trunc}
+  q^{-n/2} \|M\|_{\mathrm{op}} \le 3 \eta^{1/3}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $x \in \C^{\M_a}$ and $y \in \C^{\M_b}$ satisfy $\E_{\M_a} |x|^2 = \E_{\M_b} |y|^2 = 1$ (that is, $\|x\|_2 = q^{a/2}$ and $\|y\|_2 = q^{b/2}$).
+Given $T_0 > 0$, split $x = x_{\le} + x_>$ where $x_{\le}(A) = x(A) \mathbf{1}_{|x(A)| \le T_0}$, and split $y = y_{\le} + y_>$ similarly.
+By hypothesis, $q^{-n} |\langle M y_{\le}, x_{\le} \rangle| \le T_0^2 \eta$.
+Because $|M(A, B)| \le 1$, we have
+\begin{equation*}
+  q^{-n} |\langle M y_>, x \rangle| \le (\E|x|) (\E|y_>|)
+  \le (\E|x|^2)^{1/2} \frac{\E|y|^2}{T_0} \le \frac{1}{T_0},
+\end{equation*}
+and similarly $q^{-n} |\langle M y_{\le}, x_> \rangle| \le 1/T_0$.
+Thus $q^{-n} |\langle M y, x \rangle| \le T_0^2 \eta + 2 / T_0$, and setting $T_0 = \eta^{-1/3}$ gives~\eqref{p1:eq:l2-trunc}.
+\end{proof}
+
+For a constant $C_0 \ge 2$, put $z = \lceil C_0 \log_q n \rceil$.
+Factor each $B \in \M_b$ uniquely as $B = C k$, where $C$ is the product of all prime powers $P^r \parallel B$ with $\deg P \le z$ or $P \mid h$, and $k = B / C$ satisfies $\mathcal{R}(k) := \mathbf{1}_{p^-(k) > z,\ (k, H) = 1} = 1$.
+Write $e = \deg C$.
+
+\begin{lemma}[Tilted Rankin tail and divisor truncation]\label{p1:lem:tilted-rankin}
+Fix $A_1 \ge 5$ and $C_0 \ge 2$, and set $C_1 = 4(A_1 + 2) C_0 \mathcal{L}$.
+Then for $B \in \M_b$ uniform and $n$ sufficiently large,
+\begin{equation}\label{p1:eq:tilted-rankin}
+  \mathbb{P}\bigl(e > C_1 \log_q n \text{ or } \tau(C) > n\bigr) \ll_{q, A_1} n^{-A_1 - 1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $\theta = (\log \mathcal{L}) / z$.
+For every prime $P$ with $\deg P \le z$, we have $e^{\theta \deg P} |P|^{-1} = \mathcal{L}^{\deg P / z} q^{-\deg P} \le \mathcal{L}^{1/z} q^{-1} \le 1/2$ for large $n$, while for $P \mid h$ with $\deg P > z$ we have $e^{\theta \deg P} |P|^{-1} \le \mathcal{L} q^{-z} = o(1)$.
+Repeating the convolution argument of Lemma~\ref{p1:lem:rankin} with tilt $\theta$ yields
+\begin{equation*}
+  \log \E_{B \in \M_b} \exp(\theta e)
+  \ll_q \sum_{j = 1}^z \frac{\mathcal{L}^{j/z} - 1}{j} + n \mathcal{L} q^{-z}
+  \ll_q \mathcal{L},
+\end{equation*}
+where the first sum is bounded by $\mathcal{L} - 1$ using the convexity chord inequality $\mathcal{L}^u - 1 \le u(\mathcal{L} - 1)$ on $u \in [0, 1]$.
+Since $\theta C_1 \log_q n = (4(A_1 + 2) + o(1)) \mathcal{L} \log \mathcal{L} = (4(A_1 + 2) + o(1)) \log n$, Markov's inequality yields $\mathbb{P}(e > C_1 \log_q n) \le n^{-4(A_1 + 2) + o(1)}$.
+
+For $\tau(C) > n$, fix $r = A_1 + 2$ and use $\tau(C)^r \le \tau_{2^r}(C)$.
+Expanding $\tau_{2^r}(C) = (1 * h_r)(C)$ with $h_r \ge 0$ supported on $(z, h)$-smooth polynomials gives
+\begin{equation*}
+  \E_{B \in \M_b} \tau(C)^r \le \prod_{\deg P \le z \text{ or } P \mid h} (1 - |P|^{-1})^{-2^r}
+  \ll_{q, r} z^{2^r}.
+\end{equation*}
+By Markov's inequality, $\mathbb{P}(\tau(C) > n) \ll_{q, A_1} z^{2^{A_1 + 2}} n^{-A_1 - 2} \ll_{q, A_1} n^{-A_1 - 1}$.
+\end{proof}
+
+\begin{lemma}[Finite-dictionary $L^2$-projection]\label{p1:lem:energy-inc}
+Let $P_0, T_1 > 0$, let $v : \M_N \to \C$ be supported on $\mathcal{R} = 1$ with $|v| \le 1$, and let $\Phi$ be the dictionary of all functions
+\begin{equation*}
+  \varphi(k) = \mathcal{R}(k) \mathbf{1}_{k \equiv r \bmod D} \mathbf{1}_{k^* \equiv \omega \bmod X^{\ell + 1}}
+\end{equation*}
+with $D \in \M$, $\deg D \le P_0 \lceil \log_q n \rceil$, $r \in R/DR$ (allowing non-invertible classes), $0 \le \ell \le P_0 \lceil \log_q n \rceil$, and $\omega \in U_\ell$.
+Then there is a decomposition $v = v_{\mathrm{str}} + v'$ on $\M_N$ such that:
+\begin{enumerate}
+  \item[(i)] $v_{\mathrm{str}} = \sum_{j=1}^J \zeta_j \varphi_j$ with $\varphi_j \in \Phi$, $J \le n^{2 T_1}$, and $\sum_{j=1}^J |\zeta_j| \le n^{T_1}$;
+  \item[(ii)] $v'$ is supported on $\mathcal{R} = 1$ and satisfies $\E_{\M_N} |v'|^2 \le 1$, $\|v'\|_\infty \le 1 + n^{T_1}$, and
+  \begin{equation}\label{p1:eq:vprime-orth}
+    \max_{\varphi \in \Phi} \bigl|\E_{\M_N}(v' \overline{\varphi})\bigr| \le n^{-T_1}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Initialize $v^{(0)} = v$, so $\E_{\M_N} |v^{(0)}|^2 \le 1$.
+As long as there exists $\varphi \in \Phi$ with $|\E(v^{(t)} \overline{\varphi})| > n^{-T_1}$, choose $\zeta \in \C$ of modulus $n^{-T_1}$ aligned in phase with $\E(v^{(t)} \overline{\varphi})$ and set $v^{(t+1)} = v^{(t)} - \zeta \varphi$.
+Because $|\varphi| \le 1$ implies $\E|\varphi|^2 \le 1$, we have
+\begin{equation*}
+  \E|v^{(t+1)}|^2 = \E|v^{(t)}|^2 - 2 n^{-T_1} |\E(v^{(t)} \overline{\varphi})| + n^{-2 T_1} \E|\varphi|^2
+  < \E|v^{(t)}|^2 - n^{-2 T_1}.
+\end{equation*}
+Since $\E|v^{(t)}|^2 \ge 0$, the iteration halts after $J \le n^{2 T_1}$ steps, yielding $v' = v^{(J)}$ and $v_{\mathrm{str}} = v - v'$ with $\sum_{j=1}^J |\zeta_j| = J n^{-T_1} \le n^{T_1}$ and $\|v'\|_\infty \le 1 + \sum_j |\zeta_j| \le 1 + n^{T_1}$.
+\end{proof}
+
+\begin{lemma}[Short-divisor progression bound]\label{p1:lem:short-div}
+Fix $0 < \epsilon_0 < 1/2$ and an integer $b_0 \ge 1$.
+For every nonzero $F \in R$ with $\deg F \le 2n$,
+\begin{equation}\label{p1:eq:short-div}
+  \tau(F)^{b_0} \ll_{b_0, \epsilon_0}
+  \sum_{\substack{D \mid F \\ \deg D \le \epsilon_0 n}} \tau(D)^{C_{b_0, \epsilon_0}}
+\end{equation}
+for a constant $C_{b_0, \epsilon_0} \ge 1$ depending only on $b_0$ and $\epsilon_0$.
+Consequently, there exists a constant $B_{\epsilon_0} \ge 1$ (depending only on $\epsilon_0$) such that for every $1 \le b_0 \le 4$, every $F_0, L_0 \in R$ with $L_0 \ne 0$, and every $j \ge \epsilon_0 n$ such that $F_0 + L_0 t$ is nonzero of degree at most $2n$ for all $t \in \V_j$,
+\begin{equation}\label{p1:eq:div-prog-avg}
+  \E_{t \in \V_j} \tau(F_0 + L_0 t)^{b_0} \ll_{q, \epsilon_0} n^{B_{\epsilon_0}} \tau\bigl((F_0, L_0)\bigr)^{B_{\epsilon_0}}.
+\end{equation}
+Moreover, for every $s \in \M$ with $\deg s \le n$ and $p^-(s) > z \ge 2 \log_q(n + 2)$, and every fixed $b_1 \ge 1$,
+\begin{equation}\label{p1:eq:rough-div-sum}
+  \sum_{d \mid s} \frac{\tau(d)^{b_1}}{|d|^{1/2}} \ll_{q, b_1} 1.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+To prove~\eqref{p1:eq:short-div}, extract all prime factors of $F$ of degree exceeding $\epsilon_0 n$ (counted with multiplicity); there are at most $2/\epsilon_0$ such factors, contributing at most $2^{2 b_0 / \epsilon_0}$ to $\tau(F)^{b_0}$.
+Pack the remaining prime factors greedily into blocks of degree at most $\epsilon_0 n$.
+Because the union of any two adjacent blocks has degree exceeding $\epsilon_0 n$, the total number of blocks $r$ satisfies $r \le 4/\epsilon_0 + 1$.
+By submultiplicativity of $\tau$, $\tau(F)^{b_0} \ll_{b_0, \epsilon_0} \max_{1 \le i \le r} \tau(D_i)^{r b_0}$, where $D_i \mid F$ has $\deg D_i \le \epsilon_0 n$, giving~\eqref{p1:eq:short-div}.
+
+For~\eqref{p1:eq:div-prog-avg}, substitute~\eqref{p1:eq:short-div} and interchange sums.
+For a fixed $D \in \M$ with $\deg D \le \epsilon_0 n \le j$, the congruence $F_0 + L_0 t \equiv 0 \pmod D$ has a solution $t \in \V_j$ if and only if $g_D := (D, L_0)$ divides $F_0$ (hence $g_D \mid (F_0, L_0)$), in which case it holds with exact probability $|g_D| / |D|$ on $\V_j$.
+Writing $D = g_D D'$ and using $\tau(g_D D') \le \tau(g_D) \tau(D')$, we obtain
+\begin{equation*}
+  \E_{t \in \V_j} \tau(F_0 + L_0 t)^{b_0}
+  \ll_{b_0, \epsilon_0} \left(\sum_{g \mid (F_0, L_0)} \tau(g)^{C_{b_0, \epsilon_0}}\right)
+  \left(\sum_{\deg D' \le \epsilon_0 n} \frac{\tau(D')^{C_{b_0, \epsilon_0}}}{|D'|}\right).
+\end{equation*}
+The first factor is at most $\tau((F_0, L_0))^{C_{b_0, \epsilon_0} + 1}$, and the second is $O_{q, b_0, \epsilon_0}(n^{O_{b_0, \epsilon_0}(1)})$ by~\eqref{p1:eq:div-moment}, yielding~\eqref{p1:eq:div-prog-avg}.
+
+Finally, for~\eqref{p1:eq:rough-div-sum}, write the sum as $\prod_{P^a \parallel s} (1 + \sum_{r=1}^a (r + 1)^{b_1} |P|^{-r/2})$.
+Since $s$ has at most $n$ distinct prime factors and each satisfies $|P|^{-1/2} \le q^{-z/2} \le (n + 2)^{-1}$, the product is at most $(1 + O_{b_1}((n + 2)^{-1}))^n \ll_{q, b_1} 1$.
+\end{proof}
+
+\subsection{Arbitrary power saving on $K_{\mathrm{hit}}$ and proof of Theorem~\ref{thm:kh-op}}\label{p1:subsec:kh-hit}
+
+\begin{proposition}[Arbitrary power saving on $K_{\mathrm{hit}}$]\label{p1:prop:khit}
+Fix $0 < c < 1/4$, $0 < \delta < 1/8$, $C_2 \ge 3$, and $A \ge 5$.
+There exists a choice of $K = O_{q, c, \delta, C_2, A}(\mathcal{L})$ such that for $c n \le a \le (1/2 - c) n$,
+\begin{equation}\label{p1:eq:khit-bound}
+  \|K_{\mathrm{hit}}\|_{\mathrm{op}} \ll_{q, c, \delta, C_2, A} q^{n/2} n^{-A}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Set $A_1 = 3 A$.
+By Lemma~\ref{p1:lem:l2-trunc}, it suffices to prove that for all sequences $|\alpha_A|, |\beta_B| \le 1$,
+\begin{equation}\label{p1:eq:khit-bounded}
+  q^{-n} \left|\sum_{A \in \M_a} \sum_{B \in \M_b} \alpha_A \beta_B K_{\mathrm{hit}}(A, B)\right|
+  \ll_{q, c, \delta, C_2, A} n^{-A_1}.
+\end{equation}
+Let $B_c = B_{c/4} \ge 1$ be the constant in Lemma~\ref{p1:lem:short-div} for $\epsilon_0 = c/4$ (note that $B_c$ depends only on $c$).
+We select the remaining parameters recursively as follows:
+\begin{align*}
+  C_0 &= 2 B_c + 2 A_1 + 61, & C_1 &= 4(A_1 + 2) C_0 \mathcal{L}, &
+  E_* &= 2 C_1 + 2 A_1 + 40, \\
+  A_0 &= E_* + 4, & K &= \lceil 8(E_* + 4) / \delta \rceil, \\
+  P_1 &= 8(2 C_1 + B_c + 3 A_0 + 2 A_1 + 60), &
+  P_0 &= P_1 + A_0 + 10, \\
+  T_1 &= 100(P_0 + P_1 + A_0 + C_1 + A_1 + 10).
+\end{align*}
+Every growing parameter ($C_1, E_*, A_0, K, P_1, P_0, T_1$) is $O_{q, c, \delta, C_2, A}(\mathcal{L})$, so in particular $K = o(m_0)$ for large $n$.
+
+Factor $B = C k$ as in Lemma~\ref{p1:lem:tilted-rankin} with $z = \lceil C_0 \log_q n \rceil$.
+By Lemma~\ref{p1:lem:tilted-rankin}, discarding terms with $e = \deg C > C_1 \log_q n$ or $\tau(C) > n$ incurs an error of $O_{q, A_1}(q^n n^{-A_1 - 1})$.
+Fix $C$ with $e \le C_1 \log_q n$ and $\tau(C) \le n$, and regroup $A B = m k$ with
+\begin{equation*}
+  m = C A, \qquad M = a + e, \qquad N = b - e, \qquad
+  u_m = \mathbf{1}_{C \mid m} \alpha_{m/C}, \qquad v_k = \mathcal{R}(k) \beta_{Ck}.
+\end{equation*}
+Set $g_0 = (C, H)$, $g_* = \deg g_0$, and $C' = C / g_0$.
+For large $n$, we have $c n \le M \le (1/2 - c/2) n < N$.
+Apply Lemma~\ref{p1:lem:energy-inc} to $v$ on $\M_N$ with parameters $P_0, T_1$, obtaining $v = v_{\mathrm{str}} + v'$.
+
+We first dispose of the structured part $v_{\mathrm{str}} = \sum_{j=1}^J \zeta_j \varphi_j$.
+For each dictionary atom $\varphi(k) = \mathcal{R}(k) \mathbf{1}_{k \equiv r \bmod D} \mathbf{1}_{k^* \equiv \omega \bmod X^{\ell + 1}}$ ($\deg D, \ell \le P_0 \lceil \log_q n \rceil$), expand $\mathbf{1}_{r(G(mk)) \ge K}$ into at most $\sum_{j < K} \binom{m_0}{j} 2^j = n^{o(1)}$ signed forbidden-segment indicators $\mathbf{1}_{(G(mk), \mathcal{B}) = 1}$, exactly as in Proposition~\ref{p1:prop:vaughan-reduction}.
+Expand $\mathcal{R}(k) = \sum_{e_1 \mid k} \mu(e_1) \mathbf{1}_{\mathrm{sm}(e_1)}$ truncated to $\deg e_1 \le c n / 8$ and $\mathbf{1}_{(G(mk), \mathcal{B}) = 1} = \sum_{t \mid G(mk)} \mu(t)$ truncated to $\deg t \le c n / 8$.
+By Lemma~\ref{p1:lem:rankin}, the $e_1$-tail (per fixed $m$) is $\exp(-\Omega(n / \log n))$ and the $t$-tail (embedding $F = mk \in \M_n$ with $\tau(F)$ multiplicity) is $\exp(-\Omega(n^{1/2 + \delta}))$.
+For fixed $m$ (with $C \mid m$), $e_1$, and $t$, the conditions on $k$ and $t \mid G(mk)$ combine via the Chinese remainder theorem into at most one congruence class and fixed top $\ell$ digits for $G(mk) \in \M_n$, so Corollary~\ref{p1:cor:affine-ap} bounds the $k$-sum by $q^{n/2 + o(n)}$.
+Summing over $m, e_1, t$ gives at most $q^{M + c n / 4 + n/2 + o(n)} \le q^{(1 - c/4)n + o(n)}$.
+Multiplying by $\sum_j |\zeta_j| \le n^{T_1} = \exp(O(\mathcal{L} \log n)) = q^{o(n)}$ and $n^{o(1)}$ forbidden sets shows that the total contribution of $v_{\mathrm{str}}$ (even summed over all $C$) is $O(q^{(1 - c/4)n + o(n)})$, which is negligible.
+
+We are left with the residual sum $\sum_{m, k} u_m v'_k f(G(mk)) \mathbf{1}_{r(G(mk)) \ge K}$, which already carries the hit indicator $\mathbf{1}_{r(G) \ge K}$.
+Apply Lemma~\ref{p1:lem:extract-id} directly.
+To bound the exception layer $E_{\mathrm{sq}} = \{F \in \M_n : \exists P \in \bigcup_i \mathcal{B}_i,\ P^2 \mid G(F)\}$ without incurring any factor of $\|v'\|_\infty$, we use Cauchy--Schwarz over $(A, k) \in \M_a \times \M_N$ together with $|u_{CA}| \le 1$ and $\E_{\M_N} |v'|^2 \le 1$:
+\begin{align*}
+  \sum_{\substack{A \in \M_a,\ k \in \M_N \\ C A k \in E_{\mathrm{sq}}}} |u_{CA} v'_k| \tau(G(C A k))
+  &\le q^{(n - e)/2} \left(\sum_{F \in E_{\mathrm{sq}}} \tau(F) \tau(G(F))^2\right)^{1/2} \\
+  &\le q^{(n - e)/2} (\#E_{\mathrm{sq}})^{1/4} \left(\sum_{F \in \M_n} \tau(F)^2 \tau(G(F))^4\right)^{1/4} \\
+  &\ll_q q^{n - e/2} n^{O(1)} q^{-w_0 / 4},
+\end{align*}
+since $\#E_{\mathrm{sq}} \ll q^n q^{-w_0}$.
+Because $e \le C_1 \log_q n = o(w_0)$, this square-exception tail is $O_q(q^{n - e} q^{-w_0 / 8})$.
+
+It therefore suffices to bound, for each fixed $C$, $I$ ($|I| = K$), and $y$, the extracted sum $\mathcal{T}$ of~\eqref{p1:eq:T-def} (with weights $u_m, v'_k$) by $O(q^{n - e} n^{-A_1 - 7})$.
+Because $g_0 = (C, H)$ divides $G(mk)$ and $(a, H) = 1$, the cofactor $G(mk)/a$ is divisible by $g_0$ and takes at most $q^{n - y - g_*}$ values.
+Hence Cauchy--Schwarz gives $|\mathcal{T}|^2 \le q^{n - y - g_*} V_I^2 Q$ (with $V_I^2 = \exp(O(K)) = n^{o(1)}$), reducing our task to proving
+\begin{equation}\label{p1:eq:Q-target}
+  Q \ll X_0 Y q^{-2e + g_*} n^{-2 A_1 - 16}.
+\end{equation}
+Here we revert to writing $a, b \in \mathcal{A}_{I, y}$ for the two extracted prime products (retaining $a$ only implicitly through $M = a + e$ and $N = b - e$).
+As in Lemma~\ref{p1:lem:cauchy-det}, deleting $(a, b) > 1$ incurs an error $O_q(K X_0 Y (1 + n^{T_1})^2 n^3 q^{-w_0})$, which is absorbed by $q^{-w_0}$ since $(1 + n^{T_1})^2 = \exp(O(\mathcal{L} \log n))$.
+
+Next, in the original sum $Q$ over $(a, b) = 1$ (where $b m k - a r s = H(b - a)$), we discard all non-primitive tuples with $(m, s) > 1$ or $(r, k) > 1$.
+Suppose a prime $P$ of degree $l$ divides $(m, s)$.
+Because $v'$ is supported on $\mathcal{R} = 1$, we have $l > z$ and $P \nmid H$; moreover $P \mid b m k - a r s = H(b - a)$ forces $P \mid (b - a)$, so $l < y$ and $P \nmid a b$ (as $(a, b) = 1$).
+Since $C \mid m, r$ and $(C, b) = 1$ (segment primes have degree at least $w_0 > z$ and do not divide $h$), we also have $C' \mid (b - a)$ with $(C', P) = 1$, so $C' P \mid (b - a)$.
+Bound $|v'_k v'_s| \le \frac{1}{2}(|v'_k|^2 + |v'_s|^2)$ so that we never pay $\|v'\|_\infty$.
+For the $|v'_s|^2$ contribution, fix $s$, $P \mid s$, $a$, and $b$.
+The conditions $C \mid r$ and $b \mid (rs - H)$ (forcing $(s, b) = 1$) leave $q^{M - e - y}$ candidates for $r \in \M_M$ along a progression of step $C b$.
+The corresponding value $mk = H + a(rs - H)/b$ varies over a progression of step $a C s$ and length $q^{M - e - y} \ge q^{c n / 2}$, with fixed greatest common divisor satisfying $(mk, a C s) \mid C (s, b - a)$ (because $b mk \equiv H b \pmod a$ implies $(mk, a) = 1$ and $b mk \equiv H(b - a) \pmod s$ implies $(mk, s) = (s, b - a)$).
+By Lemma~\ref{p1:lem:short-div}~\eqref{p1:eq:div-prog-avg} and $\tau(C) \le n$, the average of $\tau(mk)$ over $r$ is at most $O_{q, c}(n^{B_c} \tau(C)^{B_c} \tau((s, b - a))^{B_c}) \le O_{q, c}(n^{2 B_c} \tau((s, b - a))^{B_c})$.
+Now fix $a$ and relax $b \in \mathcal{A}_{I, y}$ to all $b \in \M_y$ with $b - a = C' P L'$, where $0 \ne L' \in \V_{y - e + g_* - l}$.
+Since $(C', s) = 1$, we have $\tau((s, C' P L')) \le 2 \tau((s, L'))$; summing $\tau((s, L'))^{B_c} \le \sum_{d \mid (s, L')} \tau(d)^{B_c}$ over $L'$ and applying~\eqref{p1:eq:rough-div-sum} yields $O_{q, c}(q^{y - e + g_* - l})$.
+Multiplying by $q^{M - e - y}$ (candidates for $r$), $q^y$ (choices of $a$), $\sum_s |v'_s|^2 \le q^N$, and summing over $P \mid s$ ($\sum_{P \mid s} |P|^{-1} \le n q^{-z}$) bounds the $|v'_s|^2$ part by
+\begin{equation*}
+  \ll_{q, c} X_0 Y q^{-2e + g_*} n^{2 B_c + 1} q^{-z}.
+\end{equation*}
+For the $|v'_k|^2$ contribution, fix $k$, a prime $P$ with $l = \deg P > z$ and $P \nmid C H a b$, and $a, b$.
+Then $C P \mid m$ and $a \mid (mk - H)$ give $q^{M - e - l - y}$ candidates for $m$, and $rs = H + b(mk - H)/a$ varies in a progression of step $b C P k$ with $(rs, b C P k) \mid C P (k, b - a)$.
+Summing over $b$ as above and over all primes $\deg P > z$ via $\sum_{\deg P > z} |P|^{-2} \ll q^{-z}$ yields the same bound $O_{q, c}(X_0 Y q^{-2e + g_*} n^{2 B_c} q^{-z})$.
+By symmetry, $(r, k) > 1$ obeys the same estimate.
+Since $C_0 > 2 B_c + 2 A_1 + 60$, this non-primitive tail satisfies~\eqref{p1:eq:Q-target}.
+
+Let $Q^{\mathrm{prim}}$ denote the original sum restricted to $(a, b) = (m, s) = (r, k) = 1$, and let $Q_{\mathrm{maj}}^{\mathrm{prim}}$ denote the comparison sum~\eqref{p1:eq:Qmaj-def} restricted to $(a, b) = (m, s) = (r, k) = (a, k) = (b, s) = 1$ and $t \ne 0$.
+In $Q^{\mathrm{prim}}$ the conditions $(a, k) = (b, s) = 1$ and $t \ne 0$ hold automatically: since $(a, b) = 1$ and $y \ge 1$, we have $a \ne b$ and hence $t = b - a \ne 0$; moreover, $b m k - a r s = H(b - a)$ with $(a, b) = 1$ gives $a \mid (mk - H)$ and $b \mid (rs - H)$, which combined with $(a b, H) = 1$ forces $(a, mk) = (b, rs) = 1$.
+Thus $Q^{\mathrm{prim}} - Q_{\mathrm{maj}}^{\mathrm{prim}}$ differs from the operator form $\sum_d q^{-d} \langle \mathbf{K} e, e \rangle_*$ of Sections~\ref{p1:sec:lattice-root}--\ref{p1:sec:local-moments} only by the $t = 0$ tuples in $\mathbf{K}$ (which carry weight $-W(a - b)$ and satisfy $mk = a L'$, $rs = b L'$ with $L' \in \M_{n - y}$, contributing at most $4^K X_0 \#\mathfrak{M}\, n^3 (1 + n^{T_1})^2 \ll X_0 Y q^{-w_0/2}$ by the same count used below) and by the event that the inserted divisor $D$ in Lemma~\ref{p1:lem:matrix-setup} shares a prime with $k$ or $s$ (which occurs with probability at most $2 n K J q^{-w_0}$ and is absorbed by $q^{-w_0}$).
+Moreover, for the test vector $e(P, \mathbf{G}) = u_{u / P_{\mathbf{G}}} \overline{v'_v}$, we have $\|e\|_*^2 \le q^{U_1 + U_2}$ (since $\sum_m |u_m|^2 \le q^M$ and $\sum_k |v'_k|^2 \le q^N$), while replacing $n^{4 B_0}$ inside the $(2 R_0)$-th root of the block H\"older inequality by $(1 + n^{T_1})^2$ contributes $((1 + n^{T_1})^2)^{1/(2 R_0)} = \exp(O(\mathcal{L} \log n / n^{1/2})) = 1 + o(1)$.
+By Proposition~\ref{p1:prop:local-moment} and our choice of $A_0, K$ (for which $4^K \sqrt{K R_0 / (J+1)^K} \le n^{-E_* - 1}$ and $q^{-L} \le n^{-E_* - 4}$), Proposition~\ref{p1:prop:trace-reduction} yields
+\begin{equation*}
+  |Q^{\mathrm{prim}} - Q_{\mathrm{maj}}^{\mathrm{prim}}|
+  \ll_{q, c} X_0 Y n^{1 - E_*},
+\end{equation*}
+which satisfies~\eqref{p1:eq:Q-target} because $E_* = 2 C_1 + 2 A_1 + 40$ implies $n^{-E_*} \le q^{-2e} n^{-2 A_1 - 40}$.
+
+It remains to bound $Q_{\mathrm{maj}}^{\mathrm{prim}}$.
+Expand $\mathbf{1}_{(m, s) = 1} \mathbf{1}_{(r, k) = 1} = \sum_{d_1 \mid (m, s)} \sum_{d_2 \mid (r, k)} \mu(d_1) \mu(d_2)$ and truncate both divisors to degree at most $l_* := \lceil P_1 \log_q n \rceil$.
+On the support $t \ne 0$, $(a, k) = (b, s) = 1$, $(k s, H) = 1$, we have $(m, s) \mid t$ and $(r, k) \mid t$.
+Putting $D_s = \sum_{d \mid (s, t),\ \deg d > l_*} 1$ and $D_k = \sum_{d \mid (k, t),\ \deg d > l_*} 1$, the identity $\mathbf{1}_{(m, s) = 1}\mathbf{1}_{(r, k) = 1} - A_s A_k = B_s \mathbf{1}_{(r, k) = 1} + \mathbf{1}_{(m, s) = 1} B_k - B_s B_k$ (where $A_s, A_k$ are the truncated M\"obius sums and $B_s, B_k$ their tails) bounds the truncation error for each tuple by $D_s + D_k + D_s D_k$.
+Using $|W| \le \#\mathfrak{M}/Y$ and Cauchy--Schwarz, it suffices to bound the positive sums weighted by $|v'_s|^2 D_s^j$ for $j \in \{0, 2\}$ (and symmetrically $|v'_k|^2 D_k^j$).
+Fix $s, a, b$ (with $(a, b) = 1$) and $0 \ne t \in \V_y$; the congruence $a r s + H t \equiv 0 \pmod b$ restricts $r \in \M_M$ to a single residue class modulo $b$ (giving at most $q^{M - y}$ candidates, relaxing $C \mid r, m$), and $mk = (ars + Ht)/b$ runs over a progression of step $a s$ with $(mk, a s) \mid a (s, t)$.
+By~\eqref{p1:eq:div-prog-avg}, the average of $\tau(mk)$ over $r$ is $O_{q, c}(n^{B_c} 2^{K B_c} \tau((s, t))^{B_c})$.
+For $j = 0$, averaging $\tau((s, t))^{B_c}$ over $0 \ne t \in \V_y$ gives $O_{q, c}(1)$ by~\eqref{p1:eq:rough-div-sum}.
+For $j = 2$, noting $D_s \le \tau((s, t))$ and $D_s > 0 \implies \deg(s, t) > l_*$, we have
+\begin{equation*}
+  \frac{1}{Y} \sum_{\substack{0 \ne t \in \V_y \\ \deg(s, t) > l_*}} \tau((s, t))^{B_c + 2}
+  \le \sum_{\substack{d \mid s \\ \deg d > l_*}} \frac{\tau(d)^{B_c + 2}}{|d|}
+  \le q^{-l_*/2} \sum_{d \mid s} \frac{\tau(d)^{B_c + 2}}{|d|^{1/2}}
+  \ll_{q, c} q^{-l_*/2}
+\end{equation*}
+by~\eqref{p1:eq:rough-div-sum}.
+Multiplying by $q^{M - y} \cdot q^{2y} \cdot q^N = X_0 Y^2$ (using $\sum_s |v'_s|^2 \le q^N$) and applying Cauchy--Schwarz bounds the truncation error by $O_{q, c}(X_0 Y \#\mathfrak{M}\, 2^{K B_c} n^{B_c} q^{-l_*/4})$, which obeys~\eqref{p1:eq:Q-target} by our choice of $P_1$.
+
+After truncating to $\deg d_1, \deg d_2 \le l_*$ (at most $q^{2 l_* + 2} = \exp(O(\mathcal{L} \log n))$ pairs), we restore the omitted comparison conditions $t = 0$, $(a, b) > 1$, and $(a, k)(b, s) > 1$ for each fixed $(d_1, d_2)$.
+For each pair $(a, b)$ with $(a, b) > 1$ (at most $K Y^2 q^{-w_0}$ pairs), the bijection $F \leftrightarrow F'$ of Section~\ref{p1:subsec:major-arcs} bounds the sum by $K X_0 Y \#\mathfrak{M}\, n^3 (1 + n^{T_1})^2 q^{-w_0}$.
+For $(a, k) > 1$ (or $(b, s) > 1$) with $(a, b) = 1$, forcing one of the $K$ primes $P \mid a$ ($\deg P \ge w_0$) to divide $F = mk$ under the bijection $F \leftrightarrow F'$ gives at most $K X_0 Y \#\mathfrak{M}\, n^{O(1)} (1 + n^{T_1})^2 q^{-w_0/2}$ by Cauchy--Schwarz.
+For $t = 0$ with $(a, b) = 1$, we have $mk = a L'$ and $rs = b L'$ with $L' \in \M_{n - y}$, giving at most $4^K X_0 \#\mathfrak{M}\, n^3 (1 + n^{T_1})^2$.
+Multiplying all three by $q^{2 l_* + 2}$ remains bounded by $O(X_0 Y q^{-w_0/4})$, well within~\eqref{p1:eq:Q-target}.
+
+Finally, fix $\deg d_1, \deg d_2 \le l_*$ and $\xi = c_1/f_1 + \eta \in \mathfrak{M}$ in the restored comparison sum.
+From $bmk \equiv ars \pmod H$ and $(a b k s, H) = 1$, we deduce $(m, H) = (r, H) =: g \mid H$ (with $\deg g \le M$).
+Write $m = g m'$, $r = g r'$, $H' = H/g$, and $n' = n - \deg g$; then $(m' r' k s, H') = 1$ and $d_1 \mid m$ becomes $d_1 / (d_1, g) \mid m'$.
+Factor $f_1 = f_0 f_2$ where every prime dividing $f_0$ divides $H'$ and $(f_2, H') = 1$, and work on the group
+\begin{equation*}
+  \Gamma' = \mathcal{H}(H' f_0, n - \deg H + L),
+\end{equation*}
+in which all six variables $b, m', k, a, r', s$ are units.
+Fix the residue class modulo $f_1$ and the top $L$ coefficients of each of the six variables (at most $q^{12 L}$ tuples).
+Then $t = (b m' k - a r' s) / H' \bmod f_2$ is fixed (as $(H', f_2) = 1$), while $t \bmod f_0$ and the top $L$ digits of $t$ are determined by $\Gamma'(b m' k)$ and $\Gamma'(a r' s)$ via~\eqref{p1:eq:inf-digits} (since $n' - \deg H' = n - \deg H$).
+As in Proposition~\ref{p1:prop:major-arcs}, the kernel matrix on $\Gamma' \times \Gamma'$ has row and column size at most $q^{2L}$, so by Cauchy--Schwarz it suffices to bound the squared $L^2$-norm on $\Gamma'$ of the $(b, m', k)$ pushforward $F_{\xi, g}^{(1)}$ (and symmetrically the $(a, r', s)$ pushforward).
+
+Because $\mathcal{H}(H', n - \deg H)$ injects on units in $\M_{n'}$ and $|\Gamma'| \gg_q q^{n'} n^{-1}$, we expand $\psi(-\xi b)$ and the fixed class of $b$ mod $f_1$ and top $L$ digits into at most $q^{2L}$ characters of $\mathcal{H}(f_1, L)$ (lifting to $\mathcal{H}(H' f_0 f_2, n - \deg H + L)$, valid since $(b, f_1) = 1$).
+For every non-exceptional $\chi \in \widehat{\Gamma'}$ (for which all lifted product characters are non-principal), Lemma~\ref{p1:lem:hayes-primes} bounds the $b$-sum by $q^{2L} (C_q n^2)^K Y^{1/2}$, so Parseval gives a total non-exceptional contribution to $\|F_{\xi, g}^{(1)}\|_2^2$ of at most $q^{n'} Y q^{4L} (C_q n^2)^{2K} n^3 (1 + n^{T_1})^2$; after multiplying by $q^{12 L} q^{2L} \#\mathfrak{M}\, q^{2 l_* + 2} / Y$, every $\exp(O(\mathcal{L} \log n))$ factor is absorbed by $1/Y \le q^{-w_0}$.
+If $\chi \in \widehat{\Gamma'}$ is exceptional (at most $q^{2L}$ characters), then the lifted product character $\chi \omega$ is principal on $\mathcal{H}(H' f_0 f_2, n - \deg H + L)$ for some $\omega \in \widehat{\mathcal{H}}(f_1, L)$.
+Because $\chi$ is trivial on the independent $f_2$-coordinate, $\chi$ itself must factor through $\mathcal{H}(f_0, L)$, and hence $\chi(k)$ is constant on the fixed residue class of $k$ modulo $f_1$ and fixed top $L$ digits of $k$.
+Combining $d_2 \mid k$ with the fixed class modulo $f_1$ and fixed top $L$ digits defines a single dictionary atom $\varphi \in \Phi$ of modulus degree at most $l_* + L \le P_0 \lceil \log_q n \rceil$ and top length $L \le P_0 \lceil \log_q n \rceil$.
+By~\eqref{p1:eq:vprime-orth}, the $k$-sum has modulus at most $q^N n^{-T_1}$.
+Bounding the $m'$-sum trivially by $q^{M - \deg g}$ and the $b$-sum by $Y$ yields an exceptional contribution to $\|F_{\xi, g}^{(1)}\|_2^2$ of at most
+\begin{equation*}
+  |\Gamma'|^{-1} q^{2L} q^{2(M - \deg g)} q^{2N} n^{-2 T_1} Y^2
+  \ll_q \frac{q^n}{|g|} Y^2 q^{2L} n^{1 - 2 T_1}.
+\end{equation*}
+Summing over $g \mid H$ via $\sum_{g \mid H} |g|^{-1} \le \prod_{P \mid H}(1 - |P|^{-1})^{-1} \ll_q n$ and multiplying by $q^{14L} Y^{-1} \#\mathfrak{M} \cdot q^{2 l_* + 2}$ yields an exceptional contribution to $Q_{\mathrm{maj}}^{\mathrm{prim}}$ bounded by
+\begin{equation*}
+  \ll_q X_0 Y q^{19 L + 2 l_* + O(1)} n^{O(1) - 2 T_1},
+\end{equation*}
+which satisfies~\eqref{p1:eq:Q-target} by our choice of $T_1 = 100(P_0 + P_1 + A_0 + C_1 + A_1 + 10)$.
+
+This proves~\eqref{p1:eq:Q-target} and hence $|\mathcal{T}| \ll q^{n - e} n^{-A_1 - 7}$ for each fixed $C, I, y$.
+Summing over $y \le n$, $\binom{m_0}{K} = n^{o(1)}$ subsets $I$, and $(z, h)$-smooth polynomials $C$ via $\sum_C |C|^{-1} \ll_q z \ll \log n$ yields~\eqref{p1:eq:khit-bounded} and completes the proof of~\eqref{p1:eq:khit-bound}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:kh-op}]
+Fix $0 < c < 1/4$ and $\varepsilon > 0$.
+Choose $0 < \delta < 1/8$ and $C_2 \ge 3$ so that $\sigma > 1/2 - \varepsilon/4$.
+Given any fixed $A \ge 1$, replacing $A$ by $\max(A, 5)$ if necessary we may assume $A \ge 5$; Proposition~\ref{p1:prop:khit} then furnishes a threshold $K = O_{q, c, \varepsilon, A}(\mathcal{L})$ such that $\|K_{\mathrm{hit}}\|_{\mathrm{op}} \ll_{q, c, \varepsilon, A} q^{n/2} n^{-A}$, which is the third assertion of Theorem~\ref{thm:kh-op}.
+Combining this with Proposition~\ref{p1:prop:klow} (taking $A = 5$) yields
+\begin{equation*}
+  \|K_h\|_{\mathrm{op}} \le \|K_{\mathrm{low}}\|_{\mathrm{op}} + \|K_{\mathrm{hit}}\|_{\mathrm{op}}
+  \ll_{q, c, \varepsilon} q^{n/2} n^{-\sigma + o(1)} + q^{n/2} n^{-5}
+  \ll_{q, c, \varepsilon} q^{n/2} n^{-1/2 + \varepsilon}.
+\end{equation*}
+Moreover, $\|K_{\mathrm{hit}}\|_{S_4}^4 \le \|K_{\mathrm{hit}}\|_{\mathrm{op}}^2 \|K_{\mathrm{hit}}\|_F^2 \ll q^{2n} n^{-2 A}$, so by the triangle inequality for the Schatten-$4$ norm and the third inequality of~\eqref{p1:eq:klow-bounds},
+\begin{equation*}
+  Q_a^{1/4} \le \|K_h\|_{S_4} \le \|K_{\mathrm{low}}\|_{S_4} + \|K_{\mathrm{hit}}\|_{S_4}
+  \ll_{q, c, \varepsilon} q^{n/2} n^{-\sigma + o(1)} + q^{n/2} n^{-A/2}
+  \ll_{q, c, \varepsilon} q^{n/2} n^{-1/2 + \varepsilon/4}.
+\end{equation*}
+Raising both sides to the fourth power gives $Q_a \ll_{q, c, \varepsilon} q^{2n} n^{-2 + \varepsilon}$, completing the proof of Theorem~\ref{thm:kh-op}.
+\end{proof}
+
+\begin{remark}\label{p1:rem:kh-separation}
+The decomposition~\eqref{p1:eq:Kh-split} exposes a sharp structural asymmetry inside $K_h$.
+On the hit matrix $K_{\mathrm{hit}}$, letting $K$ grow as $O(\log n / \log\log n)$ unlocks arbitrary polynomial savings $q^{n/2} n^{-A}$ on the operator norm (with the split itself depending on $A$).
+On the complementary unhit matrix $K_{\mathrm{low}}$, however, Proposition~\ref{p1:prop:klow} exploits only the support sparsity of $\{r(G(AB)) < K\}$ without any sign cancellation in $f$, capping the unconditional operator-norm and off-diagonal Schatten-$4$ savings at $n^{-1/2 + \varepsilon}$ and $n^{-2 + \varepsilon}$, respectively.
+Furthermore, the smoothness extraction and $L^2$-projection on the longer factor $B$ rely on $M = a + e \le (1/2 - c/2)n < N$, which keeps the parameter $a/n$ bounded strictly away from the balanced point $1/2$.
+\end{remark}
+
+\section{Discussion and open problems}
+\label{sec:discussion}
+
+Theorems~\ref{thm:main-odd} and~\ref{thm:kh-op} establish uniform shifted-prime M\"obius and Liouville cancellation across all fixed odd finite fields $\F_q[T]$ while isolating three concrete frontiers:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Binary Goldbach $1+1$ over fixed $\F_q[T]$.}
+Theorem~\ref{thm:main-odd} achieves full parity cancellation on $G(P) = \lambda_0 P + h$, and shows that the odd and even rough layers balance to within $O_{q,\varepsilon}(n^{-1/2+\varepsilon})$.
+Separating genuine primes $G(P) \in \Pset_n$ from odd products of three large primes remains open over fixed small $\F_q$.
+\item \emph{Exponential saving for the full unweighted matrix $K_h$.}
+Theorem~\ref{thm:kh-op} delivers arbitrary polynomial saving $O_{q,c,\varepsilon,A}(q^{n/2}n^{-A})$ on the segment-hit component $K_{\mathrm{hit}}$, whereas the unhit component $K_{\mathrm{low}}$ currently limits the full operator norm to $q^{n/2} n^{-1/2+\varepsilon}$ and the off-diagonal fourth moment to $q^{2n} n^{-2+\varepsilon}$.
+Improving the full $Q_a$ to $q^{(2-\delta')n}$ (or $o(q^{2n}/n^4)$) requires signed cancellation inside the unhit layer $r(G) < K$.
+\item \emph{Characteristic two with arbitrary moving shifts.}
+As explained in Remark~\ref{rem:intro-odd-char}, replacing the elementary odd-characteristic Kloosterman fourth-moment proof of Section~\ref{p1:sec:lattice-root} with prime-power Kloosterman estimates in $\F_{2^k}[T]$ would extend Theorem~\ref{thm:main-odd} (for $\lambda_0 = 1$, $0 \ne h \in \V_n$) and Theorem~\ref{thm:kh-op} to characteristic two.
+\end{enumerate}
+
+% audit:fv-start
+\section{Computational verification, formalization status, and disclosure}
+\label{sec:verification}
+
+The algebraic identities, hybrid major-arc bijections, spectral Jensen compression inequalities, tensor-register moments, non-primitive short-divisor configurations, four-edge forbidden-event bounds, and exact Bareiss operator norms backing Sections~\ref{p1:sec:prelim}--\ref{p1:sec:kh} were verified in exact zero-float Python~3.14 arithmetic (pure \texttt{int}, \texttt{fractions.Fraction}, and $\Z[\omega]$) by the shared companion verification script \texttt{verify\_s278\_cartier\_and\_kh\_f3.py} (SHA-256 digest {\footnotesize\nolinkurl{3a2f50279dea84a641c09e692afe8ea368d9fec012c3e0239f8ba4310b126c48}}; specifically its suites \texttt{kernel}, \texttt{spectrum}, and \texttt{determinant}, while its remaining two suites test characteristic-three Cartier slices studied in a separate companion preprint).
+Executed independently under \texttt{py -3.14 -I -B}, all suites ($318$ output lines) pass with zero failures, including:
+\begin{itemize}[nosep]
+\item exhaustive enumeration of all $1{,}593{,}587$ admissible shifted-prime and Goldbach-reflection targets over $\F_3[T]$ for $6 \le n \le 12$ and both $f = \mu, \lambdaL$;
+\item exact Vaughan decompositions for $n = 8, 9$, segment-square failure counts for the extraction identity, hybrid major-arc Ramanujan checks for $(y, L) = (3, 1), (6, 2)$ and five variable determinants $H$, strict spectral Jensen compression inequalities, four-step tensor-register moment identities over $4^3$ line configurations, $33{,}141$ non-primitive configurations, and all $16$ four-edge forbidden-event patterns over $\F_3$ and $\F_9$;
+\item exact fraction-free Bareiss operator-norm certifications and gcd-binned off-diagonal fourth moments $Q_a$ for $9 \le n \le 12$ and $a \in \{2, 3, 4\}$.
+\end{itemize}
+{\sloppy
+Two supplementary zero-float edge-case scripts (\texttt{audit\_s278\_check.py} and \texttt{audit\_s278\_sec5\_7.py}) additionally verified composite-modulus Kloosterman orbit sizes, character folding, root-change invariance, and the Hankel rank lemma across all $3^6 = 729$ functionals on $\V_6$.
+All verification scripts and complete derivation manuscripts are archived publicly in the companion GitHub repository (\mbox{\url{https://github.com/429349613/fq-char3-two-point-chowla}}).
+These finite checks test algebraic identities and small-degree models; they do not substitute for the asymptotic proofs of Theorems~\ref{thm:main-odd} and~\ref{thm:kh-op}.\par
+}
+
+No Lean~4 formalization of Theorems~\ref{thm:main-odd} and~\ref{thm:kh-op} has yet been carried out; packaging a modular Lean~\texttt{v4.36.0} decomposition for the Goldbach Research Platform (\url{https://www.goldbach.tech}) is planned as future work.
+
+\subsection*{Tool and AI assistance disclosure}
+
+This work was developed with substantial assistance from AI systems (OpenAI GPT models and Google Antigravity / Gemini).
+\emph{Ideas and proofs:} the polynomial adaptation of determinant-moment amplification to arbitrary moving shifts and Goldbach reflections via hybrid Hayes groups, relative-primitive rank-two lattices, composite-modulus Kloosterman fourth moments, widened segment parameters, and the unweighted bilinear operator bounds were developed, drafted, and subjected to two independent multi-agent adversarial AI red-team audits, and reviewed by the authors.
+\emph{Calculations:} all exact zero-float Python verification scripts were written and executed in Python~3.14.
+\emph{Writing:} the English and Chinese LaTeX manuscripts were prepared with AI assistance and checked by the authors.
+The authors take full responsibility for the mathematical content, accuracy, and presentation of this paper.
+
+\section*{Acknowledgements}
+
+{\sloppy
+The authors thank the \texttt{OurGoldbachProofs} team (\mbox{\url{https://github.com/OurGoldbachProofs}}), the Goldbach Research Platform (\mbox{\url{https://www.goldbach.tech}}), and all community users and contributors on the platform for community infrastructure, open problem curation, and collaborative formal verification support.\par
+}
+
+{\raggedright
+\bibliographystyle{amsplain}
+\bibliography{refs}
+}
+
+\end{document}
