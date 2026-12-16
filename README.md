@@ -14,9 +14,10 @@
 
 ## Papers Included in This Repository
 
-### 1. Uniform Shifted-Prime Möbius Cancellation and Bilinear Factor Operators over Fixed Odd Finite Fields (`v0.3.0`)
+### 1. Uniform Shifted-Prime Möbius Cancellation and Bilinear Factor Operators over Fixed Odd Finite Fields (`v0.3.0`, [`hexagon:2612.02853`](https://hexagonmath.org/abs/2612.02853))
 - **Authors:** Changlong Du, HY Wang, Zihao Shen
-- **Files:** `paper/odd-shifted-prime-mobius/` (`main.pdf`, `main_zh.pdf`, `main.tex`, `main_zh.tex`, `refs.bib`, `claim_ledger.md`)
+- **Preprint:** [`hexagon:2612.02853`](https://hexagonmath.org/abs/2612.02853) (`2612.02853v1`)
+- **Files:** `paper/odd-shifted-prime-mobius/` (`main.pdf`, `main_zh.pdf`, `main.tex`, `main_zh.tex`, `refs.bib`, `claim_ledger.md`, `SUBMITTED.md`)
 - **Main Results (written proof + zero-float finite checks; Lean 4 formalization pending):**
   - **Theorem 1.1:** For every fixed finite field $\mathbb{F}_q$ of odd characteristic ($q = p^k$, $p \ge 3$), $f \in \{\mu, \lambda_{\mathrm{L}}\}$, and every $\varepsilon > 0$,
     $$\sup_{\lambda_0, h} \frac{1}{\pi_q(n)} \left|\sum_{P \in \mathcal{P}_n} f(\lambda_0 P + h)\right| \ll_{q,\varepsilon} n^{-1/2+\varepsilon},$$
@@ -26,9 +27,10 @@
     with a segment-hit decomposition $K_h = K_{\mathrm{hit}} + K_{\mathrm{low}}$ achieving arbitrary polynomial saving $\|K_{\mathrm{hit}}\|_{\mathrm{op}} \ll_{q,c,\varepsilon,A} q^{n/2} n^{-A}$.
   - **External inputs:** Solely the Weil--Rhin Riemann hypothesis for mixed Hayes $L$-functions.
 
-### 2. Binary Goldbach Approximations, Pure One-Dimensional Exponential Chowla, and Cartier Slices in Characteristic Three (`v0.3.0`)
+### 2. Binary Goldbach Approximations, Pure One-Dimensional Exponential Chowla, and Cartier Slices in Characteristic Three (`v0.3.0`, [`hexagon:2612.02854`](https://hexagonmath.org/abs/2612.02854))
 - **Authors:** Changlong Du, HY Wang, Zihao Shen
-- **Files:** `paper/char3-goldbach-and-cartier-slices/` (`main.pdf`, `main_zh.pdf`, `main.tex`, `main_zh.tex`, `refs.bib`, `claim_ledger.md`)
+- **Preprint:** [`hexagon:2612.02854`](https://hexagonmath.org/abs/2612.02854) (`2612.02854v1`)
+- **Files:** `paper/char3-goldbach-and-cartier-slices/` (`main.pdf`, `main_zh.pdf`, `main.tex`, `main_zh.tex`, `refs.bib`, `claim_ledger.md`, `SUBMITTED.md`)
 - **Main Results (written proof + exact rational certificates & zero-float checks; Lean 4 formalization pending):**
   - **Theorem 1.1 (Part 1, $\mathbb{F}_3[T]$):**
     - *(a)* Natural-scale $\gg \mathcal{X}_h$ shifted-prime and binary Goldbach representations with $\mu^2(G(P)) = 1$, $p^-(G(P)) > n/17$, and $\Omega(G(P)) \in \{1, 3\}$ ($\ge 0.0168\,\mathcal{X}_h$) or $\{2, 4\}$ ($\ge 1.813\,\mathcal{X}_h$).

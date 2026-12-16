@@ -40,6 +40,16 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "https://hexagonmath.org/abs/2612.02853",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://hexagonmath.org/abs/2612.02854",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
       "identifier": "https://hexagonmath.org/abs/2612.02389",
       "relation": "isDocumentedBy",
       "scheme": "url"
