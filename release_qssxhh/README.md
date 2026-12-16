@@ -1,3 +1,6 @@
+已经完成F3，部分F5，并且把大奇数压到足够小的范围。目前离全整数域 还剩下中间约130个域在做
+
+
 # Uniform Exponential Two-Point Chowla Conjecture in Characteristic Three
 
 **Author:** Zihao Shen (University of Oxford, `zihao.shen@bnc.ox.ac.uk`)  
