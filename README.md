@@ -6,7 +6,7 @@
 - **Zihao Shen** (University of Oxford, ORCID: [0009-0004-8224-569X](https://orcid.org/0009-0004-8224-569X))
 - **Zhengwang Luo** (Sichuan University, ORCID: [0009-0003-2405-648X](https://orcid.org/0009-0003-2405-648X)) — joint two-proof preprint [`hexagon:2612.02389`](https://hexagonmath.org/abs/2612.02389)
 
-**Zenodo DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25242478.svg)](https://doi.org/10.5281/zenodo.25242478) (Concept DOI: `10.5281/zenodo.25242478`; `v0.1.0`: [`10.5281/zenodo.25242479`](https://doi.org/10.5281/zenodo.25242479); `v0.2.0` & `v0.3.0` archived via GitHub Releases)  
+**Zenodo DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25242478.svg)](https://doi.org/10.5281/zenodo.25242478) (Concept DOI: `10.5281/zenodo.25242478`; `v0.1.0`: [`10.5281/zenodo.25242479`](https://doi.org/10.5281/zenodo.25242479); `v0.2.0`: [`10.5281/zenodo.25282923`](https://doi.org/10.5281/zenodo.25282923); `v0.3.0`: [`10.5281/zenodo.25286331`](https://doi.org/10.5281/zenodo.25286331))  
 **Series:** Part IV of the finite-field Chowla & Goldbach series (following Part I [`CappuChira/fq-char2-full-chowla-collapse`](https://github.com/CappuChira/fq-char2-full-chowla-collapse), Part II [`CappuChira/fq-char2-chowla-monodromy`](https://github.com/CappuChira/fq-char2-chowla-monodromy), Part III [`429349613/fq-char2-superpoly-chowla`](https://github.com/429349613/fq-char2-superpoly-chowla), and odd-characteristic companion [`CappuChira/fq-char3-chowla-legendre`](https://github.com/CappuChira/fq-char3-chowla-legendre))  
 **License:** MIT
 
