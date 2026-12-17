@@ -1,6 +1,6 @@
 {
-  "title": "Part IV: Fixed Odd-Characteristic Shifted-Prime Mobius Cancellation, Characteristic-Three Goldbach Approximations, Pure-1D Exponential Chowla, and Cartier Slices",
-  "description": "Research archive for Part IV of the finite-field Chowla and Goldbach series. Includes: (1) Uniform shifted-prime and Goldbach-reflection Mobius/Liouville cancellation O_{q,eps}(n^{-1/2+eps}) and unweighted bilinear operator bounds ||K_h||_{op} << q^{n/2} n^{-1/2+eps} across every fixed odd finite field F_q[T] (paper/odd-shifted-prime-mobius/); (2) Natural-scale {1,3} and {2,4} binary Goldbach representations, two-sided cofactor projections (38/35 and pure-1D 8min+7max), Hayes Weil-RH zero-1+1 obstruction, pure-1D exponential two-point Chowla across all F_{3^k}[T], and Cartier zero-second-derivative slice theory over F_3[T] (paper/char3-goldbach-and-cartier-slices/); (3) Bilingual joint two-proof preprint hexagon:2612.02389v2 with 19/19 Lean 4.36.0 community tasks accepted on goldbach.tech (paper/joint-two-proofs/ and lean_desk_manifests/); (4) Six complete derivation manuscripts (manuscripts/S272--S278); and (5) Twelve standalone zero-float Python 3.14 verification scripts (python/).",
+  "title": "Part IV: Twin Primes and Binary Goldbach over Finite Fields, Odd-Characteristic Shifted-Prime Mobius Cancellation, Exponential Chowla, and Cartier Slices",
+  "description": "Research archive for Part IV of the finite-field Chowla and Goldbach series. Includes: (1) On Twin Primes and Goldbach Representations over Finite Fields (hexagon:2612.03481v1, paper/all-finite-fields-twin-goldbach/): unconditional uniform existence across every fixed F_q[T] (q = p^a >= 2), exact 1+o_q(1) Hardy-Littlewood asymptotics for all q = 2^a, all q = 3^a, all odd q >= 1087, and q = 625, unconditional breach of the 5v+2u=3 barrier tightening E(q) <= 0.001890 (> 99.8110%), E(5^a) <= 0.0000119, E(7^a) <= 0.0000723 on the remaining 189 small odd fields, and Mobius-hyperbola 52.26% exponential cancellation with 12 bundled zero-float Python 3.14 verification scripts; (2) Uniform shifted-prime and Goldbach-reflection Mobius/Liouville cancellation O_{q,eps}(n^{-1/2+eps}) and unweighted bilinear operator bounds ||K_h||_{op} << q^{n/2} n^{-1/2+eps} across every fixed odd finite field F_q[T] (hexagon:2612.02853v1, paper/odd-shifted-prime-mobius/); (3) Characteristic-three {1,3}/{2,4} Goldbach representations, pure-1D exponential Chowla, and Cartier slice theory (hexagon:2612.02854v1, paper/char3-goldbach-and-cartier-slices/); (4) Bilingual joint two-proof preprint hexagon:2612.02389v2 with 19/19 Lean 4.36.0 community tasks accepted on goldbach.tech (paper/joint-two-proofs/); and (5) Complete derivation manuscripts and standalone zero-float Python 3.14 verification scripts.",
   "upload_type": "software",
   "license": "MIT",
   "creators": [
@@ -25,20 +25,28 @@
     }
   ],
   "keywords": [
-    "Chowla conjecture",
+    "Twin primes",
     "Goldbach conjecture",
+    "Chowla conjecture",
     "Mobius function",
     "Liouville function",
     "shifted primes",
     "function fields",
     "odd characteristic",
     "characteristic three",
+    "automorphic spectral bounds",
+    "hyper-Kloosterman sums",
     "determinant-moment amplification",
     "Bombieri-Weil bound",
     "Cartier slices",
     "Selberg sieve"
   ],
   "related_identifiers": [
+    {
+      "identifier": "https://hexagonmath.org/abs/2612.03481",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
     {
       "identifier": "https://hexagonmath.org/abs/2612.02853",
       "relation": "isDocumentedBy",

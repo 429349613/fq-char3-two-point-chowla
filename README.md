@@ -1,4 +1,4 @@
-# Part IV: Odd-Characteristic Shifted-Prime Möbius Cancellation, Characteristic-Three Goldbach Approximations, Exponential Chowla, and Cartier Slices
+# Part IV: Twin Primes and Goldbach Representations over Finite Fields, Odd-Characteristic Shifted-Prime Möbius Cancellation, Exponential Chowla, and Cartier Slices
 
 **Authors & Collaborators:**
 - **Changlong Du** (Independent Researcher, ORCID: [0000-0002-2506-2270](https://orcid.org/0000-0002-2506-2270))
@@ -14,7 +14,16 @@
 
 ## Papers Included in This Repository
 
-### 1. Uniform Shifted-Prime Möbius Cancellation and Bilinear Factor Operators over Fixed Odd Finite Fields (`v0.3.0`, [`hexagon:2612.02853`](https://hexagonmath.org/abs/2612.02853))
+### 1. On Twin Primes and Goldbach Representations over Finite Fields (`v0.4.0`, [`hexagon:2612.03481`](https://hexagonmath.org/abs/2612.03481))
+- **Authors:** Changlong Du, Zihao Shen, HY Wang
+- **Preprint:** [`hexagon:2612.03481`](https://hexagonmath.org/abs/2612.03481) (`2612.03481v1`)
+- **Files:** `paper/all-finite-fields-twin-goldbach/` (`main.pdf`, `main_zh.pdf`, `main.tex`, `main_zh.tex`, `refs.bib`, `claim_ledger.md`, `derivation_zh.md`, `SUBMITTED.md`, and 12 bundled zero-float Python 3.14 verification scripts in `scripts/`)
+- **Main Results (char-2 formalized end-to-end in Lean 4.36; odd-char written proof + 12 zero-float finite/certificate scripts; odd-char Lean 4 formalization pending):**
+  - **Theorem 1.1 (Unconditional Uniform Existence & Exact Asymptotics):** For every fixed finite field $\mathbb{F}_q$ ($q = p^a \ge 2$), both the twin-prime and binary Goldbach conjectures hold unconditionally and uniformly in all admissible shifts/reflections for sufficiently large $n$. Exact $1 + o_q(1)$ Hardy--Littlewood asymptotics hold uniformly for every $q = 2^a \ge 2$, every $q = 3^a \ge 3$, every odd prime power $q \ge 1087$, and $q = 625$.
+  - **Theorem 1.1(4) & Theorem 6.1 (Unconditional Breach of $5v + 2u = 3$ on the Remaining 189 Odd Fields):** An unrestricted rough-denominator fourth-moment multiplicative bootstrap combined with axis-swapped Type I $\mathrm{PGL}_2$ deletes the breach polygon $\Delta_{\mathrm{breach}}^*$ (area $1/6384$, penetration $-3/76$), tightening the uniform two-sided relative error to $E(q) \le 0.001890$ (above $99.8110\%$ precision), with $E(5^a) \le 0.0000119$ and $E(7^a) \le 0.0000723$.
+  - **Theorem 1.2, Theorem 1.3 & Theorem 6.7 (Automorphic/Cohomological Frontiers & Möbius--Hyperbola Core):** Sixfold reflection collapse, squarefree hyper-Kloosterman $\mathrm{Kl}_3$ Type I/II deletion, restricted-sphere and Laurent-variance spectral identities, and an exact unrough Möbius--hyperbola decomposition with exponential cancellation over $52.26\%$ ($10217/19551$) of the upper triangle across all fixed $q \ge 2$, alongside certified 4-variable Euler-characteristic, Cartier deweighting ($\Omega(n^{-1/2}) \gg n^{-4}$), and parity-LP obstructions.
+
+### 2. Uniform Shifted-Prime Möbius Cancellation and Bilinear Factor Operators over Fixed Odd Finite Fields (`v0.3.0`, [`hexagon:2612.02853`](https://hexagonmath.org/abs/2612.02853))
 - **Authors:** Changlong Du, HY Wang, Zihao Shen
 - **Preprint:** [`hexagon:2612.02853`](https://hexagonmath.org/abs/2612.02853) (`2612.02853v1`)
 - **Files:** `paper/odd-shifted-prime-mobius/` (`main.pdf`, `main_zh.pdf`, `main.tex`, `main_zh.tex`, `refs.bib`, `claim_ledger.md`, `SUBMITTED.md`)
@@ -27,7 +36,7 @@
     with a segment-hit decomposition $K_h = K_{\mathrm{hit}} + K_{\mathrm{low}}$ achieving arbitrary polynomial saving $\|K_{\mathrm{hit}}\|_{\mathrm{op}} \ll_{q,c,\varepsilon,A} q^{n/2} n^{-A}$.
   - **External inputs:** Solely the Weil--Rhin Riemann hypothesis for mixed Hayes $L$-functions.
 
-### 2. Binary Goldbach Approximations, Pure One-Dimensional Exponential Chowla, and Cartier Slices in Characteristic Three (`v0.3.0`, [`hexagon:2612.02854`](https://hexagonmath.org/abs/2612.02854))
+### 3. Binary Goldbach Approximations, Pure One-Dimensional Exponential Chowla, and Cartier Slices in Characteristic Three (`v0.3.0`, [`hexagon:2612.02854`](https://hexagonmath.org/abs/2612.02854))
 - **Authors:** Changlong Du, HY Wang, Zihao Shen
 - **Preprint:** [`hexagon:2612.02854`](https://hexagonmath.org/abs/2612.02854) (`2612.02854v1`)
 - **Files:** `paper/char3-goldbach-and-cartier-slices/` (`main.pdf`, `main_zh.pdf`, `main.tex`, `main_zh.tex`, `refs.bib`, `claim_ledger.md`, `SUBMITTED.md`)
@@ -39,7 +48,7 @@
   - **Theorem 1.2 (Part 2, all fixed $\mathbb{F}_{3^k}[T]$):** Intrinsic Hilbert-projection upgrade of two-point Chowla and linear-level progressions for $\mu, \lambda_{\mathrm{L}}$ to uniform exponential decay $O_q(q^{-c_q n})$ using solely 1D mixed Bombieri--Weil bounds.
   - **Theorem 1.3 (Part 2, $\mathbb{F}_3[T]$ Cartier slices):** Zero-second-derivative slice Type I equidistribution strictly to $2/3$ (via Deligne Weil II + tame GOS), flat-slice shifted-prime cancellation ($h_2 = 0$), general-$h_2$ exception bound $O_{a_0}(\xi^{-2}\log n)$, non-flat double-symbol cancellation to $2/9$ (with a $(2/3, 2/9)$ abstract partition countermodel), and exact three-axis norm $\|M_0\|_{\mathrm{op}} = 3^{n/4+o(n)}$.
 
-### 3. Two Independent Proofs of the Two-Point Chowla Conjecture in Characteristic Three (`v0.1.0` / `v0.2.0`)
+### 4. Two Independent Proofs of the Two-Point Chowla Conjecture in Characteristic Three (`v0.1.0` / `v0.2.0`)
 - **Authors:** Zhengwang Luo, Changlong Du, HY Wang
 - **Preprint:** [`hexagon:2612.02389`](https://hexagonmath.org/abs/2612.02389) (`v2`)
 - **Files:** `paper/joint-two-proofs/` (`main.pdf`, `main_zh.pdf`, `main.tex`, `main_zh.tex`, `refs.bib`, `SUBMITTED.md`), standalone Part II files `paper/main.{tex,pdf}`, `paper/main_zh.{tex,pdf}`, `paper/derivation_zh.md`, `paper/claim_ledger.md`, and `lean_desk_manifests/part2_goldbach_desk_11_verified.json`.
@@ -86,10 +95,26 @@ All scripts use pure Python 3.14 standard library (`int`, `fractions.Fraction`, 
 | `python/audit_s278_check.py` | Supplementary edge-case audit | 0 | `6cd1f390a0207ddbd81240b8a13487fe0893c6213da889e7eddd9feb9a8fdb3b` |
 | `python/audit_s278_sec5_7.py` | Supplementary §§5–7 audit | 0 | `4e189296b7696115efc6286acce150a7429472cb2ada032980c11399fcaadee3` |
 
+### `v0.4.0` Paper (`paper/all-finite-fields-twin-goldbach/scripts/`, 12 dual-run verified scripts)
+| Script | Scope | Fail | SHA-256 |
+|---|---|---:|---|
+| `verify_merged_clean_bounds.py` | Pre-breach quadrature ($E \le 0.002075$) | 0 | `c0258dcfc0a5443a1508d5360f22362c315551b5c1f788438da09987d7cb8f92` |
+| `verify_s300_all_odd_fq_lower_bound.py` | Zero-automorphic $520{,}710$-rect bound ($E \le 0.016477$) | 0 | `08b92b1e957f7938cfb091d88eb957637c2b7e41d5e552d95a440a6fabc6b780` |
+| `verify_s302_full_asymptotic_pocket.py` | Exact rational $5v + 2u > 3$ margins & $\Delta_{\mathrm{rem}}$ vertices | 0 | `7b7a90f086d394e671b1e50d3c1cd639310f749f080ba8ace7e1d07a3c992c7f` |
+| `verify_s304_minor_arc_and_kl3.py` | Sixfold reflection collapse, AP 4th moment, $\mathrm{Kl}_3$ GOS | 0 | `52b9a104f9a8c380259875916b10868c4b90435914bbfdfef9b9022fa180ef68` |
+| `verify_s305_cp_dispersion.py` | $48{,}324$ five-form checks, Laurent variance, Walsh–Hadamard | 0 | `e9bd126382b603bb5fcce87db709f5527401a5ecbcc1a087d229c1bac8922eb5` |
+| `verify_s306_ab_collision_ledger.py` | $10{,}229$ collision-CRT and pairing checks | 0 | `d52de4e38f6af95623fd318b6aec7c06670b0ceb21726d5af38ebb8434549170` |
+| `verify_s307_rk_cartier.py` | Wronskian, $2\times$ smoothness, pure-$D$ Cartier $R_0^k$ reduction | 0 | `da3fd4f7d3142aa6c55846ecada3d911c678147c9b520cadadc1dc0f3543b66b` |
+| `verify_s308_breach_quadrature.py` | Post-breach $E \le 0.001890$, $p = 5, 7$, S309 core areas | 0 | `54c71a1ccbefc5a338f2f5cadcc9bb2670daebf50447faf1a4906f23ffb7dd84` |
+| `verify_s308_redteam_oracle.py` | Parseval wall & finite-field breach oracle | 0 | `09509074386eafde2b634c7e6be0116b4ef79fb218814833792aa886f6bc822b` |
+| `verify_s308_scout12_master.py` | $3{,}108$ $50$-var K4 $\mathbb{Q}$-LPs (`max_excess=0`), $336$ $\mathbb{F}_3[T]$ checks | 0 | `e2051647dfd149d9c55292a51d859593947b8b0985b16c810ca878eea187af69` |
+| `verify_s308_scout13_master.py` | $3{,}432$ $178$-var K6 $\mathbb{Q}$-LPs & sharpness walls | 0 | `793041c024609e931adfbfabbb9d50b7ce8ee73b107f7d9d19f96f7d17021973` |
+| `verify_s309_hyperbola_oracle.py` | $228{,}368$ $\mathbb{Z}[\zeta_3], \mathbb{Z}[\zeta_5]$ reciprocity, Witt–Necklace, parity LPs | 0 | `eec019c21d81120b2069932f99ec9e9f6bdf98b164cff7e97c396efa1762aafa` |
+
 ---
 
 ## Honest Scope & Formalization Boundaries
 
-- **Verified in Lean 4.36.0:** All 19 community tasks for the joint two-point Chowla preprint (`hexagon:2612.02389v2`, `paper/joint-two-proofs/`) are accepted on `goldbach.tech` with standard axioms `{propext, Classical.choice, Quot.sound}`.
-- **Not yet formalized in Lean 4:** The new `v0.3.0` theorems in `paper/odd-shifted-prime-mobius/` and `paper/char3-goldbach-and-cartier-slices/` are written proofs backed by the classical analytic/cohomological inputs cited in the texts and the exact finite/certificate checks in `python/`; modular Lean 4 formalization is planned as future work.
-- **Open problems explicitly not claimed:** Binary Goldbach $1+1$ over fixed $\mathbb{F}_q[T]$, exponential saving on the full unweighted operator norm $\|K_h\|_{\mathrm{op}}$, and exception-free shifted-prime cancellation on non-flat Cartier slices ($h_2 \ne 0$).
+- **Verified in Lean 4.36.0:** All 19 community tasks for the joint two-point Chowla preprint (`hexagon:2612.02389v2`, `paper/joint-two-proofs/`) are accepted on `goldbach.tech` with standard axioms `{propext, Classical.choice, Quot.sound}`. Characteristic-two uniform twin primes and binary Goldbach (`Theorem 1.1(1)` of `hexagon:2612.03481v1`) are formalized end-to-end in Lean 4.36 in the companion repository (`429349613/fq-char2-superpoly-chowla`, `v1.0.0`).
+- **Not yet formalized in Lean 4:** The odd-characteristic theorems in `paper/all-finite-fields-twin-goldbach/` (`hexagon:2612.03481v1`), `paper/odd-shifted-prime-mobius/` (`hexagon:2612.02853v1`), and `paper/char3-goldbach-and-cartier-slices/` (`hexagon:2612.02854v1`) are written analytic proofs backed by the cited classical inputs and exact zero-float Python 3.14 finite/certificate checks; modular Lean 4 formalization is planned as future work.
+- **Open problems explicitly not claimed:** Exact $E(q) = 0$ on the remaining $189$ odd prime powers $q < 1087$ ($p \ge 5$, $q \ne 625$), exponential saving on the full unweighted operator norm $\|K_h\|_{\mathrm{op}}$, and exception-free shifted-prime cancellation on non-flat Cartier slices ($h_2 \ne 0$).
