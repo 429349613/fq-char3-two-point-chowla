@@ -34,6 +34,7 @@ Complete per-file original timestamps and SHA-256 digests for all **291** archiv
 - **2026-12-16 (`00:02:57` – `19:00:05 +08:00`)**:
   - `12:39:26`–`16:03:07`: Closing `ALL-CASE 66-Cell` pipeline — zero-FFT `(G2)` with 1-step $T^q-T$ Frobenius resonance shift (`exp295`, `13:59:02`), zero-matrix-squaring `S4`/`S6` (`exp300`/`exp303`/`exp307`, `15:06:07`), matrix-free `P`-space & `Tr(U_r^4)` anti-Spike (`exp302`/`exp306`, `15:06:54`), `0`-`r`-loop congruence bridge & `S23`–`S25` Rank-1/`w_adv` stress (`exp305`/`exp309`, `15:20:40`), and unified 66-cell cross-coupling audit (`exp301`, `16:03:07`).
   - `16:14:29`–`19:00:05`: Consolidated `ODD_Q_COMPACT_BOX_BLUEPRINT.md` (`835 KB`), `RESEARCH_NOTEBOOK.md` (`464 KB`), and `HANDOFF_GUIDE.md` (`18:59:51`).
+  - `23:38:06`–`23:56:32`: Consolidated **Round 4 + K01/K02 Independent Audit** (`round4_plus_k01_k02_audit/`, 33 files: 9 proof documents, 6 compiled Mathlib Lean 4.36.0 modules totaling 91 theorems, exact `Fraction` K01/K02 & Assault A/B audits), formally retiring `exp295` (`d_2 >= q` resonance failure + `N02/N03/N04`) in favor of Round 4's pointwise-in-$H$ operator norm reduction (`Outer.md` O2).
 
 ---
 
@@ -44,12 +45,13 @@ Complete per-file original timestamps and SHA-256 digests for all **291** archiv
 | Path | Count / Size | Description |
 |---|---|---|
 | [`HANDOFF_GUIDE.md`](HANDOFF_GUIDE.md) | 1 file | Concise `ALL-CASE 66-Cell` takeover guide, zero-overlap boundary with `S271`–`S278`, honest status matrix, last-mile tasks, and verified dead-ends |
+| `round4_plus_k01_k02_audit/` | **33 files** | Consolidated Round 4 verification package (`round4/`, 30 files incl. **91 compiled Mathlib Lean 4.36.0 theorems**) + exact `Fraction` audits of K01/K02 (`k01_funnel_and_k02_audit.py`) & Routes A/B (`assault_A_B_exact_audit.py`) + [`SUMMARY_AND_AUDIT_REPORT.md`](round4_plus_k01_k02_audit/SUMMARY_AND_AUDIT_REPORT.md) |
 | `docs/ODD_Q_COMPACT_BOX_BLUEPRINT.md` | 1 file | Master technical blueprint (see especially `Sec 285`–`Sec 308`) |
 | `docs/RESEARCH_NOTEBOOK.md` | 1 file | Chronological research log |
 | `docs/exp29_colab_gpu_m4_m5_results.md`, `docs/exp49_colab_gpu_results.md` | 2 files | Colab GPU sweep logs (`m=4,5` and `exp49`) |
 | `lean_certs/OddQ*.lean` | **10 files (972 theorems/lemmas)** | Standalone zero-Mathlib Lean `v4.36.0` kernel certificates (detailed below) |
 | `scripts/*.py` | **276 files** | Pure-stdlib Python 3.10+ probe & audit scripts covering odd-$q$ (`exp1`–`exp309`, excluding standalone `exp*_Z_*.py`) |
-| [`TIMELINE_AND_SHA256SUMS.tsv`](TIMELINE_AND_SHA256SUMS.tsv) | 291 rows | Chronological table sorted by original source mtime (`mtime_utc8`, `mtime_utc`, `bytes`, `sha256`, `relative_path`) |
+| [`TIMELINE_AND_SHA256SUMS.tsv`](TIMELINE_AND_SHA256SUMS.tsv) | 324 rows | Chronological table sorted by original source mtime (`mtime_utc8`, `mtime_utc`, `bytes`, `sha256`, `relative_path`) |
 | [`SHA256SUMS.txt`](SHA256SUMS.txt) | All files | Complete SHA-256 verification ledger |
 
 ### 2.2 Standalone Zero-Mathlib Lean 4.36.0 Kernel Certificates (`lean_certs/`, 972 Declarations Total)
@@ -69,41 +71,42 @@ Complete per-file original timestamps and SHA-256 digests for all **291** archiv
 
 *(All 10 files have `import Mathlib` count = 0 and `axiom` declaration count = 0.)*
 
-### 2.3 Honest Mathematical Status Matrix (`[3, 500]`, all 106 odd prime powers)
+### 2.3 Honest Mathematical Status Matrix (incl. Round 4 + K01/K02 Audit)
 
-- **Closed (zero-FFT, zero-congruence-loop, zero-empirical-float)**:
-  - **`(G2)` Main-Term Cancellation (`exp295`)**: $q_0 = 21.376$ (`KR`: `16.408 / 11.020 / 9.377`), `8/8 OLS_q < 0`, including 1-step $T^q - T$ Frobenius resonance shift avoidance.
-  - **Unified 66-Cell DAG Audit (`exp301`)**: `16.000..30.418 < 45.563` (`GL_2(5/8)`), `14/14` shifted rows leak-free, `8/8 OLS_q <= 0`.
-- **De-proxied & Matrix-Square-Free (last-mile analytic closure remaining)**:
-  - **`54`-Cell Hybrid (`exp300` -> `exp303` -> `exp307`)**: `S4_q0 = 16.945`, `S6_q0 = 11.845`; `exp307` still evaluates `4`-tuple $B_{Kp}$ and $R_i$ via 1D row streaming inner products (not yet replaced by a closed growing-loop-free analytic dispersion bound).
-  - **`(G1)` 4-Tuple & Matrix-Free `P`-Space (`exp302` -> `exp306`)**: `Tr4ex`/`q2Hyb` reaches `16.000` (`66/66`, Spike A/B resistant), while $A_F^2$ in `Tr4ex` still scans 1D row inner products.
-  - **`(G1)` `0`-`r`-Loop Congruence Bridge (`exp297` -> `exp305` -> `exp309`)**: `0`-`r`-loop `B173` gives `U=3: 22.392 / U=2: 34.095 < 45.563`, but **`S23`–`S25` Rank-1 / `w_adv` counterexamples** show the cross-$P$ `[1^4]` coefficient `(1+q_fib/q^m)` is NOT a universal matrix inequality and still requires a direct additive Fourier / Weil / Bombieri–Weil proof from $w_{II,\perp U}$ (or reverting to analytic dispersion in the 4-tuple split).
+- **What is rigorously proved in Round 4 (`round4_plus_k01_k02_audit/`)**:
+  - **Pointwise-in-$H$, projection-free operator norm reduction (`round4/Outer.md` O2)**: For real signed Vaughan weights ($U = V = n/16$) across all 66 cells ($d, b \ge 128k$, $d + b \le 296k$, $n = 400k$), $\sup_H q^{-(d+b)/2} \max\{\|M - S_{\mathrm{deep}}\|_{\mathrm{op}}, \|R_{76k} - S_{\mathrm{deep}}\|_{\mathrm{op}}\} \le q^{-18k + o(n)}$, completely bypassing the refuted `exp295` (`N02/N03/N04`).
+  - **91 compiled Mathlib Lean 4.36.0 (`fc4f59e5`) theorems** across `AngleBudget.lean` (6), `GramPoint.lean` (26), `HalfConductor.lean` (13), `OperatorBudget.lean` (13), `RectangleBudget.lean` (17), and `SparseUnitary.lean` (16), all checked with zero `sorryAx` and zero analytic axioms injected.
+  - **Quantitative method obstruction (`round4/JointTest.md`)**: No proof relying solely on single-character Hayes–Weil bounds `(R3)` can exceed `34k` squared saving ($q_0 \ge 417.572 > 359.593$).
+- **Historical Early Pipeline Status (`exp295`–`exp309`) & Superseded Claims**:
+  - **`(G2)` `exp295` (SUPERSEDED / REFUTED asymptotically)**: Although `exp295` closed finite tests (`n <= 10`) without FFT/loops, the Round 4 audit (`round4/DAG19_review.tsv` + `assault_A_B_exact_audit.py`) proves the shift $\deg((H - P_{\mathrm{shift}}) \bmod (T^q - T)) \ge d_2$ is mathematically impossible once $d_2 \ge q$ (since $\deg(F \bmod (T^q - T)) \le q - 1$), alongside counterexamples on `N02/N03/N04`. Superseded by Round 4 `Outer.md` O2.
+  - **`54`-Cell Hybrid & `(G1)` (`exp306`/`exp307`/`exp309`)**: `exp306`/`exp307` removed `opM_lat` (`F49`) and matrix squaring, leaving 1D row inner products unclosed; `exp309` `0`-`r`-loop `[1^4]` fails `S23`–`S25` Rank-1/`w_adv` counterexamples; `exp320` Landreau + Hölder leaves a `79.5k`-wide uncovered Type-II band $d_b \in (34.5k, 114k)$ on $(37, 37)$.
+- **Exact Remaining Blockers Keeping `q_0 < 359.593` Open (`round4/check_progress.py --gate` exits `2`)**:
+  - **`K01` (`R06` / `H02`)**: At $e=182k, c=218k, j=36k$, current squared saving is `0` vs. the required `35k` for `< 359.593` (invariant under $(U, V)$ across all 66/66 cells); Paths 1A ($Q=PA$ + Sawin–Shusterman) and 1B ($S_{\mathrm{deep}}$ cross-mod $E$ swap) are exact no-gos (`audit_extensions/k01_funnel_and_k02_audit.py`).
+  - **`K02` & `L02`**: Outer vector $\ell^2$ budget, non-2 leading coefficient, prime powers $\pi^r$, Gevrey boundary matching, and the end-to-end Lean theorem remain open pending `K01`.
 
 ### 2.4 Verified Dead-Ends (Do Not Repeat)
 
-1. `opM_lat = (\sqrt{d_{max,M}}+\sqrt{d_{max,N}})^2` (`exp303` `F49`) — fails `40.0 < 100.0` on $10\times 10$ Rank-1 matrix.
-2. Universalization of `0`-`r`-loop `[1^4]` under Rank-1 / `w_adv` / Hadamard matrices (`exp309` `S23`–`S25`).
-3. `Q_2` equidistribution under `S43` Rank-1 Spike (`exp293` / `exp298`).
-4. Uncentered `+m/2` inflation (`exp272` / `exp303`, blows threshold to `22,211.58`) & empirical calibrated decimals.
-5. Unshifted $T^q - T$ field-equation resonance (`exp295` / `exp301`).
-6. Gysin $2j > L$ wall (`exp3`), linear characteristic-3 Cartier–Manin matrix (`exp12`), dual trace Gauss sum `HIGH_TAIL` (`exp11`), 1D fixed-$B$ CF pencil (`exp9`), and parity-swapping dual CF collar (`exp15`).
+1. **`exp295` `(G2)` $T^q - T$ resonance avoidance for $d_2 \ge q$ & `N02/N03/N04`** (`round4/DAG19_review.tsv`, `assault_A_B_exact_audit.py`).
+2. **K01 Path 1A ($Q=PA$ + Sawin–Shusterman) & Path 1B ($S_{\mathrm{deep}}$ cross-mod $E$ swap)** (`k01_funnel_and_k02_audit.py` — `44k` dead zone, `34k` `(R3)` ceiling, Betti $2^{Y_2}$ / $2^e$ blowup to $q_0 \ge 9,931$).
+3. **`exp320` Landreau + Hölder on real signed Vaughan weight $w_2$** (`assault_A_B_exact_audit.py` — `79.5k` uncovered Type-II band $d_b \in (34.5k, 114k)$).
+4. `opM_lat = (\sqrt{d_{max,M}}+\sqrt{d_{max,N}})^2` (`exp303` `F49`) — fails `40.0 < 100.0` on $10\times 10$ Rank-1 matrix.
+5. Universalization of `0`-`r`-loop `[1^4]` under Rank-1 / `w_adv` / Hadamard matrices (`exp309` `S23`–`S25`).
+6. `Q_2` equidistribution under `S43` Rank-1 Spike (`exp293` / `exp298`), uncentered `+m/2` inflation (`exp272`/`exp303`), Gysin $2j > L$ wall (`exp3`), Cartier–Manin (`exp12`), trace Gauss dual (`exp11`), 1D fixed-$B$ CF pencil (`exp9`), and parity-swapping dual CF collar (`exp15`).
 
 ---
 
 ## 3. Quick Reproduction
 
 ```bash
-# Verify SHA-256 manifest (from inside release_nap_odd_q_downward/)
+# Verify SHA-256 manifests
 sha256sum -c SHA256SUMS.txt
+(cd round4_plus_k01_k02_audit/round4 && sha256sum -c SHA256SUMS.txt)
+
+# Run Round 4 + K01/K02 honest verification & exact Fraction audits
+(cd round4_plus_k01_k02_audit && python -I -B -X utf8 round4/replay.py --mode python)
+(cd round4_plus_k01_k02_audit && python -B -I audit_extensions/k01_funnel_and_k02_audit.py)
+(cd round4_plus_k01_k02_audit && python -B -I audit_extensions/assault_A_B_exact_audit.py)
 
 # Verify standalone zero-Mathlib Lean 4.36.0 certificates
 for f in lean_certs/*.lean; do lean "$f"; done
-
-# Run core odd-q ALL-CASE 66-Cell audits (Python 3.10+ stdlib; uses gcc -O3 -fopenmp if present)
-cd scripts
-python -B -I exp295_allcase_2poly_G2_zero_FFT_and_qpr_Frobenius_resonance_avoidance_closure.py
-python -B -I exp306_allcase_2poly_G1_zero_Ur_4tuple_TrUr4_and_matfree_Pspace_closure.py
-python -B -I exp307_allcase_2poly_col_McopH_zero_squaring_4cycle_6cycle_S4_S6_closure.py
-python -B -I exp309_allcase_2poly_G1_analytic_cong_proof_bridge_and_kurtUB_tightening.py
-python -B -I exp301_allcase_2poly_66cell_unified_proof_chain_audit_and_cross_coupling.py
 ```
