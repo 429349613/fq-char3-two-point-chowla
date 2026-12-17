@@ -6,7 +6,7 @@
 - **Zihao Shen** (University of Oxford, ORCID: [0009-0004-8224-569X](https://orcid.org/0009-0004-8224-569X))
 - **Zhengwang Luo** (Sichuan University, ORCID: [0009-0003-2405-648X](https://orcid.org/0009-0003-2405-648X)) — joint two-proof preprint [`hexagon:2612.02389`](https://hexagonmath.org/abs/2612.02389)
 
-**Zenodo DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25242478.svg)](https://doi.org/10.5281/zenodo.25242478) (Concept DOI: `10.5281/zenodo.25242478`; `v0.1.0`: [`10.5281/zenodo.25242479`](https://doi.org/10.5281/zenodo.25242479); `v0.2.0`: [`10.5281/zenodo.25282923`](https://doi.org/10.5281/zenodo.25282923); `v0.3.0`: [`10.5281/zenodo.25286331`](https://doi.org/10.5281/zenodo.25286331); `v0.4.0`: [`10.5281/zenodo.25332635`](https://doi.org/10.5281/zenodo.25332635))  
+**Zenodo DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25242478.svg)](https://doi.org/10.5281/zenodo.25242478) (Concept DOI: `10.5281/zenodo.25242478`; `v0.1.0`: [`10.5281/zenodo.25242479`](https://doi.org/10.5281/zenodo.25242479); `v0.2.0`: [`10.5281/zenodo.25282923`](https://doi.org/10.5281/zenodo.25282923); `v0.3.0`: [`10.5281/zenodo.25286331`](https://doi.org/10.5281/zenodo.25286331); `v0.4.0`: [`10.5281/zenodo.25332635`](https://doi.org/10.5281/zenodo.25332635); `v0.5.0`: [`10.5281/zenodo.25333904`](https://doi.org/10.5281/zenodo.25333904))  
 **Series:** Part IV of the finite-field Chowla & Goldbach series (following Part I [`CappuChira/fq-char2-full-chowla-collapse`](https://github.com/CappuChira/fq-char2-full-chowla-collapse), Part II [`CappuChira/fq-char2-chowla-monodromy`](https://github.com/CappuChira/fq-char2-chowla-monodromy), Part III [`429349613/fq-char2-superpoly-chowla`](https://github.com/429349613/fq-char2-superpoly-chowla), and odd-characteristic companion [`CappuChira/fq-char3-chowla-legendre`](https://github.com/CappuChira/fq-char3-chowla-legendre))  
 **License:** MIT
 
@@ -16,7 +16,7 @@
 
 ### 1. On Twin Primes and Goldbach Representations over Finite Fields (`v0.4.0` / `v0.5.0` full-proof expansion, [`hexagon:2612.03481`](https://hexagonmath.org/abs/2612.03481))
 - **Authors:** Changlong Du, Zihao Shen, HY Wang
-- **Preprint:** [`hexagon:2612.03481`](https://hexagonmath.org/abs/2612.03481) (`v1` published/processing; full 38-page English / 32-page Chinese `v2` edition archived in `v0.5.0`)
+- **Preprint:** [`hexagon:2612.03481`](https://hexagonmath.org/abs/2612.03481) (full 38-page English edition submitted as pre-publication correction `1447ccc2-dcd5-4a9d-aa21-318622db8385`, status `processing`; 38-page English / 32-page Chinese PDFs archived in `v0.5.0`)
 - **Files:** `paper/all-finite-fields-twin-goldbach/` (`main.pdf`, `main_zh.pdf`, `main.tex`, `main_zh.tex`, `refs.bib`, `claim_ledger.md`, `derivation_zh.md`, `SUBMITTED.md`, and 12 bundled zero-float Python 3.14 verification scripts in `scripts/`)
 - **Main Results (char-2 formalized end-to-end in Lean 4.36; odd-char written proof + 12 zero-float finite/certificate scripts; odd-char Lean 4 formalization pending):**
   - **Theorem 1.1 (Unconditional Uniform Existence & Exact Asymptotics):** For every fixed finite field $\mathbb{F}_q$ ($q = p^a \ge 2$), both the twin-prime and binary Goldbach conjectures hold unconditionally and uniformly in all admissible shifts/reflections for sufficiently large $n$. Exact $1 + o_q(1)$ Hardy--Littlewood asymptotics hold uniformly for every $q = 2^a \ge 2$, every $q = 3^a \ge 3$, every odd prime power $q \ge 1087$, and $q = 625$.
