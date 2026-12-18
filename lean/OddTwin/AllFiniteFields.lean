@@ -1,0 +1,32 @@
+module
+
+public import OddTwin.RepairedAll
+public import OddTwin.Core.HayesWeilRHZMod3
+public import OddTwin.Core.HayesWeilRHAll
+public import OddTwin.Core.RoughDiscrepancy
+public import OddTwin.Core.Char3UnsignedAndGrid
+public import OddTwin.Core.Char3SingleRowAndReflection
+public import OddTwin.Core.Char3ConcreteUnsigned
+public import OddTwin.Core.Char3ReflectionEngine
+public import OddTwin.Core.Char3SingleRowEngine
+public import OddTwin.Core.Char3UnsignedClosure
+public import OddTwin.Core.Char3Prop33Closure
+public import OddTwin.Core.Char3Prop26Closure
+
+/-!
+Top-level verification umbrella for *On Twin Primes and Goldbach Representations
+over Finite Fields* (`OddTwin.AllFiniteFields`).
+
+Imports all machine-checked components across `OddTwin`, `CslibFrontier`, and
+`HayesCharacters`:
+- All-finite-field Hayes Weil-RH square-root bound (`ClassicalHayesWeilRH F`)
+- Characteristic-three rough discrepancy, unsigned divisor sieve, syzygy-lattice
+  and single-row engines, Heath--Brown and fourth-moment reflection engines
+- Conservative stratified quadrature and semiprime repair certificates
+  (`E(q) <= 0.00389`, `E(5^a) <= 0.000039`, `E(7^a) <= 0.000237`)
+- Fixed-shift period packing, denominator-CRT, and rank-adapted rough majorants
+- Large-odd Schur--Weyl and Sawin-margin assembly (`q >= 1087`, `q = 625`)
+- Finite-level `K_4` bootstrap, hyperbola polytope geometry, and `E(q) < 1`
+  implications for uniform twin primes and binary Goldbach
+- Repaired cubic discriminant and pro-etale affine chart lift amalgamation.
+-/

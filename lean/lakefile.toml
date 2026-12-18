@@ -1,0 +1,32 @@
+name = "oddtwin"
+version = "0.1.0"
+defaultTargets = ["OddTwin", "AxiomsCheck"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "OddTwin"
+
+[[lean_lib]]
+name = "AxiomsCheck"
+
+[[lean_lib]]
+name = "CslibFrontier"
+
+[[lean_lib]]
+name = "HayesCharacters"
+moreLeanArgs = [
+  "-Dweak.linter.style.haveILetI=false",
+  "-Dweak.linter.unusedSectionVars=false",
+  "-Dweak.linter.unnecessarySeqFocus=false",
+  "-Dweak.linter.unnecessarySimpa=false",
+  "-Dweak.linter.unusedSimpArgs=false",
+  "-Dweak.linter.unusedVariables=false",
+  "-Dweak.linter.unusedTactic=false",
+  "-Dweak.linter.unreachableTactic=false",
+  "-Dweak.linter.concreteInstances=false",
+  "-Dweak.warn.classDefReducibility=false"
+]

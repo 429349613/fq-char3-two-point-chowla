@@ -72,16 +72,16 @@
 \newcommand{\DeltaABC}{\Delta_{\mathrm{ABC}}}
 \newcommand{\DeltaBreach}{\Delta_{\mathrm{breach}}^{*}}
 
-% 经零浮点精确核验的常数（同步自英文主稿）
+% 经零浮点与 Lean 4.36 精确核验的保守包络常数（同步自英文主稿）
 \newcommand{\EelemBound}{0.016477}
 \newcommand{\EgltwoBaseBound}{0.003839}
-\newcommand{\EunivPreBreach}{0.002075}
-\newcommand{\EunivClean}{0.001890}
-\newcommand{\EunivCleanPct}{99.8110\%}
-\newcommand{\EfivePreBreach}{0.0000130}
-\newcommand{\EfiveClean}{0.0000119}
-\newcommand{\EsevenPreBreach}{0.000134}
-\newcommand{\EsevenClean}{0.0000723}
+\newcommand{\EunivPreBreach}{0.00444}
+\newcommand{\EunivClean}{0.00389}
+\newcommand{\EunivCleanPct}{99.611\%}
+\newcommand{\EfivePreBreach}{0.000043}
+\newcommand{\EfiveClean}{0.000039}
+\newcommand{\EsevenPreBreach}{0.000436}
+\newcommand{\EsevenClean}{0.000237}
 
 \DeclareMathOperator{\Tr}{Tr}
 \DeclareMathOperator{\kl}{Kl}
@@ -213,11 +213,11 @@ E(q) \;\le\; \EunivClean.
 全体 $q = 3^a \ge 3$ & $E(3^a) = 0$（精确 $1 + o_q(1)$） & 逆 Frobenius、Cartier $5v - u < 2$、反射 & 定理~\ref{thm:all-fields}\textup{(2)}，第~\ref{sec:char3}~节 \\
 全体奇 $q \ge 1087$ & $E(q) = 0$（精确 $1 + o_q(1)$） & $\frac{3}{8}$ 下方自由核 + Sawin~\cite{Sawin2024} + 命题~\ref{prop:5v2u} & 定理~\ref{thm:all-fields}\textup{(3)}，第~\ref{sec:large-odd}~节 \\
 $q = 625 = 5^4$ & $E(625) = 0$（精确 $1 + o_q(1)$） & 分支~I Cartier（$5v - 3u \le 1$）+ Sawin~\cite{Sawin2024} & 定理~\ref{thm:all-fields}\textup{(3)}，第~\ref{sec:large-odd}~节 \\
-全体 $q = 5^a$（$a \ge 1$） & $E(5^a) \le \EfiveClean$（$> 99.9988\%$） & 短筛 + $\DeltaBreach$ 切除 + 走廊重权 & 定理~\ref{thm:all-fields}\textup{(4)}，第~\ref{sec:universal-odd}~节 \\
-全体 $q = 7^a$（$a \ge 1$） & $E(7^a) \le \EsevenClean$（$> 99.9927\%$） & 短筛 + $\DeltaBreach$ 切除 + 走廊重权 & 定理~\ref{thm:all-fields}\textup{(4)}，第~\ref{sec:universal-odd}~节 \\
+全体 $q = 5^a$（$a \ge 1$） & $E(5^a) \le \EfiveClean$（$> 99.9961\%$） & 短筛 + $\DeltaBreach$ 切除 + 保守转移 & 定理~\ref{thm:all-fields}\textup{(4)}，第~\ref{sec:universal-odd}~节 \\
+全体 $q = 7^a$（$a \ge 1$） & $E(7^a) \le \EsevenClean$（$> 99.9763\%$） & 短筛 + $\DeltaBreach$ 切除 + 保守转移 & 定理~\ref{thm:all-fields}\textup{(4)}，第~\ref{sec:universal-odd}~节 \\
 全体奇 $q \ge 5$（零自守） & $E(q) \le \EelemBound$（$> 98.352\%$） & Cartier--Pellet + 反射 + 分层平方 & 命题~\ref{prop:univ-odd-clean}\textup{(1)}，第~\ref{sec:universal-odd}~节 \\
-全体奇 $q \ge 5$（破壁前） & $E(q) \le \EunivPreBreach$（$> 99.7925\%$） & 双尖点 $\mathrm{PGL}_2$（$5v+2u>3$）+ $12$ 节点对数 & 命题~\ref{prop:univ-odd-clean}\textup{(2)}，第~\ref{sec:universal-odd}~节 \\
-全体奇 $q \ge 5$（破壁后） & $E(q) \le \EunivClean$（$> \EunivCleanPct$） & 四行（$K_4$）破壁 $\DeltaBreach$ + $12$ 节点对数 & 定理~\ref{thm:all-fields}\textup{(4)}，第~\ref{sec:universal-odd}、\ref{sec:frontier}~节 \\
+全体奇 $q \ge 5$（破壁前） & $E(q) \le \EunivPreBreach$（$> 99.556\%$） & 双尖点 $\mathrm{PGL}_2$（$5v+2u>3$）+ 命题~\ref{prop:stratified-squares} 超额拆分 & 命题~\ref{prop:univ-odd-clean}\textup{(2)}，第~\ref{sec:universal-odd}~节 \\
+全体奇 $q \ge 5$（破壁后） & $E(q) \le \EunivClean$（$> \EunivCleanPct$） & 四行（$K_4$）破壁 $\DeltaBreach$ + 命题~\ref{prop:stratified-squares} 超额拆分 & 定理~\ref{thm:all-fields}\textup{(4)}，第~\ref{sec:universal-odd}、\ref{sec:frontier}~节 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -241,7 +241,7 @@ $q = 625 = 5^4$ & $E(625) = 0$（精确 $1 + o_q(1)$） & 分支~I Cartier（$5v
 \label{thm:frontier}
 设 $\F_q$ 为任意固定有限域（$q = p^r \ge 2$）。
 \begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
-\item \textup{（全体奇 $q \ge 3$ 无条件击穿 $5v + 2u = 3$。）}对每个固定奇 $q = p^r \ge 3$，无折扣粗糙分母四阶矩（$K_4$）乘性自举（定理~\ref{thm:k4-breach}，省量 $\tau_{\mathrm{full}}(a, H, R_0, J) = \min(4H,\, 2(a+H)-R_0,\, R_0+H-a+J)_+$）结合 $\{5v + 3u > 3,\; v > u\}$ 上的翻转轴光滑变量 $\mathrm{PGL}_2$ 色散，无条件删去整个开破壁三角形
+\item \textup{（全体奇 $q \ge 3$ 无条件击穿 $5v + 2u = 3$。）}对每个固定奇 $q = p^r \ge 3$，无折扣粗糙分母四阶矩（$K_4$）乘性自举（定理~\ref{thm:k4-breach}，省量 $\tau_{\mathrm{full}}(a, H, R_0, J) = \min(4H,\, 2(a+H)-R_0,\, (R_0+H-a+J)_+)$）结合 $\{5v + 3u > 3,\; v > u\}$ 上的翻转轴光滑变量 $\mathrm{PGL}_2$ 色散，无条件删去整个开破壁三角形
 \[
 \DeltaBreach \;:=\; \DeltaRem \cap \{14u + 8v > 9,\; u + 6v > 3\},
 \qquad \Area(\DeltaBreach) \;=\; \frac{1}{6384},
@@ -259,9 +259,9 @@ $q = 625 = 5^4$ & $E(625) = 0$（精确 $1 + o_q(1)$） & 分支~I Cartier（$5v
 鉴于定理~\ref{thm:all-fields}\textup{(1)}（特征二情形）已在~\cite{Du2026Char2} 中完整证明并完成端到端 Lean~4.36 形式化，本文主体给出第~\textup{(2)}--\textup{(4)} 部分与定理~\ref{thm:frontier} 的解析证明（其中引理~\ref{lem:smooth-cartier} 与命题~\ref{prop:single-row-all-odd} 分支~II 针对 $p \ge 5$ 的临界多项式方差方法依托于~\cite{Chen2026Critical}，第~\ref{sec:large-odd} 节的无平方因子等差数列等分布依托于~\cite{Sawin2024}）。
 第~\ref{sec:foundations} 节建立完整的奇特征解析工具箱：$\kappa n$-粗块筛、比较模型与 Buchstab--Dickman 密度（第~\ref{subsec:block-sieve} 小节）；同次单行 Cartier--Pellet 相消（分支~I 与分支~II）、最小素删除与闭半度互换（第~\ref{subsec:single-row} 小节）；四阶矩反射界与四余量高区删除（第~\ref{subsec:reflection} 小节）；双尖点 $\mathrm{PGL}_2(\theta = 0)$ Kloosterman 界及无条件删除 $5v + 2u > 3$ 留下 $\DeltaRem$（第~\ref{subsec:pgl2-5v2u} 小节）；以及任意权反射在 $\DeltaRem$ 上的六重坍缩（第~\ref{subsec:collapse} 小节）。
 第~\ref{sec:char3} 节借助逆三次 Frobenius、半线性 Cartier 对偶、特征三协同格光滑性引理、三次整除权单行界 $5v - u < 2$ 与高低标号三角的精确闭合，完整证明定理~\ref{thm:all-fields}\textup{(2)}（全体 $a \ge 1$ 成立 $E(3^a) = 0$）。
-第~\ref{sec:universal-odd} 节证明定理~\ref{thm:all-fields}\textup{(4)}，依次完成小标号与半带零代价消除、可手算的 $8$ 盒存在性证明（$> 0.263842$）、向 $u \ge \frac{1}{3}$ 压缩与 $\frac{3}{8}$ 下方自由重权、带精确常数 $12 \cdot \frac{71}{125}$ 的分层非负平方包络、收紧的 $142/15$ 外求积包络与 $12$ 节点精确有理外黎曼求积（零自守、破壁前与破壁后），以及 $p = 5, 7$ 与中等奇素数的特征专属细化。
+第~\ref{sec:universal-odd} 节证明定理~\ref{thm:all-fields}\textup{(4)}，依次完成小标号与半带零代价消除、可手算的 $8$ 盒存在性证明（$> 0.263842$）、向 $u \ge \frac{1}{3}$ 压缩与 $\frac{3}{8}$ 下方自由重权、带精确常数 $12 \cdot \frac{71}{125}$ 的分层非负平方包络、保守双向外求积包络与精确 $\frac{36}{25}$ 超额拆分有理求积（零自守、破壁前与破壁后，均经 Lean~4.36 认证），以及 $p = 5, 7$ 与中等奇素数的特征专属细化。
 第~\ref{sec:large-odd} 节依赖 Sawin 无平方因子等差数列等分布~\cite{Sawin2024}、精确 Schur--Weyl 常数与 $\DeltaRem \cap \{v \ge \frac{3}{8}\}$ 上的两行初等微积分极值证明，证明定理~\ref{thm:all-fields}\textup{(3)}（一切奇 $q \ge 1087$ 与 $q = 625$ 成立 $E(q) = 0$）。
-第~\ref{sec:frontier} 节证明定理~\ref{thm:frontier}：无折扣粗糙分母四行（$K_4$）自举与无条件删去 $\DeltaBreach$ 的完整证明（定理~\ref{thm:k4-breach}）、六行（$K_6$）自举、三杀手与线性窗色散、Walsh--Hadamard 谱障碍，以及无条件 M\"obius--双曲线核心压缩、四变量超曲面精确 Euler 示性数公式和已证 Cartier 去权与奇偶障碍。
+第~\ref{sec:frontier} 节证明定理~\ref{thm:frontier}：无折扣粗糙分母四行（$K_4$）自举与无条件删去 $\DeltaBreach$ 的完整证明（定理~\ref{thm:k4-breach}）、六行（$K_6$）自举、三杀手与线性窗色散、Walsh--Hadamard 谱障碍，以及无条件 M\"obius--双曲线核心压缩、四变量超曲面的联合根分层 Euler 恒等式（含否证一般位置常值性的显式无平方因子反例）和已证 Cartier 去权与奇偶障碍。
 最后，第~\ref{sec:verification} 节记录全部十二套零浮点验证证书、形式化边界与工具披露。
 
 \section{奇特征解析基础与 \texorpdfstring{$5v + 2u = 3$}{5v + 2u = 3} 边界}
@@ -293,21 +293,22 @@ D(f, g) \;:=\; M(f, g) - (\Lambda_n \otimes \Lambda_n)(f, g).
 注意非互素素对修正至多删去一对（$\lambda \ne 1$ 时的 $X = Y = h/(1 - \lambda)$），代价仅为 $O_q(n^2 q^{-n})$。
 在所有粗对 $(X, Y) \in \Rset_n(y)^2$ 中，剔除含平方因子的 $X Y$（次数 $> y$ 的重素因子或整除 $h$ 的公共大素因子）至多付出 $O_q(q^{-y + o_\kappa(n)})$。
 
-对区间 $I \subset [0, 1]$ 与有界权 $f : I \to \R$，定义无号与有号标号算子
+对区间 $I \subset [0, 1]$ 与依赖于带标号子多重集 $S$ 的任意有界子集权 $b(S)$（例如 $b(S) = f(\Sigma(S))$、$b(S) = \mu(S) f(\Sigma(S))$ 或 $b(S) = \mathbf{1}_{\# S = j}$，满足 $|b(S)| \le 1$ 或以固定常数有界），定义无号与有号标号算子
 \begin{equation}
 \label{eq:mark-ops}
-U_I(X; f) \;:=\; \sum_{\substack{S \subseteq X \\ \Sigma(S) \in I}}^{\prime} f(\Sigma(S)),
+U_I(X; b) \;:=\; \sum_{\substack{S \subseteq X \\ \Sigma(S) \in I}}^{\prime} b(S),
 \qquad
-Z_I(X; f) \;:=\; \sum_{\substack{S \subseteq X \\ \Sigma(S) \in I}}^{\prime} f(\Sigma(S))\, \mu(X \setminus S),
+Z_I(X; b) \;:=\; \sum_{\substack{S \subseteq X \\ \Sigma(S) \in I}}^{\prime} b(S)\, \mu(X \setminus S),
 \end{equation}
 其中 $\Sigma(S)$ 为子多重集 $S$ 的归一化次数之和，$\mu(X \setminus S) := (-1)^{\#(X \setminus S)}$，求和号右上撇表示在 $\Sigma(S) = \frac{1}{2}$ 处取半权 $\frac{1}{2}$（以使取补 $S \mapsto X \setminus S$ 保持总权不变）。
-当 $f(t) = t$ 时简记 $Z_I(X) := Z_I(X; \mathrm{id})$；对固定实参数 $c \in \R$ 定义全局线性权标号
+因而所谓\emph{无号标号}，是指未标记余部 $X \setminus S$ 上不带 $\mu(X \setminus S)$ 因子，而其权 $b(S)$ 允许依赖已标记子集 $S$ 的完整度型（包括 $\mu(S)$ 与 $\# S$）。
+当 $b(S) = f(\Sigma(S))$ 仅依赖总质量时记为 $U_I(X; f)$ 与 $Z_I(X; f)$（并简记 $Z_I(X) := Z_I(X; \mathrm{id})$）；对固定实参数 $c \in \R$ 定义全局线性权标号
 \begin{equation}
 \label{eq:T-Uc-Zc}
 \begin{aligned}
 T(X) &\;:=\; \sum_{\Sigma(S) \le 1/2}^{\prime} \mu(S), \qquad
 U_c(X) \;:=\; \sum_{\Sigma(S) \le 1/2}^{\prime} \mu(S)\bigl(c - \Sigma(S)\bigr), \\
-Z_c(X) &\;:=\; -\mu(X)\, U_c(X),
+Z_c(X) &\;:=\; -\mu(X)\, U_c(X) \;=\; \sum_{\Sigma(S) \le 1/2}^{\prime} \bigl(\Sigma(S) - c\bigr)\, \mu(X \setminus S),
 \end{aligned}
 \end{equation}
 而在局部化双线性配对中，记 $Z_u$（或 $Z_v$）为限制在归一化次数 $\Sigma(S) = u$（或 $v$，对指定紧区域 $\Omega$ 内的次数对 $(u, v)$ 求和）上的有号标号 $S \subseteq X$。
@@ -317,10 +318,10 @@ Z_c(X) &\;:=\; -\mu(X)\, U_c(X),
 \begin{aligned}
 \mu(X) T(X) &= -T(X), \qquad
 p_1(X) = \bigl(1 - \mu(X)\bigr) U_{1/2}(X), \\
-p_1(X) - Z_c(X) &= U_c(X) + (1 - 2c) T(X).
+p_1(X) - Z_c(X) &= U_c(X) + (1 - 2c) T(X) \;=\; \sum_{\Sigma(S) \le 1/2}^{\prime} \mu(S)\bigl(1 - c - \Sigma(S)\bigr).
 \end{aligned}
 \end{equation}
-特别地，对任意固定 $c \in \R$，$p_1 - Z_c$ 均为质量不超过 $\frac{1}{2}$ 的无号标号。
+特别地，对任意固定 $c \in \R$，$p_1 - Z_c$ 为质量不超过 $\frac{1}{2}$ 且带有界子集权 $b(S) = \mu(S)(1 - c - \Sigma(S))$ 的无号标号（注意 $b(S)$ 同时依赖子集奇偶性 $\mu(S)$ 与质量 $\Sigma(S)$，而非仅依赖 $\Sigma(S)$）。
 
 对 $R = \F_q[T]$ 上的加性特征和，令 $\psi(a) := \exp(2\pi i \Tr_{\F_q/\F_p}(a)/p)$（$a \in \F_q$）。
 对 $Q \in \M$ 与 $A \in R$，定义 $e_\infty(z) := \psi([T^{-1}]z)$（在 $\F_q((T^{-1}))$ 中）以及 $e_Q(A) := e_\infty(A/Q)$。
@@ -345,8 +346,8 @@ V_y(h) \;:=\; \prod_{\deg \pi \le y} \left(1 - \frac{2 - \mathbf{1}_{\pi \mid h}
 \[
 \bigl(M + \Lambda_n^{\otimes 2}\bigr)\!\left(C^{\# X + \# Y}\right) \;\ll_{q, C}\; \kappa^{-O_C(1)}.
 \]
-\item \textup{（无号测试比较与有号模型衰减。）}若 $f$ 支撑在质量 $t \le \frac{1}{2} - \varepsilon$ 的无号标号上，$g$ 为任意有界度型函数（或 $(S, Y)$ 上的联合有界权），则对任意固定 $L \ge 1$ 成立 $D(U_f, g) = O_L(\kappa^L) + o_\kappa(1)$。
-进一步地，对余部质量满足 $l \ge \zeta n > 0$ 的任意有号标号，由精确递推 $l(A_l - A_{l-1}) = -A_{l-y-1}$ 与 $A_l := [z^l]\exp(\sum_{j \le y} z^j/j) \le 1/\lfloor l/y \rfloor!$ 得比较期望 $|\Lambda_n(Z)| \le O_L(\kappa^L)$。
+\item \textup{（无号测试比较与有号模型衰减。）}若 $U_b(X) = \sum_{S \subseteq X,\, \Sigma(S) \le \frac{1}{2} - \varepsilon} b(S)$ 为带任意有界子集权 $|b(S)| \le 1$（或 $(S, Y)$ 上联合有界权 $b(S, Y)$）的无号标号，$g$ 为 $Y$ 上任意有界度型函数，则对任意固定 $L \ge 1$ 成立 $D(U_b, g) = O_L(\kappa^L) + o_\kappa(1)$（对以 $C^{\# S + \# Y}$ 为界的权，借第~\textup{(2)} 部分截断同理成立）。
+进一步地，对余部质量满足 $l \ge \zeta n > 0$ 的任意有号标号，由精确递推 $l(A_l - A_{l-1}) = -A_{l-y-1}$ 与 $A_l := [z^l]\exp(\sum_{j \le y} z^j/j) \le 1/\lfloor l/y \rfloor!$ 得比较期望 $|\Lambda_n(Z)| \le O_L(\kappa^L)$（对所有余度 $l \ge \zeta n$ 的标号次数求和亦有 $\sum |\Lambda_n(Z_{u_0})| \ll_L \kappa^{L-1}$）。
 \item \textup{（Buchstab--Dickman 密度。）}在 $\Lambda_n$-模型中，拆分标号与余部产生正负列表测度 $\nu_\pm = \delta_0 + \rho_\pm(x; \kappa)\, dx$，满足 $\nu_+ * \nu_- = \delta_0$ 以及
 \[
 \rho_+(x; d) = \frac{\omega(x/d)}{d}, \qquad \rho_-(x; d) = -\frac{\varrho(x/d - 1)}{x} \quad (x \ge d),
@@ -399,7 +400,7 @@ A \;=\; A_0 + J x, \qquad C \;=\; C_0 + \lambda E x, \qquad x \in \V_m,
 \label{lem:smooth-cartier}
 固定奇 $q = p^r \ge 3$ 与先于 $\kappa$ 选取的小光滑参数 $\theta > 0$。
 设 $B \in \M_b$（$b = O(n)$）为无平方因子且所有不可约因子次数 $> \kappa n$，设 $d > 0$ 满足 $d \asymp n$ 且 $d \not\equiv -1 \pmod p$，设 $I = M^p$（$i = \deg I = O(1)$），并固定 $j_0 = O(1)$、模 $I$ 的余类及首项下 $j_0$ 位系数。
-则在 $\{K \in \M_{2b + d} : \Car(K/B^2) = 0\}$ 的每个非空同余--顶位类中，与 $B$ 互素且 $\theta n$-光滑的多项式占比 $\gg \kappa^2$，隐含常数与 $i, j_0, \kappa$ 无关。
+则对充分小的 $\kappa > 0$ 与充分大的 $n \ge n_0(q, \theta, \kappa, i, j_0)$，在 $\{K \in \M_{2b + d} : \Car(K/B^2) = 0\}$ 的每个非空同余--顶位类中，与 $B$ 互素且 $\theta n$-光滑的多项式占比 $\gg_{q, \theta} \kappa^2$，隐含常数与 $i, j_0, \kappa$ 无关（次数起点 $n_0$ 允许依赖 $i, j_0, \kappa$）。
 \end{lemma}
 
 \begin{proof}
@@ -422,33 +423,35 @@ A \;=\; A_0 + J x, \qquad C \;=\; C_0 + \lambda E x, \qquad x \in \V_m,
 \qquad\qquad
 \text{\textup{分支~II：}} \quad 4v \le n + u - \delta n.
 \end{equation}
-则对任意由与 $h$ 互素的无平方因子粗互素对 $(E, J) \in \M_v \times \M_u$ 组成的行集 $\mathcal{B}$、任意不依赖 $E$ 的有界权 $|b_1(A, J)| \le 1$ 以及任意固定 $L \ge 1$，
+则对任意固定 $L \ge 1$、充分小的 $\kappa > 0$ 及随之充分大的 $n \ge n_0(q, \delta, \kappa, L)$，关于全部 $\lambda \in \F_q^\times$、$0 \ne h \in (1 - \lambda)T^n + \V_n$、由与 $h$ 互素的无平方因子粗互素对 $(E, J) \in \M_v \times \M_u$ 组成的任意行集 $\mathcal{B}$ 以及不依赖 $E$ 的任意有界权 $|b_1(A, J)| \le 1$ 一致成立
 \begin{equation}
 \label{eq:single-row-bound}
 \begin{aligned}
 q^{-u-v} \sum_{(E, J) \in \mathcal{B}} \max_{\xi \in \widehat{\V_m}}
 &\left|\E_{x \in \V_m}\bigl[\mathbf{1}_{A C \in \Rset(y)}\, b_1(A, J)\, \mu(C)\, \xi(x)\bigr]\right| \\
-&\qquad\ll_{q, L}\; \kappa^L\, q^{-u-v}(\#\mathcal{B})\, V_y(h) + q^{-\Omega_\kappa(n^{1/10})}.
+&\qquad\ll_{q, \delta, L}\; \kappa^L\, q^{-u-v}(\#\mathcal{B})\, V_y(h) + q^{-\Omega_{\delta, \kappa, L}(n^{1/10})}.
 \end{aligned}
 \end{equation}
-进一步地，在双空标号情形（$u = v = 0$），对一切 $\lambda \in \F_q^\times$、$0 \ne h \in (1 - \lambda)T^n + \V_n$ 及 $\xi \in \widehat{\V_n}$ 一致成立
+进一步地，在双空标号情形（$u = v = 0$），对任意固定 $L \ge 1$、充分小的 $\kappa > 0$ 及充分大的 $n \ge n_0(q, \kappa, L)$，对一切 $\lambda \in \F_q^\times$、$0 \ne h \in (1 - \lambda)T^n + \V_n$ 及 $\xi \in \widehat{\V_n}$ 一致成立
 \begin{equation}
 \label{eq:double-empty}
 \left|\E_{P \in \M_n}\bigl[\mathbf{1}_{P(\lambda P + h) \in \Rset(y)}\, \mu(P)\,\mu(\lambda P + h)\,\xi(P)\bigr]\right|
 \;\ll_{q, L}\; \kappa^L\, V_y(h).
 \end{equation}
+特别地，在 $\{0 \le u \le v \le \frac{1}{2}\}$ 中任意内部以裕量 $\delta > 0$ 满足分支~I 或分支~II 的紧子区域 $\Omega$ 上，对全部次数对求和~\eqref{eq:single-row-bound}（取 $L = 5$）与~\eqref{eq:double-empty}，对任意有界子集依赖标号权 $|b_1(S_1)|, |b_2(S_2)| \le 1$ 即得 $D(Z_{\Omega_1}(\cdot; b_1), Z_{\Omega_2}(\cdot; b_2)) = o^*(1)$（特别地 $D(Z_u, Z_v) = o^*(1)$）。
 \end{proposition}
 
 \begin{proof}
-我们将~\cite{Chen2026Critical} 的论证分四步移植到同次系统~\eqref{eq:row-param}（无需任何 $h' \ne 0$ 假设）。
+我们将~\cite{Chen2026Critical} 的论证按量词次序 $q, \delta, L \to \theta(q, \delta) \to \kappa \to j(q, \delta, \kappa, L) \to n$ 分四步移植到同次系统~\eqref{eq:row-param}（无需任何 $h' \ne 0$ 假设）。
 
 首先建立短类光滑选择密度。
-置 $I_j := (\operatorname{lcm}_{\deg L \le j} L)^p$（$L$ 遍取次数 $\le j$ 的全部首一多项式）与 $h_j := p(j + 1)$。
-在分支~I 中，取 $s := \lfloor \delta n / 4 \rfloor$、$r_R := \Delta + \lfloor \delta n / (4p) \rfloor$、$S := s + (p - 1)r_R$ 与 $c_0 := \lceil (m - S)/p \rceil \gg n$。
-任取随机素式 $D \in \Pset_s$ 及满足 $(p - 1)\deg R_i \le s$ 的独立素槽乘积 $R \in \M_{r_R}$，令 $B := E D$、$D^* := D R^{p-1}$、$K := W(B, C R)$ 与 $H := W(J D, A R)$。
-$K$ 与 $H$ 均在平移 $x \mapsto x + D^* z^p$（$z \in \V_{c_0}$）下不变，且 $K \equiv -E' D R h / J \pmod E$ 为单位。
-固定 $x \bmod I_j$ 及顶 $h_j$ 位后，$W(B, C R)$ 的差空间（借核 $B I_j \V_{r_R}^p$ 去掉 $R \mid C R$）恰为 $I_j \{Z : \deg Z < 2b + d_0 - i - h_j - 1,\; \Car(Z/B^2) = 0\}$，其中 $d_0 = m + r_R - s$。
-由引理~\ref{lem:smooth-cartier}，$\theta n$-光滑比例 $g$ 在模 $E$ 单位平均下 $\gg \kappa^2$；由于 $J \mapsto h/J \bmod E$ 在 $\M_u$ 上单射（即便 $u = v$，两首一式之差次数 $< u$）且 $R$ 的非主 Hayes 傅里叶系数为 $q^{-r_R/2 + o(n)}$，Parseval 给出均方偏差 $q^{\Delta - r_R + o(n)} = q^{-\Omega(n)}$，从而除 $q^{u + v - \Omega_\kappa(n)}$ 个坏行外，每个短类均有 $g \gg \kappa^2$。
+置 $I_j := (\operatorname{lcm}_{\deg L \le j} L)^p$（$L$ 遍取次数 $\le j$ 的全部首一多项式，$i := \deg I_j = O_{q, j}(1)$）与 $h_j := p(j + 1)$。
+在分支~I 中，取 $s := \lfloor \delta n / 4 \rfloor$、$r_R := \Delta + \lfloor \delta n / (4p) \rfloor$、$S := s + (p - 1)r_R$ 与 $c_0 := \lceil (m - S)/p \rceil \gg_\delta n$，并固定 $\theta = \theta(q, \delta) > 0$ 使 $40\theta n < c_0$。
+任取随机素式 $D \in \Pset_s$ 及由有界个满足 $(p - 1)\deg R_i \le s$ 的独立素槽组成的乘积 $R \in \M_{r_R}$，令 $B := E D$、$D^* := D R^{p-1}$、$K := W(B, C R)$ 与 $H := W(J D, A R)$。
+$K$ 与 $H$ 均在平移 $x \mapsto x + D^* z^p$（$z \in \V_{c_0}$，因 $S + p(c_0 - 1) < m$ 故落入 $\V_m$）下不变，且 $K \equiv -E' D R h / J \pmod E$ 为单位。
+固定 $x \bmod I_j$ 及顶 $h_j$ 位后，$W(B, C R)$ 的差空间（借核 $B I_j \V_{r_R}^p$ 去掉 $R \mid C R$，其在模 $R$ 下每个余类恰命中一次）恰为 $I_j \{Z : \deg Z < 2b + d_0 - i - h_j - 1,\; \Car(Z/B^2) = 0\}$，其中 $d_0 = m + r_R - s$。
+若 $K$ 的固定高位系数全为零，取满足 $e < b + d_0 - i - h_j$ 且 $e - b \not\equiv 0 \pmod p$ 的最大自由指数 $e$，则最高自由位（次数 $i + b + e - 1$）以概率 $1 - 1/q$ 非零（其上方至多相隔一个次数 $\equiv 2b - 1 \pmod p$ 的位置，不能成为非零导数的首项）；两种情形下按首项系数归一均得完整首一类，次数 $2b + d$（$d = d_0 - O_j(1)$，$d \not\equiv -1 \pmod p$）。
+由引理~\ref{lem:smooth-cartier}，$\theta n$-光滑比例 $g$ 在模 $E$ 单位平均下 $\gg_{q, \delta} \kappa^2$（常数与 $j, \kappa$ 无关）；由于 $J \mapsto h/J \bmod E$ 在 $\M_u$ 上单射（即便 $u = v$，两首一式之差次数 $< u$）且 $R$ 的非主 Hayes 傅里叶系数为 $q^{-r_R/2 + o(n)}$，Parseval 给出均方偏差 $q^{\Delta - r_R + o(n)} = q^{-\Omega_\delta(n)}$，从而除 $q^{u + v - \Omega_\delta(n)}$ 个坏行外，每个短类均有 $g^{[j]} \gg_{q, \delta} \kappa^2$。
 
 在分支~II 中（仅 $p \ge 5$ 需要，因 $p = 3$ 已包含在分支~I 内），置 $s := \lfloor \varepsilon n \rfloor$、$r_R := \lfloor m/(p - 1) - \varepsilon n \rfloor$、$b := v + s$、$d := m + r_R - s + O_j(1)$、$a_p := \lfloor d/p \rfloor$，并拆分 $d = x_1 + z_1$、$h_1 := 2b + z_1$。
 条件 $4v \le n + u - \delta n$ 保证对充分小的 $\varepsilon = \varepsilon(\delta, p) > 0$ 有
@@ -456,22 +459,28 @@ $K$ 与 $H$ 均在平移 $x \mapsto x + D^* z^p$（$z \in \V_{c_0}$）下不变�
 d - b - 3 a_p - 2(\Delta - a_p) \;=\; n - 4v + u - O(\varepsilon n) \;\ge\; \frac{\delta}{2}\, n.
 \]
 这一线性裕量使~\cite{Chen2026Critical} 中的同余类方差参数 $(\tau, G, z_1)$ 在 $\tau > \Delta - r_R$、$G > \tau/(p - 3)$ 下可行：减去短模 Ramanujan 和投影 $\sum_{M \in \mathcal{I}_B} a_M c_M$（其中 $\mathcal{I}_B$ 为与 $B$ 互素且满足 $\deg M \le p G$、$\deg \rad M \le G$ 的首一多项式集，$c_M$ 为模 $M$ 的 Ramanujan 和，$a_M$ 为正交投影系数）所得中心化光滑权 $W_B$，在任意固定辅助模 $S_1$ 与顶 $j_1$ 位下的模 $B^2 S_1$ 投影 $L^2$ 范数平方不超过 $q^{\deg S_1 + j_1 - z_1 + o(n)}$。
-对同余类 $K = U V \equiv \xi \pmod{B^2}$、$\Car(U V/B^2) = 0$ 应用同一文献中的双块 Hankel 同余方差定理（其线性约束对应于由同余与 Cartier 特征的对偶 Laurent 级数 $\varphi = P_0^p / B^2$ 与 $\beta = \sum_{j=1}^{a_p} \beta_j T^{-p j}$ 拼接而成的双块 Hankel 矩阵 $[H_\varphi^{x_1, h_1} \mid H_\beta^{x_1, z_1}]$），对 $(B, \xi)$ 平均得方差 $\le q^{-\tau - \Omega(n)}$；再对 $J \mapsto h/J \bmod E$ 用 Parseval，得至多 $q^{u + v + \Delta - r_R - \tau - \Omega(n)} = q^{u + v - \Omega(n)}$ 个坏行。
+固定 $C R \bmod B$ 即固定 $K \bmod B^2 = \xi$，并使 $K$ 的差空间成为 $B^2 I_j (\V_{d_0 - i - h_j})'$（若固定高位全零则同上按最高非零位归一）。
+对同余类 $K = U V \equiv \xi \pmod{B^2}$、$\Car(U V/B^2) = 0$ 应用~\cite{Chen2026Critical} 中的双块 Hankel 同余方差定理（其线性约束对应于由 $\varphi = P_0^p / B^2$ 与 $\beta = \sum_{j=1}^{a_p} \beta_j T^{-p j}$ 拼接而成的双块 Hankel 矩阵 $[H_\varphi^{x_1, h_1} \mid H_\beta^{x_1, z_1}]$），对 $(B, \xi)$ 平均得方差 $\le q^{-\tau - \Omega(n)}$；再对 $J \mapsto h/J \bmod E$ 用 Parseval，得至多 $q^{u + v + \Delta - r_R - \tau - \Omega(n)} = q^{u + v - \Omega(n)}$ 个坏行。
 
 其次推导 $L^1$ 粗去权投影。
 对 $\V_m$ 上的频率 $w$，定义 $t(w) := \operatorname{rank}(w_{i + p j})_{i < S, j < c_0}$。
 依次乘以 $R_i^{p-1}$ 每步至多有一枚素式使秩折半，而 $D \in \Pset_s$ 落入余维 $k$ 仿射条件的概率为 $\ll_q (1 + k)^2 q^{-k}$（$k < s/8$ 用上筛素数计数，$k \ge s/8$ 用平凡计数）。
 故湮灭概率 $\ll q^{-\eta t(w)}$。
-秩 $t(w) \le j$ 的频率湮灭 $T^{p k_0} I_j \V_{S - \deg I_j}$（$k_0 = O_j(1)$）且关于 $x \bmod I_j$ 与顶 $h_j$ 位可测；将高秩分成倍半带并对粗示性函数 $\mathbf{1}_{\mathcal{R}}$ 用 Cauchy--Schwarz，即得
+秩 $t(w) \le j$ 的频率湮灭一切满足 $0 \le k_0 < c_0 - j$ 的 $T^{p k_0} I_j \V_{S - \deg I_j}$，其交叠张成包含 $I_j \V_{m - \deg I_j - h_j}$（因 $S + p c_0 \ge m$），从而关于 $x \bmod I_j$ 与顶 $h_j$ 位可测；将高秩拆为各带 $b > j$，在每带 $b$ 上插入仅支撑于次数 $> 2b$ 素式的短乘积上筛控制权 $W_b \ge \mathbf{1}_{\mathcal{R}}$（筛模次数 $\ll \sqrt{\kappa}\, n$，从而与秩 $b$ 频率解耦且满足 $\E[W_b] \ll_q (1 + b)^{O(1)} V_y(h)$），并施以 Cauchy--Schwarz 不等式 $\E[\mathbf{1}_{\mathcal{R}} |g_b|] \le \E[\mathbf{1}_{\mathcal{R}}]^{1/2}\, \E[W_b |g_b|^2]^{1/2}$，可完整保留线性因子 $V_y(h)$ 并给出
 \begin{equation}
 \label{eq:deweight-L1}
 \E_{x \in \V_m}\bigl[\mathbf{1}_{\mathcal{R}}\, |g - g^{[j]}|\bigr] \;\ll_q\; V_y(h)\, (1 + j)^{O(1)}\, q^{-\eta' j},
 \end{equation}
 其中 $g^{[j]}$ 为未筛状态的短类均值。
 
-第三步实施同次 Wronskian 正则化与 Pellet 相消。
-在满足 $(K, D R) = 1$ 的选中光滑 $K$ 上，令 $T_1 := n^{1/10}$ 并施加三条正则性条件：$\deg K \ge n - u + r_R + v + s - 1 - T_1$、$\sum_\pi \lfloor v_\pi(K)/2 \rfloor \deg \pi \le T_1$ 及 $\sum_{\pi \mid K, \deg \pi \le \sqrt{n}} \deg \pi \le \eta n$（由顶系数三角性与倾斜 Euler 乘积，坏点代价 $q^{-\Omega(T_1)}$）。
-插入不变平移 $x \mapsto x + D^* z^p$（$z \in \V_{c_0}$）并按 $(A, J, D, R)$ 分组，参数化得 $E = E_0 + J t$ 与 $C = C_0 + \lambda A t$（$t \in \M_\Delta$）。
+第三步实施同次 Wronskian 正则化、Pellet 相消与去权。
+在令 $n \to \infty$ 之前，先固定充分大的 $j = j(q, \delta, \kappa, L)$，使~\eqref{eq:deweight-L1} 满足 $\kappa^{-2} (1 + j)^{O(1)} q^{-\eta' j} \le \kappa^L$。
+在每个好行上置 $a_{E, J}(x) := 1 / g^{[j]}(x)$（坏行上置零），则 $\|a_{E, J}\|_\infty \ll_{q, \delta} \kappa^{-2}$（与 $j$ 无关），且 $\sum_{\zeta \in \widehat{\V_m}} |\widehat{a_{E, J}}(\zeta)| \ll_{q, \delta, j} \kappa^{-2}$。
+在好行上写作 $1 = a_{E, J} g + a_{E, J}(g^{[j]} - g)$，差项由 $\|a_{E, J}\|_\infty$ 乘以~\eqref{eq:deweight-L1} 控制为 $\ll_{q, \delta} \kappa^L V_y(h)$，坏行贡献 $q^{-\Omega_\delta(n)}$。
+对主项 $\E_x[\mathbf{1}_{\mathcal{R}} b_1(A, J) \mu(C) \xi(x) a_{E, J}(x) g(x)]$，\emph{先}以引理~\ref{lem:block-sieve}\textup{(1)} 的块上筛 $W_0$（筛指数取 $L + 3$，筛模次数 $< c_0/50$）替换 $\mathbf{1}_{\mathcal{R}}$（代价 $\ll_{q, \delta, L} \|a_{E, J}\|_\infty \kappa^{L+3} V_y(h) \ll \kappa^{L+1} V_y(h)$，与 $j$ 无关），并在满足 $(K, D R) = 1$ 的选中光滑 $K$ 上令 $T_1 := n^{1/10}$ 施加三条正则性条件：$\deg K \ge n - u + r_R + v + s - 1 - T_1$、$\sum_\pi \lfloor v_\pi(K)/2 \rfloor \deg \pi \le T_1$ 及 $\sum_{\pi \mid K, \deg \pi \le \sqrt{n}} \deg \pi \le \eta n$（由顶系数三角性与倾斜 Euler 乘积，代价 $\|a_{E, J}\|_\infty q^{-\Omega(T_1)}$）。
+\emph{仅在此两步替换之后}才将 $a_{E, J}$ 按 $\V_m$ 的加性特征展开，使其依赖 $j$ 的傅里叶 $L^1$ 范数 $\ll_{q, \delta, j} \kappa^{-2}$ 只乘在下文的拉伸指数界上（从而对 $n \ge n_0(q, \delta, \kappa, j, L)$ 吸收）。
+
+现插入不变平移 $x \mapsto x + D^* z^p$（$z \in \V_{c_0}$）并按 $(A, J, D, R)$ 分组，参数化得 $E = E_0 + J t$ 与 $C = C_0 + \lambda A t$（$t \in \M_\Delta$）。
 因 $b_1(A + J D^* z^p, J)$ 不依赖 $t$，Cauchy--Schwarz 消去 $b_1$ 并使 $t$ 成对出现。
 直接展开给出精确的二次导数 Wronskian 公式
 \begin{equation}
@@ -479,7 +488,7 @@ d - b - 3 a_p - 2(\Delta - a_p) \;=\; n - 4v + u - O(\varepsilon n) \;\ge\; \fra
 K(t) \;=\; K(0) + \bigl\{\lambda W(E_0 D, A R) + W(J D, C_0 R)\bigr\} t + \lambda H t^2 - D R h\, t'.
 \end{equation}
 其中 $t'$ 的系数 $-D R h$ 源于 $\lambda E_0 A - J C_0 = -h$，在一切素式 $\pi \nmid D R h$ 上非零，无论 $h' = 0$ 或 $\deg h = n$ 均成立。
-正则性保证第一份中存在不可约因子 $\pi_* \mid K$ 满足 $\deg \pi_* > \sqrt{n}$ 且 $\pi_* \nmid D R h$；在第二份中扰动 $t \mapsto t + Y_1^p + T Z_1^p$，两个线性系数 $K_1, T K_1 - D R h$ 不可能同时模 $\pi_*$ 为零，故碰撞概率 $\le 2 q^{-\min(\lfloor \Delta/p \rfloor - 1, \deg \pi_*)} = q^{-\Omega(\sqrt{n})}$。
+在第一份中，正则性保证 $K(t_1)$ 次数 $> \sqrt{n}$ 的单素因子总次数至少为 $n + \Delta + r_R + s - 1 - 4 T_1 - \eta n > n \ge \deg h$，从而提供一枚满足 $\deg \pi_* > \sqrt{n}$ 且 $\pi_* \nmid D R h$ 的单素因子 $\pi_* \mid K(t_1)$；在第二份中扰动 $t \mapsto t + Y_1^p + T Z_1^p$（$Y_1, Z_1 \in \V_{\lfloor \Delta/p \rfloor - 1}$）：若 $\lambda H \not\equiv 0 \pmod{\pi_*}$ 则关于 $Y_1^p$ 至多 $2$ 根，若 $\lambda H \equiv 0 \pmod{\pi_*}$ 则两个线性系数 $K_1, T K_1 - D R h$ 不可能同时模 $\pi_*$ 为零，故碰撞概率 $\le 2 q^{-\min(\lfloor \Delta/p \rfloor - 1, \deg \pi_*)} = q^{-\Omega(\sqrt{n})}$。
 置 $B^* := E D^*$、$C_z := C + \lambda B^* z^p$、$K^* := W(B^*, C_z) = R^{p-2} K$、$c := \deg C$、$k' := \deg K^*$ 与 $l := \lc(K^*)$，Pellet 判别式恒等式~\cite{Pellet1878} 给出
 \begin{equation}
 \label{eq:pellet-id}
@@ -487,16 +496,36 @@ K(t) \;=\; K(0) + \bigl\{\lambda W(E_0 D, A R) + W(J D, C_0 R)\bigr\} t + \lambd
 \prod_{\pi \mid K^*} \chi_\pi(C_z)^{v_\pi(K^*)},
 \end{equation}
 其中 $\chi_q$ 为 $\F_q^\times$ 的二次特征，$\chi_\pi$ 为模 $\pi$ 的二次剩余符号。
-以引理~\ref{lem:block-sieve}\textup{(1)} 替换粗约束（筛模次数 $< c_0/50$），对 $z$ 差分消去光滑周期 $\le 2\theta n$ 与加性扭转 $\xi$，再对剩余的模 $\pi_*$ 线性二次特征施以 Weil 界，即得每份 $O(q^{-\sqrt{n}/2})$。
-在好行上以~\eqref{eq:deweight-L1} 与 $1/g^{[j]} \ll \kappa^{-2}$ 用 $g/g^{[j]}$ 替代 $1$，即完成~\eqref{eq:single-row-bound}。
+展开两份平移后的筛权 $W_0$ 将 $z$ 限制在 $z = z_0 + L_0 w$（$w \in \V_{l_0}$，$l_0 = c_0 - \deg L_0 \ge \frac{49}{50} c_0 > 3\theta n$），总质量 $n^{O_q(1)}$（满足 $\pi_* \mid L_0$ 的项代价 $n^{O_q(1)}|\pi_*|^{-1}$）。
+因 $K(t_1)$ 与 $K(t_2)$ 均为次数 $O(n)$ 的 $\theta n$-光滑多项式，我们将两份在每个互异素式 $\pi \ne \pi_*$ 处的因子合并为 $w \bmod \pi$ 的 $1$-有界函数，并将这些素式贪心打包为 $r \le \lfloor \deg(K(t_1) K(t_2)) / (\lfloor \theta n \rfloor + 1) \rfloor + 1 = O_\theta(1)$ 个与 $\pi_*$ 互素的首一周期 $M_1, \dots, M_r$（每个次数 $\le 2\theta n$；除至多最后一个箱外每个箱的次数均 $> \theta n$，故 $(r - 1)(\lfloor \theta n \rfloor + 1) \le \deg(K(t_1) K(t_2))$）。
+沿子群 $U_i := M_i \V_{l_0 - \deg M_i}$ 依次施以 $r$ 次 Cauchy--Schwarz 子群差分（每步消去一个周期因子，既不增大其余周期也不缩减 $\V_{l_0}$），再在 $\V_{l_0}$ 上作一次无限制差分消去加性扭转 $\xi$，最终得到 $2^{r+1} = O_\theta(1)$ 份平移后的 $\chi_{\pi_*}$。
+因 $\deg M_i + \deg \pi_* \le 3\theta n < l_0$ 且 $(M_i, \pi_*) = 1$，$w$ 与全部 $r + 1$ 个增量在模 $\pi_*$ 下独立均匀投射；子集和碰撞代价 $O_\theta(|\pi_*|^{-1})$，非碰撞情形由 Weil 界得 $O_\theta(|\pi_*|^{-1/2})$。
+开 $r + 1 = O_\theta(1)$ 次平方根即得 $q^{-\Omega_\theta(\sqrt{n})}$，完成~\eqref{eq:single-row-bound}。
 
-第四步证明双空标号界~\eqref{eq:double-empty}。
-当 $u = v = 0$ 时，令 $F := -h/\lambda$、$Q := F - P$（$\deg Q = n$）、$s = n/5 + O(p)$ 使 $p \mid (n - s)$，并置 $c := (n - s)/p$。
-给定初始存活类 $P_0 \bmod M_0$（$I_j \mid M_0$，并固定 $P_0$ 的顶 $a_0$ 位系数），递推构造 $b_1 = 1$、$b_{m_0+1} = b_{m_0} + T^{a_0 + 3} M_0 L_{m_0}$（$L_{m_0} := \operatorname{lcm}_{1 \le i < \ell \le m_0}(b_\ell - b_i)$），取 $D \in \Pset_s$（满足 $D \equiv P_0 - F \pmod{M_0}$ 且顶 $a_0$ 位对齐，使 $z_0 \equiv 1 \pmod{M_0}$ 时 $P_0 - F$ 与 $D z_0^p$ 顶 $a_0$ 位一致）与 $U \in \V_n$（$U \equiv -b_k^p F \pmod{M_0 L_k^p}$）。
-由引理~\ref{lem:smooth-cartier}，每个 $H_i := W(D, U + b_i^p F)$ 以概率 $\ge \delta_0 > 0$ 为 $\theta n$-光滑；取 $k \delta_0 > 2$ 即得存在有序对 $1 \le i < \ell \le k$ 使 $(H_i, H_\ell)$ 同时光滑的概率为正。
-因 $i < \ell$ 蕴含 $(b_i - b_k)/(b_i - b_\ell) = 1 + (b_\ell - b_k)/(b_i - b_\ell) \equiv 1 \pmod{T^{a_0 + 3} M_0}$，置 $d' := b_i - b_\ell$ 与 $P := (U + b_i^p F)/(d')^p + D z_0^p$（$z_0 \equiv 1 \pmod{M_0}$），则 $P$ 落入目标类 $P_0 \bmod M_0$ 且具有指定顶 $a_0$ 位，同时 $W(D, P) = H_i/(d')^p$、$W(D, Q) = -H_\ell/(d')^p$。
-进一步地，即便 $F' = 0$，$W(D, F) \bmod \pi_*$ 中 $D'$ 的系数仍为单位 $-F$，故对 $\sum_{\pi_* \in (\rho n, \tau n)} \mathbf{1}_{\pi_* \parallel W(D, P),\, \pi_* \nmid W(D, Q)}$ 的方差施以 Chebyshev 不等式，即以正概率提供一枚单除 $W(D, P)$ 而不除 $W(D, Q)$ 的非公共素式 $\pi_*$。
-Pellet 差分给出 $|\E_*[g \mu(P)\mu(Q)\xi(P)]| \ll_L \kappa^L$ 与 $\E_*[g] \gg 1$；迭代倍半细分 $M_+ = (M_0 L_k^p)^{p+1} I_{j + m_1}$ 每步将类上确界收缩一致因子 $(1 - b_*)$，从而证得~\eqref{eq:double-empty}。
+第四步证明双空标号界~\eqref{eq:double-empty}（将~\cite[Lemma~15.1]{Chen2026Critical} 移植至同次情形 $F := -h/\lambda$，$\deg F \le n$，并严格分离底部同余与顶部系数双锚点）。
+置 $Q := F - P = -Y/\lambda$（$\deg Q = n$，$\lc(Q) = -\lambda^{-1}$）、$s = n/5 + O(p)$ 使 $p \mid (n - s)$，并令 $c := (n - s)/p$。
+给定初始存活类 $\mathcal{C}$，规定 $P_0 \bmod M_0$（$M_0$ 为被 $I_j$ 整除的首一 $p$ 次幂，$(P_0(\lambda P_0 + h), M_0) = 1$）与 $P_0$ 首项 $T^n$ 下方的顶 $a_0$ 位系数（满足 $\deg M_0 + a_0 \le C_1 q^j$），递推构造 $b_1 = 1$、$L_1 = 1$、$L_{m_0} := \operatorname{lcm}_{1 \le i < \ell \le m_0}(b_\ell - b_i)$（首一）及 $b_{m_0+1} = b_{m_0} + T^{a_0 + 3} M_0 L_{m_0}$。
+在两条\emph{彼此独立}的锚点条件下均匀抽取 $D \in \Pset_s$：
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item \emph{底部同余锚点：}$D \equiv P_0 - F \pmod{M_0}$（因 $P_0 - F = \lambda^{-1}(\lambda P_0 + h)$ 故为模 $M_0$ 单位余类）；
+\item \emph{顶位系数锚点：}$D$ 首项 $T^s$ 下方的顶 $a_0$ 位系数等于 $P_0$ 首项 $T^n$ 下方的顶 $a_0$ 位系数（而非 $P_0 - F$）。
+\end{enumerate}
+独立地均匀抽取满足 $U \equiv -b_k^p F \pmod{I}$ 的 $U \in \V_n$，其中 $I := M_0 L_k^p$ 为 $p$ 次幂。
+记 $U = U_0 + I \tilde{U}$（$\tilde{U} \in \V_{n - \deg I}$），则 $H_i := W(D, U + b_i^p F) = W(D, U_0 + b_i^p F) + I W(D, \tilde{U})$ 的变动空间为 $\{Y \in \V_{n+s-1} : I \mid Y,\, \Car(Y/D^2) = 0\}$，其最高变动生成元 $I W(D, T^{n - \deg I - 1})$ 次数为 $n + s - 2$ 且首项乘子 $(n - \deg I - 1) - s \equiv -1 \not\equiv 0 \pmod p$（因 $p \mid (n - s)$ 且 $p \mid \deg I$）。
+若 $H_{i,0} := W(D, U_0 + b_i^p F)$ 在次数 $\ge n + s - 1$ 处有非零系数，则 $D_i := \deg H_{i,0}$ 自动满足 $D_i - 2s \not\equiv -1 \pmod p$（因 $H_{i,0}/D^2$ 为导数）；否则（包含 $\deg F = n$ 导致首项乘子 $(n + p \deg b_i) - s \equiv 0 \pmod p$ 归零且较低固定位消去的情形），条件于 $[T^{n+s-2}] H_i \ne 0$（概率 $1 - 1/q$）即得次数 $n + s - 2$ 且 $d = n - s - 2 \equiv -2 \not\equiv -1 \pmod p$。
+两种情形下引理~\ref{lem:smooth-cartier}（取小于 $s/n$ 的固定粗糙参数）均表明每个 $H_i$ 非零、与 $D$ 互素且 $\theta n$-光滑的概率 $\ge \delta_0 > 0$（与 $k, j, M_0, a_0, D, F$ 无关）；取 $k \delta_0 > 2$ 即得随机有序对 $1 \le i < \ell \le k$ 使 $(H_i, H_\ell)$ 同时光滑的概率具有一致正下界。
+
+现固定满足 $z_0 \equiv 1 \pmod{M_0 L_k}$ 且 $T^c$ 下方顶 $a_0 + 1$ 位系数为零的首一多项式 $z_0 \in \M_c$（则 $z_0^p = T^{pc} + r^p$ 且 $\deg(D r^p) < s + p(c - a_0 - 1) < n - a_0$，故 $D z_0^p$ 具首项 $T^n$、顶 $a_0$ 位与 $D$ 即与 $P_0$ 一致，且 $D z_0^p \equiv P_0 - F \pmod{M_0}$）。
+对 $1 \le i < \ell \le k$，置 $d' := b_i - b_\ell$ 及 $Z := (U + b_i^p F)/(d')^p$。
+因对一切 $r \ge \ell$ 有 $d' \mid L_\ell \mid L_r$，故 $(b_i - b_k)/d' = 1 + (b_\ell - b_k)/d' \equiv 1 \pmod{T^{a_0 + 3} M_0}$，从而 $Z$ 是满足 $Z \equiv F \pmod{M_0}$ 的多项式；同时 $\deg d' = \deg b_\ell \ge \deg b_i + a_0 + 3 + \deg M_0$ 与 $\deg F \le n$、$\deg U < n$ 迫使 $\deg Z \le n - p(a_0 + 3 + \deg M_0) < n - a_0$。
+因此置 $P := Z + D z_0^p$ 即令 $P \in \M_n$ 精确落入目标类 $\mathcal{C}$（模 $M_0$ 合成 $F + (P_0 - F) = P_0$，顶 $a_0$ 位因 $\deg Z < n - a_0$ 与 $P_0$ 完全一致），同时 $W(D, P) = H_i/(d')^p$、$W(D, Q) = -H_\ell/(d')^p$。
+以 $M_0(L_k/d')^p$ 的首一伴随 $I'$ 与顶 $a' := p \deg d'$ 位细分 $\mathcal{C}$，在每个子类上得 $(P, D)$ 的乘积均匀分布（因 $z_0^p$ 模 $I'$ 为单位且在顶位上为对角线为 $1$ 的三角映射），且对大 $j$ 素数 $D$ 的边缘密度 $\le 2$（$I'$ 在 $M_0$ 外的素因子次数均 $> j$，故 $\sum_{\pi \mid I', \pi \nmid M_0} |\pi|^{-1} \ll_{k, C_1} q^j / (j q^{j+1}) = O_{k, C_1}(1/j)$）。
+进一步地，即便 $F' = 0$，$W(D, F) \bmod \pi_*$ 中 $D'$ 的系数仍为单位 $-F$，故对 $\sum_{\pi_* \in (\rho n, \tau n)} \mathbf{1}_{\pi_* \parallel W(D, P),\, \pi_* \nmid W(D, Q)}$ 施以 Chebyshev 不等式，即以正概率提供一枚单除 $W(D, P)$ 而不除 $W(D, Q)$ 的非公共素式 $\pi_*$。
+沿 $P \mapsto P + D(I')^p W^p$ 作 Pellet 差分给出 $|\E_*[g \mu(P)\mu(Q)\xi(P)]| \ll_L \kappa^L$ 与 $\E_*[g] \gg 1$；迭代倍半细分 $M_+ = (M_0 L_k^p)^{p+1} I_{j + m_1}$、$a_+ = (p+1)p\deg L_k + h_{j + m_1}$（对固定 $C_1, m_1$ 保持 $\deg M_+ + a_+ \le C_1 q^{j + m_1}$）每步将类上确界收缩一致因子 $(1 - b_*)$；在令 $n \to \infty$ 之前经有限次 $J = O_{q, \kappa, L}(1)$ 步终止迭代，使 $\deg M_0 + a_0 \le C_1 q^{j_{\max}(q, \kappa, L)} = O_{q, \kappa, L}(1)$ 关于 $n$ 保持有界，从而 Hayes 素数 $D$ 的密度估计全程处于固定导子范围，遂证~\eqref{eq:double-empty}。
+
+最后，为从~\eqref{eq:single-row-bound}--\eqref{eq:double-empty} 过渡到分支~I 或分支~II 内任意紧区域 $\Omega$ 上的 $D(Z_{\Omega_1}(\cdot; b_1),\allowbreak Z_{\Omega_2}(\cdot; b_2)) = o^*(1)$（特别地 $D(Z_u, Z_v) = o^*(1)$），注意 $q^m / q^n = q^{-u_0 - v_0}$、$\frac{n^2 V_y(h)}{\Ssing_q(h)} \ll_q \kappa^{-2}$，且 $\sum_{u_0, v_0 \le n/2} q^{-u_0 - v_0}(\#\mathcal{B}_{u_0, v_0}) \le \bigl(\sum_{E \in \Rset(y),\, \deg E \le n/2} |E|^{-1}\bigr)^2 \ll_q \kappa^{-2}$。
+在~\eqref{eq:single-row-bound} 中取 $b_1(A, J) = \mu(A) b_2(J)$（并将任意有界子集权 $|b_1(E)| \le 1$ 吸收至外层 $E$-求和）与 $L = 5$，对 $\Omega$ 中全部 $O(n^2)$ 个满足 $v_0 - u_0 \ge \sqrt{n}$ 的次数对 $(u_0, v_0)$ 求和，得经验项总贡献 $\ll_{q, \delta} \kappa + n^4 q^{-\Omega_{\delta, \kappa}(n^{1/10})}$；近对角正次数对（$0 < u_0 \le v_0$，$v_0 - u_0 < \sqrt{n}$）共 $O(n^{3/2})$ 对，每对倒数质量 $O_{q, \kappa}(n^{-2})$，总贡献 $O_{q, \kappa}(n^{-1/2})$；$(0, 0)$ 由~\eqref{eq:double-empty} 控制（贡献 $\ll \kappa^{L-2}$）；而比较项 $(\Lambda_n \otimes \Lambda_n)$ 由引理~\ref{lem:block-sieve}\textup{(3)} 贡献 $O_L(\kappa^{2L-2})$。
+先令 $n \to \infty$ 再令 $\kappa \downarrow 0$，即得 $D(Z_{\Omega_1}(\cdot; b_1),\allowbreak Z_{\Omega_2}(\cdot; b_2)) = o^*(1)$。
 \end{proof}
 
 \begin{corollary}[最小素删除与闭半度互换]
@@ -511,7 +540,7 @@ d \;<\; \frac{1 + u}{4} - \delta, \qquad d + 2u \;<\; 1 - \delta
 （其中 $\delta > 0$ 为固定裕量）。
 则对 $X$ 上任意支撑在 $\min X < d$ 的有界度型函数 $f$，均有 $D(f, Z_u) = o^*(1)$。
 若进一步知 $f$ 支撑在最小素因子 $v < u$ 的标记上，则只需第二式 $d + 2u < 1 - \delta$。
-\item \textup{（闭半度互换与双线性归约。）}对任意质量 $\le \frac{1}{2}$ 的无号标号 $U^0$（$\frac{1}{2}$ 处可取任意平局约定）与质量 $u \le \frac{9}{20}$ 的有号标号 $Z_u$，恒有 $D(U^0, Z_u) = o^*(1)$。
+\item \textup{（闭半度互换与双线性归约。）}对任意质量 $\le \frac{1}{2}$ 且带有界子集权 $|b(S)| \le 1$ 的无号标号 $U^0(X) = \sum_{\Sigma(S) \le 1/2}^{\prime} b(S)$（$\frac{1}{2}$ 处可取任意平局约定）与质量 $u \le \frac{9}{20}$ 的有号标号 $Z_u$，恒有 $D(U^0, Z_u) = o^*(1)$。
 从而对每个固定 $c \in \R$，成立
 \begin{equation}
 \label{eq:prime-free-reduction}
@@ -523,23 +552,29 @@ D(p_1, p_1) \;=\; D(Z_c, Z_c) + o^*(1).
 \begin{proof}
 对~\textup{(1)}，标记 $X$ 的最小不可约因子 $E \mid X$（归一化次数 $v < d$，若最小素次数并列则平分权重，使 $A = X/E$ 上的余因子权 $b_v(A)$ 仅依赖 $A$ 而不依赖 $E$ 与 $J$）。
 若 $v > u$，则 $4v < 4d < 1 + u - 4\delta$，直接由命题~\ref{prop:single-row-all-odd} 的分支~II 处理（近对角带 $v - u < n^{-1/2}$ 贡献 $O_\kappa(n^{-1/2})$）。
-若 $v \le u$，采用两份余因子法：置 $F := -h/\lambda$、$X = E A$ 及 $C := -Y/(\lambda J)$，则 $E A + J C = F$。
-将 $u$ 划分为宽 $\le \varepsilon n$ 的细区间，把公共余因子 $A \in \Rset_{(1-v)n}(y)$ 置于 Cauchy--Schwarz \emph{外层}以消去任意权 $b_v(A)$，并将 $(E, J, C)$ 翻倍为共享 $A$ 的两份 $(E_1, J_1, C_1)$ 与 $(E_2, J_2, C_2)$。
-对角 $E_1 = E_2$ 代价为 $O_\kappa(q^{-v n})$，而任意非平凡公因子 $L := (J_1, J_2) \ne 1$（必满足 $\deg L > y$ 且 $L \mid (E_1 - E_2)$）代价至多 $O(\sum_{\deg L > y} |L|^{-2}) = O(q^{-y})$。
-在互素非对角 $(J_1, J_2) = 1$ 上，施加 $(E_1, E_2) = 1$ 与 $(J_1 J_2, E_1 E_2 F(E_1 - E_2)) = 1$（代价仅 $q^{-\Omega(n)}$）后，$A$ 遍历公共仿射行 $A = A_0 + J_1 J_2 x$，其自由行长为 $(1 - 2u - v)n \ge (1 - 2u - d)n \ge \delta n$，且 $C_1(x) = C_{1,0} - E_1 J_2 x$、$C_2(x) = C_{2,0} - E_2 J_1 x$。
-借引理~\ref{lem:smooth-cartier} 对两份对 $(C_1, C_2)$ 施以光滑 Cartier 平移 $x \mapsto x + D z^p$（$D \in \Pset_s$，$s \ll \delta n$；模为 $B_1 := E_1 J_2 D$ 与 $B_2 := E_2 J_1 D$，其 Wronskian 之比 $L_1 / L_2 = W(B_1, C_1)/W(B_2, C_2)$ 不可能为 $p$ 次幂，因为 $B_1 \ne B_2$ 提供一枚单除 $L_1$ 而不除 $L_2$ 的次数 $> \sqrt{n}$ 素式 $\pi_*$），即由 Pellet 恒等式~\eqref{eq:pellet-id} 与 Weil 界消除翻倍有号均值 $\E_x[\mathbf{1}_{\mathcal{R}}\mu(C_1(x))\mu(C_2(x))]$，证得 $D(f, Z_u) = o^*(1)$。
+若 $v \le u$，采用两份余因子法~\cite[\S18]{Chen2026Critical}：置 $F := -h/\lambda$、$X = E A$ 及 $C := -Y/(\lambda J)$，则 $E A + J C = F$。
+将 $u$ 划分为宽 $\le \varepsilon n$（$\varepsilon < \delta/(32p)$）的细区间，把公共余因子 $A \in \Rset_{(1-v)n}(y)$ 置于 Cauchy--Schwarz \emph{外层}以消去任意权 $b_v(A)$，并将 $(E, J, C)$ 翻倍为共享 $A$ 的两份 $(E_1, J_1, C_1)$ 与 $(E_2, J_2, C_2)$。
+对角 $E_1 = E_2$ 代价为 $O_\kappa(q^{-v n})$，任意非平凡公因子 $L := (J_1, J_2) \ne 1$（必满足 $\deg L > y$ 且 $L \mid (E_1 - E_2)$）代价 $O(q^{-y})$，近对角 $|u_1 - u_2| < \sqrt{n}$ 代价 $O_\kappa(n^{-1/2})$。
+在互素非对角 $(J_1, J_2) = 1$ 且 $\sqrt{n} \le u_1 - u_2 \le \varepsilon n$、$(J_1 J_2, E_1 E_2 F(E_1 - E_2)) = 1$ 上，$A$ 遍历 $A = A_0 + J_1 J_2 x$（自由行长 $(1 - u_1 - u_2 - v)n \ge \delta n$），且 $C_1(x) = C_{1,0} - E_1 J_2 x$、$C_2(x) = C_{2,0} - E_2 J_1 x$。
+施以光滑 Cartier 平移 $x \mapsto x + D R^{p-1} z^p$（$D \in \Pset_s$、$R \in \M_r$，$s = \lfloor \delta n / 8 \rfloor$、$r = \lfloor \delta n / (8p) \rfloor > u_1 - u_2$）在第二份上选择 $\theta n$-光滑的 $K := W(E_2 J_1 D, C_2 R)$，由引理~\ref{lem:smooth-cartier} 与余类碰撞二阶矩（针对 $\zeta = C_2 \bmod (E_2 J_1) = F(E_1 - E_2)/(E_1 J_2) \bmod (E_2 J_1)$）知除指数少坏行外短类密度 $\gg \kappa^2$。
+对 $z$ 按未平移的 $(C_1, E_1, J_2)$ 分组作第二次 Cauchy--Schwarz 消去 $\mu(C_1(z))$ 并将 $(E_2, J_1, C_2)$ 翻倍为 $\alpha, \beta$ 两份；因只要 $E_{2,\alpha} J_{1,\alpha} \ne E_{2,\beta} J_{1,\beta}$，则 $L_\alpha := C_{2,\alpha}/(E_{2,\alpha} J_{1,\alpha})$ 与 $L_\beta := C_{2,\beta}/(E_{2,\beta} J_{1,\beta})$ 必满足 $(L_\alpha / L_\beta)' \ne 0$（独有素式极点阶为 $-1$ 或 $-2$，在奇特征下不可能为 $p$ 次幂），正则性提供一枚单除 $K_\alpha$ 而不除 $K_\beta$ 的次数 $> \sqrt{n}$ 素式 $\pi_*$，再由 Pellet 差分~\eqref{eq:pellet-id} 与 Weil 界消除翻倍有号均值，证得 $D(f, Z_u) = o^*(1)$。
 当 $u = 0$ 时直接用分支~I 与~\eqref{eq:double-empty}。
 
-对~\textup{(2)}，先将 $X$ 的粗糙切口由 $\kappa$ 降至 $\kappa^{10}$（新增 $v \le \kappa$ 满足 $v + 2u \le \frac{9}{10} + \kappa < 1$，由~\textup{(1)} 消去）。
-$X$ 上质量 $\le \frac{1}{2} - \kappa^4$ 的标号由引理~\ref{lem:block-sieve}\textup{(3)} 消去。
-在余下窄带 $(\frac{1}{2} - \kappa^4, \frac{1}{2}]$ 上，借~\textup{(1)} 删去 $\min X < d_0$（$d_0 < \frac{1}{10p}$）后，比较质量为 $O_{d_0}(\kappa^4)$，而固定 $X$ 的素槽并对 $Y/J$ 施以短上筛给出经验贡献 $O(\kappa^3) \to 0$。
-最后，由~\eqref{eq:prime-decomp} 知 $U := p_1 - Z_c = U_c + (1 - 2c)T$ 为质量 $\le \frac{1}{2}$ 的无号标号，故
+对~\textup{(2)}，因 $|U^0(X)| \le 2^{\# X}$，每当调用~\textup{(1)} 时先用引理~\ref{lem:block-sieve}\textup{(2)} 的联合除子矩将 $2^{\# X}$ 截断于 $\kappa^{-A}$。
+先将 $X$ 的粗糙切口由 $\kappa$ 降至 $\kappa^{10}$（新增 $v \le \kappa$ 满足 $v + 2u \le \frac{9}{10} + \kappa < 1$，由~\textup{(1)} 消去）。
+$X$ 上质量 $\le \frac{1}{2} - \kappa^4$ 的标号由引理~\ref{lem:block-sieve}\textup{(3)}（允许任意有界子集权 $b(S)$）消去。
+在余下窄带 $(\frac{1}{2} - \kappa^4, \frac{1}{2}]$ 上，借~\textup{(1)} 删去 $\min X < d_0$（$0 < d_0 < \frac{1}{10p}$）后，存活多重集均满足 $\# X \le \lfloor 1/d_0 \rfloor$（故 $|U^0(X)| \le 2^{1/d_0} = O_{d_0}(1)$ 一致有界），比较质量为 $O_{d_0}(\kappa^4)$，而固定 $X$ 的素槽与 $J \mid Y$ 并对 $Y/J$ 施以短上筛给出经验贡献 $O_{d_0}(\kappa^{-2} \cdot \kappa^4) = O_{d_0}(\kappa^2) \to 0$。
+最后，由~\eqref{eq:prime-decomp} 知 $U(X) := p_1(X) - Z_c(X) = \sum_{\Sigma(S) \le 1/2}^{\prime} \mu(S)(1 - c - \Sigma(S))$ 为质量 $\le \frac{1}{2}$ 且带有界子集权 $b(S) = \mu(S)(1 - c - \Sigma(S))$ 的无号标号，故
 \[
 D(p_1, p_1) - D(Z_c, Z_c) \;=\; D(U, U) + D(U, Z_c) + D(Z_c, U).
 \]
 在这三项中，无号一侧质量 $\le \frac{1}{2} - \varepsilon$ 的子标号由引理~\ref{lem:block-sieve}\textup{(3)} 消去；质量 $\le \frac{1}{2}$ 的无号标号与质量 $\le \frac{9}{20}$ 的有号标号之配对由刚证得的闭半度互换消去。
-在剩余的高高带 $(\frac{9}{20}, \frac{1}{2}]^2$ 上：在 $D(U, U)$ 中对两侧无号标号同时取补，化为 $[\frac{1}{2}, \frac{11}{20})^2$ 上的有号标号（此时~\eqref{eq:four-refl-margins} 四条余量均 $\ge \frac{7}{20}$）；在 $D(U, Z_c)$（及对称的 $D(Z_c, U)$）中\emph{仅}对无号一侧 $U$ 取补，配对 $(\frac{9}{20}, \frac{1}{2}] \times [\frac{1}{2}, \frac{11}{20})$ 上的有号标号（此时~\eqref{eq:four-refl-margins} 四条余量均 $\ge \frac{1}{4}$）。
-下文命题~\ref{prop:four-margin-refl} 消除全部此类配对，遂得~\eqref{eq:prime-free-reduction}。
+在剩余的高高带 $(\frac{9}{20}, \frac{1}{2}]^2$ 上，作取补 $S \mapsto S' := X \setminus S$ 将高带部分 $U_{\mathrm{hi}}(X) := \sum_{\Sigma(S) \in (9/20, 1/2]}^{\prime} \mu(S)(1 - c - \Sigma(S))$ 精确化为\emph{仅依赖质量的纯有号标号}
+\[
+U_{\mathrm{hi}}(X) \;=\; \sum_{\Sigma(S') \in [1/2, 11/20)}^{\prime} \bigl(\Sigma(S') - c\bigr)\, \mu(X \setminus S'),
+\]
+因为 $\mu(S) = \mu(X \setminus S')$ 且 $1 - c - \Sigma(S) = \Sigma(S') - c$。
+由此 $D(U_{\mathrm{hi}}, U_{\mathrm{hi}})$ 配对 $[\frac{1}{2}, \frac{11}{20})^2$ 上的有号标号（\eqref{eq:four-refl-margins} 四余量均 $\ge \frac{7}{20}$），$D(U_{\mathrm{hi}}, Z_{c, \mathrm{hi}})$ 配对 $(\frac{9}{20}, \frac{1}{2}] \times [\frac{1}{2}, \frac{11}{20})$ 上的有号标号（四余量均 $\ge \frac{1}{4}$）；下文命题~\ref{prop:four-margin-refl} 消除全部此类配对，遂得~\eqref{eq:prime-free-reduction}。
 \end{proof}
 
 \subsection{四阶矩反射与四余量高区删除}
@@ -777,7 +812,23 @@ v - \left(t + \frac{\rho}{2}\right) &= \frac{W}{2}, &
 \left|\sum_{\substack{A \in \M_a,\, k \in \M_{R_0 - H} \\ A k \equiv w \bmod M}} \alpha(A)
 \;-\; q^{-H} \sum_{\substack{A \in \M_a \\ (A, M) = 1}} \alpha(A)\right|^4.
 \end{equation}
-进一步地，记 $Z(M, w)$ 为~\eqref{eq:ap-4th-id} 内部中心化和乘以 $q^H$，则对任意 $Q_0 \in \M_{R_0}$ 与适当的模 $Q_0$ 单位 $W_0$（通过对 $W_0$ 平均得到），有界权 $\alpha_{\mathrm{adv}}(A) := \mathbf{1}_{(-W_0 \overline{Q_0} \bmod A) \in \M_{a - H}}$ 达到 $|Z(Q_0, W_0)| \asymp q^a$，将逐点 $L^2/L^\infty$ 任意权反射方法的省量锁死于 $\tau \le \min(a, 2H)$。
+进一步地，记 $Z(Q, w)$ 为~\eqref{eq:ap-4th-id} 在 $M = Q \in \M_{R_0}$ 处的内部中心化和乘以 $q^H$，置 $m_d(Q) := \#\{F \in \M_d : (F, Q) = 1\}$，并对每个单位余类 $w \in (R/Q)^\times$（取其在 $\V_{R_0}$ 中的规范代表）定义
+\begin{align*}
+N_w(Q) &\;:=\; \#\bigl\{A \in \M_a : (A, Q) = 1,\; (-w \overline{Q} \bmod A) \in \M_{a - H}\bigr\} \\
+&\;=\; \#\bigl\{(A, k) \in \M_a \times \M_{R_0 - H} : A k \equiv w \bmod Q\bigr\}.
+\end{align*}
+则单位余类上的精确互素计数平均满足
+\begin{equation}
+\label{eq:ap-hit-avg}
+\frac{1}{\phi(Q)} \sum_{w \in (R/Q)^\times} N_w(Q) \;=\; \frac{m_a(Q)\, m_{R_0 - H}(Q)}{\phi(Q)},
+\end{equation}
+且 $1$-有界见证权 $\alpha_{\mathrm{adv}}(A) := \mathbf{1}_{(A, Q) = 1 \text{ 且 } (-w \overline{Q} \bmod A) \in \M_{a - H}}$ 恒等满足 $Z(Q, w) = (q^H - 1)\, N_w(Q)$。
+特别地：
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.0em]
+\item 若 $Q \in \Pset_{R_0}$ 不可约，则 $m_{R_0 - H}(Q) = q^{R_0 - H}$ 且 $m_a(Q) \ge (1 - q^{-1}) q^a$，故存在 $w \in (R/Q)^\times$ 满足 $|Z(Q, w)| \ge (q^H - 1)\frac{m_a(Q) q^{R_0 - H}}{q^{R_0} - 1} > (1 - q^{-1})^2 q^a$；
+\item 若 $H \le R_0 \le a$，则对每个 $w \in (R/Q)^\times$ 均精确成立 $N_w(Q) = m_{R_0 - H}(Q)\, q^{a - R_0}$（从而当 $Q \in \Pset_{R_0}$ 不可约时每个单位 $w$ 均达到 $Z(Q, w) = (q^H - 1) q^{a - H}$）。
+\end{enumerate}
+一般下界必须排除合数模（例如在 $a = H = 1$ 时取 $Q = T^q - T$，则一切一次首一多项式均整除 $Q$，故 $m_1(Q) = 0$ 且恒有 $Z(Q, w) \equiv 0$），但不可约模见证已足以将逐点 $L^2/L^\infty$ 任意权反射方法的省量锁死于 $\tau \le \min(a, 2H)$。
 \end{enumerate}
 \end{proposition}
 
@@ -789,8 +840,12 @@ v - \left(t + \frac{\rho}{2}\right) &= \frac{W}{2}, &
 因对 $r \in \V_H$ 有 $\deg(w r / (M A)) \le H - a - 2 \le -2$，多项式互反给出 $e_M(w r \bar A) = e_A(-w r \bar M)$。
 对 $r \in \V_H \setminus \{0\}$ 应用~\eqref{eq:monic-orth} 得 $q^H \mathbf{1}_{(-w \bar M \bmod A) \in \M_{a - H}} - 1$。
 将 $-w \bar M \equiv r_0 \pmod A$（$r_0 \in \M_{a - H}$）改写为 $A k = r_0 M + w \equiv w \pmod M$，即与 $(A, k) \in \M_a \times \M_{R_0 - H}$ 建立双射，证得~\eqref{eq:ap-4th-id}。
-将 $\#\{A \in \M_a : (-W_0 \overline{Q_0} \bmod A) \in \M_{a - H}\}$ 在模 $Q_0$ 单位 $W_0$ 上平均得平均大小 $\asymp q^{a - H}$；取定这样的 $W_0$ 后，在 $\alpha_{\mathrm{adv}}$ 处每个命中均向 $Z(Q_0, W_0)$ 贡献 $q^H - 1$，证得 $|Z(Q_0, W_0)| \asymp q^a$。
-因反射为对合 $R_0 \leftrightarrow 3a + H - R_0$，将两因子逐点界为 $q^a$、另两因子用 $L^2$ 控制，恰将逐点反射任意权省量封顶于 $\tau \le \min(a, 2H)$。
+将配对计数 $N_w(Q) = \#\{(A, k) \in \M_a \times \M_{R_0 - H} : A k \equiv w \bmod Q\}$ 对全部 $w \in (R/Q)^\times$ 求和，恰好不重不漏地计遍所有满足 $(A, Q) = (k, Q) = 1$ 的互素对 $(A, k)$，遂证~\eqref{eq:ap-hit-avg}。
+对支撑于 $w$ 的 $N_w(Q)$ 个互素命中点上（在 $(A, Q) \ne 1$ 处取零）的权 $\alpha_{\mathrm{adv}}$，每个命中均向 $Z(Q, w)$ 贡献 $q^H - 1$，故恒等成立 $Z(Q, w) = (q^H - 1) N_w(Q)$。
+当 $Q \in \Pset_{R_0}$ 不可约时，每个 $k \in \M_{R_0 - H}$ 因 $\deg k < R_0$ 自动满足 $(k, Q) = 1$，而 $m_a(Q)$ 等于 $q^a$（$a < R_0$）或 $(1 - q^{-R_0}) q^a$（$a \ge R_0$），故 $m_a(Q) \ge (1 - q^{-1}) q^a$；结合 $\phi(Q) = q^{R_0} - 1 < q^{R_0}$ 与 $q^H - 1 \ge (1 - q^{-1}) q^H$，选取使 $N_w(Q)$ 不低于均值~\eqref{eq:ap-hit-avg} 的 $w$ 即得 $|Z(Q, w)| > (1 - q^{-1})^2 q^a$。
+当 $H \le R_0 \le a$ 时，对每个与 $Q$ 互素的 $k \in \M_{R_0 - H}$，同余式 $A \equiv w \bar k \pmod Q$ 指定唯一的模 $Q$ 剩余类，其在 $\M_a$ 中恰有 $q^{a - R_0}$ 个首一提升（且均与 $Q$ 互素），故对一切 $w$ 一致有 $N_w(Q) = m_{R_0 - H}(Q) q^{a - R_0}$。
+反之，在 $a = H = 1$ 与 $Q = T^q - T$ 处，一切 $A \in \M_1$ 均整除 $Q$，故 $m_1(Q) = 0$ 且 $Z(Q, w) \equiv 0$。
+最后，因反射为对合 $R_0 \leftrightarrow 3a + H - R_0$，不可约模下界 $|Z(Q, w)| > (1 - q^{-1})^2 q^a$ 表明将两因子逐点界为 $q^a$、另两因子用 $L^2$ 控制，恰将逐点反射任意权省量封顶于 $\tau \le \min(a, 2H)$。
 \end{proof}
 
 由命题~\ref{prop:reflection-collapse} 可知，任意权四阶矩反射无法击穿 $5v + 2u = 3$。
@@ -908,7 +963,7 @@ g_{D P Q}(x) \;:=\; w_Q(x)\, \mathbf{1}_{\{K \ne 0,\; (K, E D P) = 1,\; K/Q^3 \t
 \]
 令 $g(x) := \E_{D, P, Q}[g_{D P Q}(x)]$。
 因特征三下 $K = W(B, C P) = B^2 (C P / B)'$ 为导数，$Q^3 \mid K$ 恰在模 $Q^3$ 上施加 $2\ell$ 个独立线性条件（因一切三次幂在 $d/dT$ 下归零），且 $K$ 与 $w_Q$ 均在三次平移 $x \mapsto x + D^* z^3$（$z \in \V_c$，因 $S = m_1 - d < m_1$ 故完全落入 $\V_{m_1}$）下不变。
-因此 $w_Q(x)\, dx$ 是 $\V_{m_1}$ 上的概率测度，约去 $Q^3$ 得次数为 $2b + M' - s - 1$ 的 $K_1 := K / Q^3 = W(B, L)$，其中商式 $L$ 满足精确目标余类
+因此 $w_Q(x)\, dx$ 是 $\V_{m_1}$ 上的概率测度，约去 $Q^3$ 得次数至多为 $2b + M' - s - 1$（固定顶位全零时同命题~\ref{prop:single-row-all-odd} 按最高非零位归一）的 $K_1 := K / Q^3 = W(B, L)$，其中商式 $L$ 满足精确目标余类
 \[
 L \;\equiv\; (F / J)\, P Q^{-3} \pmod E.
 \]
@@ -924,13 +979,16 @@ L \;\equiv\; (F / J)\, P Q^{-3} \pmod E.
 由引理~\ref{lem:char3-duality}\textup{(2)}，$\V_{m_1}$ 上每个加性特征形如 $\chi_\xi(x) = \psi(\xi(x))$（$\xi \in \operatorname{Hom}_{\F_q}(\V_{m_1}, \F_q)$），而 Frobenius 拉回~\eqref{eq:frob-pullback} 给出 $\psi(\xi(D^* z^3)) = \psi(\sum_{k < c} \iota(\xi(D^* T^{3k})) z_k)$。
 因此 $\chi_\xi$ 在 $D^* \V_c^3$ 上平凡当且仅当 $D^*$ 落入 $\F_q$ 上线性矩阵 $T_\xi := (\xi(T^{i' + 3k}))_{i' < S,\, k < c}$ 的核中。
 定义 $t(\xi) := \operatorname{rank}_{\F_q}(T_\xi|_{\V_S})$，则任意极小 $\F_q$-线性列关系 $\sum_{k=0}^{r_0} c_k \xi(T^{i' + 3k}) = 0$ 给出非零多项式 $U(T) := \sum_{k=0}^{r_0} \iota(c_k) T^k \in \V_{r_0 + 1} \setminus \{0\}$，使 $U^3 = \sum_{k=0}^{r_0} c_k T^{3k}$ 湮灭 $\xi(U^3 \V_S)$。
-对低秩 $t(\xi) < b_0 n$，$w_Q\, dx$ 下的 Bessel 不等式将加权傅里叶能量界为 $q^{-\eta t(\xi)}$；对高秩 $t(\xi) \ge b_0 n$，施加单位截断 $\mathbf{1}_{(C, Q) = 1}$（代价 $\ll q^{-\Omega(n)}$）并在 $\prod_{\pi \mid Q} (\F_q[T]/\pi^3)^3$ 上沿不交余类直线分解，将高秩能量界为 $q^{-\Omega(n)}$。
-将 $t(\xi) > j$ 分为倍半带即得加权粗去权界 $\E_{x \in \V_{m_1}}[\mathbf{1}_{\mathcal{R}}|g - g^{[j]}|] \ll (1 + j)^{C_1} q^{-\eta_1 j} V_y(F) + q^{-\eta_2 n}$。
-\item \emph{先对 $Q$ 平均后的二阶矩与 Pellet 相消。}
-在 $w_Q\, dx$ 下，引理~\ref{lem:block-sieve}\textup{(1)} 的 Bonferroni 上筛 $W_0$（模次数 $< c/50$）复现精确同余概率，并保证 $K_1 = K/Q^3$ 的正则性直至误差 $q^{-\Omega(T_r)}$（$T_r = \lfloor n^{1/10} \rfloor$）。
+对低秩 $t(\xi) < b_0 n$，$w_Q\, dx$ 下的 Bessel 不等式将加权傅里叶能量界为 $q^{-\eta t(\xi)}$；对高秩 $t(\xi) \ge b_0 n$，施加单位截断 $\mathbf{1}_{(C, Q) = 1}$（代价 $\ll q^{-\Omega(n)}$）并在立方子环 $k_Q := \prod_{\pi \mid Q} A_\pi^3$（其中 $A_\pi := \F_q[T]/\pi^3$）上沿不交余类直线分解，将高秩能量界为 $q^{-\Omega(n)}$。
+将 $t(\xi) > j$ 拆为各带并配以秩适配粗控制权 $W_b \ge \mathbf{1}_{\mathcal{R}}$（同命题~\ref{prop:single-row-all-odd}）即得加权粗去权界 $\E_{x \in \V_{m_1}}[\mathbf{1}_{\mathcal{R}}|g - g^{[j]}|] \ll (1 + j)^{C_1} q^{-\eta_1 j} V_y(F) + q^{-\eta_2 n}$。
+\item \emph{先对 $Q$ 平均后的二阶矩、Pellet 相消与去权。}
+在令 $n \to \infty$ 之前先固定 $j = j(q, \delta, \kappa, L)$ 使 $\kappa^{-2}(1 + j)^{C_1} q^{-\eta_1 j} \le \kappa^L$，在好行上置 $a_{E, J} := 1/g^{[j]}$（坏行上置零），则 $\|a_{E, J}\|_\infty \ll_\delta \kappa^{-2}$ 且 $\sum_\zeta |\widehat{a_{E, J}}(\zeta)| \ll_{q, \delta, j} \kappa^{-2}$。
+在好行上写作 $1 = a_{E, J} g + a_{E, J}(g^{[j]} - g)$，去权误差受 $\kappa^L V_y(F) + O_\delta(\kappa^{-2} q^{-\eta_2 n})$ 控制。
+在加权主项中，\emph{先}以引理~\ref{lem:block-sieve}\textup{(1)} 的 Bonferroni 上筛 $W_0$（筛指数 $L + 3$，模次数 $< c/50$）替换 $\mathbf{1}_{\mathcal{R}}$（在 $w_Q\, dx$ 下复现精确同余概率，代价 $\ll_{\delta, L} \|a_{E, J}\|_\infty \kappa^{L+3} V_y(F)$），并对 $K_1 = K/Q^3$ 施加正则性（代价 $\|a_{E, J}\|_\infty q^{-\Omega(T_r)}$，$T_r = \lfloor n^{1/10} \rfloor$）；\emph{仅在此之后}才将 $a_{E, J}$ 按加性特征展开，使其依赖 $j$ 的傅里叶 $L^1$ 范数只乘在 $q^{-\Omega(T_r)}$ 余项上。
 先对 $Q$ 平均定义 $g_{D P}^*(x) := \E_Q[g_{D P Q}^*(x)]$，其满足 $0 \le g_{D P}^*(x) \le n^{O_\delta(1)} q^\ell$ 与 $\E_x g_{D P}^*(x) \le 1$。
 以 Cauchy--Schwarz 消去 $b_1(A, J)$ 并在 Wronskian~\eqref{eq:K-of-t} 中翻倍 $t \in \M_{\Delta_0}$ 后，$K_1(t_1)$ 的正则性将其单素因子聚合为一个次数落入 $[\ell + \varepsilon n,\, \Delta_0/2 - \varepsilon n]$ 的无平方因子除子 $L \mid K_1(t_1)$（因 $\Delta_0 - 2\ell = \frac{m_1}{3} + 6d \gg n$ 故区间非空），第二份的碰撞概率满足 $\E_{t_2}[g_{D P}^*(t_2)\mathbf{1}_{L \mid K(t_2)}] \le n^{O(1)} q^{\ell - \deg L} \le q^{-\Omega(n)}$。
-对非碰撞对，Pellet 恒等式~\eqref{eq:pellet-id} 与 Weil 界给出 $q^{-\Omega(T_r)}$；在好行上代入 $a_{E, J} = 1/g^{[j]} \ll_\delta \kappa^{-2}$ 并令 $j$ 趋于大即完成证明。\qedhere
+对非碰撞对，经贪心 $O_\theta(1)$-周期打包、Pellet 恒等式~\eqref{eq:pellet-id} 与 Weil 界得 $q^{-\Omega_\theta(\sqrt{n})}$，从而对 $n \ge n_0(q, \delta, \kappa, j, L)$ 完成单行界。
+最后取 $L = 5$ 对 $\Omega$ 中全部 $(u_0, v_0)$ 求和（同命题~\ref{prop:single-row-all-odd} 末尾）即得 $D(Z_u, Z_v) = o^*(1)$。\qedhere
 \end{enumerate}
 \end{proof}
 
@@ -1040,7 +1098,7 @@ D(p_1, p_1) \;=\; D(Z_H, Z_H) + o^*(1).
 \label{sec:universal-odd}
 
 本节在全体固定奇素数幂 $q = p^r \ge 5$（乃至一切奇 $q \ge 3$）上一致证明定理~\ref{thm:all-fields}\textup{(4)}。
-证明分四个清晰阶段展开：（i）零代价消除小标号与半带 $[\frac{19}{40}, \frac{1}{2}]$，直接给出零自守谱的可手算 $8$ 盒存在性下界（$> 0.263842$）；（ii）将支撑压缩至中区 $[\frac{1}{3}, \frac{19}{40})^2$，建立 $\frac{3}{8}$ 下方自由重权与带锐利常数 $12 \cdot \frac{71}{125}$ 的分层非负平方上包络；（iii）推导收紧的 $142/15$ 外求积包络并实施精确有理外黎曼求积，依次得到零自守基线（$0.016477$）、破壁前 $\mathrm{PGL}_2$ 界（$0.002075$）以及接入定理~\ref{thm:k4-breach} 后的破壁收紧界（$\EunivClean$，精度高于 $\EunivCleanPct$）；（iv）给出 $p = 5, 7$ 与中等奇素数的特征专属细化。
+证明分四个清晰阶段展开：（i）零代价消除小标号与半带 $[\frac{19}{40}, \frac{1}{2}]$，直接给出零自守谱的可手算 $8$ 盒存在性下界（$> 0.263842$）；（ii）将支撑压缩至中区 $[\frac{1}{3}, \frac{19}{40})^2$，建立 $\frac{3}{8}$ 下方自由重权与带锐利常数 $12 \cdot \frac{71}{125}$ 的分层非负平方上包络；（iii）在保守双向外求积包络上结合精确 $\frac{36}{25}$ 超额拆分实施有理外黎曼求积，依次得到零自守基线（$\EelemBound$）、破壁前 $\mathrm{PGL}_2$ 界（$\EunivPreBreach$）以及接入定理~\ref{thm:k4-breach} 后的破壁无条件界（$\EunivClean < 0.004$，精度高于 $\EunivCleanPct$）；（iv）给出 $p = 5, 7$ 与中等奇素数的特征专属细化。
 
 \subsection{小标号与半带的消除及 \texorpdfstring{$8$}{8} 盒存在性证明}
 \label{subsec:8box}
@@ -1231,17 +1289,27 @@ R_1^{\mathrm{pre}}(u) \;:=\; \min\!\left(4u - 1,\; \frac{3 - 2u}{5}\right),
 R_1^{\mathrm{br}}(u) \;:=\; \min\!\left(4u - 1,\; \frac{3 - 2u}{5},\; \max\!\left(\frac{9 - 14u}{8},\; \frac{3 - u}{6}\right)\right)
 \qquad \left(u \ge \frac{3}{8}\right).
 \end{equation}
-在 $\DeltaRem$ 内部，我们直接收紧分层平方包络~\eqref{eq:stratified-cell}。
-在每一点 $(u, v) \in \DeltaRem$ 处，置 $d := 1 - 2u > \frac{1}{8}$ 与 $d' := 1 - 3u + v \ge d$，在三顶点 $V_1, V_2, V_3$ 上直接核验可知 $3d \ge u$、$v \le 3d$、$4u + 3v \le 3$、$4d \ge 1 - v$ 及 $u + \frac{2d}{5} < \frac{1}{2}$。
-在命题~\ref{prop:stratified-squares} 中，以精确有序并集界 $h_i + h_j \le 2\max(h_i, h_j)$ 替代保守的交叉并集界 $h_i + H$，可取 $d_i := d'_{\varepsilon} - 4 h_i$（$0 < h_i \le H := d/5$，使 $u + 2H = u + \frac{2d}{5} < \frac{1}{2}$ 且 $d_i + 2(u + 2h_i) = 1 - \varepsilon$），给出连续积分 $\int_0^{d/5}(d - 4h)\, dh = \frac{3}{25} d^2$；双向加倍后将前置常数由 $2 \cdot 12 K_{\mathrm{B}}/d^2$ 改进为 $2 K_{\mathrm{B}}/(\frac{3}{25} d^2) = \frac{142}{15 d^2}$。
-此外，因 $v \le 3d$ 且 $u \le 3d'$，每个存活标号或含 $1$ 个素因子（密度 $1/v$ 或 $1/u$），或含 $2$ 个高于截点 $d$ 或 $d'$ 的素因子（密度 $\frac{1}{v}[\log(v/d - 1)]_+$ 或 $\frac{1}{u}[\log(u/d' - 1)]_+$）；同时 $4u + 3v \le 3$ 与 $v - d < u$ 排除了分别借推论~\ref{cor:min-prime-del}\textup{(1)} 与单行分支~I 删去低于 $d$ 与 $d'$ 的素因子后两侧同时出现双素标号的情形。
-由此得到收紧后的双向外求积包络
+在 $\DeltaRem$ 内部，每一点 $(u, v)$ 均严格满足命题~\ref{prop:stratified-squares} 的三条网格裕量不等式：置 $d := 1 - 2u > \frac{1}{8}$ 与 $B := 1 - 2v > \frac{1}{11}$，则有 $6B > d$、$2d < 3u$ 与 $4d < 3(1 - v)$，且 Buchstab 比值落入 $1 \le v/d \le 3$ 与 $1 \le u/B \le 4$（在顶顶点 $V_2 = (\frac{4}{11}, \frac{5}{11})$ 处达到 $u/B = 4$）。
+对两个定向（$u \le v$ 与 $v \le u$）将命题~\ref{prop:stratified-squares} 加倍，全程保留保守的公共高度截点 $d_i = d - \varepsilon - 2H - 2h_i$（$H \to d/6$，保证分层平方的半正定性及全部两两交叉项删去条件 $\max(d_i, d_j) + 2(u + h_i + h_j) \le 1 - \varepsilon$ 严格成立）、真实的小标号截点 $B = 1 - 2v$ 以及完整的独立 Buchstab 乘积，即得无条件的保守双向外求积包络
 \begin{equation}
 \label{eq:outer-integral}
-E(q) \;\le\; \iint_{\mathcal{O}} \frac{142\, |\mathcal{F}(u, v)|}{15\, d^2\, u\, v}\,
-\Bigl(1 + \bigl[\log(v/d - 1)\bigr]_+ + \bigl[\log(u/d' - 1)\bigr]_+\Bigr)\, du\, dv
+E(q) \;\le\; \iint_{\mathcal{O}} \frac{24 K_{\mathrm{B}}\, |\mathcal{F}(u, v)|}{(1 - 2u)^2}\,
+\frac{\omega\bigl(v/(1 - 2u)\bigr)}{1 - 2u}\,
+\frac{\omega\bigl(u/(1 - 2v)\bigr)}{1 - 2v}\, du\, dv,
+\qquad K_{\mathrm{B}} = \frac{71}{125}.
 \end{equation}
-（将 $\log(t - 1)_+$ 换为初等有理上界 $(t - 2)_+$ 则得纯有理多项式包络）。
+注意在 $1 \le v/d \le 3$ 上精确有 $\frac{v}{d}\omega(v/d) = 1 + [\log(v/d - 1)]_+$，而对一切 $r = u/B \ge 1$，Buchstab 方程给出当 $r \le 2$ 时 $r\,\omega(r) = 1$、一般地 $r\,\omega(r) \le 1 + \mathrm{ex}(r)$，其中 $\mathrm{ex}(r) := \max\bigl(0, \min(r - 2, K_{\mathrm{B}} r - 1)\bigr)$。
+因此，记 $d' := 1 - 3u + v$，式~\eqref{eq:outer-integral} 的被积函数满足精确逐点超额拆分界
+\begin{equation}
+\label{eq:excess-split}
+\begin{aligned}
+\frac{24 K_{\mathrm{B}}\,|\mathcal{F}(u, v)|}{d^2}\,\frac{\omega(v/d)}{d}\,\frac{\omega(u/B)}{B}
+&\;\le\; \frac{36}{25}\cdot \frac{142\,|\mathcal{F}(u, v)|}{15\, d^2\, u\, v}\Bigl(1 + \bigl[\log(v/d - 1)\bigr]_+ + \bigl[\log(u/d' - 1)\bigr]_+\Bigr) \\
+&\quad + \frac{24 K_{\mathrm{B}}\,|\mathcal{F}(u, v)|}{d^2\, u\, v}\,\bigl(1 + \mathrm{ex}(v/d)\bigr)\,\mathrm{ex}(u/B),
+\end{aligned}
+\end{equation}
+其中第二项（超额项）在 $u + 4v \le 2$ 上恒为零，且在其全部支撑 $\DeltaRem \cap \{u + 4v > 2\}$ 上满足 $\frac{6}{17} \le u \le \frac{3}{7}$ 与 $\frac{3}{8} < \frac{11}{28} \le v \le \frac{5}{11}$（从而恒有 $g(v) = 0$）。
+此外，因 $\DeltaRem$ 上处处有 $u/B \le 4$，一致保守转移在整个 $\DeltaRem$ 上将~\eqref{eq:excess-split} 右端统一界为辅助对数被积函数的 $\frac{10224}{3125}$ 倍。
 
 \begin{proposition}[零自守、破壁前与破壁后通用界]
 \label{prop:univ-odd-clean}
@@ -1249,20 +1317,20 @@ E(q) \;\le\; \iint_{\mathcal{O}} \frac{142\, |\mathcal{F}(u, v)|}{15\, d^2\, u\,
 \begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
 \item \textup{（零自守谱基线。）}在 $N = 7200$ 网格（$[\frac{1}{3}, \frac{19}{40})^2$ 内共 $520{,}710$ 个无序格）上应用命题~\ref{prop:stratified-squares}，仅用命题~\ref{prop:four-margin-refl} 与初等删区 $4(1 - 2u) > 1 \wedge v + 2(1 - 2u) > 1$（无任何自守谱），取 $c = 0.428$ 得 $E(q) \le \EelemBound$（$1 - E(q) \ge 0.983523$）。
 在同一 $N = 7200$ 分层平方框架内加入命题~\ref{prop:5v2u} 的 $\mathrm{PGL}_2$ 切线 $5v + 2u > 3$（取 $c = 0.391$）得 $E(q) \le \EgltwoBaseBound$。
-\item \textup{（\eqref{eq:clean-R1} 上的破壁前 $\mathrm{PGL}_2$ 界。）}将对称核~\eqref{eq:free-kernel} 写为仿射形式 $\mathcal{F}(u, v) = u v - c_1(u + v) + c_2 - g(u)(v - \frac{1}{3}) - g(v)(u - \frac{1}{3})$（$c_1 := c$，$c_2 := c^2 - k_0$），并在 $u_m = \frac{1}{3} + \frac{m}{288}$（$0 \le m \le 12$）上采用 $12$ 节点分段线性 $\frac{3}{8}$ 下方重权剖面 $g$，配以 $(c_1, c_2) = (0.385053, 0.1476763)$（多项式包络）与 $(0.384491, 0.1472549)$（精确对数包络），在~\eqref{eq:clean-R1} 上作精确有理外黎曼求积（$[\frac{1}{3}, \frac{3}{8}]$ 与 $[\frac{3}{8}, U]$ 上各取 $768$ 个 $u$-切片配 $192$ 个 $v$-切片，即 $1536 \times 192$ 格），得 $E(q) \le 0.002153$（多项式包络）与 $E(q) \le \EunivPreBreach$（精确对数密度）。
-\item \textup{（\eqref{eq:breach-R1} 上的破壁后无条件界。）}将定理~\ref{thm:k4-breach}（面积 $\frac{1}{6384}$ 的 $\DeltaBreach$）接入同一 $12$ 节点分段线性双线性核，在同一 $1536 \times 192$ 网格上将精确有理外求积界收紧至 $E(q) \le 0.001966$（$1{,}965{,}592 \cdot 10^{-9}$，多项式包络）与
+\item \textup{（\eqref{eq:clean-R1} 上的破壁前 $\mathrm{PGL}_2$ 界。）}将对称核~\eqref{eq:free-kernel} 写为仿射形式 $\mathcal{F}(u, v) = u v - c_1(u + v) + c_2 - g(u)(v - \frac{1}{3}) - g(v)(u - \frac{1}{3})$（$c_1 := c$，$c_2 := c^2 - k_0$），并在 $u_m = \frac{1}{3} + \frac{m}{288}$（$0 \le m \le 12$）上采用 $12$ 节点分段线性 $\frac{3}{8}$ 下方重权剖面 $g$ 与 $(c_1, c_2) = (0.384491, 0.1472549)$，经~\eqref{eq:excess-split} 在保守包络~\eqref{eq:outer-integral} 上作精确有理外黎曼求积（$1536 \times 192$ 辅助对数网格 $\le 0.002075$ 加 $36 \times 6$ 自适应超额覆盖 $\le 0.0014472019$），得 $E(q) \le \EunivPreBreach$（真实保守积分值 $0.003731$，细网格有理包络 $0.004075$）。
+\item \textup{（\eqref{eq:breach-R1} 上的破壁后无条件界。）}将定理~\ref{thm:k4-breach}（面积 $\frac{1}{6384}$ 的 $\DeltaBreach$）接入同一 $12$ 节点双线性核并应用~\eqref{eq:excess-split}（$1536 \times 192$ 辅助对数网格 $\le 1{,}889{,}404 \cdot 10^{-9}$ 加 $36 \times 6$ 自适应超额覆盖 $\le 11{,}677{,}614 \cdot 10^{-10}$），得
 \begin{equation}
 \label{eq:univ-post-breach}
-E(q) \;\le\; \EunivClean
+E(q) \;\le\; \EunivClean \;<\; 0.004
 \end{equation}
-（$1{,}889{,}404 \cdot 10^{-9}$，精确对数密度，双边精度高于 $\EunivCleanPct$），对一切固定奇素数幂 $q = p^r \ge 3$ 一致成立。
+（$388{,}850{,}316 \cdot 10^{-11} < \EunivClean$，双边精度高于 $\EunivCleanPct$；真实保守积分值 $0.003326$，细网格有理包络 $0.003629$），对一切固定奇素数幂 $q = p^r \ge 3$ 一致成立。
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-各上界均通过对~\eqref{eq:stratified-cell} 或~\eqref{eq:outer-integral} 的显式非负上包络作单调有理外黎曼上和求得（在每个双线性子矩形的四个顶点取 $|\mathcal{F}(u, v)|$ 最大值，对 $d, d', u, v$ 取精确有理下界，并用 $\operatorname{atanh}$ 级数给出 $10^{-18}$ 精度的外扩有理对数区间上界）。
+各上界均直接基于命题~\ref{prop:stratified-squares} 的保守分层平方包络~\eqref{eq:outer-integral} 与超额拆分界~\eqref{eq:excess-split}，以单调有理外黎曼上和严格求值（不依赖任何非对角截点收紧、非半正定配对掩码、$d' = 1 - 3u + v$ 替换或双侧半素数联合删去）。
 在第~\textup{(1)} 部分中，最优常数 $k_0$ 使整数缩放角值的加权 $L^1$ 和最小，由精确加权中位数对偶认证。
-在第~\textup{(2)} 与~\textup{(3)} 部分中，所有不等式在 $\DeltaRem$（及 $\DeltaRem \setminus \DeltaBreach$）的紧内部均严格成立，十二个有理节点值均在第~\ref{sec:verification} 节的双跑零浮点脚本中归档认证。
+在第~\textup{(2)} 与~\textup{(3)} 部分中，辅助对数网格积分（破壁前 $\le 0.002075$、破壁后 $\le 0.001889404$，其中 $\log$ 由 $\operatorname{atanh}$ 级数给出 $10^{-18}$ 精度的外扩有理区间界）与 $36$ 条带 $\times 6$ 单元的纯有理超额覆盖（破壁前 $\le 0.0014472019$、破壁后 $\le 0.0011677614$）均已在伴随 Lean~4.36 仓库中零浮点认证（第~\ref{sec:verification} 节）。
 \end{proof}
 
 \subsection{\texorpdfstring{$p = 5$}{p = 5}、\texorpdfstring{$p = 7$}{p = 7} 与中等奇素数的特征专属细化}
@@ -1290,27 +1358,26 @@ v \;<\; u + \alpha(p)\,(1 - 2u), \qquad \alpha(p) \;:=\; \frac{p}{p^2 - p + 1}
 \begin{table}[ht]
 \centering
 \scriptsize
-\caption{切除 $\DeltaBreach$ 前后经认证的特征专属上界 $E(p^a)$（$a \ge 1$）。}
+\caption{切除 $\DeltaBreach$ 前后经认证的保守包络特征专属上界 $E(p^a)$（$a \ge 1$）。}
 \label{tab:char-p-bounds}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
 特征 $p$ & 楔形斜率 $\alpha(p)$ & 破壁前 $E(p^a) \le$ & 破壁后 $E(p^a) \le$ & 双边一致精度 \\
 \midrule
-$p = 5$ & $5/21$ & $\EfivePreBreach$（$12{,}983 \cdot 10^{-9}$） & $\EfiveClean$（$11{,}893 \cdot 10^{-9}$） & $> 99.9988\%$ \\
-$p = 7$ & $7/43$ & $\EsevenPreBreach$（$133{,}169 \cdot 10^{-9}$） & $\EsevenClean$（$72{,}232 \cdot 10^{-9}$） & $> 99.9927\%$ \\
-$p = 11$ & $11/111$ & $0.000716$ & $0.000531$ & $> 99.946\%$ \\
-$p = 13$ & $13/157$ & $0.000885$ & $0.000679$ & $> 99.932\%$ \\
-$p = 17$ & $17/273$ & $0.001146$ & $0.000925$ & $> 99.907\%$ \\
-$p = 19$ & $19/343$ & $0.001247$ & $0.001022$ & $> 99.897\%$ \\
-$p = 23$ & $23/507$ & $0.001407$ & $0.001176$ & $> 99.882\%$ \\
-$p = 29$ & $29/813$ & $0.001579$ & $0.001351$ & $> 99.864\%$ \\
-$p = 43$ & $43/1807$ & $0.001812$ & $0.001590$（$1{,}589{,}209 \cdot 10^{-9}$） & $> 99.8410\%$ \\
-全体 $p \ge 5$ & $0$ & $\EunivPreBreach$ & $\EunivClean$ & $> \EunivCleanPct$ \\
+$p = 5$ & $5/21$ & $\EfivePreBreach$ & $\EfiveClean$（$38{,}933 \cdot 10^{-9}$） & $> 99.9961\%$ \\
+$p = 7$ & $7/43$ & $\EsevenPreBreach$ & $\EsevenClean$（$236{,}543 \cdot 10^{-9}$） & $> 99.9763\%$ \\
+$p = 11$ & $11/111$ & $0.002343$ & $0.001738$ & $> 99.826\%$ \\
+$p = 13$ & $13/157$ & $0.002896$ & $0.002222$ & $> 99.777\%$ \\
+$p = 17$ & $17/273$ & $0.003750$ & $0.003027$ & $> 99.697\%$ \\
+$p = 19$ & $19/343$ & $0.004080$ & $0.003344$ & $> 99.665\%$ \\
+$p = 23$ & $23/507$ & $\EunivPreBreach$ & $0.003848$ & $> 99.615\%$ \\
+全体 $p \ge 5$ & $0$ & $\EunivPreBreach$ & $\EunivClean$（$388{,}850{,}316 \cdot 10^{-11}$） & $> \EunivCleanPct$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-接入定理~\ref{thm:k4-breach} 后，特征五单行后残余三角被精确削去面积 $\frac{1}{444648}$，特征七右上尖端亦被削去，精确有理外求积界对一切 $a \ge 1$ 收紧至 $E(5^a) \le 11{,}893 \cdot 10^{-9} < \EfiveClean$ 与 $E(7^a) \le 72{,}232 \cdot 10^{-9} < \EsevenClean$（$p = 7$ 降幅达 $46\%$），汇总见表~\ref{tab:char-p-bounds}。
+接入定理~\ref{thm:k4-breach} 后，特征五单行后残余三角被精确削去面积 $\frac{1}{444648}$，特征七右上尖端亦被削去。
+将一致保守转移因子 $\frac{10224}{3125}$ 作用于已验证的辅助对数网格加 $A_1$-走廊和（因 $1 < \frac{10224}{3125}$ 且 $A_1 \ge 0$，缩放已认证辅助总和 $p = 5$ 的 $119 \cdot 10^{-7}$、$p = 7$ 的 $723 \cdot 10^{-7}$，及破壁前 $130 \cdot 10^{-7}$ 与 $133{,}169 \cdot 10^{-9}$），对一切 $a \ge 1$ 给出经 Lean~4.36 认证的保守上界 $E(5^a) \le 38{,}933 \cdot 10^{-9} < \EfiveClean$（精度 $> 99.9961\%$；细网格保守上界 $0.000028$，真实连续值 $0.00002445$）与 $E(7^a) \le 236{,}543 \cdot 10^{-9} < \EsevenClean$（精度 $> 99.9763\%$；细网格保守上界 $0.000166$，真实连续值 $0.0001428$，见第~\ref{sec:verification} 节）；将同一保守转移因子应用于中等特征 $p$ 楔形区（$p \in \{11, 13, 17, 19, 23\}$，并对破壁前 $p \ge 23$ 及破壁后 $p \ge 29$ 取通用超额拆分界封顶）汇总见表~\ref{tab:char-p-bounds}。
 至此完成定理~\ref{thm:all-fields}\textup{(4)} 的证明。
 
 \begin{remark}[特征五极小归约与多重度提升 Cartier 移位]
@@ -1356,7 +1423,8 @@ C_2(\rho_{d,k}) &\;=\; \binom{m - 1}{d} \binom{n + m - 2}{2m - 3}, \\
 \end{lemma}
 
 \begin{proof}
-由 Frobenius 互反与 Mackey 诱导--限制（参见~\cite[Lemma~8.15]{Sawin2024}），通过 Schur--Weyl 对偶与 $\rho_{d,k} = \Ind_{S_d \times S_k}^{S_n}(\mathbf{1}_{S_d} \boxtimes \sgn_{S_k})$ 对应的 $\mathrm{GL}_{m-1}$-表示是 $V_{\rho_{d,k}} = \bigwedge^d(\C^{m-1}) \otimes \operatorname{Sym}^k(\C^{m-1})$，其双变量对角特征生成函数为
+按~\cite[Theorem~1.7 与 Lemma~8.15]{Sawin2024} 中的约定，通过 Schur--Weyl 对偶与 $S_n$-表示 $\rho$ 关联的 $\mathrm{GL}_{m-1}$-表示 $V_\rho$ 由带符号扭转的表示 $\rho \otimes \sgn_{S_n}$（而非未扭转的 $\rho$）构造。
+将 $\sgn_{S_n}$ 限制到 Young 子群 $S_d \times S_k$ 会把 $\mathbf{1}_{S_d} \boxtimes \sgn_{S_k}$ 互换为 $\sgn_{S_d} \boxtimes \mathbf{1}_{S_k}$，故由 Frobenius 互反与 Mackey 诱导--限制即得 $V_{\rho_{d,k}} = \bigwedge^d(\C^{m-1}) \otimes \operatorname{Sym}^k(\C^{m-1})$，其双变量对角特征生成函数为
 \[
 \sum_{d, k \ge 0} x^d y^k \Tr\!\bigl(\operatorname{diag}(\lambda_1, \dots, \lambda_{m-1}),\, V_{\rho_{d,k}}\bigr)
 \;=\; \prod_{r = 1}^{m - 1} \frac{1 + x \lambda_r}{1 - y \lambda_r}.
@@ -1367,10 +1435,15 @@ C_2(\rho_{d,k}) &\;=\; \binom{m - 1}{d} \binom{n + m - 2}{2m - 3}, \\
 \]
 其 $[x^d y^k]$-系数在 $d \ge m$ 时为 $0$，在 $0 \le d \le m - 1$ 时恰为 $\binom{m - 1}{d}\binom{n + m - 2}{2m - 3}$。
 
-对 $C_1(\rho_{d, k})$，由 Pieri 法则知 $\rho_{d, k}$ 的每个不可约 $S_n$-分量的 Young 图首行长度至少为 $d$，故只要 $d \ge m$ 便有 $C_1(\rho_{d, k}) = 0$（参见~\cite{Sawin2024}）。
-对 $0 \le d \le m - 1$，在 $V_{\rho_{d, k}}^r := \bigl((\C^m)^{\otimes(n-r)} \otimes \rho_{d, k} \otimes \sgn_{S_{n-r}}\bigr)^{S_{n-r} \times S_r}$ 上应用 Mackey 公式得双变量交错迹生成函数 $\frac{1 - y}{1 + x}\prod_{j=1}^m \frac{1 + x \lambda_j}{1 - y \lambda_j}$。
-作用 $\frac{\partial^m}{\partial \lambda_1 \cdots \partial \lambda_m}\big|_{\lambda = 1}$ 得 $\frac{(x + y)^m}{(1 + x)(1 - y)^{2m - 1}}$，提取 $[x^d y^k]$（并在 $d = m - 1$ 处减去 $r = n$ 边界项 $\binom{n - 1}{m - 1}$）即得~\eqref{eq:sawin-constants} 中的精确交错和。
-两边乘以 $(1 + x)$ 给出非负递推 $C_1(n, m, d) + C_1(n - 1, m, d - 1) = \binom{m}{d}\binom{n + m - 2}{2m - 2} - \mathbf{1}_{d = m - 1}\binom{n - 1}{m - 1}$ 且 $C_1 \ge 0$，立得 $0 \le C_1(\rho_{d, k}) \le \binom{m}{d}\binom{n + m - 2}{2m - 2}$。
+对 $C_1(\rho_{d, k})$，在 $V_{\rho_{d, k}}^r := \bigl((\C^m)^{\otimes(n-r)} \otimes \rho_{d, k} \otimes \sgn_{S_{n-r}}\bigr)^{S_{n-r} \times S_r}$ 上应用 Mackey 公式得双变量交错迹生成函数 $\frac{1 - y}{1 + x}\prod_{j=1}^m \frac{1 + x \lambda_j}{1 - y \lambda_j}$，其混合偏导 $\frac{\partial^m}{\partial \lambda_1 \cdots \partial \lambda_m}\big|_{\lambda = 1}$ 等于 $\frac{(x + y)^m}{(1 + x)(1 - y)^{2m - 1}}$。
+扣除 Sawin 的维数修正项 $-\sum_{r=m}^n (-1)^{r-m}\binom{r}{m}\dim V_{\rho_{d,k}}^r$（在 $0 \le d \le m - 1$ 时仅剩 $r = m$ 项 $-\mathbf{1}_{d = m - 1}\binom{n - 1}{m - 1}$，整体生成函数贡献 $-\frac{x^{m-1}(x+y)}{(1+x)(1-y)^m}$），即得精确双变量生成函数恒等式
+\[
+\sum_{d, k \ge 0} x^d y^k C_1(\rho_{d, k})
+\;=\; \frac{(x + y)^m}{(1 + x)(1 - y)^{2m - 1}} - \frac{x^{m - 1}(x + y)}{(1 + x)(1 - y)^m}
+\;=\; y \sum_{j = 0}^{m - 2} \frac{x^j (x + y)^{m - 1 - j}}{(1 - y)^{2m - 1 - j}}.
+\]
+右端是关于 $x$ 次数至多为 $m - 1$ 且 $x, y$ 展开系数显然全非负的多项式，从而同时证明：对一切 $d \ge m$ 有 $C_1(\rho_{d, k}) = 0$，对一切 $d, k$ 有 $C_1(\rho_{d, k}) \ge 0$，且在 $0 \le d \le m - 1$ 处提取 $[x^d y^k]$ 恰得~\eqref{eq:sawin-constants} 中的精确交错和。
+两边乘以 $(1 + x)$ 给出递推 $C_1(n, m, d) + C_1(n - 1, m, d - 1) = \binom{m}{d}\binom{n + m - 2}{2m - 2} - \mathbf{1}_{d = m - 1}\binom{n - 1}{m - 1}$ 且 $C_1 \ge 0$，立得 $0 \le C_1(\rho_{d, k}) \le \binom{m}{d}\binom{n + m - 2}{2m - 2}$。
 \end{proof}
 
 \subsection{解析熵极值与 \texorpdfstring{$q \ge 1087$ 及 $q = 625$ 上 $E(q) = 0$}{q >= 1087 及 q = 625 上 E(q) = 0} 的证明}
@@ -1424,7 +1497,7 @@ v^2 f_2'(v) \;=\; v t_2'(v) - t_2(v) \;=\; 2 \log\!\left(\frac{2 - 2v}{2 - v}\ri
 \end{proof}
 
 \begin{proof}[定理~\ref{thm:all-fields}\textup{(3)} 的证明]
-在引理~\ref{lem:compress-one-third} 中取 $c := \frac{1}{3}$、$k_0 := 0$ 及 $g(u) := \frac{1}{2}(u - \frac{1}{3}) \mathbf{1}_{[\frac{1}{3}, \frac{3}{8} - \varepsilon]}(u)$（任意固定 $\varepsilon \in (0, 10^{-3})$）。
+在引理~\ref{lem:compress-one-third} 中取 $c := \frac{1}{3}$、$k_0 := 0$ 及 $g(u) := \frac{1}{2}(u - \frac{1}{3}) \mathbf{1}_{[\frac{1}{3}, \frac{3}{8} - \varepsilon]}(u)$（取充分小固定 $\varepsilon \in (0, 5 \times 10^{-4}]$）。
 则在整个下角 $\{u, v \in [\frac{1}{3}, \frac{3}{8} - \varepsilon]\}$ 上，
 \[
 \mathcal{F}(u, v) \;=\; \left(u - \frac{1}{3}\right)\!\left(v - \frac{1}{3}\right)
@@ -1433,16 +1506,21 @@ v^2 f_2'(v) \;=\; v t_2'(v) - t_2(v) \;=\; 2 \log\!\left(\frac{2 - 2v}{2 - v}\ri
 \;\equiv\; 0.
 \]
 结合命题~\ref{prop:5v2u}（删去 $5v + 2u > 3$）及对充分小固定 $\varepsilon > 0$ 时 $\Psi(u, v)$ 在 $\DeltaRem \cap \{v \ge \frac{3}{8} - \varepsilon\}$ 上的连续性，素对差异 $D(p_1, p_1) = o^*(1)$ 严格归约为在紧梯形 $\DeltaRem^{\ge 3/8}$ 上证明 $D(Z_u, Z_v) = o^*(1)$（对 $q = 625$，命题~\ref{prop:single-row-all-odd} 在 $p = 5$ 的分支~I 已删去 $4(v - u) < 1 - u - v$ 即 $5v - 3u < 1$，甚至无需 $\frac{3}{8}$ 下方核即直接将 $D(p_1, p_1) = o^*(1)$ 归约至 $\DeltaRem^{(5)}$）。
+同样地，沿开删区边界 $v = 4u - 1$、$5v + 2u = 3$ 以及（对 $q = 625$）$5v - 3u = 1$ 的薄 $\delta$-带由 $\Psi(u, v)$ 的连续性一并吸收进 $\delta$-加厚的紧 Sawin 区域（仍保持 $u + v < 1$、$v > \frac{1}{3}$ 及 $\exp(\Psi) < 1087$，相应地 $< 625$）。
 
 现固定围绕 $(u, v) \in \DeltaRem^{\ge 3/8}$（对 $q = 625$ 取 $\DeltaRem^{(5)}$）的任意紧子盒。
 在 $D(Z_u, Z_v)$ 中，对 $X = E A$（$\deg A = (1 - v)n$）与 $Y = J C$（$\deg J = u n$）的粗约束应用引理~\ref{lem:block-sieve}\textup{(1)} 的倍半 Bonferroni 块筛，引入总次数 $O(\sqrt{\kappa}\, n)$ 的无平方因子辅助模 $T_0 \mid J C$ 与 $W \mid E$。
 在无号 Bonferroni 筛尾上，模 $g := A W$ 的单模完成（利用 $v \ge \frac{3}{8} > \frac{1}{3} \implies v > (1 - v)/2$ 及 $u \ge \frac{11}{32} > 0$）如命题~\ref{prop:four-margin-refl} 与命题~\ref{prop:5v2u} 般将总归一筛尾界为 $O_L(\kappa^{L - 4}) + q^{-\Omega(n)}$。
 在有号主和上，记 $D_0 := (C, T_0)$、$D_0' := T_0 / D_0$、$C = D_0 C'$、$J = D_0' J'$、$Y' := Y / T_0 = J' C'$、$n' := \deg Y' = (1 - O(\sqrt{\kappa}))n$ 与 $d' := \deg J' = (u - O(\sqrt{\kappa}))n$。
-因 $\mu(C) = \mu(D_0)\mu(C')\mathbf{1}_{(C', D_0) = 1}$，我们用精确 Euler 因子反卷积去掉互素约束 $(C', D_0) = 1$：
+由于 $D_0 = (C, T_0)$ 同时强制 $(C', D_0) = 1$ 与 $(C', D_0') = 1$（等价于 $(C', T_0) = 1$），有
 \[
-\mathbf{1}_{(C', D_0) = 1}\,\mu(C') \;=\; \sum_{\rad(K) \mid D_0} \mathbf{1}_{K \mid C'}\, \mu(C' / K).
+\mathbf{1}_{T_0 \mid J C}\,\mu(C) \;=\; \sum_{D_0 D_0' = T_0} \mathbf{1}_{D_0' \mid J}\,\mathbf{1}_{D_0 \mid C}\,\mu(D_0)\,\mathbf{1}_{(C/D_0,\, T_0) = 1}\,\mu(C/D_0),
 \]
-由于 $\deg D_0 = O(\sqrt{\kappa}\, n)$ 迫使 $\omega(D_0) \ll \sqrt{\kappa}\, n / \log n$，此类 $K$ 至多有 $\binom{n + \omega(D_0)}{\omega(D_0)} = q^{o(n)}$ 个。
+我们用精确 Euler 因子反卷积去掉完整互素约束 $(C', T_0) = 1$：
+\[
+\mathbf{1}_{(C', T_0) = 1}\,\mu(C') \;=\; \sum_{\rad(K) \mid T_0} \mathbf{1}_{K \mid C'}\, \mu(C' / K).
+\]
+由于 $\deg T_0 = O(\sqrt{\kappa}\, n)$ 迫使 $\omega(T_0) \ll \sqrt{\kappa}\, n / \log n$，此类 $K$ 至多有 $\binom{n + \omega(T_0)}{\omega(T_0)} = q^{o(n)}$ 个（且由 $(T_0, g) = 1$ 自动有 $(K, g) = 1$）。
 对 $\deg K > \eta n$（取小固定 $\eta \in (0, \eta_q/4)$）的项，对 $Y'' := Y'/K \in \M_{n' - \deg K}$ 求和并计除子 $A \mid T_0 K Y'' - h$，平凡界贡献至多 $q^{n' - \eta n + o(n)}$。
 对每个满足 $\deg K \le \eta n$ 的 $K$，记 $Y'' := Y' / K \in \M_{n''}$（$n'' := n' - \deg K$，$d' < m := \deg g$），则满足 $Y'' \equiv h \overline{T_0 K} \pmod g$ 的内层求和恰好为 $\sum_{Y'' \equiv a \bmod g} \Gamma_{d'}(Y'')$。
 其在~\eqref{eq:sawin-thm17} 中的主项满足
@@ -1467,10 +1545,20 @@ q^{-\frac{v}{2}(\log q - \Psi(u, v)) n / \log q + O(\eta + \sqrt{\kappa}) n + o(
 由~\eqref{eq:exact-D-p1}，令 $n \to \infty$ 再令 $\kappa \downarrow 0$ 即证一切奇素数幂 $q \ge 1087$ 与 $q = 625$ 均满足 $E(q) = 0$。
 \end{proof}
 
+\begin{remark}[$p \in \{5, 7\}$ 的 Sawin 门槛收紧与纯 $\mu$ 可加核]
+\label{rem:sawin-sharpening}
+将引理~\ref{lem:compress-one-third}、注~\ref{rem:char5-cartier} 与~\eqref{eq:sawin-thm17} 结合可得两项直接改进。
+第一，对 $p \in \{5, 7\}$，升级后的特征 $p$ 单行对角楔形区 $v - u < \frac{p}{(p-1)^2}(1 - u - v)$（等价于 $v < u + \alpha(p)(1 - 2u)$，其中 $\alpha(p) = \frac{p}{p^2 - p + 1}$，即 $\alpha(5) = \frac{5}{21}$、$\alpha(7) = \frac{7}{43}$）已迫使存活区内处处成立 $v > \frac{3}{8}$（$v_{\min}(5) = \frac{31}{73}$，$v_{\min}(7) = \frac{57}{143}$），从而下角 $\{u, v < \frac{3}{8}\}$ 本身已为空。
+因此在引理~\ref{lem:compress-one-third} 中取 $c = \frac{1}{3}$、$k_0 = 0$ 与 $g(u) = (u - \frac{1}{3})\mathbf{1}_{[\frac{1}{3}, \frac{3}{8} - \varepsilon]}(u)$ 可零代价清空整个带区 $\{u < \frac{3}{8},\, v \ge \frac{3}{8}\}$（参见注~\ref{rem:char5-cartier}），将 Sawin 作用域压缩为 $\mathcal{T}_p^{\mathrm{red}} := \DeltaRem \cap \{v \ge u + \alpha(p)(1 - 2u)\} \cap \{u \ge \frac{3}{8}\}$。
+由引理~\ref{lem:entropy-max} 的单调性，$\Psi(u, v)$ 在 $\mathcal{T}_p^{\mathrm{red}}$ 上的唯一最大值点位于角点 $(\frac{3}{8}, \frac{3}{8} + \frac{1}{4}\alpha(p))$，由此将 $p = 5$ 的 Sawin 门槛由 $565.453\ldots$ 降至 $\exp(\Psi(\frac{3}{8}, \frac{73}{168})) = 371.960\ldots$（使指数裕量 $\eta_{625}$ 提升 $5.47$ 倍，由 $0.0206$ 增至 $0.1128$，但仍高于 $5^3 = 125$），并将 $p = 7$ 的门槛由 $1070.162\ldots$ 降至 $\exp(\Psi(\frac{3}{8}, \frac{143}{344})) = 503.169\ldots$（距 $7^3 = 343$ 仅差 $1.467$ 倍）。
+第二，利用~\eqref{eq:T-Uc-Zc}--\eqref{eq:prime-decomp} 中的恒等式 $Z_{(0, 1/2]}(X; 1) = -\mu(X) - T(X)$ 与 $Z_u(Y)$ 配对，并对纯 $\mu$（$d = 0$，此时无 $\binom{m-1}{d}$ 因子且 $\Psi_\mu(u) := \Psi(0, u) = \frac{2(2-u)}{u} H(\frac{u}{2-u})$）应用~\eqref{eq:sawin-thm17}，可在 $q \ge 109$ 时于 $u \in [\frac{3}{8}, \frac{3}{7}]$ 上证得 $D(\mu, Z_u) = o^*(1)$（$\exp(\Psi_\mu(\frac{3}{8})) = 107.961\ldots < 109$），并在 $q \ge 151$ 时覆盖整个活跃区间 $[\frac{1}{3}, \frac{3}{7}]$（$\exp(\Psi_\mu(\frac{1}{3})) = \frac{5^{10}}{2^{16}} = 149.012\ldots < 151$）。
+这在 $151 \le q < 1087$ 上提供了额外的 $[\frac{1}{3}, \frac{3}{7}]$ 自由可加核 $-h(u) - h(v)$（可用于收紧 $E(q)$ 的非零上界，但因 $\partial_u\partial_v(h(u) + h(v)) \equiv 0$ 无法抵消 $\partial_u\partial_v((u - \frac{1}{3})(v - \frac{1}{3})) = 1$ 而不能迫使 $E(q) = 0$）。
+\end{remark}
+
 \section{无条件击穿 \texorpdfstring{$5v + 2u = 3$}{5v + 2u = 3}、前沿机制与 M\"obius--双曲线核心}
 \label{sec:frontier}
 
-为证明定理~\ref{thm:frontier} 并厘清定理~\ref{thm:all-fields} 与其余 $189$ 个小奇域上普遍 $E(q) = 0$ 之间的精确边界，我们首先完整证明无折扣粗糙分母乘性自举无条件击穿 $5v + 2u = 3$（第~\ref{subsec:k4-breach} 小节），随后建立 $\kl_3$ 素对定理、短除子剥离与线性窗碰撞色散（第~\ref{subsec:abc-kl3}--\ref{subsec:cp-disp} 小节），最后证明无条件 M\"obius--双曲线核心压缩及精确谱、上同调与奇偶障碍（第~\ref{subsec:mobius-hyperbola} 小节）。
+为证明定理~\ref{thm:frontier} 并厘清定理~\ref{thm:all-fields} 与其余 $189$ 个小奇域上普遍 $E(q) = 0$ 之间的精确边界，我们首先完整证明无折扣粗糙分母乘性自举无条件击穿 $5v + 2u = 3$（第~\ref{subsec:k4-breach} 小节），随后建立 $\kl_3$ 素对定理、短除子剥离、线性窗碰撞色散与 Walsh--Hadamard 谱障碍（第~\ref{subsec:abc-kl3}--\ref{subsec:cp-disp} 小节），最后证明无条件 M\"obius--双曲线核心压缩、联合根分层 Euler 恒等式及已证去权与奇偶障碍（第~\ref{subsec:mobius-hyperbola} 小节）。
 
 \subsection{无折扣粗糙分母四阶矩自举与无条件击穿 \texorpdfstring{$5v + 2u = 3$}{5v + 2u = 3}}
 \label{subsec:k4-breach}
@@ -1527,8 +1615,9 @@ q^{-\frac{v}{2}(\log q - \Psi(u, v)) n / \log q + O(\eta + \sqrt{\kappa}) n + o(
 其中
 \begin{equation}
 \label{eq:tau-full}
-\tau_{\mathrm{full}}(a, H, R_0, J) \;:=\; \min\!\bigl(4H,\;\; 2(a + H) - R_0,\;\; R_0 + H - a + J\bigr)_+.
+\tau_{\mathrm{full}}(a, H, R_0, J) \;:=\; \min\!\bigl(4H,\;\; 2(a + H) - R_0,\;\; (R_0 + H - a + J)_+\bigr)
 \end{equation}
+（注意在 $1 \le R_0 \le 2(a + H)$ 上该式等于 $\min(4H,\, 2(a + H) - R_0,\, R_0 + H - a + J)_+ \ge 0$，而在 $R_0 > 2(a + H)$ 时等于 $2(a + H) - R_0 < 0$）。
 \item \textup{（翻转轴光滑变量 Type~I $\mathrm{PGL}_2$ 杀手。）}在 $\DeltaRem \cap \{5v + 3u > 3,\; v > u\}$（面积 $\frac{97}{28336}$，占 $\DeltaRem$ 的 $79.08\%$）的任意紧子集上，每个带归一化次数 $\eta_1 \ge \frac{3 - v - 3u}{4} + \delta$ 光滑余因子 $E_1$ 的常权 Type~I 槽 $C_0 = D_0 E_1$ 直接在未分解的 $A$ 上（无需拆分 $A = P_1 P_2$）贡献 $o^*(1)$。
 \item \textup{（全体奇 $q \ge 3$ 无条件击穿 $5v + 2u = 3$。）}在开三角形
 \begin{equation}
@@ -1540,8 +1629,10 @@ q^{-\frac{v}{2}(\log q - \Psi(u, v)) n / \log q + O(\eta + \sqrt{\kappa}) n + o(
 \end{theorem}
 
 \begin{proof}
-对第~\textup{(1)} 部分，先预归约至 $(A, t) = 1$（提出 $u_\nu = \deg(A_\nu, t_\nu)$ 同时缩放 $a, H$ 并消除全部独占共享因子 $u_\nu > 0$），再对 $A \in \mathcal{W}(\vec{d}, 1)$ 的不可约因子个数 $k_a = |\vec{d}| \le 1/\kappa$ 作归纳。
-记 $M(k_a)$ 为 $\mathcal{K}_{a, H, \mathrm{cop}}^{(\alpha)}(R_0, J)$ 与 $q^{-\tau_{\mathrm{full}}(a, H, R_0, J)}$ 之比的归纳包络。
+对第~\textup{(1)} 部分，当 $R_0 > 2(a + H)$ 时有 $\tau_{\mathrm{full}}(a, H, R_0, J) = 2(a + H) - R_0 < 0$，引理~\ref{lem:4th-moment-refl}\textup{(1)} 直接给出 $\mathcal{K}_{a, H}^{(\alpha)}(R_0, J) \le q^{o(n)}(q^{-J} + q^{R_0 - 2(a + H)}) \ll q^{-\tau_{\mathrm{full}} + o(n)}$，无需归纳因子。
+现设 $1 \le R_0 \le 2(a + H)$，故 $0 \le \tau_{\mathrm{full}} \le 4H \le 4n$。
+先预归约至 $(A, t) = 1$（提出 $u_\nu = \deg(A_\nu, t_\nu)$ 同时缩放 $a, H$ 并消除全部独占共享因子 $u_\nu > 0$），再对 $A \in \mathcal{W}(\vec{d}, 1)$ 的不可约因子个数 $k_a = |\vec{d}| \le 1/\kappa$ 作归纳，并按有限层级 $m_\tau := \lfloor 2\tau_{\mathrm{full}} / (\kappa n) \rfloor \in \{0, \dots, m_{\max}\}$（其中 $m_{\max} := \lfloor 8/\kappa \rfloor = O_\kappa(1)$）分层。
+记 $M(k_a, m)$ 为满足 $|\vec{d}| \le k_a$ 且 $m_\tau \le m$ 的构型上 $\mathcal{K}_{a, H, \mathrm{cop}}^{(\alpha)}(R_0, J)$ 与 $q^{-\tau_{\mathrm{full}}(a, H, R_0, J)}$ 之比的归纳包络，并令 $M(k_a) := M(k_a, m_{\max})$。
 基例 $a < H$ 由引理~\ref{lem:k4-building-blocks}\textup{(1)} 闭合，不引入归纳因子。
 
 当 $a \ge H$ 时，置 $B := 2(a + H) - \tau_{\mathrm{full}}$ 并在 $r \in [3a + H - B - j,\, B]$ 上采用引理~\ref{lem:4th-moment-refl} 的望远镜展开，记 $g := \deg((\prod_{\nu=0}^3 A_\nu)/\operatorname{lcm}(A_0, \dots, A_3))$ 与 $B_i(D)$-指标 $i$。
@@ -1552,13 +1643,15 @@ q^{-\frac{v}{2}(\log q - \Psi(u, v)) n / \log q + O(\eta + \sqrt{\kappa}) n + o(
 在此先直接清除 $\ell = 0$，再通过对每枚素式作乘性缩放 $\tilde{\lambda}_\pi := \lambda_\pi / (10\log n)$ 将全部两两共享素因子 $g_\nu$ 与余下互素因子 $B_\nu$ 分离。
 该缩放以总代价 $(10\log n)^{4/\kappa} = q^{o_\kappa(n)}$ 保持 $\mathcal{W}(\vec{d}, 1)$ 不变并解耦四行。
 展开剩余互素条件 $\prod_{\nu=0}^3 \mathbf{1}_{(g_\nu, t_\nu) = 1} = \sum_{V_0, \dots, V_3} \prod_{\nu=0}^3 \mu(V_\nu)$ 引入次数参数 $v_{\nu, 1}, v_{\nu, 2}$，将有效分子与模次数偏移为 $H_\nu' := H - v_{\nu, 1} - v_{\nu, 2}$ 与 $r_\nu' := \ell_* + f_\nu - v_{\nu, 1}$（前置因子 $-3 v_{\nu, 1} - 4 v_{\nu, 2}$）。
-设约化后的四行中有 $k \in \{0, 1, 2, 3, 4\}$ 行落入基例 $a_\nu' < H_\nu'$，其余 $4 - k$ 行留在归纳区 $a_\nu' \ge H_\nu'$ 且素因子个数严格减少（$< k_a$）：
+设约化后的四行中有 $k \in \{0, 1, 2, 3, 4\}$ 行落入基例 $a_\nu' < H_\nu'$，其余 $4 - k$ 行留在归纳区 $a_\nu' \ge H_\nu'$（其中满足 $s_\nu > 0$ 的行素因子个数严格降至 $< k_a$，而 $s_\nu = 0$ 的行仍保留 $k_a$ 个素因子）：
 \begin{itemize}[leftmargin=2em]
 \item 将 $k$ 个基例行按 $s_\nu - v_{\nu, 1} - v_{\nu, 2}$ 降序排列，对枢纽行应用引理~\ref{lem:k4-building-blocks}\textup{(1)}，对其余 $k - 1$ 个基例行顺序应用引理~\ref{lem:k4-building-blocks}\textup{(2)}，再与其余 $4 - k$ 个归纳行做 $(4/k, 4, \dots, 4)$ H\"older 不等式。
 这立即闭合全部 $k \in \{0, 1, 4\}$ 情形，仅余 $14$ 个 $k \in \{2, 3\}$ 且内部单位边 $e_{uv} > 0$ 的情形。
-\item 对这 $14$ 个共享边情形套用引理~\ref{lem:k4-building-blocks}\textup{(3)}，得到有限系统共 $3{,}108$ 组 $50$ 变量精确有理线性规划（变量为归一化次数 $(a, R_0, j, J, \tau_{\mathrm{full}}, i, \ell_*)$、将共享素因子划入非 $F_0$、$F_0$ 单位与非单位层的 $3 \times 11$ 个子集重叠变量、丢素移位 $\delta_{f_0}, \delta_{\mathrm{drop}}$ 以及 $8$ 个互素变量 $v_{\nu, 1}, v_{\nu, 2}$，覆盖全部分支选择与双序松弛），其全局最大超额在第~\ref{sec:verification} 节中认证为精确 $0$。
+\item 对这 $14$ 个共享边情形套用引理~\ref{lem:k4-building-blocks}\textup{(3)}，得到有限系统共 $3{,}108$ 次 $50$ 变量精确有理线性规划调用（含 $14$ 个中间分支节点与 $3{,}094$ 个闭合叶节点，变量为归一化次数 $(a, R_0, j, J, \tau_{\mathrm{full}}, i, \ell_*)$、将共享素因子划入非 $F_0$、$F_0$ 单位与非单位层的 $3 \times 11$ 个子集重叠变量、丢素移位 $\delta_{f_0}, \delta_{\mathrm{drop}}$ 以及 $8$ 个互素变量 $v_{\nu, 1}, v_{\nu, 2}$，覆盖全部分支选择与双序松弛），全部 $3{,}094$ 个叶节点在第~\ref{sec:verification} 节（及 Lean~4.36）中均认证满足超额 $\le 0$。
 \end{itemize}
-由于基例行不携带归纳因子，归纳行总 H\"older 指数至多 $\frac{3}{4}$（或 $k = 0$ 时素因子数严格下降 $< k_a$），递推具有严格次线性形式 $M(k_a) \ll_{\kappa, q} q^{o_\kappa(n)} (1 + M(k_a)^{3/4})$，由 Young 不等式无循环闭合，证得~\eqref{eq:k4-full-saving}。
+只要 $k \ge 1$ 或存在 $\nu$ 使 $s_\nu > 0$，至多 $3$ 行携带 $M(k_a)^{1/4}$（而 $s_\nu > 0$ 的行携带 $M(k_a - 1)^{1/4}$），总贡献 $\ll_{\kappa, q} q^{o_\kappa(n)}(1 + M(k_a - 1)^{1/4} M(k_a)^{3/4} + M(k_a)^{3/4})$。
+在余下的 $k = 0$ 且 $s_0 = s_1 = s_2 = s_3 = 0$ 情形，有 $g = 0$ 且（由 $(A_\nu, t_\nu) = 1$）$F = 1$：若 $i = 0$ 则 $x_0 = y_0 = L_j$，故 $d_{y_0 - 1}(X) - d_{x_0 - 1}(X) \equiv 0$ 恒为零；若 $i > 0$ 则 $D$ 的 $\kappa n$-粗性迫使 $i > \kappa n$，此时每个约化行或满足 $r' > 2(a + H)$（由引理~\ref{lem:4th-moment-refl}\textup{(1)} 直接闭合而不含 $M(k_a)$ 因子），或满足 $\tau_{\mathrm{new}} \ge \tau_{\mathrm{full}} - \frac{\kappa n}{2}$（此时超额 $\tau_{\mathrm{full}} - i - \delta_{\mathrm{drop}} - \tau_{\mathrm{new}} \le -\frac{\kappa n}{2}$，贡献 $\le q^{-\kappa n/2 + o_\kappa(n)} M(k_a)$），或满足 $\tau_{\mathrm{new}} < \tau_{\mathrm{full}} - \frac{\kappa n}{2}$（使层级严格下降至 $m_\tau(\mathrm{new}) \le m - 1$，贡献 $\le q^{o_\kappa(n)} M(k_a, m - 1)$）。
+将上述有限层递推在 $m \le m_{\max} = \lfloor 8/\kappa \rfloor = O_\kappa(1)$ 上展开至多乘以因子 $(m_{\max} + 1) C^{m_{\max}+1} = q^{o_\kappa(n)}$，故对充分大 $n$ 右端 $M(k_a)$ 的系数至多为 $\frac{1}{2}$；将 $\frac{1}{2} M(k_a)$ 移至左端后即得严格次线性不等式 $M(k_a) \ll_{\kappa, q} q^{o_\kappa(n)}(1 + M(k_a - 1)^{1/4} M(k_a)^{3/4} + M(k_a)^{3/4})$，由四次 Young 不等式无循环闭合，证得~\eqref{eq:k4-full-saving}。
 
 对第~\textup{(2)} 部分，记 $X = E A$（$\deg E = v n$，$\deg A = (1 - v)n$）与 $Y = J D_0 E_1$（$\deg J = u n$，$\deg E_1 = \eta_1 n$，$\deg D_0 = z n$，其中 $z := 1 - u - \eta_1$）。
 若 $\eta_1 \ge 1 - v$，模 $A W$ 直接完成即得指数相消；现设 $\eta_1 < 1 - v$ 并置 $H_1 := 1 - v - \eta_1 > 0$。
@@ -1586,7 +1679,7 @@ q^{-\frac{v}{2}(\log q - \Psi(u, v)) n / \log q + O(\eta + \sqrt{\kappa}) n + o(
 
 \begin{remark}[六行（$K_6$）自举与 $\DeltaBreach$ 的精确锋利度]
 \label{rem:k6-sharpness}
-同一乘性 H\"older 自举推广至六行给出 $\tau_{\mathrm{boot}}^{(6)}(a, H, R_0, J) = \min(6H,\, \frac{6}{7}(a+H),\, \frac{5}{7}a + \frac{33}{28}H,\, \frac{2}{5}(a+5H),\, 3(a+H)-R_0,\, R_0+2H-2a+J)_+$（经 $3{,}432$ 组 $178$ 变量精确有理线性规划验证），但高阶反射窗（$k \ge 3$）在 $\DeltaRem$ 上均为空。
+同一乘性 H\"older 自举推广至六行给出 $\tau_{\mathrm{boot}}^{(6)}(a, H, R_0, J) = \min(6H,\, \frac{6}{7}(a+H),\, \frac{5}{7}a + \frac{33}{28}H,\, \frac{2}{5}(a+5H),\, 3(a+H)-R_0,\, (R_0+2H-2a+J)_+)$（经 $3{,}432$ 组 $178$ 变量精确有理线性规划验证），但高阶反射窗（$k \ge 3$）在 $\DeltaRem$ 上均为空。
 此外，$\DeltaBreach$ 对四阶矩反射已达绝对锋利极限：下边界 $u + 6v = 3$ 被逐模 Parseval 下界 $2(a + H) - R_0$ 锁死（即便将 $A$ 特化为半素数 $P_1 P_2$ 亦然），而上边界 $14u + 8v = 9$ 允许两素余因子 $C = P_1 P_2$ 躲过全部单水平方法。
 \end{remark}
 
@@ -1613,8 +1706,8 @@ q^{-\frac{v}{2}(\log q - \Psi(u, v)) n / \log q + O(\eta + \sqrt{\kappa}) n + o(
 \end{proposition}
 
 \begin{proof}
-对~\textup{(1)}，在函数域三线性色散（变量合并 $y = v_1 U_2$ 后套用命题~\ref{prop:gl2-kloosterman}）中分别取指派 $(r_1, t_2) = (P_2, P_1)$ 与 $(P_1, P_2)$，所得两个开删区窗为 $\alpha \in (z,\, 1 - 2\rho + z)$ 与 $\alpha \in (2\rho - 1 + m - z,\, m - z)$（关于 $m/2$ 对称）。
-因 $5u + 23v > 12$ 保证对一切 $z \ge \beta = (u + v)/3$ 均有 $(1 - 2\rho + z) - m/2 > 0$，两窗在中点 $m/2$ 处重叠并在整个 $\DeltaABC$ 上覆盖全部 $(z, m - z)$。
+对~\textup{(1)}，在函数域三线性色散（变量合并 $y = v_1 U_2$ 后套用命题~\ref{prop:gl2-kloosterman}，其中 $R_1 = \rho - z$、$T_2 = z$）中分别取指派 $(r_1, t_2) = (P_2, P_1)$ 与 $(P_1, P_2)$，所得两个关于 $m/2$ 对称的开删区窗为 $\alpha \in (z,\, W_1(z))$ 与 $\alpha \in (m - W_1(z),\, m - z)$，其中 $W_1(z) := 2 - \frac{7}{2}\rho + z = 2 - \frac{7}{2} R_1 - \frac{5}{2} T_2$（只要 $v > \frac{3}{7}$ 即非空）。
+因在 $\DeltaABC$ 上有 $W_1(\beta) - m/2 = \frac{5u + 23v - 12}{6} > 0$，两窗对一切 $z \ge \beta = (u + v)/3$ 均在中点 $m/2$ 处重叠并在整个 $\DeltaABC$ 上覆盖全部 $(z, m - z)$（且在 $z = \rho/2$ 处 $W_1(\rho/2) - m/2 = \frac{6v + u - 3}{2} > 0$ 覆盖 $\DeltaRem \cap \{6v + u > 3\}$）。
 
 对~\textup{(2)}，以更长光滑轴 $E_1$（次数 $\eta_1 n$）替换 $J_0$ 将命题~\ref{prop:5v2u} 的门槛由 $3z < u + v$ 移为 $3z < \eta_1 + v$；当 $\eta_1 \ge v$ 时，在 $v > \frac{3}{7}$ 上恰有 $\eta_1 + v \ge 2v > 3(1-v)/2 \ge 3z$。
 
@@ -1732,7 +1825,7 @@ $S = 0$ 与 $P_1 = P_2$ 层由第一项 $q^{(z + 1 - u + o(1))n}$ 控制，且�
 
 命题~\ref{prop:walsh-hadamard} 表明，欲经受限球面方差在固定靶 $h$ 处突破 $5v + 2u = 3$，必须引入超越 $\mathrm{PGL}_2(\theta = 0)$ 的真正本征函数退相干或高阶矩（至少 Schatten-$6$）输入，这清晰刻画了在其余 $189$ 个小奇域上闭合 $E(q) = 0$ 的前沿边界。
 
-\subsection{无条件 M\"obius--双曲线核心压缩与四变量超曲面界}
+\subsection{无条件 M\"obius--双曲线核心压缩与四变量超曲面联合根分层 Euler 恒等式}
 \label{subsec:mobius-hyperbola}
 
 为检验跳出 $\kappa n$-粗筛框架是否能给出通向 $E(q) = 0$ 的更短路径，我们进一步分析 von Mangoldt 相关的精确未粗化 M\"obius--双曲线分解
@@ -1789,30 +1882,74 @@ q^{\, d + \frac{W_0}{2} + \frac{(i - W_0 - W_1)_+ + (j - W_0 - W_1)_+}{2} + \var
 将该带区与~\eqref{eq:wing-bound}（$\alpha_2 > \frac{1}{2}$）及直接未粗化四阶矩反射（$T_0 = W_0 = 1$，沿 $3\alpha_1 + 4\alpha_2 > 3$ 与 $2\alpha_1 + 9\alpha_2 > 5$ 裁剪半三角）结合，经有理多边形裁剪即得具有顶点 $(0,0)$、$(0,\frac{1}{2})$、$(\frac{1}{3},\frac{1}{2})$、$(\frac{7}{19},\frac{9}{19})$、$(\frac{19}{49},\frac{23}{49})$ 与 $(\frac{3}{7},\frac{3}{7})$ 的精确 $6$ 顶点半三角核心。
 \end{proof}
 
-在存活核心上，令 $U_{n, e_1, e_2} := \{(E_1, E_2, D_1, D_2) \in \M_{e_1} \times \M_{e_2} \times \M_{d_1} \times \M_{d_2} : D_2 E_2 - \lambda D_1 E_1 = H,\; \operatorname{disc}(D_1)\operatorname{disc}(D_2) \ne 0\}$ 为光滑仿射 $n$ 维簇（$H$ 无平方因子），其上配备 Kummer 层 $\mathcal{L} = \mathcal{L}_{\chi_2}(\operatorname{disc}(D_1)\operatorname{disc}(D_2))$。
+在存活核心上，于 $\C$ 上取 $\lambda \in \C^\times$ 与容许移位多项式 $H \in (1 - \lambda)T^n + \C[T]_{<n}$（特别地，$\lambda = 1$ 时 $\deg H < n$，$\lambda = -1$ 时 $H \in 2T^n + \C[T]_{<n}$）。
+对满足 $e_1 + e_2 < n$ 的 $0 \le e_1, e_2 < n$ 及 $d_i := n - e_i$，考虑仿射 $n$ 维簇
+\begin{align*}
+U_{n, e_1, e_2} \;:=\; \bigl\{(E_1, E_2, D_1, D_2) &\in \M_{e_1}(\C) \times \M_{e_2}(\C) \times \M_{d_1}(\C) \times \M_{d_2}(\C) : \\
+&D_2 E_2 - \lambda D_1 E_1 = H,\; \operatorname{disc}(D_1)\operatorname{disc}(D_2) \ne 0\bigr\},
+\end{align*}
+其上配备秩一二次 Kummer 局部系统 $\mathcal{L} = \mathcal{L}_{\chi_2}(\operatorname{disc}(D_1)\operatorname{disc}(D_2))$。
+对 $1 \le r, s \le n$，记联合互异根数分层为
+\[
+B_{r, s} \;:=\; \bigl\{F \in \M_n(\C) : F \text{ 恰有 } r \text{ 个互异根且 } \lambda F + H \text{ 恰有 } s \text{ 个互异根}\bigr\}.
+\]
 
-\begin{proposition}[四变量超曲面精确 Euler 示性数]
+\begin{proposition}[四变量超曲面联合根分层 Euler 恒等式与无平方因子三次反例]
 \label{prop:4var-hypersurface}
-对次数 $h_0 = n$（$h_0 = n - 1$ 时移位一次幂）的无平方因子 $H$ 以及任意满足 $e_1 + e_2 < n$ 的 $0 \le e_1, e_2 < n$，有
+设 $n \ge 1$、$\lambda \in \C^\times$ 且 $H \in (1 - \lambda)T^n + \C[T]_{<n}$。
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item \textup{（联合根分层 Euler 恒等式。）}对任意满足 $e_1 + e_2 < n$ 的 $0 \le e_1, e_2 < n$ 及 $d_i = n - e_i$，有
 \begin{equation}
 \label{eq:4var-euler}
 (-1)^n \chi_c(U_{n, e_1, e_2}, \mathcal{L})
 \;=\;
-[u^n x^{e_1} y^{e_2}]\; \frac{(1+x)^n (1+y)^n}{1+u} \left(\frac{(1+x+u)(1+y+u)}{(1+x)(1+y) - u^2}\right)^{n - 1},
+(-1)^n \sum_{r, s} \chi_c(B_{r, s}) \binom{r}{d_1} \binom{s}{d_2}.
 \end{equation}
-且该值对一切 $n \ge 2$ 严格为正。
-置指数增长率
+特别地，$(-1)^n \chi_c(U_{n, e_1, e_2}, \mathcal{L})$ 依赖于实际联合根分层 $B_{r, s}$ 的紧支撑 Euler 示性数，而不仅取决于 $\deg H$ 与 $H$ 的无平方因子性。
+\item \textup{（无平方因子三次多项式的精确求值。）}当 $n = 3$、$\lambda = -1$ 且 $H \in 2T^3 + \C[T]_{<3}$ 无平方因子时，有
+\begin{equation}
+\label{eq:4var-cubic-exact}
+(-1)^3 \chi_c(U_{3, 0, 0}, \mathcal{L})
+\;=\;
+1 + \#\bigl\{s \in \C : 4 H'(s)^3 - 108 H(s)^2 = 0\bigr\}.
+\end{equation}
+\item \textup{（显式无平方因子反例。）}对 $n = 3$、$\lambda = -1$ 与无平方因子三次多项式 $H(T) = 2T^3 + T$，有 $4 H'(s)^3 - 108 H(s)^2 = 4(6s^2 - 1)^2(3s^2 + 1)$，仅有 $4$ 个互异复零点，从而给出
 \[
-C(\alpha_1, \alpha_2) \;:=\; \lim_{n \to \infty} \bigl|\chi_c(U_{n, \alpha_1 n, \alpha_2 n}, \mathcal{L})\bigr|^{1/n},
+(-1)^3 \chi_c(U_{3, 0, 0}, \mathcal{L}) \;=\; 5,
+\qquad
+(-1)^3 \chi_c(U_{3, 1, 1}, \mathcal{L}) \;=\; 7,
 \]
-则有 $C(0, 0) = 3 + 2\sqrt{2}$（$C^2 = 33.97$）、$C(0.3925, 0.3925) = 9.8085$（$C^2 = 96.21$）与 $\max_{\alpha_1 \ge 3/8} C^2 = 104.60 < 107$，而在特征五高区狭条 $\mathcal{T}_5^{\mathrm{red}}$ 上恒有 $C^2 \in [82.67, 89.21]$ 且达到 $C(\frac{3}{8}, \frac{73}{168})^2 = 89.21 > 89$（即使在理想中维上同调集中假设下仍排除 $q \le 89$，含 $q = 5, 25, 49$）。
+均严格小于素朴一般纤维预测值 $7 = [u^3]\frac{1+u}{(1-u)^2}$（由具 $6$ 个互异零点的一般无平方因子三次式如 $2T^3 + T + 1$ 达到）与 $9$。
+此外，对任意整数 $n \ge 3$ 与 $\lambda = -1$，多项式 $H(T) = T^n + (T - 1)^n$ 在 $\C$ 上无平方因子，但 $F = T^n$ 与 $H - F = (T - 1)^n$ 满足 $r(F) + r(H - F) = 2 < n$，从而否证仅凭 $H$ 无平方因子即可推出一般位置根数下界 $r(F) + r(H - F) \ge n$。
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
-将 $\mathcal{L}$ 沿 $\pi(E_1, E_2, D_1, D_2) = F_1 = E_1 D_1$ 推前至 $\M_n(\C)$ 可见，在分别有 $r(F_1)$ 与 $r(\lambda F_1 + H)$ 个互异根的 $F_1$ 处纤维贡献 $\binom{r(F_1)}{d_1}\binom{r(\lambda F_1 + H)}{d_2}$。
-只要 $H$ 无平方因子便有 $r(F_1) + r(\lambda F_1 + H) \ge n$，故缺陷多项式 $(1-w_1)^n(1-w_2)^n P_n(\frac{w_1}{1-w_1}, \frac{w_2}{1-w_2})$ 总次数至多为 $n$，并在 $j_1 + j_2 \le n$ 上由 $(1-w_1)^{n-1}(1-w_2)^{n-1}(1-w_1 w_2)^{1-h_0}$ 唯一决定。
-反演回 $(e_1, e_2) = (n - d_1, n - d_2)$ 即得~\eqref{eq:4var-euler}（$n \ge 2$ 时严格为正，而 $(-1)^1 \chi_c(U_{1,0,0}, \mathcal{L}) = -1$），鞍点求值给出所述指数增长率。
+对第~\textup{(1)} 部分，考虑投射 $\pi : U_{n, e_1, e_2} \to \M_n(\C)$，$(E_1, E_2, D_1, D_2) \mapsto F := E_1 D_1$（从而 $E_2 D_2 = \lambda F + H$）。
+按 $(F, \lambda F + H)$ 的联合根重数分拆模式细化分解 $\{B_{r, s}\}$；在 $B_{r, s}$ 内的每个固定模式层上局部标号 $F$ 的 $r$ 个互异根与 $\lambda F + H$ 的 $s$ 个互异根，可见 $\pi$ 是次数为 $\binom{r}{d_1}\binom{s}{d_2}$ 的有限非分歧拓扑覆盖（选取 $F$ 的 $d_1$ 次首一无平方因子除子 $D_1$ 与 $\lambda F + H$ 的 $d_2$ 次首一无平方因子除子 $D_2$，从而唯一确定 $E_1, E_2$；当 $r < d_1$ 或 $s < d_2$ 时纤维为空）。
+由有限相容半代数三角剖分上的可加性，秩一局部系统与常值层 $\Q$ 具有相同的紧支撑 Euler 示性数，对推前分层施以可加性即得~\eqref{eq:4var-euler}。
+
+对第~\textup{(2)} 部分，记 $G := H - F$，并令 $D_F, D_G \subset \M_3(\C)$ 为 $F$ 与 $G$ 的判别式轨迹。
+每个含重根的首一三次多项式均唯一表为 $(T - r)^2(T + c)$（含三重根情形 $c = -r$），故 $D_F \cong \C^2$ 与 $D_G \cong \C^2$ 均满足 $\chi_c = 1$；容斥原理给出 $\chi_c(U_{3, 0, 0}) = 1 - 1 - 1 + \chi_c(D_F \cap D_G) = -1 + \chi_c(D_F \cap D_G)$。
+在 $D_F \cap D_G$ 上，记 $r, s \in \C$ 为 $F, G$ 的唯一重根并置 $d := s - r$。
+由 $H$ 无平方因子必有 $d \ne 0$（否则 $H(s) = H'(s) = 0$）。
+记 $F = (T - r)^2(T + c)$，施加 $F(s) = H(s)$ 与 $F'(s) = H'(s)$ 得 $d^2(s + c) = H(s)$ 与 $2d(s + c) + d^2 = H'(s)$；在 $d \ne 0$ 时前式唯一确定 $c$，后式等价化为 $d^3 - H'(s) d + 2 H(s) = 0$。
+故 $D_F \cap D_G$ 与曲线 $\{d^3 - H'(s) d + 2 H(s) = 0\} \setminus \{d = 0\}$ 可构造双射。
+投射 $(s, d) \mapsto s$ 的一般纤维大小为 $3$，其判别式 $\Delta_H(s) := 4 H'(s)^3 - 108 H(s)^2$ 次数为 $6$ 且首项系数 $432 \ne 0$。
+因无纤维会坍缩为三重根（否则 $H(s) = H'(s) = 0$），记 $N_H := \#\{s \in \C : \Delta_H(s) = 0\}$，则每个例外纤维恰有 $2$ 点，整条曲线的紧支撑 Euler 示性数为 $3(1 - N_H) + 2 N_H = 3 - N_H$。
+挖去 $d = 0$ 对应的 $3$ 个点（即 $H$ 的 $3$ 个互异根）得 $\chi_c(D_F \cap D_G) = -N_H$，从而 $(-1)^3 \chi_c(U_{3, 0, 0}, \mathcal{L}) = 1 + N_H$。
+
+对第~\textup{(3)} 部分，将 $H(T) = 2T^3 + T$ 代入 $\Delta_H(s)$ 得 $4(6s^2 + 1)^3 - 108(2s^3 + s)^2 = 4(6s^2 - 1)^2(3s^2 + 1)$，恰有 $4$ 个互异复零点（$\pm 1/\sqrt{6}$ 与 $\pm i/\sqrt{3}$），故~\eqref{eq:4var-cubic-exact} 给出 $(-1)^3 \chi_c(U_{3, 0, 0}, \mathcal{L}) = 5$。
+在 $(e_1, e_2) = (1, 1)$（$d_1 = d_2 = 2$）处，记 $T_F, T_G \subset \M_3(\C)$ 为三重根轨迹（$\chi_c(T_F) = \chi_c(T_G) = 1$）。
+因具 $r$ 个互异根的三次式满足 $\binom{r}{2} = 3 - 2\mathbf{1}_D - \mathbf{1}_T$，在~\eqref{eq:4var-euler} 中展开 $\binom{r(F)}{2}\binom{r(G)}{2}$ 需计算 $\chi_c(D_F \cap D_G) = -4$、$\chi_c(T_F \cap D_G)$、$\chi_c(D_F \cap T_G)$ 与 $\chi_c(T_F \cap T_G)$。
+直接计算得 $\operatorname{disc}(H(T) - (T - r)^3) = -(6r^2 - 1)^2(3r^2 + 4)$，具 $4$ 个互异复零点，故 $\chi_c(T_F \cap D_G) = \chi_c(D_F \cap T_G) = 4$；又 $(T - r)^3 + (T - s)^3 = 2T^3 + T$ 当且仅当 $s = -r$ 且 $6r^2 = 1$，故 $\chi_c(T_F \cap T_G) = 2$。
+由此得 $\chi_c(U_{3, 1, 1}, \mathcal{L}) = 9 - 6 - 6 - 3 - 3 + 4(-4) + 2(4) + 2(4) + 2 = -7$，即 $(-1)^3 \chi_c(U_{3, 1, 1}, \mathcal{L}) = 7$。
+最后，对 $H(T) = T^n + (T - 1)^n$（$n \ge 3$），$H$ 与 $H'$ 的任意公共根 $x \in \C$ 必满足 $x^{n-1} + (x - 1)^{n-1} = 0$，将 $H(x) = 0$ 减去 $x$ 倍此式迫使 $(x - 1)^{n-1} = 0$，与 $H(1) = 1 \ne 0$ 矛盾；因此 $H$ 无平方因子，而 $F = T^n$ 与 $H - F = (T - 1)^n$ 各仅含 $1$ 个互异根。
 \end{proof}
+
+命题~\ref{prop:4var-hypersurface}\textup{(3)} 表明，仅靠 $H$ 无平方因子既不足以保证一般位置根数不等式 $r(F) + r(\lambda F + H) \ge n$，也不足以给出不依赖移位的 $(-1)^n \chi_c(U_{n, e_1, e_2}, \mathcal{L})$ 封闭生成函数（在特征不为 $2, 3$ 的 $\overline{\F}_q$ 上，二次覆盖 $z^2 = \operatorname{disc}(D_1)\operatorname{disc}(D_2)$ 的自由覆盖对合 $z \mapsto -z$ 借 Deligne--Lusztig 不动点公式对 $H = 2T^3 + T$ 同样给出带符号 Euler 值 $5$ 与 $7$）。
+在系数空间中避开一个显式非零 Zariski 闭坏轨迹后，一般位置根数下界 $r(F) + r(H - F) \ge n$ 得以恢复；此外，对任意奇特征有限域 $\F_q$ 上的 $H(T) = 2T^3 + T$，初等特征和计数直接给出 $|S(1, 1)| \le 10 q^2$（在 $\operatorname{char}(\F_q) \ge 5$ 时为 $|S(1, 1)| \le 6 q^2$），但此类初等界仍区别于上同调迹公式（两项断言均已形式化，见第~\ref{sec:verification} 节）。
+因此，在 $U_{n, e_1, e_2}$ 上建立一般渐近 Betti 底数界或上同调障碍，必须对 $H$ 施加比单纯无平方因子性更强的横截性假设，目前仍属开放问题。
 
 \begin{remark}[未粗化 M\"obius--双曲线核心上的去权与奇偶障碍]
 \label{rem:hyperbola-obstructions}
@@ -1821,32 +1958,78 @@ C(\alpha_1, \alpha_2) \;:=\; \lim_{n \to \infty} \bigl|\chi_c(U_{n, \alpha_1 n, 
 第二，精确有理第一阶段单纯形证书构造了与下三角、带区、翼区及 Cartier 区域完全匹配的非负零孪生素数配对测度，将全部反质量置于存活狭条内，证实奇偶壁垒在核心上依然完好。
 \end{remark}
 
+\begin{remark}[$\mathcal{T}_5^{\mathrm{surv}}$ 上的粗筛奇偶对偶见证与精确单估计门槛]
+\label{rem:parity-witness-thresholds}
+在粗筛一侧，精确有理对偶甚至在 $p = 5$ 上也认证了锋利的奇偶壁垒：此时破壁后存活四边形 $\mathcal{T}_5^{\mathrm{surv}} := \mathcal{T}_5^{\mathrm{red}} \setminus \DeltaBreach$ 的精确面积仅为 $\frac{109}{855680}$（占 $\DeltaRem$ 的 $2.94\%$），顶点为 $(\frac{3}{8}, \frac{73}{168})$、$(\frac{3}{8}, \frac{9}{20})$、$(\frac{7}{18}, \frac{4}{9})$ 与 $(\frac{149}{382}, \frac{169}{382})$。
+在分母 $D = 200$ 处，显式有限支集有理 Selberg 型奇偶对偶见证 $\Delta M = \phi_1 \otimes \phi_2 + \phi_2 \otimes \phi_1$（支承在至多含 $4$ 个部分、且所有部分 $\ge \frac{48}{200} = 0.24$ 的 $59 \times 58$ 粗多重集上）满足 $\Delta M(p_1, p_1) = 2 \ne 0$，对一切质量 $\le \frac{1}{2}$ 的无号标号及一切最小素删除 $\min X < \min(1 - 2u, \frac{1+u}{4})$ 恒等为零，并在内矩形 $[\frac{76}{200}, \frac{77}{200}] \times [\frac{88}{200}, \frac{89}{200}] \subset \operatorname{int}(\mathcal{T}_5^{\mathrm{surv}})$ 之外的每个已删有号标号对上均恒为零（奇偶壁垒在 $u = \frac{3}{8}$ 处精准开启）。
+由对偶性，任意容许二维核在 $\mathcal{T}_5^{\mathrm{surv}}$ 上必满足 $\partial_u\partial_v \mathcal{F} \equiv 1$，从而认证仅凭多重集恒等式或既有删区上的二维重权不可能迫使 $E(5^a) = 0$。
+因此闭合 $E(5^a) = 0$ 归结为以下三条精确单估计门槛之一：
+\textup{(i)} 在命题~\ref{prop:cp-dispersion}\textup{(2)} 的固定 $h$ 受限球面方差 $V(h)$ 中省出子空间体积比 $q^{-(u-z)n}$ 的 $\theta > \frac{65}{93}$ 比例（在 $5v + 2u > 3$ 与满省量四边形 $14v + 8u > 9$ 之间插值；后者已以 $+\frac{1}{12}$ 裕量覆盖 $\mathcal{T}_5^{\mathrm{surv}}$，线性窗平均 $3v + 2u > 2$ 则以 $+\frac{3}{56}$ 裕量覆盖之）；
+\textup{(ii)} 在短走廊 $u \in (\frac{3}{8}, \frac{149}{382}]$ 上证明四素配对 $D(\mathbf{1}_{X = P_1 P_2 P_3 P_4,\,\min X \ge 1 - 2u},\, Z_u) = o^*(1)$；或
+\textup{(iii)} 将单行相消推进至 $10v - 4u < 3$（即 $\frac{v - u}{1 - u - v} > \frac{3}{7}$），该单一界借零代价核 $g(u) = u - \frac{1}{3}$ 事实上将对一切奇 $q \ge 3$ 一致闭合 $E(q) = 0$。
+\end{remark}
+
 % audit:fv-start
-\section{计算验证、形式化状态与工具披露}
+\section{形式化验证、计算证据与工具披露}
 \label{sec:verification}
 
-本文全部有理多面体几何、外黎曼求积上界、分圆整数环 $\Z[\zeta_3]$ 与 $\Z[\zeta_5]$ 代数恒等式、超 Kloosterman Grothendieck--Ogg--Shafarevich 检验、碰撞-CRT 恒等式及受限球面方差实测，均由 \texttt{scripts/} 目录中十二套自洽的零浮点 Python~3.14 标准库脚本支撑，严格仅使用精确整数、\texttt{Fraction} 与分圆代数运算（通过 AST 自审确认零浮点字面量、零复数字面量、零浮点除法算符；其中 \texttt{verify\_s308\_breach\_quadrature.py} 从同目录的 \texttt{verify\_merged\_clean\_bounds.py} 导入辅助求积例程）。
+本节记录归档于主仓库~\cite{DuShenWang2026Lean} 的伴随 Lean~4.36 形式化验证结果，概述配套的零浮点 Python 验证脚本，并说明 AI 工具的使用情况。全文所有 Lean 模块名与仓库标识符均限于本节出现。
+
+\subsection{Lean~4.36 形式化验证}
+\label{subsec:fv-lean}
+
+{\sloppy
+定理~\ref{thm:all-fields}\textup{(1)}（特征二）已在伴随仓库~\cite{Du2026Char2}（\texttt{SuperPolyChar2}，\texttt{v1.0.0}）完成端到端 Lean~4.36 形式化。
+针对第~\ref{sec:foundations}--\ref{sec:frontier} 节（定理~\ref{thm:all-fields}\textup{(2)}--\textup{(4)} 与定理~\ref{thm:frontier}），一套自洽的 Lean~4.36 验证套件归档于主仓库~\cite{DuShenWang2026Lean} 的 \texttt{lean/} 目录（入口 \texttt{OddTwin.AllFiniteFields}，并包含移植及推广自 Ruiyi Zhang 的 Apache-2.0 Hayes 特征库~\cite{Zhang2026Hayes} 的全有限域版本）。
+在 \texttt{lake -{}-wfail build} 与传递内核审计（\texttt{AxiomsCheck.lean}）下，该套件（$455$ 个审计传递模块、$8{,}024$ 条公共定理）零错误、零警告、零 \texttt{sorry}/\texttt{admit}/\texttt{native\_decide}、零自定义公理（严格仅三条标准公理 \texttt{\{propext, Classical.choice, Quot.sound\}}）通过验证。
+表~\ref{tab:fv-correspondence} 概述各验证套件。
+}
+
+\begin{table}[ht]
+\centering
+\caption{Lean~4.36 验证汇总（见主仓库~\cite{DuShenWang2026Lean} \texttt{lean/} 目录与~\cite{Du2026Char2}）。}
+\label{tab:fv-correspondence}
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}@{}}
+\toprule
+论文部件 & Lean 模块套件 & 形式化验证范围 \\
+\midrule
+定理~\ref{thm:all-fields}\textup{(1)}（特征二孪生素数与 Goldbach） & \texttt{SuperPolyChar2}~\cite{Du2026Char2} & 端到端无条件构建 \\
+任意有限域 $\F_q$ 上的经典 Hayes Weil-RH & \texttt{HayesCharacters}、\texttt{HayesWeilRHAll}（源自~\cite{Zhang2026Hayes}） & 对一切 $q = p^a$ 无条件证结平方根界 \\
+特征 $3$ 差异、无号筛、单行与反射部件（第~\ref{sec:foundations}--\ref{sec:char3} 节） & \texttt{RoughDiscrepancy}、\texttt{Char3*} 系列 & 具体差异、无条件无号消去、引理~2.5(1)/3.2、Kloosterman Weil、Stepanov \\
+固定移位打包、保守求积与大奇域裕量（命题~\ref{prop:single-row-all-odd}，第~\ref{sec:universal-odd}--\ref{sec:large-odd} 节） & \texttt{Prop23FixedShiftBridge}、\texttt{CutoffSemiprimeRepair}、\texttt{Section5LargeOddAssembly} & 打包/$L^1$ 去权、$E \le \EunivClean$、$E(5^a) \le \EfiveClean$、$E(7^a) \le \EsevenClean$、$C_1, C_2$、$\eta_{1087}, \eta_{625}$ \\
+$K_4$ 自举、LP 语料、$E(q) < 1$ 桥梁与命题~\ref{prop:4var-hypersurface}（第~\ref{sec:frontier} 节） & \texttt{K4LPCorpus}、\texttt{MainTheoremAssembly}、\texttt{Prop69RepairedMain} & $3{,}094$ 叶 LP 语料、孪生素数/Goldbach 蕴涵、三次判别式与图卡提升 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+第~\ref{sec:foundations}--\ref{sec:frontier} 节中其余解析总装步骤——特征 $3$ 单行相消、四阶矩反射与最小素剥离的最终总装（命题~\ref{prop:char3-single-row}、\ref{prop:four-margin-refl}，推论~\ref{cor:min-prime-del}）、经验-Buchstab 转移、\cite{Chen2026Critical} 的 $p \ge 5$ 输入，以及 Drinfeld~\cite{Drinfeld1983}、Deligne~\cite{Deligne1980} 与 Sawin~\cite[Theorem~1.7]{Sawin2024} 的经典定理——均以书面解析证明呈现（在 Lean 中经零全局公理的带类型接口隔离），并由下文脚本交叉核验。
+其余 $189$ 个特征 $p \ge 5$ 且 $q \ne 625$ 的奇素数幂 $q < 1087$ 上的精确 $E(q) = 0$ 仍为开放问题。
+
+\subsection{独立计算验证}
+\label{subsec:fv-python}
+
+本文全部有理多面体几何、外黎曼求积上界、分圆整数环 $\Z[\zeta_3]$ 与 $\Z[\zeta_5]$ 代数恒等式、超 Kloosterman Grothendieck--Ogg--Shafarevich 检验、碰撞-CRT 恒等式及受限球面方差实测，均由主仓库~\cite{DuShenWang2026Lean} \texttt{scripts/} 目录中十二套自洽的零浮点 Python~3.14 标准库脚本支撑，严格仅使用精确整数、\texttt{Fraction} 与分圆代数运算（通过 AST 自审确认零浮点字面量、零复数字面量、零浮点除法算符；其中 \texttt{verify\_s308\_breach\_quadrature.py} 从同目录的 \texttt{verify\_merged\_clean\_bounds.py} 导入辅助求积例程）。
 每套验证脚本均经两次独立解释器运行（\texttt{normal} 与 \texttt{-{}-reverse}；\texttt{verify\_s309\_hyperbola\_oracle.py} 额外传入 \texttt{-{}-out <path>}），并产出完全一致的规范验证载荷与 \texttt{payload\_sha256} 摘要（不含耗时与运行次序标记；\texttt{verify\_s306\_ab\_collision\_ledger.py} 输出纯文本摘要）：
 
 \begin{table}[ht]
 \centering
 \scriptsize
-\caption{零浮点计算验证证书汇总。}
+\caption{主仓库 \texttt{scripts/}~\cite{DuShenWang2026Lean} 中零浮点 Python~3.14 计算验证证书汇总。}
 \label{tab:certs}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}@{}}
 \toprule
 对应结论 & 验证脚本 & 覆盖范围与状态 \\
 \midrule
-定理~\ref{thm:all-fields}\textup{(1)}（$p = 2$） & 伴随 Lean~4.36 仓库~\cite{Du2026Char2} & 端到端 Lean~4.36（\texttt{v1.0.0}），零自定义公理 \\
 命题~\ref{prop:8box}、\ref{prop:univ-odd-clean}\textup{(1)} & \texttt{verify\_s300\_all\_odd\_fq\_lower\_bound.py} & $8$ 盒（$> 0.263842$），$520{,}710$ 格（$E \le 0.016477$），双跑通过 \\
-命题~\ref{prop:univ-odd-clean}\textup{(2)}，第~\ref{sec:char3}、\ref{sec:large-odd} 节 & \texttt{verify\_merged\_clean\_bounds.py} & 破壁前（$E \le 0.002075$）、特征 $3$ 及表~\ref{tab:char-p-bounds} 界，双跑通过 \\
-定理~\ref{thm:all-fields}\textup{(4)}，命题~\ref{prop:univ-odd-clean}\textup{(3)} & \texttt{verify\_s308\_breach\_quadrature.py} & 破壁后 $E \le 0.001890$，$p=5, 7$，双曲线核心，双跑通过 \\
+命题~\ref{prop:univ-odd-clean}\textup{(2)}，第~\ref{sec:char3}、\ref{sec:large-odd} 节 & \texttt{verify\_merged\_clean\_bounds.py} & 破壁前辅助对数网格（$\le 0.002075$）、特征 $3$ 及表~\ref{tab:char-p-bounds} 辅助界，双跑通过 \\
+定理~\ref{thm:all-fields}\textup{(4)}，命题~\ref{prop:univ-odd-clean}\textup{(3)} & \texttt{verify\_s308\_breach\_quadrature.py} & 破壁后辅助对数网格（$1{,}889{,}404\cdot 10^{-9}$；$p=5,7$ 辅助和）、双曲线核心，双跑通过 \\
 命题~\ref{prop:5v2u}（$5v + 2u > 3$） & \texttt{verify\_s302\_full\_asymptotic\_pocket.py} & 精确有理余量与 $\DeltaRem$ 顶点，双跑通过 \\
 命题~\ref{prop:reflection-collapse}、\ref{prop:abc-killers} & \texttt{verify\_s304\_minor\_arc\_and\_kl3.py} & 六重坍缩、AP 四阶矩、$\kl_3$ GOS（$Q_1 = 9, 25$），双跑通过 \\
 命题~\ref{prop:cp-dispersion}\textup{(1)}、\ref{prop:walsh-hadamard} & \texttt{verify\_s305\_cp\_dispersion.py} & $48{,}324$ 项五形式检验、$S_{k=0}^{(\chi\ne\chi_0)} = 0$、真 Laurent 方差，双跑通过 \\
 命题~\ref{prop:cp-dispersion}\textup{(2)} & \texttt{verify\_s306\_ab\_collision\_ledger.py} & $10{,}229$ 项碰撞-CRT 与配对检验，双跑通过 \\
 注~\ref{rem:char5-cartier}（Cartier $R_0^k$） & \texttt{verify\_s307\_rk\_cartier.py} & Wronskian、$2\times$ 光滑性、纯 $D$ 降维，双跑通过 \\
-定理~\ref{thm:k4-breach}（$\DeltaBreach$，$\frac{1}{6384}$） & \texttt{verify\_s308\_scout12\_master.py} & $3{,}108$ 组 $50$ 变量 $\Q$-LP（最大超额为 $0$），$336$ 项 $\F_3[T]$ 检验，双跑通过 \\
+定理~\ref{thm:k4-breach}（$\DeltaBreach$，$\frac{1}{6384}$） & \texttt{verify\_s308\_scout12\_master.py} & $3{,}108$ 次 $50$ 变量 $\Q$-LP 调用（$14$ 分支、$3{,}094$ 叶 $\le 0$），$336$ 项 $\F_3[T]$ 检验，双跑通过 \\
 引理~\ref{lem:short-divisor-peeling}，注~\ref{rem:k6-sharpness}（$K_6$ 与障碍壁垒） & \texttt{verify\_s308\_scout13\_master.py}、\texttt{verify\_s308\_redteam\_oracle.py} & $3{,}432$ 组 $178$ 变量 $K_6$ $\Q$-LP、剥离检验、Parseval 墙、有限域精确验算，双跑通过 \\
 定理~\ref{thm:mobius-hyperbola}，注~\ref{rem:hyperbola-obstructions} & \texttt{verify\_s309\_hyperbola\_oracle.py} & $228{,}368$ 项 $\Z[\zeta_3], \Z[\zeta_5]$ 互反、Witt--Necklace、奇偶 LP，双跑通过 \\
 \bottomrule
@@ -1868,14 +2051,11 @@ C(\alpha_1, \alpha_2) \;:=\; \lim_{n \to \infty} \bigl|\chi_c(U_{n, \alpha_1 n, 
 \item \texttt{verify\_s308\_scout13\_master.py}：\\{\scriptsize\nolinkurl{793041c024609e931adfbfabbb9d50b7ce8ee73b107f7d9d19f96f7d17021973}}；
 \item \texttt{verify\_s309\_hyperbola\_oracle.py}：\\{\scriptsize\nolinkurl{eec019c21d81120b2069932f99ec9e9f6bdf98b164cff7e97c396efa1762aafa}}。
 \end{itemize}
+有限计算仅认证精确有理不等式、LP 对偶见证与小次数有限域恒等式，用以交叉印证而非替代 $n \to \infty$ 渐近范围的解析证明。
 
-\subsection*{形式化与复核状态}
-定理~\ref{thm:all-fields}\textup{(1)}（特征二）已在伴随仓库~\cite{Du2026Char2} 中完成端到端 Lean~4.36 形式化。
-第~\ref{sec:foundations}--\ref{sec:frontier} 节中的奇特征结果（定理~\ref{thm:all-fields}\textup{(2)}--\textup{(4)} 与定理~\ref{thm:frontier}）为书面解析证明——其中引理~\ref{lem:smooth-cartier} 与命题~\ref{prop:single-row-all-odd} 针对 $p \ge 5$ 的 Hankel 秩与分支~II 同余方差输入依托于~\cite{Chen2026Critical}，第~\ref{sec:large-odd} 节依托于~\cite{Sawin2024}——其全部有理不等式、求积证书、线性规划与有限域代数恒等式均经零浮点 Python 脚本复算，尚未在 Lean~4 中形式化。
-其余 $189$ 个特征 $p \ge 5$ 且 $q \ne 625$ 的奇素数幂 $q < 1087$ 上的精确 $E(q) = 0$ 仍为开放问题。
-
-\subsection*{AI 辅助披露}
-AI 系统协助参与了本文的推导探索、文献交叉核对、计算验证脚本编写与文稿整理。
+\subsection{AI 辅助披露}
+\label{subsec:ai-disclosure}
+AI 系统协助参与了本文的推导探索、文献交叉核对、Lean~4.36 形式化、计算验证脚本编写与文稿整理。
 作者对本文全部数学陈述、证明与数值证书承担全部责任。
 
 \section*{致谢}

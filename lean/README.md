@@ -1,0 +1,19 @@
+# Lean 4.36 Verification Suite (`OddTwin`)
+
+Companion Lean `4.36.0` (Mathlib4 commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) formalization for
+*On Twin Primes and Goldbach Representations over Finite Fields* (`paper/all-finite-fields-twin-goldbach/`).
+
+## Build and Transitive Axiom Audit
+
+```bash
+lake --wfail build OddTwin AxiomsCheck
+lake env lean -DwarningAsError=true AxiomsCheck.lean
+```
+
+- **Top-level umbrella:** `OddTwin.AllFiniteFields` (re-exported by `OddTwin.lean`)
+- **Scope:** 465 `.lean` files (455 publicly audited transitive modules across `OddTwin.*`, `CslibFrontier.*`, `HayesCharacters.*`, 150,879 lines), 8,024 audited public theorems, zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms. Every audited declaration depends strictly on subsets of `{propext, Classical.choice, Quot.sound}`.
+
+## Third-Party Attribution
+
+- `HayesCharacters/` is ported to Lean 4.36 and generalized from `ZMod 3` to arbitrary finite fields `F` from Ruiyi Zhang's Apache-2.0 library [`ryzfsu/hayes-characters-square-root-bound`](https://github.com/ryzfsu/hayes-characters-square-root-bound) (DOI `10.5281/zenodo.24936052`); see `vendor/hayes-characters/LICENSE`.
+- `CslibFrontier/` provides Stepanov auxiliary-polynomial and polynomial-derivative infrastructure used for the unconditional grouped-Pellet cancellation lemmas.
