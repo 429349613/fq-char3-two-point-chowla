@@ -20,8 +20,8 @@
 - **Files:** `paper/all-finite-fields-twin-goldbach/` (`main.pdf`, `main_zh.pdf`, `main.tex`, `main_zh.tex`, `refs.bib`, `claim_ledger.md`, `derivation_zh.md`, `SUBMITTED.md`, and 12 bundled zero-float Python 3.14 verification scripts in `scripts/`)
 - **Main Results (char-2 formalized end-to-end in Lean 4.36; odd-char written proof + 12 zero-float finite/certificate scripts; odd-char Lean 4 formalization pending):**
   - **Theorem 1.1 (Unconditional Uniform Existence & Exact Asymptotics):** For every fixed finite field $\mathbb{F}_q$ ($q = p^a \ge 2$), both the twin-prime and binary Goldbach conjectures hold unconditionally and uniformly in all admissible shifts/reflections for sufficiently large $n$. Exact $1 + o_q(1)$ Hardy--Littlewood asymptotics hold uniformly for every $q = 2^a \ge 2$, every $q = 3^a \ge 3$, every odd prime power $q \ge 1087$, and $q = 625$.
-  - **Theorem 1.1(4) & Theorem 6.1 (Unconditional Breach of $5v + 2u = 3$ on the Remaining 189 Odd Fields):** An unrestricted rough-denominator fourth-moment multiplicative bootstrap combined with axis-swapped Type I $\mathrm{PGL}_2$ deletes the breach polygon $\Delta_{\mathrm{breach}}^*$ (area $1/6384$, penetration $-3/76$), tightening the uniform two-sided relative error to $E(q) \le 0.001890$ (above $99.8110\%$ precision), with $E(5^a) \le 0.0000119$ and $E(7^a) \le 0.0000723$.
-  - **Theorem 1.2, Theorem 1.3 & Theorem 6.7 (Automorphic/Cohomological Frontiers & Möbius--Hyperbola Core):** Sixfold reflection collapse, squarefree hyper-Kloosterman $\mathrm{Kl}_3$ Type I/II deletion, restricted-sphere and Laurent-variance spectral identities, and an exact unrough Möbius--hyperbola decomposition with exponential cancellation over $52.26\%$ ($10217/19551$) of the upper triangle across all fixed $q \ge 2$, alongside certified 4-variable Euler-characteristic, Cartier deweighting ($\Omega(n^{-1/2}) \gg n^{-4}$), and parity-LP obstructions.
+  - **Theorem 1.1(4) & Theorem 6.2 (Unconditional Breach of $5v + 2u = 3$ on the Remaining 189 Odd Fields):** An unrestricted rough-denominator fourth-moment ($K_4$) multiplicative bootstrap combined with axis-swapped Type I $\mathrm{PGL}_2$ deletes the breach polygon $\Delta_{\mathrm{breach}}^*$ (area $1/6384$, penetration $-3/76$), tightening the uniform two-sided relative error to $E(q) \le 0.001890$ (above $99.8110\%$ precision), with $E(5^a) \le 0.0000119$ and $E(7^a) \le 0.0000723$.
+  - **Theorem 1.3 & Theorem 6.8 (Automorphic/Cohomological Frontiers & Möbius--Hyperbola Core):** Sixfold reflection collapse, squarefree hyper-Kloosterman $\mathrm{Kl}_3$ Type I/II deletion, restricted-sphere and Laurent-variance spectral identities, and an exact unrough Möbius--hyperbola decomposition with exponential cancellation over $52.26\%$ ($10217/19551$, exact area $10217/39102$) of the upper triangle across all fixed $q \ge 2$, alongside certified 4-variable Euler-characteristic, Cartier deweighting ($\Omega(n^{-1/2}) \gg n^{-4}$), and parity-LP obstructions.
 
 ### 2. Uniform Shifted-Prime Möbius Cancellation and Bilinear Factor Operators over Fixed Odd Finite Fields (`v0.3.0`, [`hexagon:2612.02853`](https://hexagonmath.org/abs/2612.02853))
 - **Authors:** Changlong Du, HY Wang, Zihao Shen
@@ -95,7 +95,7 @@ All scripts use pure Python 3.14 standard library (`int`, `fractions.Fraction`, 
 | `python/audit_s278_check.py` | Supplementary edge-case audit | 0 | `6cd1f390a0207ddbd81240b8a13487fe0893c6213da889e7eddd9feb9a8fdb3b` |
 | `python/audit_s278_sec5_7.py` | Supplementary §§5–7 audit | 0 | `4e189296b7696115efc6286acce150a7429472cb2ada032980c11399fcaadee3` |
 
-### `v0.4.0` Paper (`paper/all-finite-fields-twin-goldbach/scripts/`, 12 dual-run verified scripts)
+### `v0.4.0` / `v0.5.0` Paper (`paper/all-finite-fields-twin-goldbach/scripts/`, 12 dual-run verified LF-normalized scripts)
 | Script | Scope | Fail | SHA-256 |
 |---|---|---:|---|
 | `verify_merged_clean_bounds.py` | Pre-breach quadrature ($E \le 0.002075$) | 0 | `c0258dcfc0a5443a1508d5360f22362c315551b5c1f788438da09987d7cb8f92` |
@@ -103,12 +103,12 @@ All scripts use pure Python 3.14 standard library (`int`, `fractions.Fraction`, 
 | `verify_s302_full_asymptotic_pocket.py` | Exact rational $5v + 2u > 3$ margins & $\Delta_{\mathrm{rem}}$ vertices | 0 | `7b7a90f086d394e671b1e50d3c1cd639310f749f080ba8ace7e1d07a3c992c7f` |
 | `verify_s304_minor_arc_and_kl3.py` | Sixfold reflection collapse, AP 4th moment, $\mathrm{Kl}_3$ GOS | 0 | `52b9a104f9a8c380259875916b10868c4b90435914bbfdfef9b9022fa180ef68` |
 | `verify_s305_cp_dispersion.py` | $48{,}324$ five-form checks, Laurent variance, Walsh–Hadamard | 0 | `e9bd126382b603bb5fcce87db709f5527401a5ecbcc1a087d229c1bac8922eb5` |
-| `verify_s306_ab_collision_ledger.py` | $10{,}229$ collision-CRT and pairing checks | 0 | `d52de4e38f6af95623fd318b6aec7c06670b0ceb21726d5af38ebb8434549170` |
+| `verify_s306_ab_collision_ledger.py` | $10{,}229$ collision-CRT and pairing checks | 0 | `c36619eff8300f7699bc82107ea09502b9f50e0170dd7ec132d990986e482259` |
 | `verify_s307_rk_cartier.py` | Wronskian, $2\times$ smoothness, pure-$D$ Cartier $R_0^k$ reduction | 0 | `da3fd4f7d3142aa6c55846ecada3d911c678147c9b520cadadc1dc0f3543b66b` |
-| `verify_s308_breach_quadrature.py` | Post-breach $E \le 0.001890$, $p = 5, 7$, S309 core areas | 0 | `54c71a1ccbefc5a338f2f5cadcc9bb2670daebf50447faf1a4906f23ffb7dd84` |
-| `verify_s308_redteam_oracle.py` | Parseval wall & finite-field breach oracle | 0 | `09509074386eafde2b634c7e6be0116b4ef79fb218814833792aa886f6bc822b` |
-| `verify_s308_scout12_master.py` | $3{,}108$ $50$-var K4 $\mathbb{Q}$-LPs (`max_excess=0`), $336$ $\mathbb{F}_3[T]$ checks | 0 | `e2051647dfd149d9c55292a51d859593947b8b0985b16c810ca878eea187af69` |
-| `verify_s308_scout13_master.py` | $3{,}432$ $178$-var K6 $\mathbb{Q}$-LPs & sharpness walls | 0 | `793041c024609e931adfbfabbb9d50b7ce8ee73b107f7d9d19f96f7d17021973` |
+| `verify_s308_breach_quadrature.py` | Post-breach $E \le 0.001890$, $p = 5, 7$, hyperbola core areas | 0 | `7971b439d6a41f207c8c3676fe7c2332bb0c16219adf3a181d8bfeaabac663c4` |
+| `verify_s308_redteam_oracle.py` | Short-divisor peeling, Parseval wall & finite-field breach checks | 0 | `09509074386eafde2b634c7e6be0116b4ef79fb218814833792aa886f6bc822b` |
+| `verify_s308_scout12_master.py` | $3{,}108$ $50$-var $K_4$ $\mathbb{Q}$-LPs (max excess $0$), $336$ $\mathbb{F}_3[T]$ checks | 0 | `f2a5f01aa28701277cb0bbaaad3fe3e38da0c2d2cc0e3de57ea032d8554cf996` |
+| `verify_s308_scout13_master.py` | $3{,}432$ $178$-var $K_6$ $\mathbb{Q}$-LPs & sharpness walls | 0 | `793041c024609e931adfbfabbb9d50b7ce8ee73b107f7d9d19f96f7d17021973` |
 | `verify_s309_hyperbola_oracle.py` | $228{,}368$ $\mathbb{Z}[\zeta_3], \mathbb{Z}[\zeta_5]$ reciprocity, Witt–Necklace, parity LPs | 0 | `eec019c21d81120b2069932f99ec9e9f6bdf98b164cff7e97c396efa1762aafa` |
 
 ---

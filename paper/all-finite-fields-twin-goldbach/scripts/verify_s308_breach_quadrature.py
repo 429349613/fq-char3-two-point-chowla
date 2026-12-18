@@ -109,7 +109,8 @@ def main():
         "delta_breach_penetration": "-3/76",
         "s309_unconditional_half_area": "4667/39102",
         "s309_unconditional_full_area": "4667/19551",
-        "s309_eliminated_full_area": "10217/19551",
+        "s309_eliminated_full_area": "10217/39102",
+        "s309_eliminated_fraction": "10217/19551",
         "post_breach_bounds_1e9": res,
     }
     payload = json.dumps(out, ensure_ascii=True, sort_keys=True, separators=(",", ":"))

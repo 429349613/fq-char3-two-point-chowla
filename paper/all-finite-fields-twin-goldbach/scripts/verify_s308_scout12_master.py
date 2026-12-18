@@ -3,12 +3,9 @@ import hashlib
 import json
 import sys
 from fractions import Fraction as F
-from itertools import product as iprod
+from itertools import combinations, product as iprod
 from pathlib import Path
 from time import perf_counter_ns
-
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from verify_s308_sub1_master import simplex_max, SUBSETS, PAIRS
 
 # ==============================================================================
 # S308 SCOUT 12 MASTER ZERO-FLOAT EXACT VERIFIER
@@ -29,7 +26,154 @@ from verify_s308_sub1_master import simplex_max, SUBSETS, PAIRS
 # Strict AST audit: ZERO float literals, ZERO complex literals, ZERO true-div `/`.
 # ==============================================================================
 
+SUBSETS = tuple(S for sz in range(2, 5) for S in combinations(range(4), sz))
+PAIRS = tuple(combinations(range(4), 2))
 SUBSET_IDX = {S: i for i, S in enumerate(SUBSETS)}
+
+
+def _fdiv(a, b):
+    return F(a.numerator * b.denominator, a.denominator * b.numerator)
+
+
+def simplex_max(c, A, b):
+    m = len(A)
+    n = len(c)
+    rows = []
+    art_cols = []
+    basis = []
+    for i in range(m):
+        if b[i] >= 0:
+            row = list(A[i]) + [F(0)] * m + [b[i]]
+            row[n + i] = F(1)
+            rows.append(row)
+            basis.append(n + i)
+        else:
+            row = [-x for x in A[i]] + [F(0)] * m + [-b[i]]
+            row[n + i] = F(-1)
+            rows.append(row)
+            art_cols.append(i)
+            basis.append(-1)
+
+    num_art = len(art_cols)
+    if num_art > 0:
+        for i in range(m):
+            rhs = rows[i].pop()
+            rows[i].extend([F(0)] * num_art)
+            rows[i].append(rhs)
+        for k, i in enumerate(art_cols):
+            col = n + m + k
+            rows[i][col] = F(1)
+            basis[i] = col
+        tot = n + m + num_art
+        obj = [F(0)] * (tot + 1)
+        for k in range(num_art):
+            obj[n + m + k] = F(1)
+        for i in art_cols:
+            for j in range(tot + 1):
+                obj[j] -= rows[i][j]
+
+        while True:
+            enter = -1
+            for j in range(tot):
+                if obj[j] < 0:
+                    enter = j
+                    break
+            if enter == -1:
+                break
+            leave = -1
+            min_ratio = None
+            for i in range(m):
+                aij = rows[i][enter]
+                if aij > 0:
+                    ratio = _fdiv(rows[i][tot], aij)
+                    if min_ratio is None or ratio < min_ratio or (ratio == min_ratio and basis[i] < basis[leave]):
+                        min_ratio = ratio
+                        leave = i
+            if leave == -1:
+                return ("UNBOUNDED", None, None)
+            piv = rows[leave][enter]
+            inv_piv = F(piv.denominator, piv.numerator)
+            rows[leave] = [x * inv_piv for x in rows[leave]]
+            for i in range(m):
+                if i != leave and rows[i][enter] != 0:
+                    fac = rows[i][enter]
+                    rows[i] = [rows[i][j] - fac * rows[leave][j] for j in range(tot + 1)]
+            if obj[enter] != 0:
+                fac = obj[enter]
+                obj = [obj[j] - fac * rows[leave][j] for j in range(tot + 1)]
+            basis[leave] = enter
+
+        if obj[tot] < 0:
+            return ("INFEAS", None, None)
+        for i in range(m):
+            if basis[i] >= n + m:
+                piv_c = -1
+                for j in range(n + m):
+                    if rows[i][j] != 0:
+                        piv_c = j
+                        break
+                if piv_c != -1:
+                    piv = rows[i][piv_c]
+                    inv_piv = F(piv.denominator, piv.numerator)
+                    rows[i] = [x * inv_piv for x in rows[i]]
+                    for r2 in range(m):
+                        if r2 != i and rows[r2][piv_c] != 0:
+                            fac = rows[r2][piv_c]
+                            rows[r2] = [rows[r2][j] - fac * rows[i][j] for j in range(tot + 1)]
+                    basis[i] = piv_c
+        new_rows, new_basis = [], []
+        for i in range(m):
+            if basis[i] < n + m:
+                new_rows.append(rows[i][:n + m] + [rows[i][tot]])
+                new_basis.append(basis[i])
+        rows, basis = new_rows, new_basis
+        m = len(rows)
+
+    tot = n + len(A)
+    obj = [-x for x in c] + [F(0)] * (tot - n + 1)
+    for i in range(m):
+        bi = basis[i]
+        if obj[bi] != 0:
+            fac = obj[bi]
+            for j in range(tot + 1):
+                obj[j] -= fac * rows[i][j]
+
+    while True:
+        enter = -1
+        for j in range(tot):
+            if obj[j] < 0:
+                enter = j
+                break
+        if enter == -1:
+            break
+        leave = -1
+        min_ratio = None
+        for i in range(m):
+            aij = rows[i][enter]
+            if aij > 0:
+                ratio = _fdiv(rows[i][tot], aij)
+                if min_ratio is None or ratio < min_ratio or (ratio == min_ratio and basis[i] < basis[leave]):
+                    min_ratio = ratio
+                    leave = i
+        if leave == -1:
+            return ("UNBOUNDED", None, None)
+        piv = rows[leave][enter]
+        inv_piv = F(piv.denominator, piv.numerator)
+        rows[leave] = [x * inv_piv for x in rows[leave]]
+        for i in range(m):
+            if i != leave and rows[i][enter] != 0:
+                fac = rows[i][enter]
+                rows[i] = [rows[i][j] - fac * rows[leave][j] for j in range(tot + 1)]
+        if obj[enter] != 0:
+            fac = obj[enter]
+            obj = [obj[j] - fac * rows[leave][j] for j in range(tot + 1)]
+        basis[leave] = enter
+
+    x_sol = [F(0)] * n
+    for i in range(m):
+        if basis[i] < n:
+            x_sol[basis[i]] = rows[i][tot]
+    return ("OPT", obj[tot], x_sol)
 
 
 def verify_50var_full_s306b_lp(reverse=False):
