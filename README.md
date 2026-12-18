@@ -16,7 +16,7 @@
 
 ### 1. On Twin Primes and Goldbach Representations over Finite Fields (`v0.4.0` / `v0.5.0` full-proof expansion, [`hexagon:2612.03481`](https://hexagonmath.org/abs/2612.03481))
 - **Authors:** Changlong Du, Zihao Shen, HY Wang
-- **Preprint:** [`hexagon:2612.03481`](https://hexagonmath.org/abs/2612.03481) (full 38-page English edition submitted as pre-publication correction `1447ccc2-dcd5-4a9d-aa21-318622db8385`, status `processing`; 38-page English / 32-page Chinese PDFs archived in `v0.5.0`)
+- **Preprint:** [`hexagon:2612.03481`](https://hexagonmath.org/abs/2612.03481) (draft `1447ccc2-dcd5-4a9d-aa21-318622db8385` currently `under_review`; audit-repaired 42-page English / 36-page Chinese PDFs archived on `main` and in `v0.5.0`)
 - **Files:** `paper/all-finite-fields-twin-goldbach/` (`main.pdf`, `main_zh.pdf`, `main.tex`, `main_zh.tex`, `refs.bib`, `claim_ledger.md`, `derivation_zh.md`, `SUBMITTED.md`, and 12 bundled zero-float Python 3.14 verification scripts in `scripts/`)
 - **Main Results (char-2 formalized end-to-end in Lean 4.36; odd-char written proof + 12 zero-float finite/certificate scripts; odd-char Lean 4 formalization pending):**
   - **Theorem 1.1 (Unconditional Uniform Existence & Exact Asymptotics):** For every fixed finite field $\mathbb{F}_q$ ($q = p^a \ge 2$), both the twin-prime and binary Goldbach conjectures hold unconditionally and uniformly in all admissible shifts/reflections for sufficiently large $n$. Exact $1 + o_q(1)$ Hardy--Littlewood asymptotics hold uniformly for every $q = 2^a \ge 2$, every $q = 3^a \ge 3$, every odd prime power $q \ge 1087$, and $q = 625$.
