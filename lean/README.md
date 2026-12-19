@@ -11,7 +11,7 @@ lake env lean -DwarningAsError=true AxiomsCheck.lean
 ```
 
 - **Top-level umbrella:** `OddTwin.AllFiniteFields` (re-exported by `OddTwin.lean`)
-- **Scope:** 465 `.lean` files (455 publicly audited transitive modules across `OddTwin.*`, `CslibFrontier.*`, `HayesCharacters.*`, 150,879 lines), 8,024 audited public theorems, zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms. Every audited declaration depends strictly on subsets of `{propext, Classical.choice, Quot.sound}`.
+- **Scope:** 563 `.lean` files (553 publicly audited transitive modules across `OddTwin.*`, `CslibFrontier.*`, `HayesCharacters.*`, 196,122 lines), 9,094 audited public theorems, zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms. Every audited declaration depends strictly on subsets of `{propext, Classical.choice, Quot.sound}`.
 
 ## Third-Party Attribution
 

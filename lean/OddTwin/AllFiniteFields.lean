@@ -11,7 +11,19 @@ public import OddTwin.Core.Char3ReflectionEngine
 public import OddTwin.Core.Char3SingleRowEngine
 public import OddTwin.Core.Char3UnsignedClosure
 public import OddTwin.Core.Char3Prop33Closure
+public import OddTwin.Core.Char3Prop33Final
+public import OddTwin.Core.Char3Prop33Complete
+public import OddTwin.Core.Char3Prop33EndToEnd
 public import OddTwin.Core.Char3Prop26Closure
+public import OddTwin.Core.Char3Prop26Final
+public import OddTwin.Core.AllOddExistenceBridge
+public import OddTwin.Core.AllOddExistenceClosure
+public import OddTwin.P5.BaselineHayesRadiusSealed
+public import OddTwin.P5.GeneralOddBranchII
+public import OddTwin.P5.GeneralOddProp23Closure
+public import OddTwin.Track2.All
+public import OddTwin.Track3.All
+public import OddTwin.Track4.All
 
 /-!
 Top-level verification umbrella for *On Twin Primes and Goldbach Representations
