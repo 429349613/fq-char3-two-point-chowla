@@ -43,16 +43,16 @@
 \newcommand{\DeltaABC}{\Delta_{\mathrm{ABC}}}
 \newcommand{\DeltaBreach}{\Delta_{\mathrm{breach}}^{*}}
 
-% Certified conservative bounds (repaired Prop. 4.4 envelope; Lean 4.36 verified)
+% Conservative relative error bounds
 \newcommand{\EelemBound}{0.016477}
 \newcommand{\EgltwoBaseBound}{0.003839}
 \newcommand{\EunivPreBreach}{0.00444}
 \newcommand{\EunivClean}{0.00389}
 \newcommand{\EunivCleanPct}{99.611\%}
-\newcommand{\EfivePreBreach}{0.000043}
-\newcommand{\EfiveClean}{0.000039}
-\newcommand{\EsevenPreBreach}{0.000436}
-\newcommand{\EsevenClean}{0.000237}
+\newcommand{\EfivePreBreach}{0.000310}
+\newcommand{\EfiveClean}{0.000206}
+\newcommand{\EsevenPreBreach}{0.000897}
+\newcommand{\EsevenClean}{0.000543}
 
 \DeclareMathOperator{\Tr}{Tr}
 \DeclareMathOperator{\kl}{Kl}
@@ -89,7 +89,7 @@
 \begin{abstract}
 We establish unconditional uniform existence for both the twin-prime and binary Goldbach conjectures over every fixed finite field $\F_q[T]$ ($q = p^a \ge 2$), together with exact Hardy--Littlewood asymptotics outside a finite set of small odd fields.
 We obtain exact $1 + o_q(1)$ asymptotics uniformly over all admissible shifts and reflections for every $q = 2^a \ge 2$, every $q = 3^a \ge 3$, every odd prime power $q \ge 1087$, and $q = 625$.
-On the remaining $189$ odd prime powers with $p \ge 5$, we unconditionally pierce the $5v + 2u = 3$ barrier via an unrestricted rough-denominator fourth-moment multiplicative bootstrap, tightening the uniform two-sided relative error to $\EunivClean$ (above $\EunivCleanPct$ precision), with $E(5^a) \le \EfiveClean$ and $E(7^a) \le \EsevenClean$.
+On the remaining $189$ odd prime powers with $p \ge 5$, we unconditionally pierce the $5v + 2u = 3$ barrier via an unrestricted rough-denominator fourth-moment multiplicative bootstrap, giving a uniform two-sided relative error of at most $\EunivClean$ (above $\EunivCleanPct$ precision), with $E(5^a) \le \EfiveClean$ and $E(7^a) \le \EsevenClean$.
 We also establish a M\"obius--hyperbola decomposition with exponential cancellation over $52.26\%$ of the upper triangle across all fixed $q \ge 2$, alongside exact spectral, deweighting, and parity obstructions.
 \end{abstract}
 
@@ -182,8 +182,8 @@ All $q = 2^a \ge 2$ & Exact $1 + o_q(1)$ for $N_{n,1}$ and $G_n$ & Characteristi
 All $q = 3^a \ge 3$ & $E(3^a) = 0$ (exact $1 + o_q(1)$) & Inverse Frobenius, Cartier $5v - u < 2$, reflection & Thm.~\ref{thm:all-fields}\textup{(2)}, \S\ref{sec:char3} \\
 All odd $q \ge 1087$ & $E(q) = 0$ (exact $1 + o_q(1)$) & Free below-$\frac{3}{8}$ kernel + Sawin~\cite{Sawin2024} + Prop.~\ref{prop:5v2u} & Thm.~\ref{thm:all-fields}\textup{(3)}, \S\ref{sec:large-odd} \\
 $q = 625 = 5^4$ & $E(625) = 0$ (exact $1 + o_q(1)$) & Branch~I Cartier ($5v - 3u \le 1$) + Sawin~\cite{Sawin2024} & Thm.~\ref{thm:all-fields}\textup{(3)}, \S\ref{sec:large-odd} \\
-All $q = 5^a$ ($a \ge 1$) & $E(5^a) \le \EfiveClean$ ($> 99.9961\%$) & Short sieve + $\DeltaBreach$ excision + conservative transfer & Thm.~\ref{thm:all-fields}\textup{(4)}, \S\ref{sec:universal-odd} \\
-All $q = 7^a$ ($a \ge 1$) & $E(7^a) \le \EsevenClean$ ($> 99.9763\%$) & Short sieve + $\DeltaBreach$ excision + conservative transfer & Thm.~\ref{thm:all-fields}\textup{(4)}, \S\ref{sec:universal-odd} \\
+All $q = 5^a$ ($a \ge 1$) & $E(5^a) \le \EfiveClean$ ($> 99.9794\%$) & Branch~I + $\DeltaBreach$ excision + stratified squares & Thm.~\ref{thm:all-fields}\textup{(4)}, \S\ref{sec:universal-odd} \\
+All $q = 7^a$ ($a \ge 1$) & $E(7^a) \le \EsevenClean$ ($> 99.9457\%$) & Branch~I + $\DeltaBreach$ excision + stratified squares & Thm.~\ref{thm:all-fields}\textup{(4)}, \S\ref{sec:universal-odd} \\
 All odd $q \ge 5$ (zero-aut.) & $E(q) \le \EelemBound$ ($> 98.352\%$) & Cartier--Pellet + reflection + stratified squares & Prop.~\ref{prop:univ-odd-clean}\textup{(1)}, \S\ref{sec:universal-odd} \\
 All odd $q \ge 5$ (pre-breach) & $E(q) \le \EunivPreBreach$ ($> 99.556\%$) & Double-cusp $\mathrm{PGL}_2$ ($5v+2u>3$) + Prop.~\ref{prop:stratified-squares} excess-split & Prop.~\ref{prop:univ-odd-clean}\textup{(2)}, \S\ref{sec:universal-odd} \\
 All odd $q \ge 5$ (post-breach) & $E(q) \le \EunivClean$ ($> \EunivCleanPct$) & Four-row ($K_4$) breach $\DeltaBreach$ + Prop.~\ref{prop:stratified-squares} excess-split & Thm.~\ref{thm:all-fields}\textup{(4)}, \S\ref{sec:universal-odd}, \S\ref{sec:frontier} \\
@@ -194,7 +194,7 @@ All odd $q \ge 5$ (post-breach) & $E(q) \le \EunivClean$ ($> \EunivCleanPct$) & 
 \begin{remark}[Scope of the remaining $189$ fields]
 Parts~\textup{(1)}--\textup{(3)} of Theorem~\ref{thm:all-fields} prove exact $1 + o_q(1)$ asymptotics for every fixed finite field except the $189$ odd prime powers $q < 1087$ with $p \ge 5$ and $q \ne 625$ (namely, the $178$ prime fields $p \in [5, 1069]$ and the $11$ proper powers $\{25, 49, 121, 125, 169, 289, 343, 361, 529, 841, 961\}$).
 Every one of these $189$ fields is covered unconditionally by Part~\textup{(4)} with at least $\EunivCleanPct$ two-sided precision.
-Although the arbitrary-weight fourth-moment reflection bound collapses on $\DeltaRem$ (Proposition~\ref{prop:reflection-collapse}), our unrestricted rough-denominator multiplicative bootstrap in Theorem~\ref{thm:frontier}\textup{(1)} unconditionally deletes the open breach triangle $\DeltaBreach = \DeltaRem \cap \{14u + 8v > 9,\; u + 6v > 3\}$ (area $\frac{1}{6384}$) for all odd $q \ge 3$, sharpening our pre-breach bounds $E(q) \le \EunivPreBreach$, $E(5^a) \le \EfivePreBreach$, and $E(7^a) \le \EsevenPreBreach$ to $\EunivClean$, $\EfiveClean$, and $\EsevenClean$.
+Although the pointwise fourth-moment argument for arbitrary weights collapses on $\DeltaRem$ (Proposition~\ref{prop:reflection-collapse}), our unrestricted rough-denominator multiplicative bootstrap in Theorem~\ref{thm:frontier}\textup{(1)} unconditionally deletes the relatively open breach triangle $\DeltaBreach = \DeltaRem \cap \{14u + 8v > 9,\; u + 6v > 3\}$ (area $\frac{1}{6384}$) for all odd $q \ge 3$, sharpening the corresponding quadrature bounds $E(q) \le \EunivPreBreach$, $E(5^a) \le \EfivePreBreach$, and $E(7^a) \le \EsevenPreBreach$ to $\EunivClean$, $\EfiveClean$, and $\EsevenClean$.
 \end{remark}
 
 In odd characteristic, our universal single-level $\mathrm{PGL}_2(\theta = 0)$ deletion region leaves the residual triangle
@@ -210,12 +210,12 @@ Our second main theorem unconditionally pierces the $5v + 2u = 3$ barrier across
 \label{thm:frontier}
 Let $\F_q$ be a fixed finite field ($q = p^r \ge 2$).
 \begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
-\item \textup{(Unconditional breach of $5v + 2u = 3$ for all odd $q \ge 3$.)} For every fixed odd $q = p^r \ge 3$, an unrestricted rough-denominator fourth-moment ($K_4$) multiplicative bootstrap (Theorem~\ref{thm:k4-breach}, saving $\tau_{\mathrm{full}}(a, H, R_0, J) = \min(4H,\, 2(a+H)-R_0,\, (R_0+H-a+J)_+)$) coupled with axis-swapped smooth-variable $\mathrm{PGL}_2$ dispersion on $\{5v + 3u > 3,\; v > u\}$ unconditionally deletes the entire open breach triangle
+\item \textup{(Unconditional breach of $5v + 2u = 3$ for all odd $q \ge 3$.)} For every fixed odd $q = p^r \ge 3$, an unrestricted rough-denominator fourth-moment ($K_4$) multiplicative bootstrap (Theorem~\ref{thm:k4-breach}, saving $\tau_{\mathrm{full}}(a, H, R_0, J) = \min(4H,\, 2(a+H)-R_0,\, (R_0+H-a+J)_+)$) coupled with axis-swapped smooth-variable $\mathrm{PGL}_2$ dispersion on $\{5v + 3u > 3,\; v > u\}$ unconditionally deletes the entire relatively open breach triangle
 \[
 \DeltaBreach \;:=\; \DeltaRem \cap \{14u + 8v > 9,\; u + 6v > 3\},
 \qquad \Area(\DeltaBreach) \;=\; \frac{1}{6384},
 \]
-with vertices $(\frac{7}{18}, \frac{4}{9})$, $(\frac{15}{38}, \frac{33}{76})$, and $(\frac{3}{7}, \frac{3}{7})$, penetrating $5v + 2u = 3$ to depth $5v + 2u - 3 = -\frac{3}{76}$ uniformly over all $\lambda \in \F_q^\times$ and admissible $h$.
+with vertices $(\frac{7}{18}, \frac{4}{9})$, $(\frac{15}{38}, \frac{33}{76})$, and $(\frac{3}{7}, \frac{3}{7})$. The deletion is uniform over all $\lambda \in \F_q^\times$ and admissible $h$, and $\inf_{\DeltaBreach}(5v+2u-3)=-\frac{3}{76}$.
 \item \textup{(Expanded three-killer region, $\kl_3$ prime pairs, and short-divisor peeling.)} For every odd $q \ge 3$ on the one-sided semiprime reduction $A = P_1 P_2$ ($\deg P_1 = z n \in [\frac{u+v}{3}n, \frac{1-v}{2}n]$), trilinear dispersion eliminates cofactor subproducts in $(z, 1-u-z)$ on $\DeltaABC := \DeltaRem \cap \{5u + 23v > 12\}$ (area $\frac{3}{7469}$); axis-swapped Type~I $\mathrm{PGL}_2$ eliminates every constant-weight Type~I smooth cofactor of normalized degree $\eta_1 \ge \frac{3-v-3u}{4} + \delta$ on $\DeltaRem \cap \{5v + 3u > 3,\; v > u\}$ ($79.08\%$ of $\DeltaRem$), enlarging the combined three-killer domain to $\DeltaRem \cap \{6v + u > 3\}$ (area $\frac{1}{1925} = 12.00\%$ of $\DeltaRem$); a $\kl_3$ hyper-Kloosterman estimate (Grothendieck--Ogg--Shafarevich dimension $8$, constant $8$) controls the non-degenerate completed CRT component of every two-smooth-axis bridge on $\DeltaABC$ (with the explicit exclusions and separate provisos stated in Proposition~\ref{prop:abc-killers}\textup{(3)}); and for squarefree $C_0 \in \Rset_{m n}(y)$ and $0 < t < m/2$, $W(C_0) := -\sum_{D \mid C_0,\,\deg D \le t n}(\mu * \mu)(D)$ equals $\mu(C_0)$ whenever $C_0$ has a prime factor of degree at least $(m - t)n$.
 \item \textup{(Jointly smoothed $(C, P)$ dispersion and linear-window cancellation.)} For every odd $q \ge 3$ on $\DeltaRem \setminus \{V_1\}$, the diagonal, zero-mode, singular $U_2 \mid J_1$, and $k = 0$ strata satisfy unconditional exponential savings (with $S_{k=0}^{(\chi \ne \chi_0)} \equiv 0$ whenever $M_0 > d_J$, in the notation of Section~\ref{subsec:cp-disp}).
 For $k \ne 0$, on every compact subset of $\DeltaRem \cap \{3v + 2u > 2\}$, collision factorization $F_1 F_2 = -\ell^2 + Q_0 J$ yields a power saving in the restricted sphere variance averaged over any linear shift window $h \in h_0 + \V_{(1-\varepsilon)n}$.
@@ -228,10 +228,10 @@ Together with direct fourth-moment dispersion, this eliminates proportion $\frac
 Because Part~\textup{(1)} of Theorem~\ref{thm:all-fields} is already proved in full detail and formalized end-to-end in characteristic two in~\cite{Du2026Char2}, the body of this paper is devoted to the analytic proofs of Parts~\textup{(2)}--\textup{(4)} and Theorem~\ref{thm:frontier} (building on~\cite{Chen2026Critical} for the $p \ge 5$ critical-polynomial variance method in Lemma~\ref{lem:smooth-cartier} and Branch~II of Proposition~\ref{prop:single-row-all-odd}, and on~\cite{Sawin2024} for squarefree-progression equidistribution in Section~\ref{sec:large-odd}).
 Section~\ref{sec:foundations} builds the full odd-characteristic analytic apparatus: the $\kappa n$-rough block sieve, comparison model, and Buchstab--Dickman densities (\S\ref{subsec:block-sieve}); the same-degree single-row Cartier--Pellet cancellation theorem in both Branches~I and~II together with minimal-prime deletion and the closed half-degree swap (\S\ref{subsec:single-row}); the fourth-moment reflection bound and four-margin high-region deletion (\S\ref{subsec:reflection}); the double-cusp $\mathrm{PGL}_2(\theta = 0)$ Kloosterman bound and unconditional deletion of $5v + 2u > 3$ leaving $\DeltaRem$ (\S\ref{subsec:pgl2-5v2u}); and the sixfold collapse of arbitrary-weight reflection on $\DeltaRem$ (\S\ref{subsec:collapse}).
 Section~\ref{sec:char3} gives the full proof of Theorem~\ref{thm:all-fields}\textup{(2)} ($E(3^a) = 0$ for every $a \ge 1$) via inverse cubic Frobenius, semilinear Cartier duality, the characteristic-three syzygy-lattice smoothness lemma, the cubic-divisibility single-row bound $5v - u < 2$, and exact global closure of the low and high mark triangles.
-Section~\ref{sec:universal-odd} proves Theorem~\ref{thm:all-fields}\textup{(4)}, presenting the complete elimination of small marks and the half-band, the hand-checkable $8$-box existence proof ($> 0.263842$), compression to $u \ge \frac{1}{3}$ and free below-$\frac{3}{8}$ reweighting, the stratified non-negative square upper envelope with sharp constant $12 \cdot \frac{71}{125}$, the conservative two-orientation outer-quadrature envelope and exact $\frac{36}{25}$ excess-split rational quadrature (zero-automorphic, pre-breach, and post-breach, certified in Lean~4.36), and characteristic-specific refinements for $p = 5, 7$ and intermediate primes.
+Section~\ref{sec:universal-odd} proves Theorem~\ref{thm:all-fields}\textup{(4)}, presenting the complete elimination of small marks and the half-band, the hand-checkable $8$-box existence proof ($> 0.263842$), compression to $u \ge \frac{1}{3}$ and free below-$\frac{3}{8}$ reweighting, the stratified non-negative square upper envelope with sharp constant $12 \cdot \frac{71}{125}$, the conservative two-orientation outer-quadrature envelope and exact $\frac{36}{25}$ excess-split rational quadrature (zero-automorphic, pre-breach, and post-breach, with the transfer bounds formalized in Lean~4.36), and characteristic-specific refinements for $p = 5, 7$ and intermediate primes.
 Section~\ref{sec:large-odd} proves Theorem~\ref{thm:all-fields}\textup{(3)} ($E(q) = 0$ for all odd $q \ge 1087$ and $q = 625$) from Sawin's squarefree-progression equidistribution~\cite{Sawin2024}, exact Schur--Weyl constants, and an elementary two-line analytic maximum of the entropy threshold on $\DeltaRem \cap \{v \ge \frac{3}{8}\}$.
 Section~\ref{sec:frontier} proves Theorem~\ref{thm:frontier}: the unrestricted rough-denominator four-row ($K_4$) bootstrap and unconditional deletion of $\DeltaBreach$ (Theorem~\ref{thm:k4-breach}), the six-row ($K_6$) bootstrap, the three killers and linear-window dispersion, the Walsh--Hadamard spectral obstruction, and the unconditional M\"obius--hyperbola core compression together with the joint-root-strata Euler identity (with explicit squarefree counterexamples to generic-fiber constancy) and proved Cartier-deweighting and parity obstructions.
-Finally, Section~\ref{sec:verification} records the twelve zero-floating-point verification certificates, formalization boundaries, and tool disclosure.
+Finally, Section~\ref{sec:verification} records the verification certificates, formalization boundaries, and tool disclosure.
 
 \section{Odd-characteristic analytic foundations and the \texorpdfstring{$5v + 2u = 3$}{5v + 2u = 3} boundary}
 \label{sec:foundations}
@@ -594,7 +594,16 @@ q^{-R_0} \sum_{\substack{M \in \M_{R_0} \\ (M, D) = 1}} c_M(X)
 \;=\; \sum_{i \le R_0} q^{-i} B_i(D) \Bigl(d_{R_0 - i}^{(D)}(X) - d_{R_0 - i - 1}^{(D)}(X)\Bigr),
 \]
 where $B_i(D) := [z^i]\prod_{\pi \mid D}(1 - z^{\deg \pi})^{-1}$ and $d_k^{(D)}$ counts monic degree-$k$ divisors coprime to $D$.
-Because $d_k^{(D)}(X) \le q^{o(n)}$ for $X \ne 0$, while the condition $\deg(X/D) \le H - a - 1 - J$ imposes $J$ independent linear constraints on $(t_1, \dots, t_4)$ whenever $J \le 2H$ (giving at most $q^{4 N_0 - J + o(n)}$ nonzero tuples), summing over $X = 0$ (contributing $q^{R_0 - 2 N_0 + o(n)}$) and $X \ne 0$ (contributing $q^{-J + o(n)}$) proves Part~\textup{(1)}.
+For $X\ne0$ this expression is $q^{o(n)}$ by the divisor bound and $\sum_i q^{-i}B_i(D)=\prod_{\pi\mid D}(1-|\pi|^{-1})^{-1}=q^{o(n)}$.
+To count the tuples satisfying the condition at infinity, allow all $t_\nu\in\V_H$ and put $J'=\min(J,4H)$.
+Orthogonality bounds their number by
+\[
+ q^{-J'}\sum_{\theta\in T^{a-H}\V_{J'}}
+ \left|\sum_{A\in\M_a}\sum_{t\in\V_H}e_\infty(\theta t/A)\right|^4
+ \le q^{4N_0-J'}+q^{4a+o(n)}.
+\]
+Indeed, for $\theta\ne0$ the inner sum over $t$ vanishes unless $A\mid\theta-b$ for some $b\in\V_{a-H}$. Since $\theta-b\ne0$, each $b$ gives at most $q^{o(n)}$ choices of $A$.
+Together with $X=0$ this proves Part~\textup{(1)}, even for $0\le J\le4H$.
 
 For Part~\textup{(2)}, set $L_j := T_* - B - j$ and $I_j := [L_j, B] \cap \Z$.
 By non-negativity of $\mathcal{K}$,
@@ -768,7 +777,7 @@ Combining Proposition~\ref{prop:5v2u} with the low-range deletion $u < \frac{1}{
 \label{subsec:collapse}
 
 In attempting to push past $5v + 2u = 3$ into $\DeltaRem$, a natural fourth-moment reflection heuristic suggests an additional cut $14u + 8v > 9 \wedge u + 6v > 3$ on $u > \frac{3}{8}$.
-We prove that any arbitrary-weight fourth-moment reflection bound fails structurally throughout the interior of $\DeltaRem$.
+We prove that the pointwise $L^2/L^\infty$ argument for arbitrary weights fails structurally throughout the interior of $\DeltaRem$.
 
 \begin{proposition}[Sixfold collapse and exact AP fourth-moment identity]
 \label{prop:reflection-collapse}
@@ -827,8 +836,8 @@ Conversely, for $a = H = 1$ and $Q = T^q - T$, every $A \in \M_1$ divides $Q$, s
 Finally, since reflection is an involution $R_0 \leftrightarrow 3a + H - R_0$, the irreducible-modulus lower bound $|Z(Q, w)| > (1 - q^{-1})^2 q^a$ shows that bounding two factors pointwise by $q^a$ and two in $L^2$ caps the arbitrary-weight pointwise-reflection saving at $\tau \le \min(a, 2H)$.
 \end{proof}
 
-Because of Proposition~\ref{prop:reflection-collapse}, arbitrary-weight fourth-moment reflection cannot breach $5v + 2u = 3$.
-In Section~\ref{sec:frontier} (Theorem~\ref{thm:k4-breach}), we show that replacing the arbitrary-weight ceiling $\tau \le \min(a, 2H)$ by an unrestricted rough-denominator multiplicative bootstrap breaks $\alpha_{\mathrm{adv}}$ and unconditionally deletes $\DeltaBreach = \DeltaRem \cap \{14u + 8v > 9,\; u + 6v > 3\}$ for every fixed odd $q \ge 3$.
+Because of Proposition~\ref{prop:reflection-collapse}, the pointwise $L^2/L^\infty$ argument for arbitrary weights cannot breach $5v + 2u = 3$.
+In Section~\ref{sec:frontier} (Theorem~\ref{thm:k4-breach}), we show that replacing the arbitrary-weight ceiling $\tau \le \min(a, 2H)$ by an unrestricted rough-denominator multiplicative bootstrap unconditionally deletes $\DeltaBreach = \DeltaRem \cap \{14u + 8v > 9,\; u + 6v > 3\}$ for every fixed odd $q \ge 3$.
 Accordingly, Section~\ref{sec:universal-odd} reports both our pre-breach baseline (relying solely on Proposition~\ref{prop:5v2u}) and the sharpened unconditional bounds obtained by incorporating $\DeltaBreach$.
 
 \section{Exact uniform asymptotics in characteristic three}
@@ -1203,7 +1212,7 @@ By symmetry, $D(g(v)(u - \frac{1}{3})) = o^*(1)$ as well, establishing~\eqref{eq
 \label{prop:stratified-squares}
 Fix a grid denominator $N \in 600\Z_{>0}$ and an ordered grid cell $[a, b) \times [l, e) \subset M^2$ with $b = a + 1/N$, $e = l + 1/N$, $l \le a$, and set $A := 1 - 2e$, $B := 1 - 2b$.
 Suppose $6B > A$, $2A < 3l$, and $4A < 3(1 - b)$.
-Then the contribution of $[a, b) \times [l, e)$ to $|D(\mathcal{F})|$ (in one orientation) is bounded above by
+Then the contribution of $[a, b) \times [l, e)$ to $|D(\mathcal{F})|$ (in one orientation, splitting the full diagonal cell equally between orientations) is bounded above by
 \begin{equation}
 \label{eq:stratified-cell}
 \frac{12\, K_{\mathrm{B}}}{A^2}\, \mathcal{B}_{\mathrm{up}}(a, b; A)\, \mathcal{B}_{\mathrm{up}}(l, e; B)
@@ -1267,7 +1276,7 @@ and after Theorem~\ref{thm:k4-breach} unconditionally excises $\DeltaBreach = \D
 R_1^{\mathrm{br}}(u) \;:=\; \min\!\left(4u - 1,\; \frac{3 - 2u}{5},\; \max\!\left(\frac{9 - 14u}{8},\; \frac{3 - u}{6}\right)\right)
 \qquad \left(u \ge \frac{3}{8}\right).
 \end{equation}
-Inside $\DeltaRem$, every point $(u, v)$ satisfies the three cell-margin inequalities of Proposition~\ref{prop:stratified-squares} strictly: setting $d := 1 - 2u > \frac{1}{8}$ and $B := 1 - 2v > \frac{1}{11}$, we have $6B > d$, $2d < 3u$, and $4d < 3(1 - v)$, together with the Buchstab ratio ranges $1 \le v/d \le 3$ and $1 \le u/B \le 4$ (attaining $u/B = 4$ at the top vertex $V_2 = (\frac{4}{11}, \frac{5}{11})$).
+Inside $\DeltaRem$, every point $(u, v)$ satisfies the three cell-margin inequalities of Proposition~\ref{prop:stratified-squares} strictly: setting $d := 1 - 2u > \frac{1}{8}$ and $B := 1 - 2v \ge \frac{1}{11}$, we have $6B > d$, $2d < 3u$, and $4d < 3(1 - v)$, together with the Buchstab ratio ranges $1 \le v/d \le 3$ and $1 \le u/B \le 4$ (attaining $u/B = 4$ at the top vertex $V_2 = (\frac{4}{11}, \frac{5}{11})$).
 Doubling Proposition~\ref{prop:stratified-squares} for both orientations ($u \le v$ and $v \le u$) while retaining the conservative common-height cutoff $d_i = d - \varepsilon - 2H - 2h_i$ ($H \to d/6$, ensuring positive semidefiniteness of the stratified square and validity of every pairwise cross-term deletion $\max(d_i, d_j) + 2(u + h_i + h_j) \le 1 - \varepsilon$), the genuine smaller-mark cutoff $B = 1 - 2v$, and the full independent Buchstab product yields the unconditional two-orientation conservative outer-quadrature envelope
 \begin{equation}
 \label{eq:outer-integral}
@@ -1295,8 +1304,8 @@ Let $q = p^r \ge 3$ be any fixed odd prime power.
 \begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
 \item \textup{(Zero-automorphic baseline.)} Applying Proposition~\ref{prop:stratified-squares} on the $N = 7200$ grid ($520{,}710$ unordered cells in $[\frac{1}{3}, \frac{19}{40})^2$) using only Proposition~\ref{prop:four-margin-refl} and the elementary $4(1 - 2u) > 1 \wedge v + 2(1 - 2u) > 1$ cut (no automorphic spectrum), with $c = 0.428$, yields $E(q) \le \EelemBound$ ($1 - E(q) \ge 0.983523$).
 Adding the $\mathrm{PGL}_2$ cut $5v + 2u > 3$ of Proposition~\ref{prop:5v2u} inside the same $N = 7200$ stratified-square framework ($c = 0.391$) yields $E(q) \le \EgltwoBaseBound$.
-\item \textup{(Pre-breach $\mathrm{PGL}_2$ bound on~\eqref{eq:clean-R1}.)} Writing the symmetric kernel~\eqref{eq:free-kernel} in affine form $\mathcal{F}(u, v) = u v - c_1(u + v) + c_2 - g(u)(v - \frac{1}{3}) - g(v)(u - \frac{1}{3})$ ($c_1 := c$, $c_2 := c^2 - k_0$) and using the $12$-knot piecewise-linear below-$\frac{3}{8}$ reweighting profile $g$ on $u_m = \frac{1}{3} + \frac{m}{288}$ ($0 \le m \le 12$) with $(c_1, c_2) = (0.384491, 0.1472549)$ in the conservative envelope~\eqref{eq:outer-integral} via~\eqref{eq:excess-split}, exact rational outer Riemann quadrature ($1536 \times 192$ auxiliary logarithmic mesh $\le 0.002075$ plus $36 \times 6$ adaptive excess cover $\le 0.0014472019$) gives $E(q) \le \EunivPreBreach$ (with true conservative integral $0.003731$ and fine-grid rational enclosure $0.004075$).
-\item \textup{(Post-breach unconditional bound on~\eqref{eq:breach-R1}.)} Incorporating Theorem~\ref{thm:k4-breach} ($\DeltaBreach$ of area $\frac{1}{6384}$) into the identical $12$-knot kernel via~\eqref{eq:excess-split} ($1536 \times 192$ auxiliary logarithmic mesh $\le 1{,}889{,}404 \cdot 10^{-9}$ plus $36 \times 6$ adaptive excess cover $\le 11{,}677{,}614 \cdot 10^{-10}$) yields
+\item \textup{(Pre-breach $\mathrm{PGL}_2$ bound on~\eqref{eq:clean-R1}.)} Writing the symmetric kernel~\eqref{eq:free-kernel} in affine form $\mathcal{F}(u, v) = u v - c_1(u + v) + c_2 - g(u)(v - \frac{1}{3}) - g(v)(u - \frac{1}{3})$ ($c_1 := c$, $c_2 := c^2 - k_0$) and using the $12$-interval piecewise-linear below-$\frac{3}{8}$ reweighting profile $g$ on $u_m = \frac{1}{3} + \frac{m}{288}$ ($0 \le m \le 12$) with $(c_1, c_2) = (0.384491, 0.1472549)$ in the conservative envelope~\eqref{eq:outer-integral} via~\eqref{eq:excess-split}, exact rational outer Riemann quadrature ($1536 \times 192$ auxiliary logarithmic mesh $\le 0.002075$ plus $36 \times 6$ adaptive excess cover $\le 0.0014472019$) gives $E(q) \le \EunivPreBreach$ (with true conservative integral $0.003731$ and fine-grid rational enclosure $0.004075$).
+\item \textup{(Post-breach unconditional bound on~\eqref{eq:breach-R1}.)} Incorporating Theorem~\ref{thm:k4-breach} ($\DeltaBreach$ of area $\frac{1}{6384}$) into the identical $12$-interval kernel via~\eqref{eq:excess-split} ($1536 \times 192$ auxiliary logarithmic mesh $\le 1{,}889{,}404 \cdot 10^{-9}$ plus $36 \times 6$ adaptive excess cover $\le 11{,}677{,}614 \cdot 10^{-10}$) yields
 \begin{equation}
 \label{eq:univ-post-breach}
 E(q) \;\le\; \EunivClean \;<\; 0.004
@@ -1308,30 +1317,40 @@ E(q) \;\le\; \EunivClean \;<\; 0.004
 \begin{proof}
 Each bound evaluates~\eqref{eq:outer-integral} via exact monotone rational outer Riemann upper sums using the conservative stratified-square envelope of Proposition~\ref{prop:stratified-squares} and the excess-split bound~\eqref{eq:excess-split} (without any off-diagonal cutoff sharpening, pair-specific non-PSD mask, $d' = 1 - 3u + v$ substitution, or joint semiprime elimination).
 In Part~\textup{(1)}, the optimal constant $k_0$ minimizes a finite weighted $L^1$ sum of integer-scaled corner values and is verified by exact weighted-median duality.
-In Parts~\textup{(2)} and~\textup{(3)}, the auxiliary logarithmic mesh integrals ($\le 0.002075$ pre-breach and $\le 0.001889404$ post-breach, with outward-rounded $10^{-18}$-precision rational interval bounds for $\log$ via $\operatorname{atanh}$ series) and the $36$-slab $\times 6$-cell purely rational excess covers ($\le 0.0014472019$ pre-breach and $\le 0.0011677614$ post-breach) are certified with zero floating-point arithmetic in the companion Lean~4.36 archive (Section~\ref{sec:verification}).
+For $c=0.391$ put $C=10^9$, $t=(i+1)/N$ and $m_i=\min(9/20,\max(1/3+2/N,1/3+7(t-1/3)/2))$.
+On $[i/N,t)$ take $g=\lfloor CN(t-c)(m_i-c)/(m_i-1/3)\rfloor/(CN)$ if $t<3/8$, and $g=0$ otherwise. Evaluate each corner from within its cell.
+With $k_0=1247157000031/4320000000000000$, the $225{,}787$ retained cells give a two-orientation sum at most $0.003838301317<\EgltwoBaseBound<\EunivClean$.
+This already gives~\eqref{eq:univ-odd-bound} before excising $\DeltaBreach$.
+In Parts~\textup{(2)} and~\textup{(3)}, the auxiliary logarithmic mesh integrals ($\le 0.002075$ pre-breach and $\le 0.001889404$ post-breach, with outward-rounded $10^{-18}$-precision rational interval bounds for $\log$ via $\operatorname{atanh}$ series) and the $36$-slab $\times 6$-cell purely rational excess covers ($\le 0.0014472019$ pre-breach and $\le 0.0011677614$ post-breach) are evaluated by exact rational arithmetic. The companion Lean~4.36 archive verifies the excess covers and the transfer from the mesh bounds (Section~\ref{sec:verification}).
 \end{proof}
 
 \subsection{Characteristic-specific refinements for \texorpdfstring{$p = 5$}{p = 5}, \texorpdfstring{$p = 7$}{p = 7}, and intermediate primes}
 \label{subsec:p57}
 
-In fixed small odd characteristic $p \ge 5$, the Branch~I single-row bound of Proposition~\ref{prop:single-row-all-odd} already deletes $(p - 1)(v - u) < 1 - u - v$, i.e., $v < u + \frac{1}{p}(1 - 2u)$.
-Using the $p$-th power Frobenius decomposition $F(T) = \sum_{j=0}^{p-1} T^j A_j(T^p)$ together with the auxiliary $p$-th-power divisibility weight $w_Q = q^{(p-1)\ell}\mathbf{1}_{Q^p \mid K}$ (the direct characteristic-$p$ analogue of Proposition~\ref{prop:char3-single-row}, where $Q^p \mid K$ imposes $(p - 1)\ell$ linear constraints while $P Q^{-p} \bmod E$ supplies $a_P + \ell$ Parseval degrees, shifting the single-row slope from $(p - 1)\Delta < m$ to $(p - 1)^2 \Delta < p m$, i.e., a factor $p/(p-1)$ gain) and an auxiliary positive-weight short sieve governed by the exact double-polydisc Euler product identity
-\begin{equation}
-\label{eq:polydisc-euler}
-\frac{1 - (a + b - a b)/Q}{(1 - a/Q)(1 - b/Q)/(1 - a b / Q)}
-\;=\; 1 - \frac{a b (1 - a)(1 - b)}{Q^2 (1 - a/Q)(1 - b/Q)}
-\qquad (Q = |\pi|),
-\end{equation}
-which equals $1$ identically whenever $a = 1$ or $b = 1$, widens the characteristic-$p$ single-row deletion wedge to
+For fixed $p\ge5$, Branch~I of Proposition~\ref{prop:single-row-all-odd} deletes $(p-1)(v-u)<1-u-v$, equivalently
 \begin{equation}
 \label{eq:char-p-wedge}
-v \;<\; u + \alpha(p)\,(1 - 2u), \qquad \alpha(p) \;:=\; \frac{p}{p^2 - p + 1}
+ v<u+\alpha(p)(1-2u),\qquad \alpha(p)=1/p.
 \end{equation}
-(so $\alpha(5) = \frac{5}{21}$, $\alpha(7) = \frac{7}{43}$, $\alpha(11) = \frac{11}{111}$, $\alpha(13) = \frac{13}{157}$, $\alpha(17) = \frac{17}{273}$, $\alpha(19) = \frac{19}{343}$, $\alpha(23) = \frac{23}{507}$, $\alpha(29) = \frac{29}{813}$, and $\alpha(43) = \frac{43}{1807}$).
+For Table~\ref{tab:char-p-bounds} apply Proposition~\ref{prop:stratified-squares} on the same $N=7200$ grid.
+For $u\in[j/N,(j+1)/N)$ and $v\in[i/N,(i+1)/N)$ retain the cells
+\begin{equation}
+\label{eq:branch-grid}
+ N/3\le j\le i<19N/40,\qquad i\le4(j+1)-N,\qquad
+ 5i+2j\le3N,\qquad p(i+1)\ge N+(p-2)j.
+\end{equation}
+After Theorem~\ref{thm:k4-breach}, discard also $14j+8i>9N$ and $j+6i>3N$ when both hold.
+These tests retain every cell meeting the respective region. All retained cells satisfy the three inequalities of Proposition~\ref{prop:stratified-squares}.
 
-For $p \in \{5, 7\}$, the intersection of the lower edge $v = u + \alpha(p)(1 - 2u)$ with the left edge $v = 4u - 1$ satisfies $v > \frac{3}{8}$ strictly (indeed, $r_p := \frac{1 + \alpha(p)}{3 + 2\alpha(p)}$ gives $r_5 = \frac{26}{73}$, $v_{\min}(5) = \frac{31}{73} > \frac{3}{8}$ and $r_7 = \frac{50}{143}$, $v_{\min}(7) = \frac{57}{143} > \frac{3}{8}$).
-On a short corridor $u \in (\frac{3}{8}, L]$ ($L = 0.383$ for $p = 5$; $L = 0.386$ pre-breach and $L = 0.385$ post-breach for $p = 7$), the cutoff $d_X := 1 - 2X$ drops below $\frac{1}{4}$ by $\theta_X := 2X - \frac{3}{4} > 0$, allowing $4$-part multisets $x_1 + x_2 + x_3 + x_4 = 1$ with $\min X \ge d_X$ (which cannot occur for $u < \frac{3}{8}$).
-Deleting primes below $d_X$ leaves a bounded $4$-part simplex of volume $O(\theta_X^2)$ (decomposed at $k_1 := d_X - \theta_X$), so extending the midpoint single-variable reweighting across $(\frac{3}{8}, L]$ incurs only the explicit second-order $4$-part correction term $8 (X - x) \phi_{\max} A_1(X) / x$, where $A_1(X) := \theta_X^2\bigl(\frac{64}{144 d_X^3 (1 - 3 d_X)} + \frac{1}{6 k_1^3 (1 - 3 k_1)}\bigr)$ and $\phi_{\max} := \max_{u \in \{x, X\}} |\mathcal{F}(u, m_i)/(m_i - \frac{1}{3})|$.
+Put $C=10^7$, $F_0(u,v)=uv-c_1(u+v)+c_2$, and let $R$ denote~\eqref{eq:clean-R1} or~\eqref{eq:breach-R1}, using~\eqref{eq:clean-R1} below $3/8$.
+For $t=(k+1/2)/N$ put
+\[
+ m_k=\max\left(0.365,\frac{R(t)+t+(1-2t)/p}{2}\right).
+\]
+On $[k/N,(k+1)/N)$ take $g=\lfloor C F_0(t,m_k)/(m_k-1/3)\rfloor/C$ if $(k+1)/N<3/8$, and zero otherwise.
+Use~\eqref{eq:free-kernel} with $c=c_1$, $k_0=c_1^2-c_2$.
+For a cell $[a,b)$ with cutoff $d$, bound $\mathcal B_{\mathrm{up}}(a,b;d)$ by $1/a$ if $b\le2d$, and by $\max(1/a,K_{\mathrm B}/d)$ otherwise.
+Sum~\eqref{eq:stratified-cell} in both orientations, rounding each combined term upwards to a multiple of $10^{-23}$. The last two columns give upper bounds in units of $10^{-9}$.
 
 \begin{table}[ht]
 \centering
@@ -1340,27 +1359,30 @@ Deleting primes below $d_X$ leaves a bounded $4$-part simplex of volume $O(\thet
 \label{tab:char-p-bounds}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-Characteristic $p$ & Wedge slope $\alpha(p)$ & Pre-breach $E(p^a) \le$ & Post-breach $E(p^a) \le$ & Two-sided precision \\
+$p$ & $C(c_1,c_2)$ before & $C(c_1,c_2)$ after & Before & After \\
 \midrule
-$p = 5$ & $5/21$ & $\EfivePreBreach$ & $\EfiveClean$ ($38{,}933 \cdot 10^{-9}$) & $> 99.9961\%$ \\
-$p = 7$ & $7/43$ & $\EsevenPreBreach$ & $\EsevenClean$ ($236{,}543 \cdot 10^{-9}$) & $> 99.9763\%$ \\
-$p = 11$ & $11/111$ & $0.002343$ & $0.001738$ & $> 99.826\%$ \\
-$p = 13$ & $13/157$ & $0.002896$ & $0.002222$ & $> 99.777\%$ \\
-$p = 17$ & $17/273$ & $0.003750$ & $0.003027$ & $> 99.697\%$ \\
-$p = 19$ & $19/343$ & $0.004080$ & $0.003344$ & $> 99.665\%$ \\
-$p = 23$ & $23/507$ & $\EunivPreBreach$ & $0.003848$ & $> 99.615\%$ \\
-All $p \ge 5$ & $0$ & $\EunivPreBreach$ & $\EunivClean$ ($388{,}850{,}316 \cdot 10^{-11}$) & $> \EunivCleanPct$ \\
+$5$ & $(3783270,1427848)$ & $(3768155,1416483)$ & $309428$ & $205892$ \\
+$7$ & $(3812190,1449204)$ & $(3781749,1426217)$ & $896905$ & $542457$ \\
+$11$ & $(3830571,1462596)$ & $(3799537,1439105)$ & $1681747$ & $1207462$ \\
+$13$ & $(3834010,1465027)$ & $(3805041,1443174)$ & $1938310$ & $1450272$ \\
+$17$ & $(3837766,1467682)$ & $(3811354,1447817)$ & $2310401$ & $1813918$ \\
+$19$ & $(3839018,1468567)$ & $(3812915,1448917)$ & $2450565$ & $1953338$ \\
+$23$ & $(3840702,1469758)$ & $(3815014,1450395)$ & $2671843$ & $2174904$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Incorporating Theorem~\ref{thm:k4-breach} shaves exact area $\frac{1}{444648}$ off the characteristic-five post-single-row triangle and removes the upper-right tip for $p = 7$.
-Applying the uniform conservative transfer factor $\frac{10224}{3125}$ to the verified auxiliary logarithmic mesh plus $A_1$-corridor sums (since $1 < \frac{10224}{3125}$ and $A_1 \ge 0$, scaling the certified auxiliary totals $119 \cdot 10^{-7}$ for $p = 5$ and $723 \cdot 10^{-7}$ for $p = 7$, and pre-breach $130 \cdot 10^{-7}$ and $133{,}169 \cdot 10^{-9}$) yields the Lean~4.36 certified conservative bounds $E(5^a) \le 38{,}933 \cdot 10^{-9} < \EfiveClean$ ($> 99.9961\%$ precision; fine-grid conservative bound $0.000028$, true continuum $0.00002445$) and $E(7^a) \le 236{,}543 \cdot 10^{-9} < \EsevenClean$ ($> 99.9763\%$ precision; fine-grid conservative bound $0.000166$, true continuum $0.0001428$) for every $a \ge 1$ (Section~\ref{sec:verification}); the same uniform transfer applied to the intermediate characteristic-$p$ wedges ($p \in \{11, 13, 17, 19, 23\}$, capped by the universal excess-split bound for $p \ge 23$ pre-breach and $p \ge 29$ post-breach) gives Table~\ref{tab:char-p-bounds}.
+In particular the two post-excision sums for $p=5,7$ give
+\[
+ E(5^a)\le 205892\cdot10^{-9}<\EfiveClean,\qquad
+ E(7^a)\le 542457\cdot10^{-9}<\EsevenClean.
+\]
 This completes the proof of Theorem~\ref{thm:all-fields}\textup{(4)}.
 
 \begin{remark}[Minimal characteristic-five reduction and multiplicity-boosted Cartier shifts]
 \label{rem:char5-cartier}
-Because $p \in \{5, 7\}$ are the only odd primes for which the single-row diagonal wedge $v - u < \frac{p}{(p-1)^2}(1 - u - v)$ forces $v > \frac{3}{8}$ throughout the remaining triangle, the free below-$\frac{3}{8}$ reweighting of Lemma~\ref{lem:compress-one-third} removes all $u \le \frac{3}{8}$ at zero cost (cf.\ the proof of Theorem~\ref{thm:all-fields}\textup{(3)} below), compressing the characteristic-five residual triangle to a right triangle $\mathcal{T}_5^{\mathrm{red}}$ of area $\frac{169}{1303680}$ ($2.99\%$ of $\DeltaRem$) and reducing $E(5^a) = 0$ to a one-dimensional four-prime pairing on $u \in (\frac{3}{8}, \frac{38}{97}]$.
+For $p=5,7$ the wedge~\eqref{eq:char-p-wedge} forces $v>3/8$ throughout the remaining triangle. Taking $c=1/3$, $k_0=0$ and $g(u)=u-1/3$ below $3/8$ in Lemma~\ref{lem:compress-one-third} and passing to the limit removes $u<3/8$ at zero cost.
+For $p=5$ this leaves $\mathcal T_5^{\mathrm{red}}=\DeltaRem\cap\{u\ge3/8,\ 5v-3u\ge1\}$ of area $1/3200$, with $3/8\le u\le2/5$.
 On the Cartier side, replacing linear shifts $R$ by multiplicity-boosted powers $R = R_0^k$ ($1 \le k \le p - 1$) satisfies the Wronskian identity $W(B, C R_0^k) = R_0^{k-1}(B(C' R_0 + k C R_0') - B' C R_0)$ and unconditionally doubles the marginal smoothness ceiling to $r_0 < \frac{2}{p-1}(m - s)$ (with $k = p - 1$ reducing to pure-$D$ shifts); however, exact variance analysis shows that off-diagonal variance cancellation still halts on the universal boundary $4v - u = 1$.
 \end{remark}
 
@@ -1526,9 +1548,10 @@ By~\eqref{eq:exact-D-p1}, letting $n \to \infty$ and then $\kappa \downarrow 0$ 
 \begin{remark}[Sharpened $p \in \{5, 7\}$ Sawin thresholds and the plain-$\mu$ additive kernel]
 \label{rem:sawin-sharpening}
 Two immediate refinements follow from combining Lemma~\ref{lem:compress-one-third}, Remark~\ref{rem:char5-cartier}, and~\eqref{eq:sawin-thm17}.
-First, for $p \in \{5, 7\}$, the upgraded characteristic-$p$ single-row diagonal wedge $v - u < \frac{p}{(p-1)^2}(1 - u - v)$, equivalently $v < u + \alpha(p)(1 - 2u)$ with $\alpha(p) = \frac{p}{p^2 - p + 1}$ ($\alpha(5) = \frac{5}{21}$, $\alpha(7) = \frac{7}{43}$), already forces $v > \frac{3}{8}$ throughout the surviving region ($v_{\min}(5) = \frac{31}{73}$ and $v_{\min}(7) = \frac{57}{143}$), leaving $\{u, v < \frac{3}{8}\}$ empty.
+First, for $p=5,7$ the minimum of $v$ after~\eqref{eq:char-p-wedge} is $(p+2)/(3p+2)$, equal to $7/17$ and $9/23$, respectively. Both exceed $3/8$.
 Choosing $c = \frac{1}{3}$, $k_0 = 0$, and $g(u) = (u - \frac{1}{3})\mathbf{1}_{[\frac{1}{3}, \frac{3}{8} - \varepsilon]}(u)$ in Lemma~\ref{lem:compress-one-third} therefore excises the entire strip $\{u < \frac{3}{8},\, v \ge \frac{3}{8}\}$ at zero cost (cf.\ Remark~\ref{rem:char5-cartier}), compressing the Sawin domain to $\mathcal{T}_p^{\mathrm{red}} := \DeltaRem \cap \{v \ge u + \alpha(p)(1 - 2u)\} \cap \{u \ge \frac{3}{8}\}$.
-By the monotonicity in Lemma~\ref{lem:entropy-max}, $\Psi(u, v)$ attains its unique maximum on $\mathcal{T}_p^{\mathrm{red}}$ at the corner $(\frac{3}{8}, \frac{3}{8} + \frac{1}{4}\alpha(p))$, lowering the Sawin threshold for $p = 5$ from $565.453\ldots$ to $\exp(\Psi(\frac{3}{8}, \frac{73}{168})) = 371.960\ldots$ (raising the exponential margin $\eta_{625}$ by a factor of $5.47$ from $0.0206$ to $0.1128$, though still above $5^3 = 125$) and for $p = 7$ from $1070.162\ldots$ to $\exp(\Psi(\frac{3}{8}, \frac{143}{344})) = 503.169\ldots$ (within a factor of $1.467$ of $7^3 = 343$).
+As in Lemma~\ref{lem:entropy-max}, $\Psi$ decreases in $u$ and in $v$ on this region, using $u/(1-v)>1/2$ when differentiating at fixed $u$.
+The maximum occurs at $(3/8,3/8+1/(4p))$. The resulting thresholds are $\exp(\Psi(3/8,17/40))=432.702\ldots$ for $p=5$ and $\exp(\Psi(3/8,23/56))=546.277\ldots$ for $p=7$.
 Second, pairing $Z_{(0, 1/2]}(X; 1) = -\mu(X) - T(X)$ (from~\eqref{eq:T-Uc-Zc}--\eqref{eq:prime-decomp}) with $Z_u(Y)$ and applying~\eqref{eq:sawin-thm17} to plain $\mu$ ($d = 0$, where $\binom{m-1}{d}$ disappears and $\Psi_\mu(u) := \Psi(0, u) = \frac{2(2-u)}{u} H(\frac{u}{2-u})$) yields $D(\mu, Z_u) = o^*(1)$ across $u \in [\frac{3}{8}, \frac{3}{7}]$ once $q \ge 109$ ($\exp(\Psi_\mu(\frac{3}{8})) = 107.961\ldots < 109$) and across all of $[\frac{1}{3}, \frac{3}{7}]$ once $q \ge 151$ ($\exp(\Psi_\mu(\frac{1}{3})) = \frac{5^{10}}{2^{16}} = 149.012\ldots < 151$).
 For $151 \le q < 1087$, this supplies an additional free additive kernel $-h(u) - h(v)$ on $[\frac{1}{3}, \frac{3}{7}]$ (tightening non-zero bounds on $E(q)$ without forcing $E(q) = 0$, since $\partial_u\partial_v(h(u) + h(v)) \equiv 0$ cannot cancel $\partial_u\partial_v((u - \frac{1}{3})(v - \frac{1}{3})) = 1$).
 \end{remark}
@@ -1542,50 +1565,68 @@ To prove Theorem~\ref{thm:frontier} and clarify the exact frontier separating Th
 \label{subsec:k4-breach}
 
 Proposition~\ref{prop:reflection-collapse}\textup{(2)} shows that for arbitrary bounded weights $\alpha : \M_a \to \C$, the pointwise $L^2/L^\infty$ fourth-moment reflection method on $\mathcal{K}_{a,H}^{(\alpha)}(R_0, J)$ of~\eqref{eq:K-kernel-def} is locked to savings $\tau \le \min(a, 2H)$.
-When $\alpha$ is a multiplicative $1$-bounded weight supported on $\kappa n$-rough squarefree polynomials of fixed irreducible-degree multiset $\vec{d}$ (total degree $a \ge H \ge 1$), written $\alpha \in \mathcal{W}(\vec{d}, 1)$, prime-factor decoupling breaks the adversarial coherence of $\alpha_{\mathrm{adv}}$ and unlocks the full Parseval-limited saving.
+Write $\mathcal W(\vec d,1)$ for the weights $\prod_{\pi\mid A}\lambda_\pi$, $|\lambda_\pi|\le1$, on squarefree $\kappa n$-rough denominators of degree type $\vec d$, extended by zero.
+We separate a shared prime before applying H\"older. This requires a second moment when removing that prime leaves a denominator of degree less than $H$.
 
-We isolate the three elementary building blocks used inside the multiplicative induction before stating and proving the full breach theorem.
-
-\begin{lemma}[Base regime and exact multiplicity estimates for multiplicative four-row ($K_4$) bootstrap]
+\begin{lemma}[A shared prime of degree $d>a-H$]
 \label{lem:k4-building-blocks}
-Fix odd $q = p^r \ge 3$ and $\kappa \in (0, \frac{1}{10})$.
-\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
-\item \textup{(Coprime base regime $0 \le a < H$.)} Restricting the inner sum of~\eqref{eq:K-kernel-def} to $(A, t) = 1$ (denoted $\mathcal{K}_{a, H, \mathrm{cop}}$), for every $0 \le a < H$, $R_0 \ge 1$, and $J \ge 0$,
+Let $1\le H\le a\le n$, $N=a+H$, $1\le r=O(n)$ and $0\le j=O(n)$.
+Write $\int_{r,j}$ for the sum over $(\theta,M,w)$ in~\eqref{eq:K-kernel-def} with $(R_0,J)=(r,j)$, multiplied by $q^{-r-j}$.
+Let $Z$ be the inner sum multiplied by $q^{-N}$ and restricted to $(A,t)=1$, with $|\alpha|,|\beta|\le1$ and $\alpha$ supported on the above type. Denote its part with $\pi\mid A$ by $Z_\pi$.
+For $a-H<d\le a$, put $S_d=\sum_{\pi\in\Pset_d}|Z_\pi|^2$. Then
 \begin{equation}
 \label{eq:k4-base}
-\mathcal{K}_{a, H, \mathrm{cop}}^{(\alpha)}(R_0, J) \;\ll_{\kappa, q}\; q^{\max(-4H,\; R_0 - 3a - H) + o(n)}.
+ \sup S_d\le q^{-N+o_\kappa(n)},\qquad
+ \int_{r,j} S_d\le q^{o_\kappa(n)}(q^{-d-j}+q^{r-N}).
 \end{equation}
-Moreover, when $a \ge 1$, $R_0 + a < H$, and $J \le H - R_0 - a$, $\mathcal{K}_{a, H, \mathrm{cop}}^{(\alpha)}(R_0, J)$ vanishes identically; and when the reduced modulus degree vanishes ($r_\nu' = 0$) in the telescoping difference at shift level $j$, the coherent branch saves $q^{-j}$.
-\item \textup{(Exact multiplicity lemma.)} Let $d \ge 0$, $H' \ge 1$, $r' \ge 1$, monic $M \in \M_{r'}$, $W \in \V_{r'} \setminus \{0\}$, $\tilde{\theta} \in T^{d - H'}\V_J$, and let $\beta(t)$ be a bounded weight depending only on $[T^{H'-1}]t$ (expanded as $\sum_{b \in \F_q} \widehat{\beta}(b)\psi(b [T^{H'-1}]t)$).
-Then for each $b \in \F_q$, at most $q^{(d - H')_+ + o(n)}$ monic polynomials $C \in \M_d$ coprime to $M$ attain the complete-sum hit $\bigl|\sum_{t \in \V_{H'}} \psi(b[T^{H'-1}]t)\, e_M(W t \bar C) e_\infty(\tilde{\theta} t / C)\bigr| = q^{H'}$.
-\item \textup{(Joint internal $L^2$ bound on shared unit edges.)} Inside the four-row multiplicative separation, suppose two base rows $\nu \in \{u, v\}$ (effective degrees $a_\nu, H_\nu'$ and coprimality-shift parameters $v_{\nu,1}, v_{\nu,2}$ from~\eqref{eq:k4-full-saving}) share unit-edge variables $(P_{uv}^{\mathrm{non}}, P_{uv}^{\mathrm{unit}}, W_{uv}^*)$ (non-unit primes, unit primes, and residue lift of total edge degree $e_{uv} > 0$, with residual modulus width $d_{uv}$), and let $Z_\nu^{\mathrm{hit}}$ denote the corresponding restricted base-row hit sum.
-Pulling these shared variables into $\sum |Z_\nu^{\mathrm{hit}}|^2$ yields the upper bound
+In particular, for $s=2,3$,
 \begin{equation}
 \label{eq:k4-joint-l2}
-\sum |Z_\nu^{\mathrm{hit}}|^2 \;\ll\; q^{o(n)}\!\left(q^{e_{uv} + v_{\nu, 1} + v_{\nu, 2} + 2 H_\nu'} + q^{2 e_{uv} + a_\nu + d_{uv} + H_\nu'}\right).
+ \int_{r,j} S_d^s\le q^{o_\kappa(n)}
+ \bigl(q^{-(s-1)N-d-j}+q^{r-sN}\bigr).
 \end{equation}
-\end{enumerate}
 \end{lemma}
 
 \begin{proof}
-For~\textup{(1)}, Fourier-expand $\beta(t) = \sum_{b \in \F_q} \widehat{\beta}(b)\psi(b[T^{H-1}]t)$ and write $\theta \in T^{a-H}\V_J$ as $\theta = \theta_+ + \theta_-$ where $\theta_+ \in R$ ($\deg \theta_+ < a$) and $\theta_- \in T^{-1}\F_q[[T^{-1}]]$.
-For any $A \in \M_a$ coprime to $M$, setting $q_0 \equiv -\theta_+ \pmod A$ and $A y = M q_0 + w$ forces $A \mid (w - M\theta_+) \equiv w \not\equiv 0 \pmod M$, so the divisor bound leaves at most $\tau(w - M\theta_+) = q^{o(n)}$ choices for $A$ once $(M, w, \theta)$ are fixed.
-For $a \ge 1$ and $R_0 + a < H$, the degree constraint $\deg(w + M\theta_- + b M A T^{-H}) < R_0 + a - H < 0$ has no solution whenever $J \le H - R_0 - a$ (since $\deg(M\theta_-) < R_0 - (H - a - J) \le 0$ and $\deg(b M A T^{-H}) = R_0 + a - H < 0$ cannot cancel $w \ne 0$).
-Balancing the $A$-count against the $t$-sum length $q^H$ in both regimes $R_0 + a \ge H$ and $R_0 + a < H$ yields~\eqref{eq:k4-base}, while at $r_\nu' = 0$ the shift-level constraint $\deg(X/D) \le H - a - 1 - j$ directly saves $q^{-j}$.
+We first count complete character sums. For $C\in\M_c$ coprime to $M$, a unit $W\bmod M$ represented in $\V_r$, a Laurent series $\xi$ of degree at most $O(n)$ and $b\in\F_q$, consider
+\[
+ \sum_{t\in\V_h} e_M(Wt\bar C)\,e_\infty((\xi/C+bT^{-h})t),\qquad h\ge1.
+\]
+Write $Cy=W+ML$ with $y\equiv W\bar C\bmod M$. A nonzero sum has value $q^h$, and for some polynomial $P$,
+\[
+ \deg(W/M+L+\xi+bCT^{-h}-PC)<c-h.
+\]
+Taking polynomial parts gives $L+\xi_+-PC=R$ with $R=0$ for $c<h$ and $\deg R\le c-h$ otherwise.
+Since $C\mid W+M(R-\xi_+)\ne0$, there are at most $q^{(c-h)_++o(n)}$ choices for $C$.
 
-For~\textup{(2)}, when $d < H'$ the bound is $q^{o(n)}$ by the same divisibility $C \mid (W - M\tilde{\theta}_+) \not\equiv 0 \pmod M$.
-When $d \ge H'$, achieving the complete-sum hit $= q^{H'}$ forces the rational phase $W/(M C) + \tilde{\theta}/C$ to have vanishing Laurent coefficients $[T^{-1}], \dots, [T^{-H'}]$ up to the fixed top-digit shift $b$.
-Because $\deg W < r'$, we have $\deg(W/(M C)) \le -1 - d \le -H' - 1$, so $W/(M C)$ contributes zero to $[T^{-1}], \dots, [T^{-H'}]$; this pins $r_0 \in -b T^{d - H'} + \V_{d - H'}$ (at most $q^{d - H'}$ choices) and forces $C \mid (W + M(r_0 - \tilde{\theta}_+)) \equiv W \not\equiv 0 \pmod M$.
-The divisor bound then gives at most $q^{o(n)}$ choices of $C$ per $r_0$, proving the bound $q^{(d - H')_+ + o(n)}$.
+In $Z$ we may include $t=0$ since $a>0$. Expand $\mathbf1_{(A,t)=1}$ over $V\mid(A,t)$ and Fourier-expand the top digit of $\beta$. Put $v=\deg V$.
+For $v<H$ write $t=Vt'$ and use the preceding count with $C=A/V$, $h=H-v$, $W=w$, $\xi=\theta$.
+For each $V$ this gives at most $q^{a-H+o(n)}$ denominators, each contributing at most $O_q(q^{H-v})$ before normalization.
+Each denominator has $O_\kappa(1)$ prime factors. The terms $v\ge H$ have only $t=0$ and total normalized cost $q^{-H+o(n)}$.
+Thus $\sum_{\pi\in\Pset_d}|Z_\pi|\le q^{-H+o_\kappa(n)}$.
+For a fixed $\pi$, the terms $\pi\mid V$ save a further $q^{-d}$ in the count of $V$.
+If $\pi\nmid V$ and $v<H$, take $C=A/(\pi V)$, $W=w\bar\pi\bmod M$, $\xi=\theta/\pi$.
+Now $c=a-v-d<h$, giving at most $q^{o(n)}$ choices. For $v\ge H$ the fixed prime costs at most $q^{-H-d+o(n)}$ after normalization.
+Hence $|Z_\pi|\le q^{-a+o_\kappa(n)}$, proving the supremum bound.
 
-For~\textup{(3)}, for each fixed tuple of outer variables $(P_{uv}^{\mathrm{non}}, P_{uv}^{\mathrm{unit}}, W_{uv}^*)$ (count $q^{e_{uv}}$), expanding $|Z_\nu^{\mathrm{hit}}|^2$ over the internal base-row variables splits into the diagonal (at most $q^{v_{\nu, 1} + v_{\nu, 2} + o(n)}$ hits, each weighted by $q^{2 H_\nu'}$, giving $q^{e_{uv} + v_{\nu, 1} + v_{\nu, 2} + 2 H_\nu' + o(n)}$) and the off-diagonal (where the difference of two distinct hits is pinned modulo $M_\nu$ within a residue-class family of width $d_{uv}$, contributing at most $q^{e_{uv} + a_\nu + d_{uv} - H_\nu' + o(n)}$ pairs per outer tuple and hence $q^{2 e_{uv} + a_\nu + d_{uv} + H_\nu' + o(n)}$ total).
+In the integral write $A_i=\pi B_i$, $b'=a-d<H$, $G=(B_1,B_2)$, $g=\deg G$.
+Equality $t_1/A_1=t_2/A_2$ forces identical reduced fractions and contributes at most $q^{r-N+o_\kappa(n)}$.
+Otherwise the normalized Ramanujan sum over $M$ costs $q^{o(n)}$ by divisor inversion as in Lemma~\ref{lem:4th-moment-refl}.
+The map
+\[
+ (t_1,t_2)\longmapsto (t_1B_2-t_2B_1)/G
+ \quad\text{from }\V_H^2\text{ to }\V_{H+b'-g}
+\]
+is onto, since its kernel consists of $(B_1/G,B_2/G)$ times $\V_{H-b'+g}$.
+The average over $\theta$ restricts the image to degree $<H+b'-g-j$.
+There are at most $q^{2H-j}$ pairs with nonzero image and at most $q^{2a-d}$ choices of $(\pi,B_1,B_2)$.
+This proves~\eqref{eq:k4-base}. Multiplication by $(\sup S_d)^{s-1}$ gives~\eqref{eq:k4-joint-l2}.
 \end{proof}
-
 \begin{theorem}[Unrestricted rough-denominator four-row ($K_4$) bootstrap and unconditional deletion of $\DeltaBreach$]
 \label{thm:k4-breach}
 Let $q = p^r \ge 3$ be fixed and odd, and let $\kappa \in (0, \frac{1}{10})$.
 \begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
-\item \textup{(Full rough-denominator fourth-moment bootstrap.)} For every $\kappa n$-rough squarefree degree multiset $\vec{d}$ of total degree $a \ge H \ge 1$, every multiplicative $1$-bounded weight $\alpha \in \mathcal{W}(\vec{d}, 1)$, every $R_0 \ge 1$, $J \ge 0$, and every bounded weight $\beta(t)$ depending only on $[T^{H-1}]t$,
+\item \textup{(Full rough-denominator fourth-moment bootstrap.)} For every $\kappa n$-rough squarefree degree multiset $\vec{d}$ of total degree $a$ with $1\le H\le a\le n$, every multiplicative $1$-bounded weight $\alpha \in \mathcal{W}(\vec{d}, 1)$, every $R_0 \ge 1$, $J \ge 0$, and every bounded weight $\beta(t)$ depending only on $[T^{H-1}]t$,
 \begin{equation}
 \label{eq:k4-full-saving}
 \mathcal{K}_{a, H}^{(\alpha)}(R_0, J) \;\ll_{\kappa, q}\; q^{-\tau_{\mathrm{full}}(a, H, R_0, J) + o_\kappa(n)},
@@ -1597,67 +1638,190 @@ where
 \end{equation}
 (note that on $1 \le R_0 \le 2(a + H)$ this equals $\min(4H,\, 2(a + H) - R_0,\, R_0 + H - a + J)_+ \ge 0$, whereas for $R_0 > 2(a + H)$ it equals $2(a + H) - R_0 < 0$).
 \item \textup{(Axis-swapped smooth-variable Type~I $\mathrm{PGL}_2$ killer.)} On every compact subset of $\DeltaRem \cap \{5v + 3u > 3,\; v > u\}$ (area $\frac{97}{28336} = 79.08\%$ of $\DeltaRem$), every constant-weight Type~I divisor slot $C_0 = D_0 E_1$ with smooth cofactor $E_1$ of normalized degree $\eta_1 \ge \frac{3 - v - 3u}{4} + \delta$ contributes $o^*(1)$ directly on untouched $A$ (without decomposing $A = P_1 P_2$).
-\item \textup{(Unconditional breach of $5v + 2u = 3$ for all odd $q \ge 3$.)} On every compact subset of the open triangle
+\item \textup{(Unconditional breach of $5v + 2u = 3$ for all odd $q \ge 3$.)} On every compact subset of the relatively open triangle
 \begin{equation}
 \label{eq:delta-breach}
 \DeltaBreach \;:=\; \DeltaRem \cap \{14u + 8v > 9,\; u + 6v > 3\}
 \end{equation}
-(vertices $(\frac{7}{18}, \frac{4}{9})$, $(\frac{15}{38}, \frac{33}{76})$, $(\frac{3}{7}, \frac{3}{7})$, exact area $\frac{1}{6384} = \frac{11}{304}\Area(\DeltaRem)$, penetrating $5v + 2u = 3$ to depth $-\frac{3}{76}$), one has $D(Z_u, Z_v) = o^*(1)$ uniformly over all $\lambda \in \F_q^\times$ and all admissible $h$.
+(vertices $(\frac{7}{18}, \frac{4}{9})$, $(\frac{15}{38}, \frac{33}{76})$, $(\frac{3}{7}, \frac{3}{7})$, exact area $\frac{1}{6384} = \frac{11}{304}\Area(\DeltaRem)$, with $\inf_{\DeltaBreach}(5v+2u-3)=-\frac{3}{76}$), one has $D(Z_u, Z_v) = o^*(1)$ uniformly over all $\lambda \in \F_q^\times$ and all admissible $h$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-For Part~\textup{(1)}, when $R_0 > 2(a + H)$ we have $\tau_{\mathrm{full}}(a, H, R_0, J) = 2(a + H) - R_0 < 0$, so Lemma~\ref{lem:4th-moment-refl}\textup{(1)} immediately yields $\mathcal{K}_{a, H}^{(\alpha)}(R_0, J) \le q^{o(n)}(q^{-J} + q^{R_0 - 2(a + H)}) \ll q^{-\tau_{\mathrm{full}} + o(n)}$ with no inductive factor.
-Assume now $1 \le R_0 \le 2(a + H)$, so $0 \le \tau_{\mathrm{full}} \le 4H \le 4n$.
-We induct on the number $k_a = |\vec{d}| \le 1/\kappa$ of irreducible factors of $A \in \mathcal{W}(\vec{d}, 1)$ after pre-reducing to $(A, t) = 1$ (pulling out $u_\nu = \deg(A_\nu, t_\nu)$ rescales $a, H$ simultaneously and eliminates all exclusive shared factors $u_\nu > 0$), stratified by the finite level $m_\tau := \lfloor 2\tau_{\mathrm{full}} / (\kappa n) \rfloor \in \{0, \dots, m_{\max}\}$ where $m_{\max} := \lfloor 8/\kappa \rfloor = O_\kappa(1)$.
-Let $M(k_a, m)$ denote the induction envelope for the ratio of $\mathcal{K}_{a, H, \mathrm{cop}}^{(\alpha)}(R_0, J)$ to $q^{-\tau_{\mathrm{full}}(a, H, R_0, J)}$ over configurations with $|\vec{d}| \le k_a$ and $m_\tau \le m$, and set $M(k_a) := M(k_a, m_{\max})$.
-The base regime $a < H$ is closed with no inductive factor by Lemma~\ref{lem:k4-building-blocks}\textup{(1)}.
+For Part~\textup{(1)} we prove the estimate for $2s$ rows, $s=2,3$, to include Remark~\ref{rem:k6-sharpness}.
+With the notation of Lemma~\ref{lem:k4-building-blocks}, put
+\[
+ K_s(r,j)=\int_{r,j}|Z|^{2s},\qquad
+ \tau_s(r,j)=\min\{2sH,\ sN-r,\ (r-(s-1)(a-H)+j)_+\}.
+\]
+For $r=0$ we take the single term modulo $1$. By homogeneity we take $|\beta|\le1$. We allow any $1$-bounded weight on the given degree type. We first prove
+$K_s(R_0,J)\le q^{-\tau+o_\kappa(n)}$ for $\tau=\tau_s(R_0,J)$.
 
-For $a \ge H$, set $B := 2(a + H) - \tau_{\mathrm{full}}$ and apply the telescoping expansion of Lemma~\ref{lem:4th-moment-refl} over $r \in [3a + H - B - j,\, B]$, with $g := \deg((\prod_{\nu=0}^3 A_\nu)/\operatorname{lcm}(A_0, \dots, A_3))$ and $i$ the $B_i(D)$-index.
-On the large-overlap regime $g + i \ge \tau_{\mathrm{full}}$, the denominator count $\le q^{4a - g + o(n)}$ closes the contribution immediately before separation, exactly as in Lemma~\ref{lem:4th-moment-refl}.
-On the remaining regime $g + i < \tau_{\mathrm{full}}$, the combinatorial disjointness inequality $\deg(A_u, A_v) + \deg(A_w, A_z) \le g < \tau_{\mathrm{full}}$ implies that at most one pair of rows can share degree $> \tau_{\mathrm{full}}/2$; any configuration with $\max_{u < v} \deg(A_u, A_v) > \tau_{\mathrm{full}}/2$ is closed prior to separation by Cauchy--Schwarz and the linear-algebra rank bound $\ge H + \ell - a'$.
+In the expansion write $D=\operatorname{lcm}(A_1,\ldots,A_{2s})$ and $X/D=\sum_\nu\epsilon_\nu t_\nu/A_\nu$, with $s$ signs of each kind.
+The average over $\theta$ imposes $\deg(X/D)<H-a-j$. Hence $j$ may be truncated at $T_s=(2s-1)a+H$.
+As in Lemma~\ref{lem:4th-moment-refl},
+\[
+ K_s(r,j)\le q^{o_\kappa(n)}(q^{-j}+q^{-2sH}+q^{r-sN}).
+\]
+Indeed, for $X=0$ every pole occurs at least twice. For successive lcm increments $b_\nu$ in a permutation and $b_\nu'$ in its reverse, $b_\nu+b_\nu'\le a$, so one order has $\sum_\nu\min(b_\nu,H)\ge\deg D-s(a-H)$.
+The image of the numerator map gains at least $\min(b_\nu,H)$ dimensions at each step by reduction modulo the new factors.
+There are at most $q^{\deg D+o(n)}$ denominator tuples of this lcm degree, giving $q^{sN+o(n)}$ solutions.
+For $X\ne0$ use divisor inversion and the unrestricted count at infinity in the same lemma with $2s$ rows.
+This proves the claim if $\tau\le J$, including $R_0>sN$.
 
-This leaves the main regime $g + i < \tau_{\mathrm{full}}$ with $\max_{u < v} \deg(A_u, A_v) \le \tau_{\mathrm{full}}/2$.
-Here we clear $\ell = 0$ directly and separate all pairwise shared primes $g_\nu$ from the remaining coprime factors $B_\nu$ via multiplicative rescaling $\tilde{\lambda}_\pi := \lambda_\pi / (10\log n)$ on every prime $\pi$.
-This rescaling preserves $\mathcal{W}(\vec{d}, 1)$ at a total factor cost of $(10\log n)^{4/\kappa} = q^{o_\kappa(n)}$ while decoupling the four rows.
-Expanding the residual coprimality conditions $\prod_{\nu=0}^3 \mathbf{1}_{(g_\nu, t_\nu) = 1} = \sum_{V_0, \dots, V_3} \prod_{\nu=0}^3 \mu(V_\nu)$ introduces degree parameters $v_{\nu, 1}, v_{\nu, 2}$ shifting the effective numerator and modulus degrees to $H_\nu' := H - v_{\nu, 1} - v_{\nu, 2}$ and $r_\nu' := \ell_* + f_\nu - v_{\nu, 1}$ (with prefactor $-3 v_{\nu, 1} - 4 v_{\nu, 2}$).
-Suppose $k \in \{0, 1, 2, 3, 4\}$ of the four reduced rows fall into the base regime $a_\nu' < H_\nu'$, while the remaining $4 - k$ rows stay in the inductive regime $a_\nu' \ge H_\nu'$ (each row with $s_\nu > 0$ dropping strictly below $k_a$ prime factors, whereas a row with $s_\nu = 0$ retains $k_a$ prime factors):
-\begin{itemize}[leftmargin=2em]
-\item Order the $k$ base rows by decreasing $s_\nu - v_{\nu, 1} - v_{\nu, 2}$, apply Lemma~\ref{lem:k4-building-blocks}\textup{(1)} to the leading (hub) row and Lemma~\ref{lem:k4-building-blocks}\textup{(2)} sequentially to the remaining $k - 1$ base rows, and combine with the $4 - k$ inductive rows by $(4/k, 4, \dots, 4)$ H\"older.
-This immediately closes every configuration with $k \in \{0, 1, 4\}$, leaving only $14$ internal unit-edge configurations with $k \in \{2, 3\}$ and $e_{uv} > 0$.
-\item Applying Lemma~\ref{lem:k4-building-blocks}\textup{(3)} to those $14$ shared-edge configurations yields a finite system of $3{,}108$ exact rational $50$-variable linear-program calls ($14$ intermediate branch splits and $3{,}094$ closed leaves, in the normalized degrees $(a, R_0, j, J, \tau_{\mathrm{full}}, i, \ell_*)$, the $3 \times 11$ subset-overlap variables partitioning shared primes into non-$F_0$, $F_0$-unit, and non-unit strata, the drop shifts $\delta_{f_0}, \delta_{\mathrm{drop}}$, and the $8$ coprimality variables $v_{\nu, 1}, v_{\nu, 2}$, covering all branch choices and dual-ordering slack), with all $3{,}094$ leaves certified in Section~\ref{sec:verification} (and in Lean~4.36) to have excess $\le 0$.
-\end{itemize}
-Whenever $k \ge 1$ or $\exists \nu$ with $s_\nu > 0$, at most $3$ rows carry $M(k_a)^{1/4}$ (while any row with $s_\nu > 0$ carries $M(k_a - 1)^{1/4}$), contributing $\ll_{\kappa, q} q^{o_\kappa(n)}(1 + M(k_a - 1)^{1/4} M(k_a)^{3/4} + M(k_a)^{3/4})$.
-In the remaining case $k = 0$ and $s_0 = s_1 = s_2 = s_3 = 0$, we have $g = 0$ and (by $(A_\nu, t_\nu) = 1$) $F = 1$: if $i = 0$ then $x_0 = y_0 = L_j$ so $d_{y_0 - 1}(X) - d_{x_0 - 1}(X) \equiv 0$ vanishes identically, whereas if $i > 0$ then $\kappa n$-roughness of $D$ forces $i > \kappa n$, so each reduced row either has $r' > 2(a + H)$ (closed directly by Lemma~\ref{lem:4th-moment-refl}\textup{(1)} with no $M(k_a)$ factor), or has $\tau_{\mathrm{new}} \ge \tau_{\mathrm{full}} - \frac{\kappa n}{2}$ (giving excess $\tau_{\mathrm{full}} - i - \delta_{\mathrm{drop}} - \tau_{\mathrm{new}} \le -\frac{\kappa n}{2}$ and contributing $\le q^{-\kappa n/2 + o_\kappa(n)} M(k_a)$), or has $\tau_{\mathrm{new}} < \tau_{\mathrm{full}} - \frac{\kappa n}{2}$ (strictly lowering the level to $m_\tau(\mathrm{new}) \le m - 1$ and contributing $\le q^{o_\kappa(n)} M(k_a, m - 1)$).
-Unrolling this finite-level recurrence over $m \le m_{\max} = \lfloor 8/\kappa \rfloor = O_\kappa(1)$ multiplies constants by at most $(m_{\max} + 1) C^{m_{\max}+1} = q^{o_\kappa(n)}$, so for large $n$ the coefficient of $M(k_a)$ on the right-hand side is at most $\frac{1}{2}$; absorbing $\frac{1}{2} M(k_a)$ into the left-hand side leaves the strictly sublinear inequality $M(k_a) \ll_{\kappa, q} q^{o_\kappa(n)} (1 + M(k_a - 1)^{1/4} M(k_a)^{3/4} + M(k_a)^{3/4})$, which closes cleanly by quartic Young's inequality and establishes~\eqref{eq:k4-full-saving}.
+Suppose $\tau>J$. Put $B=sN-\tau$, $L_j=T_s-B-j=(s-1)(a-H)+\tau-j$, $I_j=[L_j,B]\cap\Z$.
+Since $R_0\in I_J$ and the intervals increase, positivity gives
+\[
+ K_s(R_0,J)\le
+ \sum_{j=J}^{\tau-1}\sum_{r\in I_j}\bigl(K_s(r,j)-K_s(r,j+1)\bigr)
+ +\sum_{r\in I_\tau}K_s(r,\tau).
+\]
+The last sum is $\le q^{-\tau+o_\kappa(n)}$. For $j<\tau$ we have $r\ge1$ and $\tau_s(r,j+e)\ge\tau$ for $r\in I_j$, $e=0,1$.
 
-For Part~\textup{(2)}, write $X = E A$ ($\deg E = v n$, $\deg A = (1 - v)n$) and $Y = J D_0 E_1$ ($\deg J = u n$, $\deg E_1 = \eta_1 n$, $\deg D_0 = z n$ with $z := 1 - u - \eta_1$).
-If $\eta_1 \ge 1 - v$, direct completion modulo $A W$ cancels exponentially; assume $\eta_1 < 1 - v$ and set $H_1 := 1 - v - \eta_1 > 0$.
-Applying monic orthogonality~\eqref{eq:monic-orth} to the smooth axis $E$ modulo $J D_0 W$ (length $H_1 n$) and applying Cauchy--Schwarz with $(J, A)$ \emph{outside} (leaving $A$ untouched) and $(D_0, \ell)$ \emph{inside} gives diagonal exponent $H_1 - z = u - v < 0$ (strictly negative since $v > u$).
-On the off-diagonal, completing $A \in \M_{(1-v)n}$ modulo $c := J D_0 D_0' W$ yields the double-cusp $\mathrm{PGL}_2(\theta = 0)$ Kloosterman sum of Proposition~\ref{prop:gl2-kloosterman} with $d_c = 2 - u - 2\eta_1 + O(\sqrt{\kappa})$, $r = 2z$, $i - r = u - v < 0$, $j - r = u + v - 1 < 0$, and $i + j + 1 = 2 d_c$ (whenever $j > 0$; when $j \le 0$ direct completion already suffices), yielding net relative exponent $\frac{3 - v - 3u - 4\eta_1}{2} + O(\sqrt{\kappa}) < 0$ whenever $4\eta_1 > 3 - v - 3u + \delta$ and $5v + 3u > 3 + \delta$.
+Fix $0<\eta<1$. Let $M_*$ be the supremum of $1$ and $q^{(1-\eta)\tau_s(r,j)}K_s(r,j)$ over the above types, weights, $1\le H\le a\le n$, $1\le r\le sN$ and $j\ge0$.
+It is finite for fixed $n$. We bound each difference after multiplication by $q^{(1-\eta)\tau}$.
 
-For Part~\textup{(3)}, fix $(u, v) \in \DeltaBreach$ with margin $\delta > 0$, set $m := 1 - u$, $\rho := 1 - v$, $t := 1 - u - v$, $\beta := \frac{u + v}{3}$, and choose the peeling threshold $t_0 := t + 2\delta$.
-We close the contribution in three pieces:
+We use the following separation of row weights. For bounded complex numbers $m_1,\ldots,m_{2s}$ take $x=Re^{i\phi}$ with density
+\[
+ \left(1+2\Re\sum_{k=1}^{2s}m_kR^{-k}e^{-ik\phi}\right)\frac{d\phi}{2\pi}
+\]
+for $R$ large enough. Then $\E x^k=m_k$. Use independent copies for distinct primes and multiply each expanded row by $\prod_{\pi\mid A_\nu}x_\pi$, using $\bar x_\pi$ before conjugation on conjugate rows.
+Rescaling to unit weights costs $O_{\kappa,s}(1)$ since each row has at most $1/\kappa$ factors.
+
+First consider tuples with a shared prime. Put $m=\sum_{\nu<\mu}\omega((A_\nu,A_\mu))$, where $\omega$ counts distinct prime factors.
+For $m>0$ mark one pair and one shared prime and sum with weight $1/m$. On the finite range of $m$ expand $1/m$ in powers $z^m$ of roots of unity (assign value zero at $m=0$).
+The moments $m_k=z^{\binom{k}{2}}$ implement this factor. For each degree $d$ the remaining rows are independent of the choice of marked prime.
+Cauchy--Schwarz in $\pi$ and H\"older in $(\theta,M,w)$ therefore bound the scaled contribution, up to $q^{o_\kappa(n)}$, by
+\[
+ M_*^{1-1/s}\left(\sup q^{(1-\eta)\tau}\int_{r,j+e} S_d^s\right)^{1/s},
+ \qquad e=0,1,
+\]
+where the supremum allows the two marked rows to have different weights.
+For $d>a-H$ the parenthesis is at most $q^{o_\kappa(n)}$ by~\eqref{eq:k4-joint-l2}, since $r\le B$ and $2\tau\le a+(2s-1)H+j\le 2(s-1)N+j$.
+
+For $d\le a-H$ put $A=\pi C$ and impose $\pi\nmid t$ by subtraction.
+The first term is $q^{-d}$ times a row of degrees $(a-d,H)$ with $w$ replaced by $w\bar\pi$. The part of $\theta/\pi$ in degrees $\ge a-d-H$ is a triangular bijection onto $T^{a-d-H}\V_{j+e}$, and lower terms are invisible.
+The subtracted term, present only for $d<H$, has $t=\pi t'$ and is $q^{-2d}$ times a row of degrees $(a-d,H-d)$ with unchanged phases. Both substitutions preserve the top-digit condition. We omit $M$ divisible by $\pi$ and may include them after taking absolute powers.
+The two new savings are at least $\tau-sd$ and $\tau-2sd$, respectively. Thus
+\[
+ q^{(1-\eta)\tau}\int_{r,j+e}|Z_\pi|^{2s}
+ \le q^{-sd+o_\kappa(n)}(1+q^{-s\eta d}M_*).
+\]
+Here a negative new saving is handled directly by the weak bound. Since $S_d^s\le q^{(s-1)d}\sum_{\pi\in\Pset_d}|Z_\pi|^{2s}$ and $d>\kappa n$, the shared-prime contribution is at most
+$q^{o_\kappa(n)}(M_*^{1-1/s}+q^{-\eta\kappa n}M_*)$.
+
+It remains to sum over pairwise coprime denominators. Then $(X,D)=1$, and the difference of the two averages at infinity fixes $\deg X=T_s-1-j$.
+Let $d_l(X)$ count monic degree-$l$ divisors, $\delta_l=d_l-d_{l-1}$, and set
+\[
+ C_r^D(X)=q^{-r}\!\!\sum_{\substack{M\in\M_r\\(M,D)=1}}c_M(X),
+ \qquad B_D(z)=\prod_{\pi\mid D}(1-z^{\deg\pi})^{-1}.
+\]
+All negative subscripts give zero. Ramanujan inversion gives
+\[
+ \sum_{r\ge0}C_r^D(X)z^r=B_D(z/q)\sum_{l\ge0}\delta_l(X)z^l.
+\]
+Writing $B_i=[z^i]B_D$, $b_h=[z^h]B_D^{-1}$, complementing divisors and then inverting once more gives
+\[
+\begin{aligned}
+ \sum_{r=L_j}^{B}C_r^D(X)
+ &=\sum_{i=0}^{B} q^{-i}B_i\bigl(d_{B-i}(X)-d_{L_j-i-1}(X)\bigr)\\
+ &=\sum_{i=1}^{B}q^{-i}B_i\sum_{l=L_j-i}^{L_j+i-1}
+       \sum_{0\le h\le l}q^{-h}b_h C_{l-h}^D(X).
+\end{aligned}
+\]
+Indeed $d_{B-i}=d_{L_j+i-1}$, so $i=0$ cancels and all surviving $i$ exceed $\kappa n$.
+
+Restore the exact-degree condition as the difference of the averages at $j$ and $j+1$.
+To separate $B_i b_h$ extract coefficients on $|z|=|z'|=1-1/n$ by Cauchy's formula, with
+$m_1=(1-(z')^{\deg\pi})/(1-z^{\deg\pi})$ and $m_k=0$ for $2\le k\le2s$.
+These moments enforce pairwise coprimality, and $m_1=O_\kappa(1)$ by roughness.
+Since $D$ is invertible modulo each new modulus, replacing the unit residue by its product with $D$ permutes the sum.
+Thus H\"older gives the moment bound at $r'=l-h$, $j'=j+e$.
+For $r'\ge1$ we have $\tau_s(r',j')\ge\tau-i-h$ from the endpoints of the $l$-sum.
+After scaling, $q^{-i-h}$ leaves a factor at most $q^{-\eta(i+h)}M_*$ if $r'\le sN$. For $r'>sN$ the weak bound gives $q^{o_\kappa(n)}$ after scaling.
+If $r'=0$, then $j+i+h\ge\tau$ and the weak bound again suffices.
+The number of indices is polynomial in $n$, so
+\[
+ M_*\le q^{o_\kappa(n)}(1+M_*^{1-1/s}+q^{-\eta\kappa n}M_*).
+\]
+Absorbing the last term gives $M_*=q^{o_\kappa(n)}$ for each fixed $\eta$. Letting $\eta\downarrow0$ proves the claimed saving.
+
+Finally group the unrestricted sum by $V=(A,t)$ of degree $v<H$.
+Cancelling $V$ gives a factor $q^{-2v}$ in the normalized row, at most $q^v$ choices of $V$, and degrees $(a-v,H-v)$ with saving at least $\tau-2sv$.
+The triangle inequality in $L^{2s}$ gives the same estimate for the unrestricted moment. Taking $s=2$ proves~\eqref{eq:k4-full-saving}.
+
+For Part~\textup{(2)}, write $X = E A$ ($\deg E = v n$, $\deg A = \rho n$, $\rho := 1-v$) and $Y = J D_0 E_1$ ($\deg J = u n$, $\deg E_1 = \eta_1 n$, $\deg D_0 = z n$ with $z := 1 - u - \eta_1$).
+In both parts we use $\lambda A E + h = D V$ with $(D,V)=(J D_0,E_1)$ here and $(D,V)=(C,J)$ for the residual weight in Part~\textup{(3)}.
+Put $d=\deg D/n$. Keep $A,D$ rough and squarefree with $(A,D)=(AD,h)=1$, and sieve only the two monic boxes $E,V$ by Lemma~\ref{lem:block-sieve}\textup{(1)}.
+Repeated or shared primes of degree $>y$ cost $q^{-y+o_\kappa(n)}$ as in Section~\ref{subsec:block-sieve}.
+The sieve gives coprime $W\mid E$, $T_0\mid V$ of normalized degrees $w,\ell_0=O(\sqrt\kappa)$. For $\pi\mid h$ the two divisibility events coincide, so we assign $\pi$ to the variable being completed.
+
+For fixed $A,D$ the zero frequency is $q^{(1-\rho-d)n}/|WT_0|$. Summing the sieve coefficients gives the local product $V_y(h)$ up to relative error $O_L(\kappa^L)$.
+On removing the large-prime coprimality conditions in this term at cost $q^{-y+o_\kappa(n)}$, the prime polynomial theorem gives the type factors in~\eqref{eq:lambda-model} for $A,D$.
+The two remaining model coefficients are each $e^{-H_y}(1+O_L(\kappa^L)+o_\kappa(1))$ by Lemma~\ref{lem:block-sieve}\textup{(4)}, matching $V_y(h)/\Ssing_q(h)$ in product.
+For the positive Bonferroni remainder take absolute values of the type weights, retaining the same factorization restrictions. Its zero frequency is $O_L(\kappa^L)+o_\kappa(1)$ after normalization and summation by Lemma~\ref{lem:block-sieve}\textup{(1),(2)}, increasing $L$ to absorb the divisor moments. The following nonzero-frequency estimates apply to both sums.
+
+Write $D=GP$ with $\deg P=zn$, here $G=J, P=D_0$, and separate $(G,P)=1$ by prime coloring as in Proposition~\ref{prop:5v2u}.
+Complete $E/W\equiv -\lambda^{-1}h\overline{AW}\pmod{DT_0}$, so $(T_0,h)=1$. Put $H=d-v+w+\ell_0$. If $H\le0$ only the zero frequency occurs.
+Otherwise apply~\eqref{eq:monic-orth} and Cauchy--Schwarz with $(G,A)$ outside and $(P,0\ne\ell\in\V_{Hn})$ inside.
+Relax $Z=AW$ to all monics of degree $(\rho+w)n$ before expanding the square. The phase is $e_c(-\lambda^{-1}h\Delta\bar Z)$ on $(Z,c)=1$, where $\Delta=\ell P'-\ell'P$ and $c=G T_0 P P'$.
+The diagonal $\Delta=0$ has at most $q^{(z+H)n+o(n)}$ tuples by the divisor bound, giving relative exponent $H-z+O(\sqrt\kappa)=u-v+O(\sqrt\kappa)<0$.
+
+For $\Delta\ne0$ the normalized parameters for completing $Z$ are
+\[
+ d_c=d+z+\ell_0,\qquad r=2z+\ell_0,\qquad i=H+z,\qquad j=d_c-\rho-w.
+\]
+Thus $i+j+1=2d_c$, $i-r=u-v+w<0$ and $j-r=u+v-1-w<0$.
+If $j\le0$, retain $(G,h)=1$. The complete Ramanujan sum is bounded by $|\Delta|\le q^{(H+z)n}$, giving relative exponent $3H+z-d_c+O(\sqrt\kappa)<0$ since $H=z+u-v+O(\sqrt\kappa)$ and $2z\le 1-u-v+O(\sqrt\kappa)$.
+If $j>0$, relax $G$ to its full monic box before expanding. Apply Proposition~\ref{prop:gl2-kloosterman} at level $T_0PP'$.
+As in~\eqref{eq:5v2u-exponent}, for $\gamma=\deg(P,P')/n$ there are at most $q^{(2z-\gamma)n+o(n)}$ pairs and the frequency vector on $\Delta$ has norm at most $q^{(H+(H-z+\gamma)_+/2)n}$.
+The relative exponent of the squared sum, up to $o(1)$, is at most
+\[
+\begin{aligned}
+ &-2(1+H)+\rho+d-z+2z-\gamma+H+\tfrac12(H-z+\gamma)_++d_c-\tfrac j2\\
+ &\qquad\le \tfrac12(\rho+d+3z-2)+O(\sqrt\kappa)
+ =\tfrac12(3-v-3u-4\eta_1)+O(\sqrt\kappa)<0.
+\end{aligned}
+\]
+This proves Part~\textup{(2)} without factoring $A$.
+
+For Part~\textup{(3)}, fix a compact subset of $\DeltaBreach$, set $m := 1 - u$, $t := 1 - u - v$, $\beta := \frac{u + v}{3}$, and choose the peeling threshold $t_0 := t + 2\delta$.
+Take $\delta,\varepsilon>0$ sufficiently small that $8\delta<5v+3u-3$, $3t_0<m$, $t_0<\beta-\varepsilon$ and $6\varepsilon<14u+8v-9$ throughout the compact set.
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
 \item By Lemma~\ref{lem:short-divisor-peeling} below, split $\mu(C) = W_{t_0}(C) + \widetilde{\mu}(C)$ where $\widetilde{\mu} := \mu - W_{t_0}$.
 On $W_{t_0}(C)$, every term has a smooth Type~I cofactor of degree at least $(m - t_0)n = (v - 2\delta)n$.
-Since $4v - (3 - v - 3u) = 5v + 3u - 3 > 0$ and $v > u$ throughout $\DeltaBreach$, Part~\textup{(2)} eliminates $W_{t_0}(C)$ unconditionally on untouched $A$.
-\item Because $2u + 3v > 2$ on $\DeltaBreach$, we have $3 t_0 < m$ for small $\delta$, so every surviving composite $C$ in $\widetilde{\mu}(C)$ has all irreducible factors of degree $< (m - t_0)n$ and therefore possesses a divisor $D \mid C$ with $\deg D \in (t_0 n,\, \frac{m}{2}n]$.
-All terms admitting a divisor $D \mid C$ of normalized degree $z \in (t_0, \beta)$ are eliminated by the $X \leftrightarrow Y$ swapped double-cusp $\mathrm{PGL}_2(\theta = 0)$ dispersion of Proposition~\ref{prop:5v2u} (relative exponent $\frac{3(z - \beta)}{2} + O(\sqrt{\kappa}) < 0$, valid since $z > t_0 > t > v - u$ on $\DeltaBreach$).
-\item For the remaining terms of $\widetilde{\mu}(C)$, fix the $\kappa n$-rough irreducible-degree multiset $\vec{d}$ of $C$ (on which $\widetilde{\mu}(C)$ is constant), split $C = A_1 B'$ with $B' = D$ of degree $\in [\beta n, \frac{m}{2}n]$ and $A_1 = C / D$ of degree $a n \in [\frac{m}{2}n,\, (m - \beta)n]$, and decouple $(A_1, B') = 1$ by prime coloring so that the resulting weight $\alpha \in \mathcal{W}(\vec{d}_{A_1}, 1)$ is multiplicative.
-Since $\deg B' = (m - a)n \le \frac{m}{2}n < \rho n$ (as $\frac{1 - u}{2} < 1 - v \iff 1 + u > 2v$), the map $B' \mapsto h\overline{T_0 B'} \pmod M$ is injective, placing the fourth-moment reflection kernel into the scope of Part~\textup{(1)} with $H = t n$, $R_0 = \rho n$, and $J = 0$.
-Comparing the fourth-moment prefactor $A_* = a + 4H - m$ against $\tau_{\mathrm{full}}(a, H, R_0, 0)$ yields $4H > A_* \iff a < m$ (automatic) together with two binding inequalities on $a \in [\frac{m}{2}, m - \beta]$:
-\begin{itemize}[leftmargin=2em]
-\item $2(a + H) - R_0 > A_* \iff a > a_{\mathrm{lo}} := 2H + R_0 - m = 2 - u - 3v$, which holds at the left endpoint $a = m/2$ precisely when $u + 6v > 3$;
-\item $R_0 + H - a > A_* \iff a < a_{\mathrm{hi}} := \frac{R_0 + m - 3H}{2} = u + v - \frac{1}{2}$, which holds at the right endpoint $a = m - \beta$ because $a_{\mathrm{hi}} - (m - \beta) = \frac{14u + 8v - 9}{6} > 0$.
-\end{itemize}
+Since $4(v-2\delta)>3-v-3u$ and $v>u$, Part~\textup{(2)} eliminates $W_{t_0}(C)$.
+\item Every irreducible factor of a surviving $C$ has degree $<(m-t_0)n$. If none exceeds $t_0 n$, multiply factors until their total degree first exceeds $t_0 n$, hence is at most $2t_0 n<(m-t_0)n$.
+Taking the smaller of the divisor so obtained (or a single factor of degree $>t_0 n$) and its complement gives a divisor $P$ of normalized degree $z\in(t_0,m/2]$.
+Fix the degree type of $C$, on which $\widetilde\mu(C)$ is constant. Choose one such submultiset of least mass and divide by the number of choices of its labelled factors.
+When $z\le\beta-\varepsilon$, apply the preceding dispersion argument with $D=C=GP$ and $d=m$.
+Here $H=t+w+\ell_0$, $H-z<0$, $j>0$, $i-r<0$ and $j-r=v-u-z-w<0$ since $z>t_0>t>v-u$.
+The relative exponent is at most $\frac{3(z-\beta)}2+O(\sqrt\kappa)<0$.
+\item For the remaining types write $C=A_1 B'$ with $B'=P$ and $\deg A_1=an$, $m/2\le a\le m-\beta+\varepsilon$.
+Decouple $(A_1,B')=1$ by prime coloring so that the weight on $A_1$ lies in $\mathcal{W}(\vec d_{A_1},1)$.
+Now complete $J/T_0\equiv h\overline{T_0 C}\pmod M$ with $M=AW$, $(M,h)=1$, $\deg M=(\rho+w)n$, and frequency length $Hn=(t+w+\ell_0)n$.
+Since $\deg B'\le mn/2<\rho n$, the map $B'\mapsto h\overline{T_0 B'}\pmod M$ is injective.
+Apply H\"older to $(A,B')$ and extend to all moduli and unit residues in~\eqref{eq:K-kernel-def}. The normalized fourth power is bounded by $q^{(A_*+o_\kappa(1))n}\mathcal K_{an,Hn}^{(\alpha)}((\rho+w)n,0)$, where
+\[
+ A_*=-4(1+H)+3(\rho+m-a)+4(a+H)+\rho+w=a+4t-m+w.
+\]
+Since $a\ge m/2>H$, Part~\textup{(1)} applies. At $w=\ell_0=0$, $4t>A_*$ follows from $a<m$, and the other two inequalities reduce to
+\[
+\begin{gathered}
+ 2t+\rho-m=2-u-3v<a<u+v-\tfrac12=(\rho+m-3t)/2,\\
+ m/2-(2-u-3v)=\tfrac{u+6v-3}{2},\qquad
+ u+v-\tfrac12-(m-\beta+\varepsilon)=\tfrac{14u+8v-9}{6}-\varepsilon.
+\end{gathered}
+\]
 \end{enumerate}
-Both hold strictly on $\DeltaBreach$, proving $D(Z_u, Z_v) = o^*(1)$ across $\DeltaBreach$.
+Both hold with fixed positive margins, which absorb the $O(\sqrt\kappa)$ shifts and the $q^{O(\sqrt\kappa\,n)}$ sieve moduli for sufficiently small $\kappa$. Summing over the $n^{O_\kappa(1)}$ degree types proves $D(Z_u,Z_v)=o^*(1)$ on $\DeltaBreach$.
 \end{proof}
 
 \begin{remark}[Six-row ($K_6$) bootstrap and sharpness of $\DeltaBreach$]
 \label{rem:k6-sharpness}
-The same multiplicative H\"older bootstrap extends to six rows, giving $\tau_{\mathrm{boot}}^{(6)}(a, H, R_0, J) = \min(6H,\, \frac{6}{7}(a+H),\, \frac{5}{7}a + \frac{33}{28}H,\, \frac{2}{5}(a+5H),\, 3(a+H)-R_0,\, (R_0+2H-2a+J)_+)$ (verified across $3{,}432$ exact $178$-variable rational linear programs), although higher-moment reflection windows ($k \ge 3$) are empty on $\DeltaRem$.
+The case $s=3$ of the preceding proof gives, in particular, $\tau_{\mathrm{boot}}^{(6)}(a, H, R_0, J) = \min(6H,\, \frac{6}{7}(a+H),\, \frac{5}{7}a + \frac{33}{28}H,\, \frac{2}{5}(a+5H),\, 3(a+H)-R_0,\, (R_0+2H-2a+J)_+)$ (verified across $3{,}432$ exact $178$-variable rational linear programs), although higher-moment reflection windows ($k \ge 3$) are empty on $\DeltaRem$.
+Indeed, for $k\ge3$, the inequalities $k(a+t)-\rho>a+2kt-m$ and $\rho-(k-1)(a-t)>a+2kt-m$ require $(2k^2-1)t+\rho-(2k-1)m<0$.
+By~\eqref{eq:sixfold-1} the left side is at least $(2(k-2)^2-1)t+(2k-3)(v-u)>0$.
 Moreover, $\DeltaBreach$ is sharp for fourth-moment reflection: the lower boundary $u + 6v = 3$ is locked by the modulus-wise Parseval lower bound $2(a + H) - R_0$ even if $A$ is specialized to semiprimes $P_1 P_2$, and the upper boundary $14u + 8v = 9$ admits two-prime cofactors $C = P_1 P_2$ evading all single-level tools.
 \end{remark}
 
@@ -2004,15 +2168,11 @@ First, since $U_n(H) = \sum e_1 e_2 S(e_1, e_2)$ carries trivial mass $n^4 q^n$,
 Second, exact rational Phase-I simplex certificates construct non-negative zero-twin-prime pair measures matching the lower triangle, strip, wings, and Cartier regions identically while placing all counter-mass inside the surviving sliver, confirming that the parity barrier remains intact on the core.
 \end{remark}
 
-\begin{remark}[Rough-sieve parity dual witness on $\mathcal{T}_5^{\mathrm{surv}}$ and exact single-estimate thresholds]
+\begin{remark}[Rough-sieve parity dual witness on $\mathcal{T}_5^{\mathrm{surv}}$]
 \label{rem:parity-witness-thresholds}
-On the rough-sieve side, exact rational duality certifies a sharp parity barrier even for $p = 5$, where the post-breach surviving quadrilateral $\mathcal{T}_5^{\mathrm{surv}} := \mathcal{T}_5^{\mathrm{red}} \setminus \DeltaBreach$ has exact area $\frac{109}{855680}$ ($2.94\%$ of $\DeltaRem$) and vertices $(\frac{3}{8}, \frac{73}{168})$, $(\frac{3}{8}, \frac{9}{20})$, $(\frac{7}{18}, \frac{4}{9})$, and $(\frac{149}{382}, \frac{169}{382})$.
+For $p=5$, the surviving quadrilateral $\mathcal T_5^{\mathrm{surv}}:=\mathcal T_5^{\mathrm{red}}\setminus\DeltaBreach$ has area $5/18048$ and vertices $(3/8,17/40)$, $(3/8,9/20)$, $(7/18,4/9)$ and $(37/94,41/94)$.
 At denominator $D = 200$, an explicit finitely supported rational Selberg-type parity dual witness $\Delta M = \phi_1 \otimes \phi_2 + \phi_2 \otimes \phi_1$ (supported on $59 \times 58$ rough multisets of at most $4$ parts with all parts $\ge \frac{48}{200} = 0.24$) satisfies $\Delta M(p_1, p_1) = 2 \ne 0$, vanishes identically against all unsigned marks of mass $\le \frac{1}{2}$ and all minimal-prime deletions $\min X < \min(1 - 2u, \frac{1+u}{4})$, and vanishes on every deleted signed-mark pair outside the interior rectangle $[\frac{76}{200}, \frac{77}{200}] \times [\frac{88}{200}, \frac{89}{200}] \subset \operatorname{int}(\mathcal{T}_5^{\mathrm{surv}})$ (with the barrier turning on sharply at $u = \frac{3}{8}$).
-By duality, every admissible two-dimensional kernel satisfies $\partial_u\partial_v \mathcal{F} \equiv 1$ on $\mathcal{T}_5^{\mathrm{surv}}$, certifying that purely multiset-identity or existing-cut reweighting cannot force $E(5^a) = 0$.
-Closing $E(5^a) = 0$ therefore reduces to any one of three sharp analytic thresholds:
-\textup{(i)} saving a fraction $\theta > \frac{65}{93}$ of the subspace volume ratio $q^{-(u-z)n}$ in the fixed-$h$ restricted sphere variance $V(h)$ of Proposition~\ref{prop:cp-dispersion}\textup{(2)} (interpolating $5v + 2u > 3$ toward the full-saving quadrilateral $14v + 8u > 9$, which already covers $\mathcal{T}_5^{\mathrm{surv}}$ with margin $+\frac{1}{12}$, while linear-window averaging $3v + 2u > 2$ covers it with margin $+\frac{3}{56}$);
-\textup{(ii)} proving the four-prime pairing $D(\mathbf{1}_{X = P_1 P_2 P_3 P_4,\,\min X \ge 1 - 2u},\, Z_u) = o^*(1)$ across the short corridor $u \in (\frac{3}{8}, \frac{149}{382}]$; or
-\textup{(iii)} extending single-row cancellation to $10v - 4u < 3$ ($\frac{v - u}{1 - u - v} > \frac{3}{7}$), which in fact closes $E(q) = 0$ uniformly for every odd $q \ge 3$ via the zero-cost kernel $g(u) = u - \frac{1}{3}$.
+Thus the stated multiset identities alone do not determine the prime-pair mass. On this quadrilateral $3v+2u-2\ge1/40$, so the linear-window estimate in Proposition~\ref{prop:cp-dispersion}\textup{(2)} applies throughout.
 \end{remark}
 
 % audit:fv-start
@@ -2043,20 +2203,31 @@ Paper component & Lean module suite & Verified scope \\
 Theorem~\ref{thm:all-fields}\textup{(1)} ($p = 2$ twin primes \& Goldbach) & \texttt{SuperPolyChar2}~\cite{Du2026Char2} & End-to-end unconditional build \\
 Classical Hayes Weil-RH for every $\F_q$ & \texttt{HayesCharacters}, \texttt{HayesWeilRHAll} (from~\cite{Zhang2026Hayes}) & Unconditional square-root bound for all $q = p^a$ \\
 Characteristic-$3$ discrepancy, unsigned sieve, single-row \& reflection (\S\ref{sec:foundations}--\S\ref{sec:char3}) & \texttt{RoughDiscrepancy}, \texttt{Char3*} suites (\texttt{Char3Prop33*}, \texttt{Char3Prop26Final}) & Concrete discrepancy, unconditional unsigned vanishing, strong 4th-moment reflection, Heath--Brown Type~II dispersion, multi-row doubling, $K_1$ tails \\
-General odd $p \ge 5$ Prop.~\ref{prop:single-row-all-odd}, all-odd existence, conservative quadrature \& large-odd margins (\S\ref{sec:foundations}, \S\ref{sec:universal-odd}--\S\ref{sec:large-odd}) & \texttt{GeneralOdd*}, \texttt{AllOddExistence*}, \texttt{CutoffSemiprimeRepair}, \texttt{Section5LargeOddAssembly}, \texttt{Track2.All} & Linear slack, fixed-rank rarity, subset-$b(S)$ transfer, $y$-rough Selberg 2nd moment, $8$-box transfer, $E \le \EunivClean$, $E(5^a) \le \EfiveClean$, $E(7^a) \le \EsevenClean$, $C_1, C_2$, $\eta_{1087}, \eta_{625}$ \\
-$K_4$ bootstrap, $\kl_3$/$\mathrm{PGL}_2$ reductions, $E(q) < 1$ bridge \& Prop.~\ref{prop:4var-hypersurface} (\S\ref{sec:frontier}) & \texttt{K4LPCorpus}, \texttt{Track3.All}, \texttt{Track4.All}, \texttt{MainTheoremAssembly}, \texttt{Prop69RepairedMain} & $3{,}094$-leaf LP corpus, completed-CRT \& $D_3$ reductions, local $\mathrm{PGL}_2$ tree/Chebyshev bounds, twin-prime/Goldbach implications, cubic discriminant \& chart lift \\
+General odd $p \ge 5$ Prop.~\ref{prop:single-row-all-odd}, all-odd existence, conservative quadrature \& large-odd margins (\S\ref{sec:foundations}, \S\ref{sec:universal-odd}--\S\ref{sec:large-odd}) & \texttt{GeneralOdd*}, \texttt{AllOddExistence*}, \texttt{CutoffSemiprimeRepair}, \texttt{Section5LargeOddAssembly}, \nolinkurl{OddTwin/Track2/All.lean} & Linear slack, fixed-rank rarity, subset-$b(S)$ transfer, $y$-rough Selberg 2nd moment, $8$-box transfer, quadrature transfer from the mesh bounds, $C_1, C_2$, $\eta_{1087}, \eta_{625}$ \\
+$K_4$ exponent bounds, $\kl_3$/$\mathrm{PGL}_2$ reductions, $E(q) < 1$ bridge \& Prop.~\ref{prop:4var-hypersurface} (\S\ref{sec:frontier}) & \texttt{K4LPChecker}, \nolinkurl{OddTwin/Track3/All.lean}, \nolinkurl{OddTwin/Track4/All.lean}, \texttt{MainTheoremAssembly}, \texttt{Prop69RepairedMain} & LP checker soundness and triangle geometry, completed-CRT \& $D_3$ reductions, local $\mathrm{PGL}_2$ tree/Chebyshev bounds, twin-prime/Goldbach implications, cubic discriminant \& chart lift \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+For $q\ge3$, \texttt{Char3UnsignedClosure} proves uniform vanishing for bounded mass weights below $1/2$ against tests bounded by $C_1+C_2\,2^{\#Y}$.
+For $J=0$ and $\beta(t)=\psi(-[T^{H-1}]t)$, \texttt{Char3Prop26Final} proves Lemma~\ref{lem:4th-moment-refl}\textup{(2)} and the corresponding Type~II estimate over finite fields.
+In characteristic three, \texttt{Char3Prop33EndToEnd} proves the Bessel bound on separated $Q^3$-cosets and the $K_1$ squareful tail estimate.
+
+The supplementary Lean files include the characteristic-five single-row estimate for $\lambda=h=1$ over $\F_5$, with $(n,un,vn)=(100000K,4000K,25000K)$ and $y=\lfloor\kappa n\rfloor$.
+For each fixed $L$, the estimate holds for sufficiently small $\kappa>0$ and all sufficiently large $K$, with distinct $(E,J)$ and a maximum over additive twists.
+The separate \texttt{K4LPCorpus} checks the partition of $3{,}108$ linear programs and the bounds for $3{,}094$ leaves.
+The proof of Theorem~\ref{thm:k4-breach} above uses the shared-prime estimate and divisor inversion directly.
+
+The supplementary audits cover $52$ additional $K_4$ modules ($61$ theorems) and $493$ characteristic-five modules ($3{,}836$ theorems).
 The remaining analytic assembly steps in Sections~\ref{sec:foundations}--\ref{sec:frontier}---specifically the final characteristic-three single-row, block-sieve reflection, and minimal-prime peeling bridges (Propositions~\ref{prop:char3-single-row}, \ref{prop:four-margin-refl}, Corollary~\ref{cor:min-prime-del}), the general-$p \ge 5$ Prop.~\ref{prop:single-row-all-odd} and full-grid quadrature/empirical-to-Buchstab links, the $p \ge 5$ inputs of~\cite{Chen2026Critical}, and the classical theorems of Drinfeld~\cite{Drinfeld1983}, Deligne~\cite{Deligne1980}, and Sawin~\cite[Theorem~1.7]{Sawin2024}---are given as written analytic proofs (isolated in Lean via typed interfaces with zero global axioms) and cross-checked below.
 Exact $E(q) = 0$ remains open on the $189$ odd prime powers $q < 1087$ ($p \ge 5$, $q \ne 625$).
 
 \subsection{Independent computational verification}
 \label{subsec:fv-python}
 
-All rational polytope geometry, outer Riemann quadrature bounds, cyclotomic $\Z[\zeta_3]$ and $\Z[\zeta_5]$ algebraic identities, hyper-Kloosterman Grothendieck--Ogg--Shafarevich checks, collision-CRT identities, and restricted sphere variance measurements in this paper are backed by twelve self-contained zero-floating-point Python~3.14 standard-library scripts in \texttt{scripts/} of the companion repository~\cite{DuShenWang2026Lean}, using exact integer, \texttt{Fraction}, and cyclotomic arithmetic (with AST self-audits confirming zero floating-point literals, zero complex literals, and zero floating-point division operators; \texttt{verify\_s308\_breach\_quadrature.py} imports sibling helper routines from \texttt{verify\_merged\_clean\_bounds.py}).
-Each verification script was executed in two independent interpreter runs (\texttt{normal} and \texttt{-{}-reverse}, passing \texttt{-{}-out <path>} for \texttt{verify\_s309\_hyperbola\_oracle.py}) with identical canonical verification payloads and \texttt{payload\_sha256} digests (excluding wall-clock timings and run-order flags; \texttt{verify\_s306\_ab\_collision\_ledger.py} emits a plain-text summary):
+All rational polytope geometry, outer Riemann quadrature bounds, cyclotomic $\Z[\zeta_3]$ and $\Z[\zeta_5]$ algebraic identities, hyper-Kloosterman Grothendieck--Ogg--Shafarevich checks, collision-CRT identities, and restricted sphere variance measurements in this paper are backed by twelve self-contained zero-floating-point Python~3.14 standard-library scripts in \texttt{scripts/} of the companion repository~\cite{DuShenWang2026Lean}, using exact integer, \texttt{Fraction}, and cyclotomic arithmetic (with AST self-audits confirming zero floating-point literals, zero complex literals, and zero floating-point division operators; \nolinkurl{verify_s308_breach_quadrature.py} imports sibling helper routines from \nolinkurl{verify_merged_clean_bounds.py}).
+The two additional scripts in the supplement are \nolinkurl{verify_branch_I_grid.py} for Table~\ref{tab:char-p-bounds} and \nolinkurl{verify_k4_reflection.py} for finite instances of the inversion and moment estimates in Section~\ref{subsec:k4-breach}.
+Each of the twelve original scripts was executed in two independent interpreter runs (\texttt{normal} and \texttt{-{}-reverse}, passing \texttt{-{}-out <path>} for \nolinkurl{verify_s309_hyperbola_oracle.py}) with identical canonical verification payloads and \nolinkurl{payload_sha256} digests (excluding wall-clock timings and run-order flags; \nolinkurl{verify_s306_ab_collision_ledger.py} emits a plain-text summary):
 
 \begin{table}[ht]
 \centering
@@ -2067,35 +2238,35 @@ Each verification script was executed in two independent interpreter runs (\text
 \toprule
 Result & Verification script & Scope and status \\
 \midrule
-Prop.~\ref{prop:8box}, \ref{prop:univ-odd-clean}\textup{(1)} & \texttt{verify\_s300\_all\_odd\_fq\_lower\_bound.py} & $8$-box ($> 0.263842$), $520{,}710$ cells ($E \le 0.016477$), dual-run pass \\
-Prop.~\ref{prop:univ-odd-clean}\textup{(2)}, \S\ref{sec:char3}, \S\ref{sec:large-odd} & \texttt{verify\_merged\_clean\_bounds.py} & Pre-breach aux.\ log mesh ($\le 0.002075$), char-$3$ \& Table~\ref{tab:char-p-bounds} aux.\ bounds, dual-run pass \\
-Theorem~\ref{thm:all-fields}\textup{(4)}, Prop.~\ref{prop:univ-odd-clean}\textup{(3)} & \texttt{verify\_s308\_breach\_quadrature.py} & Post-breach aux.\ log mesh ($1{,}889{,}404\cdot 10^{-9}$; $p=5,7$ aux.\ sums), hyperbola core, dual-run pass \\
-Prop.~\ref{prop:5v2u} ($5v + 2u > 3$) & \texttt{verify\_s302\_full\_asymptotic\_pocket.py} & Exact rational margins and $\DeltaRem$ vertices, dual-run pass \\
-Prop.~\ref{prop:reflection-collapse}, \ref{prop:abc-killers} & \texttt{verify\_s304\_minor\_arc\_and\_kl3.py} & Sixfold collapse, AP 4th moment, $\kl_3$ GOS ($Q_1 = 9, 25$), dual-run pass \\
-Prop.~\ref{prop:cp-dispersion}\textup{(1)}, \ref{prop:walsh-hadamard} & \texttt{verify\_s305\_cp\_dispersion.py} & $48{,}324$ five-form checks, $S_{k=0}^{(\chi\ne\chi_0)} = 0$, true Laurent variance, dual-run pass \\
-Prop.~\ref{prop:cp-dispersion}\textup{(2)} & \texttt{verify\_s306\_ab\_collision\_ledger.py} & $10{,}229$ collision-CRT and pairing checks, dual-run pass \\
-Remark~\ref{rem:char5-cartier} (Cartier $R_0^k$) & \texttt{verify\_s307\_rk\_cartier.py} & Wronskian, $2\times$ smoothness, pure-$D$ reduction, dual-run pass \\
-Theorem~\ref{thm:k4-breach} ($\DeltaBreach$, $\frac{1}{6384}$) & \texttt{verify\_s308\_scout12\_master.py} & $3{,}108$ $50$-var $\Q$-LP calls ($14$ splits, $3{,}094$ leaves $\le 0$), $336$ $\F_3[T]$ checks, dual-run pass \\
-Lemma~\ref{lem:short-divisor-peeling}, Remark~\ref{rem:k6-sharpness} ($K_6$ \& walls) & \texttt{verify\_s308\_scout13\_master.py}, \texttt{verify\_s308\_redteam\_oracle.py} & $3{,}432$ $178$-var $K_6$ $\Q$-LPs, peeling check, Parseval wall, finite-field checks, dual-run pass \\
-Theorem~\ref{thm:mobius-hyperbola}, Remark~\ref{rem:hyperbola-obstructions} & \texttt{verify\_s309\_hyperbola\_oracle.py} & $228{,}368$ $\Z[\zeta_3], \Z[\zeta_5]$ reciprocity, Witt--Necklace, parity LPs, dual-run pass \\
+Prop.~\ref{prop:8box}, \ref{prop:univ-odd-clean}\textup{(1)} & \nolinkurl{verify_s300_all_odd_fq_lower_bound.py} & $8$-box ($> 0.263842$), $520{,}710$ cells ($E \le 0.016477$), dual-run pass \\
+Prop.~\ref{prop:univ-odd-clean}\textup{(2)}, \S\ref{sec:char3}, \S\ref{sec:large-odd} & \nolinkurl{verify_merged_clean_bounds.py} & Pre-breach aux.\ log mesh ($\le 0.002075$), char-$3$ margins and $N=7200$ grid, dual-run pass \\
+Theorem~\ref{thm:all-fields}\textup{(4)}, Prop.~\ref{prop:univ-odd-clean}\textup{(3)} & \nolinkurl{verify_s308_breach_quadrature.py} & Post-breach aux.\ log mesh ($1{,}889{,}404\cdot 10^{-9}$), hyperbola core, dual-run pass \\
+Prop.~\ref{prop:5v2u} ($5v + 2u > 3$) & \nolinkurl{verify_s302_full_asymptotic_pocket.py} & Exact rational margins and $\DeltaRem$ vertices, dual-run pass \\
+Prop.~\ref{prop:reflection-collapse}, \ref{prop:abc-killers} & \nolinkurl{verify_s304_minor_arc_and_kl3.py} & Sixfold collapse, AP 4th moment, $\kl_3$ GOS ($Q_1 = 9, 25$), dual-run pass \\
+Prop.~\ref{prop:cp-dispersion}\textup{(1)}, \ref{prop:walsh-hadamard} & \nolinkurl{verify_s305_cp_dispersion.py} & $48{,}324$ five-form checks, $S_{k=0}^{(\chi\ne\chi_0)} = 0$, true Laurent variance, dual-run pass \\
+Prop.~\ref{prop:cp-dispersion}\textup{(2)} & \nolinkurl{verify_s306_ab_collision_ledger.py} & $10{,}229$ collision-CRT and pairing checks, dual-run pass \\
+Remark~\ref{rem:char5-cartier} (Cartier $R_0^k$) & \nolinkurl{verify_s307_rk_cartier.py} & Wronskian, $2\times$ smoothness, pure-$D$ reduction, dual-run pass \\
+Auxiliary $K_4$ computations ($\DeltaBreach$, $\frac{1}{6384}$) & \nolinkurl{verify_s308_scout12_master.py} & $3{,}108$ $50$-var $\Q$-LP calls ($14$ splits, $3{,}094$ leaves $\le 0$), $336$ $\F_3[T]$ checks, dual-run pass \\
+Lemma~\ref{lem:short-divisor-peeling}, Remark~\ref{rem:k6-sharpness} ($K_6$ \& walls) & \nolinkurl{verify_s308_scout13_master.py}, \nolinkurl{verify_s308_redteam_oracle.py} & $3{,}432$ $178$-var $K_6$ $\Q$-LPs, peeling check, Parseval wall, finite-field checks, dual-run pass \\
+Theorem~\ref{thm:mobius-hyperbola}, Remark~\ref{rem:hyperbola-obstructions} & \nolinkurl{verify_s309_hyperbola_oracle.py} & $228{,}368$ $\Z[\zeta_3], \Z[\zeta_5]$ reciprocity, Witt--Necklace, parity LPs, dual-run pass \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 The LF-normalized SHA-256 digests of the twelve bundled Python~3.14 verification scripts in \texttt{scripts/} are:
 \begin{itemize}[itemsep=2pt,topsep=4pt]
-\item \texttt{verify\_merged\_clean\_bounds.py}:\\{\scriptsize\nolinkurl{c0258dcfc0a5443a1508d5360f22362c315551b5c1f788438da09987d7cb8f92}};
-\item \texttt{verify\_s300\_all\_odd\_fq\_lower\_bound.py}:\\{\scriptsize\nolinkurl{08b92b1e957f7938cfb091d88eb957637c2b7e41d5e552d95a440a6fabc6b780}};
-\item \texttt{verify\_s302\_full\_asymptotic\_pocket.py}:\\{\scriptsize\nolinkurl{7b7a90f086d394e671b1e50d3c1cd639310f749f080ba8ace7e1d07a3c992c7f}};
-\item \texttt{verify\_s304\_minor\_arc\_and\_kl3.py}:\\{\scriptsize\nolinkurl{52b9a104f9a8c380259875916b10868c4b90435914bbfdfef9b9022fa180ef68}};
-\item \texttt{verify\_s305\_cp\_dispersion.py}:\\{\scriptsize\nolinkurl{e9bd126382b603bb5fcce87db709f5527401a5ecbcc1a087d229c1bac8922eb5}};
-\item \texttt{verify\_s306\_ab\_collision\_ledger.py}:\\{\scriptsize\nolinkurl{c36619eff8300f7699bc82107ea09502b9f50e0170dd7ec132d990986e482259}};
-\item \texttt{verify\_s307\_rk\_cartier.py}:\\{\scriptsize\nolinkurl{da3fd4f7d3142aa6c55846ecada3d911c678147c9b520cadadc1dc0f3543b66b}};
-\item \texttt{verify\_s308\_breach\_quadrature.py}:\\{\scriptsize\nolinkurl{7971b439d6a41f207c8c3676fe7c2332bb0c16219adf3a181d8bfeaabac663c4}};
-\item \texttt{verify\_s308\_redteam\_oracle.py}:\\{\scriptsize\nolinkurl{09509074386eafde2b634c7e6be0116b4ef79fb218814833792aa886f6bc822b}};
-\item \texttt{verify\_s308\_scout12\_master.py}:\\{\scriptsize\nolinkurl{f2a5f01aa28701277cb0bbaaad3fe3e38da0c2d2cc0e3de57ea032d8554cf996}};
-\item \texttt{verify\_s308\_scout13\_master.py}:\\{\scriptsize\nolinkurl{793041c024609e931adfbfabbb9d50b7ce8ee73b107f7d9d19f96f7d17021973}};
-\item \texttt{verify\_s309\_hyperbola\_oracle.py}:\\{\scriptsize\nolinkurl{eec019c21d81120b2069932f99ec9e9f6bdf98b164cff7e97c396efa1762aafa}}.
+\item \nolinkurl{verify_merged_clean_bounds.py}:\\{\scriptsize\nolinkurl{c0258dcfc0a5443a1508d5360f22362c315551b5c1f788438da09987d7cb8f92}};
+\item \nolinkurl{verify_s300_all_odd_fq_lower_bound.py}:\\{\scriptsize\nolinkurl{08b92b1e957f7938cfb091d88eb957637c2b7e41d5e552d95a440a6fabc6b780}};
+\item \nolinkurl{verify_s302_full_asymptotic_pocket.py}:\\{\scriptsize\nolinkurl{7b7a90f086d394e671b1e50d3c1cd639310f749f080ba8ace7e1d07a3c992c7f}};
+\item \nolinkurl{verify_s304_minor_arc_and_kl3.py}:\\{\scriptsize\nolinkurl{52b9a104f9a8c380259875916b10868c4b90435914bbfdfef9b9022fa180ef68}};
+\item \nolinkurl{verify_s305_cp_dispersion.py}:\\{\scriptsize\nolinkurl{e9bd126382b603bb5fcce87db709f5527401a5ecbcc1a087d229c1bac8922eb5}};
+\item \nolinkurl{verify_s306_ab_collision_ledger.py}:\\{\scriptsize\nolinkurl{c36619eff8300f7699bc82107ea09502b9f50e0170dd7ec132d990986e482259}};
+\item \nolinkurl{verify_s307_rk_cartier.py}:\\{\scriptsize\nolinkurl{da3fd4f7d3142aa6c55846ecada3d911c678147c9b520cadadc1dc0f3543b66b}};
+\item \nolinkurl{verify_s308_breach_quadrature.py}:\\{\scriptsize\nolinkurl{7971b439d6a41f207c8c3676fe7c2332bb0c16219adf3a181d8bfeaabac663c4}};
+\item \nolinkurl{verify_s308_redteam_oracle.py}:\\{\scriptsize\nolinkurl{09509074386eafde2b634c7e6be0116b4ef79fb218814833792aa886f6bc822b}};
+\item \nolinkurl{verify_s308_scout12_master.py}:\\{\scriptsize\nolinkurl{f2a5f01aa28701277cb0bbaaad3fe3e38da0c2d2cc0e3de57ea032d8554cf996}};
+\item \nolinkurl{verify_s308_scout13_master.py}:\\{\scriptsize\nolinkurl{793041c024609e931adfbfabbb9d50b7ce8ee73b107f7d9d19f96f7d17021973}};
+\item \nolinkurl{verify_s309_hyperbola_oracle.py}:\\{\scriptsize\nolinkurl{eec019c21d81120b2069932f99ec9e9f6bdf98b164cff7e97c396efa1762aafa}}.
 \end{itemize}
 Finite computation certifies exact rational inequalities, LP dual witnesses, and small-degree finite-field identities; it complements rather than replaces the asymptotic analytic proofs as $n \to \infty$.
 
