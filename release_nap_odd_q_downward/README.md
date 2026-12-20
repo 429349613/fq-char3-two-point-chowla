@@ -110,3 +110,12 @@ sha256sum -c SHA256SUMS.txt
 # Verify standalone zero-Mathlib Lean 4.36.0 certificates
 for f in lean_certs/*.lean; do lean "$f"; done
 ```
+
+---
+
+## 4. Sprint Update (2026-12-21, UTC+8): Equal-Degree `22/125 > 1/6` Positivity Transfer, `AS-Gauss` Lean 4.36.0 & Refereed Four-Theorem Pack
+
+See [`equal_deg_positivity_and_sprint_audit/README.md`](equal_deg_positivity_and_sprint_audit/README.md) for:
+- **`equal_deg_positivity/`**: Hostile audits (`S15-1`, `S16-1`) transferring `hexagon:2612.01695v1` Part II's `>= 22/125 = 0.176 > 1/6` positivity lower bound (`[T*]`, qualitative, NOT `1 + o(1)`) to equal-degree twin primes and equal-degree Goldbach over every fixed odd prime power $q = p^r \ge 3$ (incl. `q = 5, 7`, all 134 open odd fields $< 719$, `625`, and char `3`), with `[EQ-PATCH-2a/2b]` red-team fixes.
+- **`asgauss_and_refereed_theorems/`**: Standalone Lean `v4.36.0` `ASGauss` library (`25` files, `135/135` standard axioms, `0` `sorry`), 17-page Tectonic PDF of the four repaired theorems (`KUZ-Th(Q_0)`, `Branch-I` rigidity, `S_Mob`, downgraded & repaired `S5.2-1`), and Waves S1–S14 obstruction atlas.
+- **`dec2026_frontier_transfer/`**: Gate-0 audit & transfer checks of four Dec 17–20, 2026 mechanisms (incl. Wroński `hexagon:2612.04011v1` Appendix D).

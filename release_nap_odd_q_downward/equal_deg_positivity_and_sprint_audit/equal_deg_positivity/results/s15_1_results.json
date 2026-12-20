@@ -1,0 +1,162 @@
+{
+  "wave": "S15-1",
+  "author": "nap",
+  "target_preprint": "hexagon:2612.01695v1",
+  "verdict": "BREAKTHROUGH_EQUAL_DEG_POSITIVITY",
+  "epistemic_class": "新归约 / 条件性突破",
+  "elapsed_sec": 9.607,
+  "total_violations": 0,
+  "suite_1_app_strip_and_sec19_exact_fraction": {
+    "checks": 2233,
+    "small_marks": {
+      "D4_ub": 0.00023936,
+      "W_ub": 20.60359336,
+      "low_ub": 0.00986339,
+      "paper_bound": "0.011"
+    },
+    "middle_square": {
+      "retained_rects": 257,
+      "groups": [
+        {
+          "range": "24-28",
+          "exact_float": 0.0,
+          "ceil_1e4": "0",
+          "paper": "0"
+        },
+        {
+          "range": "29-33",
+          "exact_float": 0.0058202688,
+          "ceil_1e4": "59/10000",
+          "paper": "59/10000"
+        },
+        {
+          "range": "34-38",
+          "exact_float": 0.0568423324,
+          "ceil_1e4": "569/10000",
+          "paper": "569/10000"
+        },
+        {
+          "range": "39-43",
+          "exact_float": 0.0616963326,
+          "ceil_1e4": "617/10000",
+          "paper": "617/10000"
+        },
+        {
+          "range": "44-48",
+          "exact_float": 0.1255045496,
+          "ceil_1e4": "157/1250",
+          "paper": "157/1250"
+        }
+      ],
+      "total_exact_float": 0.24986348,
+      "paper_bound": "0.251"
+    },
+    "app_strip": {
+      "z": "199/10000",
+      "m1": "113/1000",
+      "gamma": "113/80",
+      "eta": "9/4",
+      "H1": "41687/4000000",
+      "agm_16_1mln2_sq_hi": 1.50653844,
+      "M0_3_2_hi": 0.71849283,
+      "I0_star_hi": 2.85992583,
+      "I1_star_hi": 6.02621817,
+      "I2_star_hi": 3.07596331,
+      "I3_star_hi": 5.55867201,
+      "sum_I_hi": 17.52077933,
+      "paper_sum_I": "17.525",
+      "strip_ub_with_18": 0.1435302,
+      "strip_ub_exact": 0.13970894,
+      "paper_strip_bound": "0.15"
+    },
+    "final_lower_bound": {
+      "paper_fraction": "22/125",
+      "paper_float": 0.176,
+      "unrounded_float": 0.20112836,
+      "exceeds_1_6": true
+    },
+    "edge_extension_min_margins": [
+      0.082,
+      0.078,
+      0.031333,
+      0.247
+    ]
+  },
+  "suite_2_pattern_identities_exact": {
+    "checks": 95
+  },
+  "suite_3_gf_equal_deg_algebra": {
+    "row_param": 1228,
+    "tworows_algebra": 120,
+    "odd_transfer": 6,
+    "third_origin_equal_deg": 24,
+    "third_origin_note8_bijection": 1,
+    "res_edge_equal_deg": 48,
+    "diagonal_and_singular_series": 8
+  },
+  "suite_4_open_odd_fields_coverage": {
+    "listed_open_count": 134,
+    "primes_5_to_709": 125,
+    "listed_proper_pp": [
+      25,
+      49,
+      121,
+      125,
+      169,
+      289,
+      343,
+      361,
+      529
+    ],
+    "extra_proper_pp_lt_719": [
+      625
+    ],
+    "char3_fields_lt_719": [
+      3,
+      9,
+      27,
+      81,
+      243
+    ],
+    "total_verified_fields": 140,
+    "min_b_minus_pG_delta_1e2": 1.567e-05,
+    "min_z_gap_delta_1e2": 0.01,
+    "min_c1_delta_1e2": 0.0346875,
+    "min_c2_delta_1e2": 0.01036469,
+    "uniform_in_q_claimed": false,
+    "note": "Fixed q only; n_0(q) ineffective; p-independent §16/§17/§19/App A yield >= 22/125 > 1/6 for every fixed odd prime power q >= 3."
+  },
+  "suite_5_third_origin_joint_smooth_toy": {
+    "F_3": {
+      "trials": 150,
+      "single_smooth": [
+        67,
+        76,
+        74
+      ],
+      "at_least_two_smooth": 58
+    },
+    "F_5": {
+      "trials": 150,
+      "single_smooth": [
+        34,
+        52,
+        21
+      ],
+      "at_least_two_smooth": 18
+    },
+    "F_7": {
+      "trials": 150,
+      "single_smooth": [
+        14,
+        5,
+        3
+      ],
+      "at_least_two_smooth": 1
+    }
+  },
+  "suite_6_app_strip_selberg_identities": {
+    "checks": 196,
+    "G0_5_2_lo": 1.70927317
+  }
+}

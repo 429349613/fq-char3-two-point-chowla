@@ -1,0 +1,988 @@
+{
+  "author": "nap",
+  "wave": "S16-1",
+  "target": "S15-1 BREAKTHROUGH_EQUAL_DEG_POSITIVITY & hexagon:2612.01695v1 Part II",
+  "audit_1_tex_scan_and_Fprime_zero": {
+    "checks": 107,
+    "violations": 0,
+    "findings": [
+      "scratch_src cleaned up; skipping raw tex scan (run algebraic F'=0 checks only)"
+    ],
+    "tex_scan_skipped": true,
+    "alg_F_prime_zero_checks": 107
+  },
+  "audit_2_shared_top_digits": {
+    "checks": 332,
+    "violations": 0,
+    "details": []
+  },
+  "audit_3_third_origin_hostile": {
+    "checks": 228,
+    "violations": 0,
+    "s15_1_defects_found": [
+      "T1 1-digit shortfall in S15-1 [EQ-PATCH-2]: U in M_{n-1} with h'=p*deg(d) gives dim(Z_diff)=23 vs dim(P_subclass)=24 (gap=1). Fixed by h'=p*deg(d)+1 (or U in V_n).",
+      "T2 1-digit shortfall in S15-1 [EQ-PATCH-2]: U in c_u*t^{n-1}+V_{n-1} with h'=p*deg(d) gives dim(Z_diff)=23 vs dim(P_subclass)=24 (gap=1). Fixed by h'=p*deg(d)+1 (or U in V_n).",
+      "T2 minor wording slip in S15-1 line 113: when W(D, b_i^p F) cancels [t^{n+s-2}] against u_{n-1}=c_u, the next free term u_{n-2} has multiplier (n-2-s) ≡ -2 mod p (NOT -1 mod p), giving d = n-3-s ≡ -3 mod p != -1 mod p for all odd p >= 3 (exact at p=3 too!)."
+    ],
+    "t1_old_hp_missing_dim": true,
+    "t2_old_hp_missing_dim": true,
+    "t1_fixed_hp_exact": true,
+    "t2_fixed_hp_exact": true,
+    "g_exact": true,
+    "chen_orig_exact": true,
+    "p_deg_d_ge_hC_checks": 24,
+    "t2_collision_u_n_minus_2_checked": true,
+    "t1_toy_enumeration": {
+      "old_hp_3_subclass_expected": 729,
+      "old_hp_3_subclass_actual_hit": [
+        243
+      ],
+      "old_hp_3_note": "EXACTLY 1/3 of each hp=3 subclass is hit (t^{n-1-p*deg(d)} coefficient rigidly fixed to 1+coeff(D*z0^p))!",
+      "fix_hp_4_subclass_expected": 243,
+      "fix_hp_4_subclass_actual_hit": [
+        243
+      ],
+      "fix_hp_4_uniform_mult": [
+        1
+      ]
+    }
+  },
+  "audit_4_normalization_exact": {
+    "checks": 74,
+    "violations": 0,
+    "tables": [
+      {
+        "field": "F_3",
+        "n": 7,
+        "mode": "twin",
+        "lam": "2",
+        "deg_h": 0,
+        "count": 15,
+        "S_q": 0.396105,
+        "main_term": 17.679,
+        "ratio": 0.8485
+      },
+      {
+        "field": "F_3",
+        "n": 7,
+        "mode": "twin",
+        "lam": "2",
+        "deg_h": 1,
+        "count": 34,
+        "S_q": 0.79221,
+        "main_term": 35.358,
+        "ratio": 0.9616
+      },
+      {
+        "field": "F_3",
+        "n": 7,
+        "mode": "twin",
+        "lam": "2",
+        "deg_h": 2,
+        "count": 23,
+        "S_q": 0.452692,
+        "main_term": 20.205,
+        "ratio": 1.1383
+      },
+      {
+        "field": "F_3",
+        "n": 7,
+        "mode": "twin",
+        "lam": "2",
+        "deg_h": 6,
+        "count": 34,
+        "S_q": 0.79221,
+        "main_term": 35.358,
+        "ratio": 0.9616
+      },
+      {
+        "field": "F_3",
+        "n": 7,
+        "mode": "eq_goldbach",
+        "lam": "1",
+        "deg_h": 7,
+        "count": 30,
+        "diag_P_eq_Q": 0,
+        "S_q": 0.79221,
+        "main_term": 35.358,
+        "ratio": 0.8485
+      },
+      {
+        "field": "F_3",
+        "n": 7,
+        "mode": "eq_goldbach",
+        "lam": "1",
+        "deg_h": 7,
+        "count": 38,
+        "diag_P_eq_Q": 0,
+        "S_q": 0.7933,
+        "main_term": 35.407,
+        "ratio": 1.0732
+      },
+      {
+        "field": "F_3",
+        "n": 7,
+        "mode": "eq_goldbach",
+        "lam": "1",
+        "deg_h": 7,
+        "count": 22,
+        "diag_P_eq_Q": 0,
+        "S_q": 0.45457,
+        "main_term": 20.289,
+        "ratio": 1.0843
+      },
+      {
+        "field": "F_3",
+        "n": 8,
+        "mode": "twin",
+        "lam": "2",
+        "deg_h": 0,
+        "count": 36,
+        "S_q": 0.396105,
+        "main_term": 40.607,
+        "ratio": 0.8865
+      },
+      {
+        "field": "F_3",
+        "n": 8,
+        "mode": "twin",
+        "lam": "2",
+        "deg_h": 1,
+        "count": 80,
+        "S_q": 0.79221,
+        "main_term": 81.214,
+        "ratio": 0.9851
+      },
+      {
+        "field": "F_3",
+        "n": 8,
+        "mode": "twin",
+        "lam": "2",
+        "deg_h": 2,
+        "count": 42,
+        "S_q": 0.452692,
+        "main_term": 46.408,
+        "ratio": 0.905
+      },
+      {
+        "field": "F_3",
+        "n": 8,
+        "mode": "twin",
+        "lam": "2",
+        "deg_h": 7,
+        "count": 80,
+        "S_q": 0.79221,
+        "main_term": 81.214,
+        "ratio": 0.9851
+      },
+      {
+        "field": "F_3",
+        "n": 8,
+        "mode": "eq_goldbach",
+        "lam": "1",
+        "deg_h": 8,
+        "count": 72,
+        "diag_P_eq_Q": 0,
+        "S_q": 0.79221,
+        "main_term": 81.214,
+        "ratio": 0.8865
+      },
+      {
+        "field": "F_3",
+        "n": 8,
+        "mode": "eq_goldbach",
+        "lam": "1",
+        "deg_h": 8,
+        "count": 246,
+        "diag_P_eq_Q": 0,
+        "S_q": 2.365083,
+        "main_term": 242.458,
+        "ratio": 1.0146
+      },
+      {
+        "field": "F_3",
+        "n": 8,
+        "mode": "eq_goldbach",
+        "lam": "1",
+        "deg_h": 8,
+        "count": 48,
+        "diag_P_eq_Q": 0,
+        "S_q": 0.413659,
+        "main_term": 42.406,
+        "ratio": 1.1319
+      },
+      {
+        "field": "F_5",
+        "n": 5,
+        "mode": "twin",
+        "lam": "4",
+        "deg_h": 0,
+        "count": 98,
+        "S_q": 0.709546,
+        "main_term": 88.693,
+        "ratio": 1.1049
+      },
+      {
+        "field": "F_5",
+        "n": 5,
+        "mode": "twin",
+        "lam": "4",
+        "deg_h": 1,
+        "count": 128,
+        "S_q": 0.946061,
+        "main_term": 118.258,
+        "ratio": 1.0824
+      },
+      {
+        "field": "F_5",
+        "n": 5,
+        "mode": "twin",
+        "lam": "4",
+        "deg_h": 2,
+        "count": 158,
+        "S_q": 1.261415,
+        "main_term": 157.677,
+        "ratio": 1.002
+      },
+      {
+        "field": "F_5",
+        "n": 5,
+        "mode": "twin",
+        "lam": "4",
+        "deg_h": 4,
+        "count": 116,
+        "S_q": 0.946061,
+        "main_term": 118.258,
+        "ratio": 0.9809
+      },
+      {
+        "field": "F_5",
+        "n": 5,
+        "mode": "eq_goldbach",
+        "lam": "1",
+        "deg_h": 5,
+        "count": 136,
+        "diag_P_eq_Q": 0,
+        "S_q": 0.946061,
+        "main_term": 118.258,
+        "ratio": 1.15
+      },
+      {
+        "field": "F_5",
+        "n": 5,
+        "mode": "eq_goldbach",
+        "lam": "1",
+        "deg_h": 5,
+        "count": 136,
+        "diag_P_eq_Q": 0,
+        "S_q": 0.946061,
+        "main_term": 118.258,
+        "ratio": 1.15
+      },
+      {
+        "field": "F_5",
+        "n": 5,
+        "mode": "eq_goldbach",
+        "lam": "1",
+        "deg_h": 5,
+        "count": 128,
+        "diag_P_eq_Q": 0,
+        "S_q": 0.94758,
+        "main_term": 118.447,
+        "ratio": 1.0806
+      },
+      {
+        "field": "F_5",
+        "n": 5,
+        "mode": "eq_goldbach",
+        "lam": "2",
+        "deg_h": 5,
+        "count": 128,
+        "diag_P_eq_Q": 0,
+        "S_q": 0.946061,
+        "main_term": 118.258,
+        "ratio": 1.0824
+      },
+      {
+        "field": "F_5",
+        "n": 5,
+        "mode": "eq_goldbach",
+        "lam": "2",
+        "deg_h": 5,
+        "count": 128,
+        "diag_P_eq_Q": 0,
+        "S_q": 0.946061,
+        "main_term": 118.258,
+        "ratio": 1.0824
+      },
+      {
+        "field": "F_5",
+        "n": 5,
+        "mode": "eq_goldbach",
+        "lam": "2",
+        "deg_h": 5,
+        "count": 124,
+        "diag_P_eq_Q": 0,
+        "S_q": 0.94758,
+        "main_term": 118.447,
+        "ratio": 1.0469
+      },
+      {
+        "field": "F_5",
+        "n": 6,
+        "mode": "twin",
+        "lam": "4",
+        "deg_h": 0,
+        "count": 280,
+        "S_q": 0.709546,
+        "main_term": 307.963,
+        "ratio": 0.9092
+      },
+      {
+        "field": "F_5",
+        "n": 6,
+        "mode": "twin",
+        "lam": "4",
+        "deg_h": 1,
+        "count": 404,
+        "S_q": 0.946061,
+        "main_term": 410.617,
+        "ratio": 0.9839
+      },
+      {
+        "field": "F_5",
+        "n": 6,
+        "mode": "twin",
+        "lam": "4",
+        "deg_h": 2,
+        "count": 549,
+        "S_q": 1.261415,
+        "main_term": 547.489,
+        "ratio": 1.0028
+      },
+      {
+        "field": "F_5",
+        "n": 6,
+        "mode": "twin",
+        "lam": "4",
+        "deg_h": 5,
+        "count": 404,
+        "S_q": 0.946061,
+        "main_term": 410.617,
+        "ratio": 0.9839
+      },
+      {
+        "field": "F_5",
+        "n": 6,
+        "mode": "eq_goldbach",
+        "lam": "1",
+        "deg_h": 6,
+        "count": 368,
+        "diag_P_eq_Q": 0,
+        "S_q": 0.946061,
+        "main_term": 410.617,
+        "ratio": 0.8962
+      },
+      {
+        "field": "F_5",
+        "n": 6,
+        "mode": "eq_goldbach",
+        "lam": "1",
+        "deg_h": 6,
+        "count": 404,
+        "diag_P_eq_Q": 0,
+        "S_q": 0.806178,
+        "main_term": 349.903,
+        "ratio": 1.1546
+      },
+      {
+        "field": "F_5",
+        "n": 6,
+        "mode": "eq_goldbach",
+        "lam": "1",
+        "deg_h": 6,
+        "count": 319,
+        "diag_P_eq_Q": 1,
+        "S_q": 0.709591,
+        "main_term": 307.982,
+        "ratio": 1.0358
+      },
+      {
+        "field": "F_5",
+        "n": 6,
+        "mode": "eq_goldbach",
+        "lam": "2",
+        "deg_h": 6,
+        "count": 336,
+        "diag_P_eq_Q": 0,
+        "S_q": 0.946061,
+        "main_term": 410.617,
+        "ratio": 0.8183
+      },
+      {
+        "field": "F_5",
+        "n": 6,
+        "mode": "eq_goldbach",
+        "lam": "2",
+        "deg_h": 6,
+        "count": 404,
+        "diag_P_eq_Q": 0,
+        "S_q": 0.806178,
+        "main_term": 349.903,
+        "ratio": 1.1546
+      },
+      {
+        "field": "F_5",
+        "n": 6,
+        "mode": "eq_goldbach",
+        "lam": "2",
+        "deg_h": 6,
+        "count": 548,
+        "diag_P_eq_Q": 0,
+        "S_q": 1.26344,
+        "main_term": 548.368,
+        "ratio": 0.9993
+      },
+      {
+        "field": "F_7",
+        "n": 4,
+        "mode": "twin",
+        "lam": "6",
+        "deg_h": 0,
+        "count": 112,
+        "S_q": 0.812707,
+        "main_term": 121.957,
+        "ratio": 0.9184
+      },
+      {
+        "field": "F_7",
+        "n": 4,
+        "mode": "twin",
+        "lam": "6",
+        "deg_h": 1,
+        "count": 150,
+        "S_q": 0.975249,
+        "main_term": 146.348,
+        "ratio": 1.025
+      },
+      {
+        "field": "F_7",
+        "n": 4,
+        "mode": "twin",
+        "lam": "6",
+        "deg_h": 3,
+        "count": 142,
+        "S_q": 0.975249,
+        "main_term": 146.348,
+        "ratio": 0.9703
+      },
+      {
+        "field": "F_7",
+        "n": 4,
+        "mode": "eq_goldbach",
+        "lam": "1",
+        "deg_h": 4,
+        "count": 120,
+        "diag_P_eq_Q": 0,
+        "S_q": 0.975249,
+        "main_term": 146.348,
+        "ratio": 0.82
+      },
+      {
+        "field": "F_7",
+        "n": 4,
+        "mode": "eq_goldbach",
+        "lam": "1",
+        "deg_h": 4,
+        "count": 112,
+        "diag_P_eq_Q": 0,
+        "S_q": 0.847659,
+        "main_term": 127.202,
+        "ratio": 0.8805
+      },
+      {
+        "field": "F_7",
+        "n": 4,
+        "mode": "eq_goldbach",
+        "lam": "1",
+        "deg_h": 4,
+        "count": 142,
+        "diag_P_eq_Q": 0,
+        "S_q": 0.978109,
+        "main_term": 146.777,
+        "ratio": 0.9675
+      },
+      {
+        "field": "F_7",
+        "n": 5,
+        "mode": "twin",
+        "lam": "6",
+        "deg_h": 0,
+        "count": 560,
+        "S_q": 0.812707,
+        "main_term": 546.367,
+        "ratio": 1.025
+      },
+      {
+        "field": "F_7",
+        "n": 5,
+        "mode": "twin",
+        "lam": "6",
+        "deg_h": 1,
+        "count": 656,
+        "S_q": 0.975249,
+        "main_term": 655.64,
+        "ratio": 1.0005
+      },
+      {
+        "field": "F_7",
+        "n": 5,
+        "mode": "twin",
+        "lam": "6",
+        "deg_h": 4,
+        "count": 656,
+        "S_q": 0.975249,
+        "main_term": 655.64,
+        "ratio": 1.0005
+      },
+      {
+        "field": "F_7",
+        "n": 5,
+        "mode": "eq_goldbach",
+        "lam": "1",
+        "deg_h": 5,
+        "count": 732,
+        "diag_P_eq_Q": 0,
+        "S_q": 0.975249,
+        "main_term": 655.64,
+        "ratio": 1.1165
+      },
+      {
+        "field": "F_7",
+        "n": 5,
+        "mode": "eq_goldbach",
+        "lam": "1",
+        "deg_h": 5,
+        "count": 656,
+        "diag_P_eq_Q": 0,
+        "S_q": 0.975655,
+        "main_term": 655.914,
+        "ratio": 1.0001
+      },
+      {
+        "field": "F_7",
+        "n": 5,
+        "mode": "eq_goldbach",
+        "lam": "1",
+        "deg_h": 5,
+        "count": 682,
+        "diag_P_eq_Q": 0,
+        "S_q": 0.975655,
+        "main_term": 655.914,
+        "ratio": 1.0398
+      },
+      {
+        "field": "F_9",
+        "n": 3,
+        "mode": "twin",
+        "lam": "(2, 0)",
+        "deg_h": 0,
+        "count": 69,
+        "S_q": 0.86256,
+        "main_term": 69.867,
+        "ratio": 0.9876
+      },
+      {
+        "field": "F_9",
+        "n": 3,
+        "mode": "twin",
+        "lam": "(2, 0)",
+        "deg_h": 0,
+        "count": 69,
+        "S_q": 0.86256,
+        "main_term": 69.867,
+        "ratio": 0.9876
+      },
+      {
+        "field": "F_9",
+        "n": 3,
+        "mode": "twin",
+        "lam": "(2, 0)",
+        "deg_h": 1,
+        "count": 76,
+        "S_q": 0.985782,
+        "main_term": 79.848,
+        "ratio": 0.9518
+      },
+      {
+        "field": "F_9",
+        "n": 3,
+        "mode": "twin",
+        "lam": "(2, 0)",
+        "deg_h": 2,
+        "count": 78,
+        "S_q": 0.985782,
+        "main_term": 79.848,
+        "ratio": 0.9769
+      },
+      {
+        "field": "F_9",
+        "n": 3,
+        "mode": "eq_goldbach",
+        "lam": "(1, 0)",
+        "deg_h": 3,
+        "count": 88,
+        "diag_P_eq_Q": 0,
+        "S_q": 0.985782,
+        "main_term": 79.848,
+        "ratio": 1.1021
+      },
+      {
+        "field": "F_9",
+        "n": 3,
+        "mode": "eq_goldbach",
+        "lam": "(1, 0)",
+        "deg_h": 3,
+        "count": 88,
+        "diag_P_eq_Q": 0,
+        "S_q": 0.985782,
+        "main_term": 79.848,
+        "ratio": 1.1021
+      },
+      {
+        "field": "F_9",
+        "n": 3,
+        "mode": "eq_goldbach",
+        "lam": "(1, 0)",
+        "deg_h": 3,
+        "count": 57,
+        "diag_P_eq_Q": 1,
+        "S_q": 0.863746,
+        "main_term": 69.963,
+        "ratio": 0.8147
+      },
+      {
+        "field": "F_9",
+        "n": 3,
+        "mode": "eq_goldbach",
+        "lam": "(0, 1)",
+        "deg_h": 3,
+        "count": 88,
+        "diag_P_eq_Q": 0,
+        "S_q": 0.985782,
+        "main_term": 79.848,
+        "ratio": 1.1021
+      },
+      {
+        "field": "F_9",
+        "n": 3,
+        "mode": "eq_goldbach",
+        "lam": "(0, 1)",
+        "deg_h": 3,
+        "count": 88,
+        "diag_P_eq_Q": 0,
+        "S_q": 0.985782,
+        "main_term": 79.848,
+        "ratio": 1.1021
+      },
+      {
+        "field": "F_9",
+        "n": 3,
+        "mode": "eq_goldbach",
+        "lam": "(0, 1)",
+        "deg_h": 3,
+        "count": 76,
+        "diag_P_eq_Q": 0,
+        "S_q": 0.998261,
+        "main_term": 80.859,
+        "ratio": 0.9399
+      },
+      {
+        "field": "F_9",
+        "n": 4,
+        "mode": "twin",
+        "lam": "(2, 0)",
+        "deg_h": 0,
+        "count": 198,
+        "S_q": 0.86256,
+        "main_term": 353.703,
+        "ratio": 0.5598
+      },
+      {
+        "field": "F_9",
+        "n": 4,
+        "mode": "twin",
+        "lam": "(2, 0)",
+        "deg_h": 0,
+        "count": 414,
+        "S_q": 0.86256,
+        "main_term": 353.703,
+        "ratio": 1.1705
+      },
+      {
+        "field": "F_9",
+        "n": 4,
+        "mode": "twin",
+        "lam": "(2, 0)",
+        "deg_h": 1,
+        "count": 394,
+        "S_q": 0.985782,
+        "main_term": 404.232,
+        "ratio": 0.9747
+      },
+      {
+        "field": "F_9",
+        "n": 4,
+        "mode": "twin",
+        "lam": "(2, 0)",
+        "deg_h": 3,
+        "count": 394,
+        "S_q": 0.985782,
+        "main_term": 404.232,
+        "ratio": 0.9747
+      },
+      {
+        "field": "F_9",
+        "n": 4,
+        "mode": "eq_goldbach",
+        "lam": "(1, 0)",
+        "deg_h": 4,
+        "count": 372,
+        "diag_P_eq_Q": 0,
+        "S_q": 0.985782,
+        "main_term": 404.232,
+        "ratio": 0.9203
+      },
+      {
+        "field": "F_9",
+        "n": 4,
+        "mode": "eq_goldbach",
+        "lam": "(1, 0)",
+        "deg_h": 4,
+        "count": 606,
+        "diag_P_eq_Q": 0,
+        "S_q": 1.471488,
+        "main_term": 603.402,
+        "ratio": 1.0043
+      },
+      {
+        "field": "F_9",
+        "n": 4,
+        "mode": "eq_goldbach",
+        "lam": "(1, 0)",
+        "deg_h": 4,
+        "count": 352,
+        "diag_P_eq_Q": 0,
+        "S_q": 0.884535,
+        "main_term": 362.714,
+        "ratio": 0.9705
+      },
+      {
+        "field": "F_9",
+        "n": 4,
+        "mode": "eq_goldbach",
+        "lam": "(0, 1)",
+        "deg_h": 4,
+        "count": 396,
+        "diag_P_eq_Q": 0,
+        "S_q": 0.985782,
+        "main_term": 404.232,
+        "ratio": 0.9796
+      },
+      {
+        "field": "F_9",
+        "n": 4,
+        "mode": "eq_goldbach",
+        "lam": "(0, 1)",
+        "deg_h": 4,
+        "count": 366,
+        "diag_P_eq_Q": 1,
+        "S_q": 0.862691,
+        "main_term": 353.757,
+        "ratio": 1.0346
+      },
+      {
+        "field": "F_9",
+        "n": 4,
+        "mode": "eq_goldbach",
+        "lam": "(0, 1)",
+        "deg_h": 4,
+        "count": 342,
+        "diag_P_eq_Q": 1,
+        "S_q": 0.862691,
+        "main_term": 353.757,
+        "ratio": 0.9668
+      }
+    ],
+    "S_q_values": {
+      "F_3": {
+        "S_q(1)": 0.39610524,
+        "tail_lb": 0.39610428,
+        "s_max": 9
+      },
+      "F_5": {
+        "S_q(1)": 0.7095459,
+        "tail_lb": 0.70954433,
+        "s_max": 6
+      },
+      "F_7": {
+        "S_q(1)": 0.81270731,
+        "tail_lb": 0.812706,
+        "s_max": 5
+      },
+      "F_9": {
+        "S_q(1)": 0.8625595,
+        "tail_lb": 0.86255628,
+        "s_max": 4
+      }
+    },
+    "mean_ratio_F_3_n8": 0.9707,
+    "mean_ratio_F_5_n6": 0.9939,
+    "mean_ratio_F_7_n5": 1.0304,
+    "mean_ratio_F_9_n4": 0.9556
+  },
+  "audit_5_6_symmetry_and_patches": {
+    "checks": 133,
+    "violations": 0,
+    "coset_vdc_L5_lt_d1d2_6": {
+      "lhs_abs_E_pow4": 6.6e-07,
+      "rhs_vdc": 0.44993141,
+      "distinct_4_shifts": "48/81 (exact 16/27)"
+    }
+  },
+  "audit_7_8_partition_and_fractions": {
+    "checks": 365,
+    "violations": 0,
+    "sec19_2": {
+      "D4_ub": 0.00023936,
+      "W_ub": 20.60359336,
+      "two_D4_W_ub": 0.00986339,
+      "paper_claim": "< 0.011"
+    },
+    "sec19_3": {
+      "total_pairs": 325,
+      "rule4_skipped": 8,
+      "e_le_dYp_skipped": 60,
+      "retained_rects": 257,
+      "groups": [
+        {
+          "range": "24-28",
+          "exact_float": 0.0,
+          "ceil_1e4": "0",
+          "paper": "0"
+        },
+        {
+          "range": "29-33",
+          "exact_float": 0.00582027,
+          "ceil_1e4": "59/10000",
+          "paper": "59/10000"
+        },
+        {
+          "range": "34-38",
+          "exact_float": 0.05684233,
+          "ceil_1e4": "569/10000",
+          "paper": "569/10000"
+        },
+        {
+          "range": "39-43",
+          "exact_float": 0.06169633,
+          "ceil_1e4": "617/10000",
+          "paper": "617/10000"
+        },
+        {
+          "range": "44-48",
+          "exact_float": 0.12550455,
+          "ceil_1e4": "157/1250",
+          "paper": "157/1250"
+        }
+      ],
+      "exact_total": 0.24986348,
+      "paper_total": "< 0.251",
+      "min_margins": {
+        "dYp": 0.0199,
+        "R1": 0.01,
+        "dXp": 0.0399,
+        "dYp_minus_H": 0.0001,
+        "half_minus_eR1": 0.02,
+        "l_minus_dXp": 0.0001,
+        "one_minus_dXp_2eR1": 0.0001,
+        "rule3_Y_1": 0.0001,
+        "rule3_Y_2": 0.0001,
+        "rule4_skip_margin": 0.01
+      }
+    },
+    "app_strip": {
+      "I0_star": 2.85992583,
+      "paper_I0": 2.861,
+      "I1_star": 6.02621817,
+      "paper_I1": 6.027,
+      "I2_star": 3.07596331,
+      "paper_I2": 3.077,
+      "I3_star": 5.55867201,
+      "paper_I3": 5.56,
+      "sum_I": 17.52077933,
+      "paper_sum": 17.525,
+      "16_1_minus_log2_sq": 1.50653844,
+      "M0_3_2": 0.71849283,
+      "strip_with_18": 0.1435302,
+      "strip_exact": 0.13970894,
+      "paper_strip": "< 0.15"
+    },
+    "final_lower_bound": {
+      "paper_fraction": "22/125",
+      "paper_decimal": 0.176,
+      "unrounded_exact_lb": 0.20112836,
+      "gt_one_sixth": true
+    },
+    "edge_extension_min_margins": {
+      "c0-6m": 0.082,
+      "c0+D-7m": 0.078,
+      "c0/3-m-D": 0.031333,
+      "v-max": 0.247
+    }
+  },
+  "audit_9_q3_prime_powers_and_census": {
+    "checks": 15,
+    "violations": 0,
+    "census": {
+      "primes_5_to_718": 125,
+      "proper_odd_powers_5_to_718": [
+        25,
+        49,
+        121,
+        125,
+        169,
+        289,
+        343,
+        361,
+        529,
+        625
+      ],
+      "listed_9_plus_625": true,
+      "char3_lt_719": [
+        3,
+        9,
+        27,
+        81,
+        243
+      ],
+      "total_odd_powers_lt_719": 140
+    },
+    "q3_twin_F=-1": {
+      "retained": 30,
+      "discarded": 276
+    },
+    "q3_eq_lam=1_F=2t^4": {
+      "retained": 66,
+      "discarded": 240
+    },
+    "min_odd_size_margin_p5_to_709": 1.5669763608136875e-05,
+    "min_z_window_p5_to_709": 0.01,
+    "min_b_minus_pG_p5_to_709": 1.5669763608136875e-05
+  },
+  "summary": {
+    "total_checks": 1254,
+    "total_violations": 0,
+    "elapsed_s": 19.246
+  }
+}

@@ -1,0 +1,795 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,amsfonts}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\emergencystretch=3em
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Four Audited Function-Field Theorems: Finite-Level Kuznetsov, Branch-I Rigidity, S\_Mob, and Type-I L2-BDH},
+  pdfauthor={nap}
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\AAf}{\mathbb{A}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\Mset}{\mathcal{M}}
+\newcommand{\Pset}{\mathcal{P}}
+\newcommand{\Vset}{\mathcal{V}}
+\newcommand{\Qset}{\mathcal{Q}}
+\newcommand{\Kl}{\operatorname{Kl}}
+\newcommand{\Car}{\operatorname{Car}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\SMob}{S_{\mathrm{Mob}}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Mat}{\mathrm{Mat}}
+\newcommand{\Ind}{\mathrm{Ind}}
+\newcommand{\Eis}{\mathrm{Eis}}
+
+\title[Four Audited Function-Field Theorems]{Finite-Level Kuznetsov, Cartier-Kernel Rigidity, Exponential-Sum Cancellation for $Q^p \mid W$, and Type-I $L^2$-BDH over $\mathbb{F}_q[T]$}
+\author{nap}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We present self-contained, hostile-referee-audited statements and complete proofs of four reusable theorems over polynomial rings $\F_q[T]$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item \emph{Theorem~\ref{thm:kuz-q0} \textup{[T]}} (\texttt{KUZ-Th($Q_0$)}): an unconditional finite-level adelic Kuznetsov bound for all fixed odd prime powers $q = p^{f_0} \ge 3$, all coprime monic factorizations $Q_0 = r_0 s_0$ (including non-squarefree $Q_0$), both cusps $(\infty,\infty)$ and $(\infty,1/s_0)$, and all nonzero $h \in \F_q[T]$ with $(h,Q_0)=1$, with zero oldform or $\tau(Q_0)$ loss.
+\item \emph{Theorem~\ref{thm:branch1-rigidity} \textup{[T]}}: a three-part algebraic rigidity theorem isolating the exact origin of the Cartier-kernel barrier $r_{\max} = m/(p-1)$ in odd characteristic $p \ge 3$, together with exact rational threshold maps across the $134$ open odd fields $q < 719$ ($q \ne 625$, $p \ge 5$).
+\item \emph{Theorem~\ref{thm:smob} \textup{[T]} and Corollary~\ref{cor:smob-wedge} \textup{[T*]}}: an unconditional degree-$(p-1)$ Weil--Carlitz--Uchiyama reduction and $Q_2$-averaging bound for $\SMob$ (yielding $\Delta/m < (2p-1)/((p-1)(2p-3))$, i.e., $9/28$ at $p=5$ and $13/66$ at $p=7$, when combined conditionally with~\cite{Chen2026}).
+\item \emph{Theorem~\ref{thm:s521} \textup{[T]}} (\texttt{S5.2-1}, repaired): an unconditional $h=1$ Type-I $L^2$ Barban--Davenport--Halberstam bound via exact $\F_q[T]$ reciprocity and Weil's bound, valid for squarefree first factor across all $q \ge 2$ and arbitrary first factor for odd $q \ge 3$, reaching level $\gamma < \min(2\alpha,\,2-3\alpha)$ (maximum $\gamma = 4/5$ at $\alpha = 2/5$).
+\end{enumerate}
+Every proof incorporates the repairs identified by an independent hostile audit, including fixing the M\"obius variable in Lemma~\ref{lem:kuz-neg}, supplying missing hypotheses ($\mathfrak{H} \ne 0$, squarefreeness of $D$ and $Q$, degree threshold $d_U \ge (k+1)\deg Q$), correcting the main term of Theorem~\ref{thm:s521} from $1/\varphi(M)$ to $1/|M|$ (refuting the unfixed statement at $(\alpha,\gamma)=(2/5,3/4)$), fixing the reciprocity sign, and correcting the exact $\Delta_{\mathrm{rem}}$ margin from $1/16$ to $1/40$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+\subsection{Context and epistemic conventions}
+Throughout this paper we use three epistemic tags to separate rigorous deductions from conditional or computational evidence:
+\begin{itemize}[leftmargin=2.2em]
+\item \textbf{\textup{[T]}} --- rigorously proved theorem, lemma, or exact rational inequality (external textbook theorems explicitly disclosed: Weil~\cite{Weil1948}, Carlitz--Uchiyama~\cite{CarlitzUchiyama1957}, Casselman~\cite{Casselman1973}, Drinfeld~\cite{Drinfeld1983}, Lafforgue~\cite{Lafforgue2002}, Moeglin--Waldspurger~\cite{MoeglinWaldspurger1995}, and the function-field Riemann hypothesis for Hayes characters~\cite{Gorodetsky2020}).
+\item \textbf{\textup{[T*]}} --- conditional on the unreviewed, AI-assisted preprint~\cite{Chen2026} (\texttt{hexagon:2612.01695v1}, explicitly labeled on its landing page as primarily AI-generated text with no human-checked parts; audited separately as sound modulo two minor fixable slips).
+\item \textbf{\textup{[N]}} --- exact deterministic finite-field computation (zero Monte Carlo), cited solely as independent sanity verification.
+\item \textbf{\textup{[X]}} --- structural obstruction or counterexample.
+\end{itemize}
+
+\begin{remark}[2026 literature context and identifier hygiene]
+None of Theorems~\ref{thm:kuz-q0}--\ref{thm:s521} uses the Riemann Hypothesis or Dirichlet Generalized Riemann Hypothesis over $\mathbb{Z}$; they rely solely on unconditional function-field results over $\F_q[T]$. For context, the classical Riemann Hypothesis and Dirichlet GRH over $\mathbb{Z}$ were proved in Lean by L.~Alp\"oge in November 2026 and confirmed as compiling under standard Lean axioms by the Lean FRO and Mathlib Initiative (formal journal peer review pending). We strictly distinguish \texttt{arXiv:} identifiers (e.g., \texttt{arXiv:1402.0811}, \texttt{arXiv:2505.00653}, \texttt{arXiv:2607.24311}, \texttt{arXiv:2610.20242}, \texttt{arXiv:2611.29075}, \texttt{arXiv:1810.00483}) from \texttt{hexagon:} identifiers (e.g., \texttt{hexagon:2612.01695v1}, \texttt{hexagon:2612.02389}).
+\end{remark}
+
+\subsection{Statements of the four main theorems}
+
+\begin{theorem}[\texttt{KUZ-Th($Q_0$)}: finite-level adelic Kuznetsov bound {\textup{[T]}}]
+\label{thm:kuz-q0}
+Let $q = p^{f_0} \ge 3$ be a fixed odd prime power. Let $Q_0 = r_0 s_0 \in \Mset$ with coprime monic polynomials $r_0 \in \Mset_{d_{r_0}}$ and $s_0 \in \Mset_{d_{s_0}}$ (neither required to be squarefree), and set $d_{\mathrm{lev}} := d_{r_0} + d_{s_0} = \deg Q_0 \ge 0$. Let $h \in \F_q[T] \setminus \{0\}$ satisfy $\deg h = n_h \ge 0$ and $(h, Q_0) = 1$. Let $d_c \ge 0$, $i \ge 1$, $j \ge 1$, and define
+\[
+d_{\mathrm{mod}} := d_c + d_{s_0} + \frac{d_{r_0}}{2} \ge 0,
+\qquad
+\mathfrak{X} := q^{(i + j + n_h)/2 - d_{\mathrm{mod}}},
+\qquad
+\mathcal{T} := \max(1, \mathfrak{X}).
+\]
+Then on $m \in \Vset_i \setminus \{0\}$ and $n \in \Vset_j \setminus \{0\}$ equipped with $\ell^2$-counting norms,
+\begin{equation}
+\label{eq:kuz-q0}
+\left\|
+  \sum_{\substack{c \in \Mset_{d_c} \\ (c, r_0) = 1}}
+  \Kl_{s_0 c}\!\bigl(m \overline{r_0},\; h n\bigr)
+\right\|_{2 \to 2}
+\;\ll_{q,\varepsilon}\;
+q^{\,d_{\mathrm{mod}} + \varepsilon(d_{\mathrm{mod}} + i + j + n_h)}
+\cdot \mathcal{T}^{-1}
+\bigl(\mathcal{T}^2 + q^{i - d_{\mathrm{lev}}}\bigr)^{1/2}
+\bigl(\mathcal{T}^2 + q^{j - d_{\mathrm{lev}}}\bigr)^{1/2}.
+\end{equation}
+The same bound holds with $+m\overline{r_0}$ replaced by $-m\overline{r_0}$. The implied constant depends on $q$ and $\varepsilon$ alone (uniform in $r_0, s_0, h, d_c, i, j$). The $\varepsilon$-loss from $h$ alone is bounded by $q^{O_q((j+n_h)/\log(j+n_h+2))}$, while the $k_0 \le 0$ stratum contributes an additional factor $(1 + 2 d_{\mathrm{mod}})$.
+\end{theorem}
+
+Theorem~\ref{thm:kuz-q0} unconditionally supplies the function-field analogue of the complete Kloosterman bound in~\cite{Pascadi2025} (\texttt{arXiv:2505.00653}, at Ramanujan parameter $\theta = 0$), and covers non-squarefree levels $Q_0 = K^2$ as required by multilinear-weight frameworks of~\cite{Li2026} (\texttt{arXiv:2611.29075}). Setting $r_0 = 1, s_0 = Q_0$ recovers the cusp-$(\infty,\infty)$ sum over $c \in \Mset_{d_c + d_{\mathrm{lev}}}$ with $Q_0 \mid c$. As shown in Remark~\ref{rem:kuz-q-dep}, the $q$-dependence in~\eqref{eq:kuz-q0} cannot be removed without strengthening the $k_0 < 0$ bound.
+
+\begin{theorem}[Algebraic rigidity of $r_{\max} = m/(p-1)$ in Cartier-kernel shifts {\textup{[T]}}]
+\label{thm:branch1-rigidity}
+Let $q = p^{f_0}$ with odd prime $p \ge 3$, let $B = E D \in \F_q[T]$ be monic squarefree with $(E,D)=1$, and let $\mathfrak{R} \in \F_q[T]$ be monic with $(B,\mathfrak{R})=1$. Write $W(F_1,F_2) := F_1 F_2' - F_1' F_2$ for the Wronskian with respect to $T$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item \textup{(Invariance uniqueness.)} For any monic $D_* \in \F_q[T]$ and any integer $c_* \ge 1$, the shift $C \mapsto C - E D_* z^p$ preserves $W(ED, C\mathfrak{R})$ for all $z \in \Vset_{c_*}$ if and only if $D \mid D_*$ and $\mathfrak{R} D_*/D \in \F_q[T]^p$. Writing $\mathfrak{R} = \prod_\pi \pi^{e_\pi}$ ($e_\pi \ge 0$), the uniquely minimal monic choice is $D_* = D \prod_\pi \pi^{(-e_\pi)\bmod p}$ (with residues in $\{0,\dots,p-1\}$); in particular, for squarefree $\mathfrak{R}$, $D_* = D \mathfrak{R}^{p-1}$ is uniquely minimal.
+\item \textup{($\mathfrak{R}_0^k$ decoupling dichotomy.)} Let $\mathfrak{R} = \mathfrak{R}_0^k$ with $\mathfrak{R}_0$ nonconstant squarefree, $(B,\mathfrak{R}_0)=1$, and $1 \le k \le p$. Put $D_* := D \mathfrak{R}_0^{p-k}$ and $C_z := C - E D_* z^p$.
+\begin{itemize}[leftmargin=1.5em]
+\item For $k = 1$: $W(B, C\mathfrak{R}_0) = K_1$ and $W(ED_*, C_z) = \mathfrak{R}_0^{p-2} K_1$, so $\mathfrak{R}_0$ disappears entirely from the Cartier condition $\Car(K_1/B^2) = 0$.
+\item For $2 \le k \le p-1$: $W(B, C\mathfrak{R}_0^k) = \mathfrak{R}_0^{k-1} K_k$ and $W(ED_*, C_z) = \mathfrak{R}_0^{p-k-1} K_k$ where $K_k := B(C'\mathfrak{R}_0 + k C \mathfrak{R}_0') - B' C \mathfrak{R}_0$. One has $\Car(\mathfrak{R}_0^{k-1} K_k / B^2) = 0$, whereas for any $C$ with $(B, K_k) = 1$, $\Car(K_k/B^2) = 0$ fails whenever $B \nmid \mathfrak{R}_0'$ (in particular whenever $\deg B \ge \deg \mathfrak{R}_0$).
+\item For $k = p$: $W(B, C\mathfrak{R}_0^p) = \mathfrak{R}_0^p W(B, C)$ and $D_* = D$, so $\mathfrak{R}_0^p$ factors out of both $W$ and $\Car$, eliminating the mixing shift.
+\end{itemize}
+\item \textup{($Q^k \mid W$ decoupling dichotomy.)} Let $Q \in \F_q[T]$ be nonconstant monic squarefree with $(Q, B) = 1$, and let $1 \le k \le p-1$. For $U \in \F_q[T]$ with $(U, Q) = 1$:
+\begin{itemize}[leftmargin=1.5em]
+\item $Q^k \mid W(B, U)$ if and only if $(U/B)' \equiv 0 \pmod{Q^k}$. For any degree $d_U \ge (k+1)\deg Q$, the exact proportion of monics $U \in \Mset_{d_U}$ with $(U, Q) = 1$ satisfying $Q^k \mid W(B, U)$ is $|Q|^{-k}$.
+\item For $1 \le k \le p-2$, writing $K_1 := W(B,U)/Q^k$, one has $\Car(Q^k K_1 / B^2) = 0$; whenever $(B, K_1) = 1$ and $B \nmid Q'$ (in particular whenever $\deg B \ge \deg Q$), $\Car(K_1/B^2) \ne 0$.
+\item For $k = p-1$, $Q^{p-1} \mid W(B, U)$ holds if and only if $Q^p \mid W(B, U)$, equivalently for every prime $\pi \mid Q$ there exists a unique Teichm\"uller element $c_\pi \in \F_{|\pi|}^\times \hookrightarrow \F_q[T]_\pi/(\pi^p)$ such that $U \equiv c_\pi^p B \pmod{\pi^p}$. In this case $K_1 := W(B,U)/Q^p$ satisfies $\Car(K_1/B^2) = 0$ identically.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Unconditional $\SMob$ Weil--Carlitz--Uchiyama bound {\textup{[T]}}]
+\label{thm:smob}
+Let $q = p^{f_0} \ge 3$ be a fixed odd prime power and fix constants $C_{\deg} \ge 1$, $\delta' > 0$. Let $n$ be sufficiently large, and let $E_0, C_0, J, A, D, P \in \F_q[T]$ be nonzero polynomials of degrees at most $C_{\deg} n$ satisfying $J C_0 - \lambda E_0 A = h \ne 0$ for some $\lambda \in \F_q^\times$. Assume
+\[
+\mathfrak{H} := W(J D, A P) \ne 0.
+\]
+Let $l, \Delta, d_* \in \Z_{\ge 1}$ satisfy $\Delta \le C_{\deg} n$, $d_* \in (\sqrt{n}, \theta n]$, and
+\begin{equation}
+\label{eq:smob-threshold}
+\left(p - \frac{1}{2}\right) l \;\le\; \Delta - \delta' n,
+\end{equation}
+where $\theta = \theta(\delta', C_{\deg}, p) > 0$ is fixed with $2\theta < \min(\delta'/2,\, \Delta/(2n))$. Let $\pi_* \in \Pset_{d_*}$ satisfy $\pi_* \nmid D P h$, and let $\Qset_l$ be the set of monic squarefree products $Q_2 = \pi_1 \cdots \pi_k$ of $k$ distinct irreducibles with $\deg \pi_j \in [\theta n/2, \theta n]$ (so $k = O_{\theta, C_{\deg}}(1)$), $\deg Q_2 = l$, and $(Q_2, D P J h) = 1$, assuming $\Qset_l \ne \emptyset$. Writing $K(t_2) := W((E_0 + J t_2)D,\, (C_0 + \lambda A t_2)P)$, we have
+\begin{equation}
+\label{eq:smob-main}
+\begin{aligned}
+q^{(p-1)l}\,\mathbb{E}_{Q_2 \in \Qset_l}\!\Bigl[\mathbb{P}_{t_2 \in \Mset_\Delta}\!\bigl[Q_2^p \pi_* \mid K(t_2)\bigr]\Bigr]
+&\;\ll_{q, \theta, C_{\deg}}\;
+n^{O_{\theta, C_{\deg}}(1)}\!\left(q^{-d_*} + q^{(p - 1/2)l - \Delta + d_*} + q^{-\Delta/p}\right) \\
+&\;=\; q^{-\Omega(\sqrt{n})}.
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Conditional upgrade of the surviving odd-characteristic triangle {\textup{[T*]}}]
+\label{cor:smob-wedge}
+Assume the Hankel/Cartier-class input \textup{(\texttt{prop:row-car-marginal} / \texttt{lem:row-multiple-jets}, with minor fixes)} of~\cite{Chen2026} \textup{(\texttt{hexagon:2612.01695v1})}. For every odd prime $p \ge 5$, Theorem~\ref{thm:smob} improves the Branch-I exclusion boundary from $\Delta/m < 1/(p-1)$ to
+\[
+\frac{\Delta}{m} \;<\; r_{\SMob}(p) \;:=\; \frac{2p - 1}{(p - 1)(2p - 3)}
+\]
+(at $p=5$: $9/28 = 0.32143$, cutting $T_5^{\mathrm{surv}}$ by $60.49\%$ to area $521/4759680$; at $p=7$: $13/66 = 0.19697$, cutting $T_7^{\mathrm{surv}}$ by $23.03\%$ to area $515507/1144122240$). The feasibility condition $2p^2 - 9p + 3 > 0$ holds for every prime $p \ge 5$ and fails at $p = 3$.
+\end{corollary}
+
+\begin{theorem}[\texttt{S5.2-1} (repaired): $h=1$ Type-I $L^2$-BDH bound {\textup{[T]}}]
+\label{thm:s521}
+Let $q$ be a fixed prime power, $a \in \F_q^\times$, and let $n \ge 1$, $x_0, y_0, r_M \in \Z_{\ge 1}$ satisfy $x_0 + y_0 = n$ and $y_0 \le r_M < n$. Let $(\alpha_{A_1})_{A_1 \in \Mset_{x_0}}$ be any complex weights with $|\alpha_{A_1}| \le 1$, supported on squarefree monics if $q$ is even (and on arbitrary monics if $q$ is odd). Writing $|M| = q^{r_M}$, we have
+\begin{equation}
+\label{eq:s521-main}
+\sum_{M \in \Mset_{r_M}}
+\left|
+  \sum_{\substack{A_1 \in \Mset_{x_0},\; A_2 \in \Mset_{y_0} \\ A_1 A_2 \equiv a \pmod M}} \alpha_{A_1}
+  \;-\;
+  \frac{q^{y_0}}{|M|}
+  \sum_{\substack{A_1 \in \Mset_{x_0} \\ (A_1, M) = 1}} \alpha_{A_1}
+\right|^2
+\;\ll_{q,\varepsilon}\;
+q^{\varepsilon n}\bigl(q^{x_0 + r_M} + q^{3 x_0}\bigr),
+\end{equation}
+uniformly in $a \in \F_q^\times$ and all $1$-bounded $(\alpha_{A_1})$. The same bound holds if $q^{y_0}/|M|$ is replaced by $\#\{A_2 \in \Mset_{y_0} : (A_2,M)=1\}/\varphi(M)$. In normalized variables $\alpha := x_0/n$ and $\gamma := r_M/n$, \eqref{eq:s521-main} saves $q^{-\Omega(n)}$ over the major-arc scale $q^{(2-\gamma)n}$ whenever
+\begin{equation}
+\label{eq:s521-window}
+1 - \alpha \;<\; \gamma \;<\; \min(2\alpha,\; 2 - 3\alpha),
+\end{equation}
+which is nonempty if and only if $\alpha \in (1/3, 1/2)$ and attains its maximum level $\gamma_{\max} = 4/5$ at $\alpha = 2/5$.
+\end{theorem}
+
+\begin{remark}[Critical repair: $1/|M|$ vs.\ $1/\varphi(M)$]
+\label{rem:s521-fix}
+The earlier draft of Theorem~\ref{thm:s521} subtracted $\frac{q^{y_0}}{\varphi(M)} \sum_{(A_1,M)=1} \alpha_{A_1}$ in place of $\frac{q^{y_0}}{|M|} \sum_{(A_1,M)=1} \alpha_{A_1}$. That unfixed claim is \emph{false}~\textup{[X]}: for $M$ divisible by $T$ (a proportion $1/q$ of $\Mset_{r_M}$), $\frac{1}{\varphi(M)} - \frac{1}{|M|} \ge \frac{1}{(q-1)|M|}$, so for $\alpha_{A_1} = \mathbf{1}_{\Mset_{x_0}}$ or $\mathbf{1}_{\Pset_{x_0}}$ the discrepancy is $\gg_q q^{n - r_M}/n$, whose sum of squares over $T \mid M$ is $\gg_q q^{2n - r_M}/n^2$. At $(\alpha, \gamma) = (2/5, 3/4)$ (strictly inside~\eqref{eq:s521-window}, since $3/5 < 3/4 < 4/5$), this yields $\gg_q q^{5n/4}/n^2$, contradicting the claimed upper bound $q^{6n/5 + o(n)}$ by a full $q^{n/20}$ factor.
+\end{remark}
+
+\section{Notation and Conventions}
+\label{sec:notation}
+
+Following the convention of Polymath8~\cite{Polymath8} (\texttt{arXiv:1402.0811}), Table~\ref{tab:notation} fixes all symbols used in this paper with strict single-meaning disambiguation. In particular, $T$ is reserved exclusively for the polynomial indeterminate (never for a scale parameter), $\F_q[T]$ is never abbreviated by $R$, $\kappa$ is reserved for codimension/truncation parameters, $d_{\mathrm{ANF}}$ is reserved for Boolean algebraic normal form degree (distinct from hypercube dimension $d$ and small-prime degrees), $M$ and $R = \deg M$ denote arithmetic-progression/BDH moduli (distinct from $2^d$ or square divisor $D_{\mathrm{lcm}}$), and $S_{\mathrm{sqf}}$ is reserved for the square-full part of $F_1$ (distinct from Frobenius box widths $H_0, H_1$).
+
+\begin{table}[ht]
+\centering
+\caption{Global disambiguated symbol table (Polymath8 style, \texttt{arXiv:1402.0811}).}
+\label{tab:notation}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning / Convention} & \textbf{Ref.} \\
+\midrule
+$T$ & Polynomial indeterminate in $\F_q[T]$; $t := T^{-1}$ at $\infty$ & \S\ref{sec:intro}--\ref{sec:s521} \\
+$q = p^{f_0}$ & Fixed finite-field cardinality ($p$ prime, $f_0 \ge 1$) & \S\ref{sec:intro} \\
+$\Mset_d$, $\Pset_d$, $\Vset_d$ & Monic degree-$d$, monic irred.\ degree-$d$, and degree-$<d$ sets in $\F_q[T]$ & \S\ref{sec:intro}--\ref{sec:s521} \\
+$\Mset$ & All monic polynomials in $\F_q[T]$ ($\Mset = \bigsqcup_{d \ge 0} \Mset_d$) & \S\ref{sec:kuz} \\
+$|F|$ & Norm $q^{\deg F}$ for $0 \ne F \in \F_q[T]$ ($|0|=0$); $|x|_\infty = q^{-v_t(x)}$ & \S\ref{sec:kuz}, \S\ref{sec:s521} \\
+$\varphi(F)$, $\mu(F)$, $\tau(F)$, $\omega(F)$ & Totient $|(\F_q[T]/F)^\times|$, M\"obius, divisor count, distinct prime count & \S\ref{sec:kuz}, \S\ref{sec:s521} \\
+$\psi_0$, $\psi_p$ & Canonical additive chars: $\psi_p(u)=e^{2\pi i u/p}$, $\psi_0=\psi_p \circ \Tr_{\F_q/\F_p}$ & \S\ref{sec:kuz}, \S\ref{sec:smob} \\
+$e_F(A)$ & $\psi_0([T^{-1}](A/F)) = \psi_0(-\Res_\infty((A/F)\,dT))$ for $F \in \Mset$ & \S\ref{sec:kuz}--\ref{sec:s521} \\
+$\Kl_F(a_1, a_2)$ & Unnormalized Kloosterman sum $\sum_{x \bmod F}^* e_F(a_1 x + a_2 \bar{x})$ & \S\ref{sec:kuz}, \S\ref{sec:s521} \\
+$Q_0 = r_0 s_0$, $d_{\mathrm{lev}}$ & Finite level $(r_0, s_0)=1$ (not assumed sqf.); $d_{\mathrm{lev}} = d_{r_0}+d_{s_0}$ & \S\ref{sec:kuz} \\
+$d_{\mathrm{mod}}$, $\mathfrak{X}$, $\mathcal{T}$ & $d_c + d_{s_0} + d_{r_0}/2$; $\mathfrak{X} = q^{(i+j+n_h)/2 - d_{\mathrm{mod}}}$; $\mathcal{T} = \max(1,\mathfrak{X})$ & \S\ref{sec:kuz} \\
+$G, Z, K_0(Q_0), J_\infty^{(2)}$ & $\GL_2$, center, finite Hecke congruence, $1 + t^2 \Mat_2(\OO_\infty)$ & \S\ref{sec:kuz} \\
+$\mathfrak{w}$, $w_{r_0}$ & Weyl matrix $\left(\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\right)$; Atkin--Lehner matrix $\left(\begin{smallmatrix} 0 & -1 \\ r_0 & 0 \end{smallmatrix}\right)$ & \S\ref{sec:kuz} \\
+$W(F_1, F_2)$, $\Car$ & Wronskian $F_1 F_2' - F_1' F_2$; Cartier operator $\Car(\sum c_j T^j) = \sum c_{pj+p-1}^{1/p} T^j$ & \S\ref{sec:branch1}, \S\ref{sec:smob} \\
+$B = E D$, $\mathfrak{R}$, $D_*$ & Branch-I factors (deg $v, s_D$, $r_{\mathfrak{R}}$) and minimal shift multiplier & \S\ref{sec:branch1} \\
+$u, v, m, \Delta$ & Normalized degs of $J, E$; $m = 1-u-v$; $\Delta = v-u$ (or $(v-u)n$ in \S\ref{sec:smob}) & \S\ref{sec:branch1}, \S\ref{sec:smob} \\
+$\Delta_{\mathrm{rem}}$, $T_p^{\mathrm{surv}}$ & Residual triangle $\{(u,v): \frac{1}{3} \le u \le v \le 4u-1,\, 5v+2u \le 3\}$; surviving wedge & \S\ref{sec:branch1}, \S\ref{sec:s521} \\
+$\Psi(u,v)$ & Sawin entropy threshold exponent $(2/v)((1-v)h(\frac{u}{1-v}) + (2-v)h(\frac{v}{2-v}))$ & \S\ref{sec:branch1} \\
+$\mathfrak{H}$, $\Qset_l$, $\pi_*$, $\SMob$ & $W(JD, AP)$; sqf.\ $k$-prime moduli; aux.\ prime ($\deg d_*$); Teichm\"uller sum & \S\ref{sec:smob} \\
+$M$, $R = \deg M$ & AP/BDH modulus and degree (in Thm.~\ref{thm:s521}, $R = r_M = \gamma n$) & \S\ref{sec:s521} \\
+$A_1, A_2$, $x_0, y_0$ & Type-I factors ($\deg x_0 = \alpha n$, $\deg y_0 = (1-\alpha)n$, $x_0+y_0=n$) & \S\ref{sec:s521} \\
+$\kappa$ & Small slice codimension / truncation parameter (reserved; not $K$) & Global \\
+$d_{\mathrm{ANF}}$ & Boolean ANF degree (reserved; distinct from $d$ and prime degrees) & Global \\
+$S_{\mathrm{sqf}}$ & Square-full part of $F_1$ (reserved; distinct from box widths $H_0, H_1$) & Global \\
+$A \ll_{\theta} B$ & $|A| \le C(\theta) B$ for a constant $C(\theta) > 0$ depending only on $\theta$ & Global \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Proof of Theorem~\ref{thm:kuz-q0} (\texorpdfstring{\texttt{KUZ-Th($Q_0$)}}{KUZ-Th(Q0)})}
+\label{sec:kuz}
+
+\subsection{Adelic setup and Haar measures}
+Let $F = \F_q(T)$, $F_\infty = \F_q((t))$ ($t = T^{-1}$), $\OO_\infty = \F_q[[t]]$, and $G = \GL_2$ with center $Z$, upper unipotent $N = \{n(x)\}$, and diagonal torus $a(y) = \mathrm{diag}(y,1)$. Define the global additive character $\psi = \prod_v \psi_v : F \backslash \AAf_F \to \C^\times$ by $\psi_v(y) := \psi_0(\Res_v(y\,dT))$. By the residue theorem on $\PP^1$, $\psi|_F \equiv 1$; at every finite place $v$, $\psi_v$ has conductor $\OO_v$ and $\psi_f(A/F) = e_F(A)$ for $F \in \Mset$; at $\infty$, $dT = -t^{-2} dt$ gives $\psi_\infty(x) = \psi_0(-[t^1]x) = \psi_\infty^0(t^{-2}x)$ with unramified $\psi_\infty^0(u) := \psi_0(-[t^{-1}]u)$, so $n(\psi_\infty) = 2$.
+
+Normalize additive measures by $\vol(\OO_v, dx_v) = 1$ for all $v$ (hence $\vol(F \backslash \AAf_F) = \vol(t\OO_\infty) = q^{-1}$), multiplicative measure $d^\times y = \frac{dy}{|y|_\infty(1-q^{-1})}$ (so $\vol(\OO_\infty^\times) = 1$, $\vol(1+t\OO_\infty) = (q-1)^{-1}$), and maximal compact subgroups $K_f = \prod_{v<\infty}\GL_2(\OO_v)$ and $K_\infty = \PGL_2(\OO_\infty)$ of volume $1$. For $Q_0 \in \Mset$ of degree $d_{\mathrm{lev}}$, $K_0(Q_0) := \prod_{v<\infty} K_0(Q_{0,v}) \le K_f$ has volume $\vol(K_0(Q_0)) = \bigl(q^{d_{\mathrm{lev}}} \prod_{\pi \mid Q_0}(1+q^{-\deg \pi})\bigr)^{-1}$. On $Z(F_\infty)\backslash G(F_\infty)$, the big Bruhat cell $g = n(u_1)\mathfrak{w}a(\alpha)n(u_2)$ carries exact Haar measure $dg_\infty = \frac{q}{q+1}|\alpha|_\infty\,du_1\,d^\times\alpha\,du_2$. Because $\F_q[T]$ is a PID and $\SL_2(F_\infty)$ is noncompact, strong approximation gives $G(\AAf_f) = G(F) K_0(Q_0)$ and $G(F) \cap Z(\AAf_f)K_0(Q_0) = \Gamma_0(Q_0)$ (matrices in $\GL_2(\F_q[T])$ with $\det \in \F_q^\times$ and $Q_0 \mid c$).
+
+Set $g_{\mathfrak{b},f} := \left(\begin{smallmatrix} r_0 & 0 \\ r_0 s_0 & 1 \end{smallmatrix}\right)_f \in \GL_2(\AAf_f)$, so $g_{\mathfrak{b},f}^{-1} = \left(\begin{smallmatrix} r_0^{-1} & 0 \\ -s_0 & 1 \end{smallmatrix}\right)_f$ and $\det g_{\mathfrak{b},f} = r_0$, realizing the cusp-$1/s_0$ modulus of Deshouillers--Iwaniec~\cite{DeshouillersIwaniec1982}.
+
+\begin{lemma}[Finite-place Bruhat sum and Atkin--Lehner intertwining {\textup{[T]}}]
+\label{lem:kuz-bruhat}
+Assume $(r_0, s_0) = 1$ (arbitrary prime-power valuations $v(r_0), v(s_0) \ge 0$).
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item For all $u_2 \in \widehat{\OO}_f$, $g_{\mathfrak{b},f} n(u_2) g_{\mathfrak{b},f}^{-1} = \left(\begin{smallmatrix} 1-r_0 s_0 u_2 & r_0 u_2 \\ -r_0 s_0^2 u_2 & 1+r_0 s_0 u_2 \end{smallmatrix}\right) \in K_0(Q_0)$.
+\item For every unitary generic $\pi_f$ of $\PGL_2(\AAf_f)$, every $\phi_f \in \pi_f^{K_0(Q_0)}$, and every $b \in \F_q[T]\setminus\{0\}$,
+\[
+\overline{W_{\phi_f}\bigl(a(b)_f g_{\mathfrak{b},f}^{-1}\bigr)}
+\;=\; e_{r_0}(b \overline{s_0})\, \overline{W_{\pi_f(w_{r_0})\phi_f}\bigl(a(b)_f\bigr)},
+\]
+where $\pi_f(w_{r_0}) := \prod_{v \mid r_0} \pi_v(w_{r_0})$ is a unitary involution on $\pi_f^{K_0(Q_0)}$ (and on $\Ind(\chi_f,\chi_f^{-1})^{K_0(Q_0)}$).
+\item For any $m, b \in \F_q[T]\setminus\{0\}$, every coset in $Z(F)\backslash(G(F)\setminus B(F))$ meeting $Z(\AAf_f) K_0(Q_0) g_{\mathfrak{b},f}$ has a unique representative $\gamma =\allowbreak n(x_1)\mathfrak{w}\allowbreak\operatorname{diag}(\tilde{C}, \varepsilon r_0 \tilde{C}^{-1})\allowbreak n(x_2)$ with $\tilde{C} \in F^\times$ monic and $\varepsilon \in \F_q^\times$. The finite-place orbital integral for $f_f = \mathbf{1}_{Z(\AAf_f)K_0(Q_0)}$ equals
+\[
+I_{\mathrm{fin}}(m, b; \tilde{C}, \varepsilon)
+\;=\; \mathbf{1}_{\tilde{C}=r_0 s_0 c,\; c\in\Mset,\; (c,r_0)=1}
+\cdot e_{r_0}(b \overline{s_0})\, \Kl_{s_0 c}(\varepsilon m \overline{r_0},\; b).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(1) is a direct matrix multiplication (determinant $1$, lower-left entry $-r_0 s_0^2 u_2 \in Q_0 \widehat{\OO}_f$). For~(2), at $v \nmid Q_0$ we have $g_{\mathfrak{b},v}^{-1} \in \GL_2(\OO_v)$; at $v \mid s_0$ we have $r_0 \in \OO_v^\times$ and $g_{\mathfrak{b},v}^{-1} \in K_0(s_{0,v})$; at $v \mid r_0$ we have $s_0 \in \OO_v^\times$, Since $w_{r_0}$ normalizes $K_0(r_{0,v})$ for every valuation $v(r_0) \ge 1$ (since $w_{r_0}\left(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\right)w_{r_0}^{-1} = \left(\begin{smallmatrix} d & -c/r_0 \\ -r_0 b & a \end{smallmatrix}\right)$) with $w_{r_0}^2 = -r_0 I \in Z(F_v)$, and directly
+\[
+n\!\bigl(-(r_0 s_0)^{-1}\bigr)
+\begin{pmatrix} 0 & -1 \\ r_0 & 0 \end{pmatrix}
+\begin{pmatrix} -s_0 & 0 \\ 0 & -s_0^{-1} \end{pmatrix}
+n(-s_0^{-1})
+= \begin{pmatrix} 1 & 0 \\ -r_0 s_0 & r_0 \end{pmatrix}
+= r_0 g_{\mathfrak{b},v}^{-1}.
+\]
+Because $\operatorname{diag}(-s_0, -s_0^{-1}), n(-s_0^{-1}) \in K_0(r_{0,v})$ and $\omega_{\pi_v} = 1$, we obtain $W_{\phi_v}(a(b)_v g_{\mathfrak{b},v}^{-1}) = \psi_v(-b/(r_0 s_0)) W_{\pi_v(w_{r_0})\phi_v}(a(b)_v)$. Conjugating and multiplying over $v \mid r_0$ (using $1/s_0 \equiv \overline{s_0} \pmod{r_0}$) yields~(2).
+
+For~(3), $\gamma g_{\mathfrak{b},f}^{-1} \in Z(\AAf_f) K_0(Q_0)$ forces $v(\det\gamma) \equiv v(r_0) \pmod 2$ at all $v < \infty$. Since $\F_q[T]$ is a PID, scaling by $Z(F)$ sets $\det\gamma = \varepsilon r_0$ ($\varepsilon \in \F_q^\times$), and scaling by $\pm I$ fixes $\tilde{C}$ monic uniquely. Set
+\[
+\begin{aligned}
+M_f &:= n(-x_1)\mathfrak{w}\operatorname{diag}(\tilde{C}, \varepsilon r_0 \tilde{C}^{-1}) n(x_2) g_{\mathfrak{b},f}^{-1} \\
+&= \begin{pmatrix} -\tilde{C} x_1 r_0^{-1} - s_0 A_{12} & A_{12} \\ \tilde{C} r_0^{-1} - s_0 \tilde{C} x_2 & \tilde{C} x_2 \end{pmatrix},
+\qquad A_{12} := -\varepsilon r_0 \tilde{C}^{-1} - \tilde{C} x_1 x_2.
+\end{aligned}
+\]
+Since $\det M_f = \varepsilon \in \F_q^\times$, $M_v \in Z(F_v)K_0(Q_{0,v}) \iff M_v \in K_0(Q_{0,v})$.
+\begin{itemize}[leftmargin=1.5em]
+\item At $v \mid r_0$: if $v(\tilde{C}) < v(r_0)$, then $A_{22} \in \OO_v$ forces $s_0 \tilde{C} x_2 \in \OO_v$, contradicting $A_{21} \in r_0 \OO_v$; if $v(\tilde{C}) > v(r_0)$, then $A_{21} \in r_0 \OO_v$ forces $s_0 A_{22} \in r_0 \OO_v$, hence $A_{22} \in \varpi_v \OO_v$, contradicting $\det M_v \in \OO_v^\times$. Thus $v(\tilde{C}) = v(r_0)$, so writing $\tilde{C} = r_0 s_0 c$ forces $(c, r_0) = 1$, $x_2 \in (r_0 s_0)^{-1} + \OO_v$ (giving phase $\psi_v(b/(r_0 s_0)) = \psi_v(b\overline{s_0}/r_0)$), and $x_1 \in \OO_v$ (since $s_0 c \in \OO_v^\times$, giving phase $1$).
+\item At $v \mid s_0$: $A_{22} \in \OO_v$ and $A_{21} \in s_0 \OO_v$ force $v(\tilde{C}) \ge v(s_0)$, so $v(c) \ge 0$; $A_{22} = r_0 s_0 c x_2 \in \OO_v^\times$ forces $x_2 = u/(r_0 s_0 c) + \delta_2$ ($u \in (\OO_v/s_0 c)^\times$, $\delta_2 \in \OO_v$), which makes $A_{21} \in s_0 \OO_v$ automatic; $A_{12} = -\varepsilon/(s_0 c) - x_1(u + r_0 s_0 c \delta_2) \in \OO_v$ forces $x_1 = -\varepsilon \bar{u}/(s_0 c) + \delta_1$ ($\delta_1 \in \OO_v$), making $A_{11} \in \varepsilon \bar{u} + s_0 \OO_v \subset \OO_v^\times$.
+\item At $v \nmid Q_0$: $A_{21} + s_0 A_{22} = \tilde{C} r_0^{-1} \in \OO_v$ forces $v(c) \ge 0$; $v(c) = 0$ gives $x_1, x_2 \in \OO_v$ (integral $1$), and $v(c) \ge 1$ gives the same $x_2 = u/(r_0 s_0 c) + \delta_2$, $x_1 = -\varepsilon\bar{u}/(s_0 c) + \delta_1$.
+\end{itemize}
+Multiplying $\overline{\psi_f(m x_1)}\psi_f(b x_2)$ over all $v < \infty$ yields $e_{r_0}(b\overline{s_0}) \sum_{u \bmod s_0 c}^* e_{s_0 c}(\varepsilon m \bar{u} + b \overline{r_0} u)$; substituting $u \equiv r_0 u' \pmod{s_0 c}$ gives~(3).
+\end{proof}
+
+\begin{lemma}[Positive-shift block $k_0 \ge 0$ {\textup{[T]}}]
+\label{lem:kuz-pos}
+Fix a block $(i_0, j_0, c_m, c_n) \in \Z_{\ge 0}^2 \times (\F_q^\times)^2$ with $k_0 := i_0 + j_0 + n_h - 2 d_{\mathrm{mod}} \ge 0$, and put $k' := k_0 + 4 \ge 4$, $\mathfrak{X}_0 := q^{k_0/2}$. Under the hypotheses of Theorem~\ref{thm:kuz-q0}, on $m \in c_m \Mset_{i_0}$ and $n \in c_n \Mset_{j_0}$,
+\[
+\begin{aligned}
+\left\|\sum_{\substack{c \in \Mset_{d_c} \\ (c,r_0)=1}} \Kl_{s_0 c}(m\overline{r_0}, h n)\right\|_{2 \to 2}
+\;\ll_q\;&\;
+q^{O_q((j_0+n_h)/\log(j_0+n_h+2))}\, q^{d_{\mathrm{mod}}}\, \mathfrak{X}_0^{-1} \\
+&\;\times \bigl(\mathfrak{X}_0^2 + q^{i_0 - d_{\mathrm{lev}}}\bigr)^{1/2}
+\bigl(\mathfrak{X}_0^2 + q^{j_0 - d_{\mathrm{lev}}}\bigr)^{1/2}.
+\end{aligned}
+\]
+The same holds for $-m\overline{r_0}$.
+\end{lemma}
+
+\begin{proof}
+Set $b := h n \in c_b \Mset_{j_0 + n_h}$ ($c_b := \lc(h) c_n$) and $c_0 := c_m c_b \in \F_q^\times$. Take $f = f_f \otimes f_\infty$ with $f_f := \mathbf{1}_{Z(\AAf_f) K_0(Q_0)}$ and, on the big Bruhat cell (zero outside),
+\[
+f_\infty\bigl(n(u_1)\mathfrak{w}a(\alpha)n(u_2)\bigr) := \mathbf{1}_{\OO_\infty}(u_1)\,\mathbf{1}_{\pm t^{k'}(1+t\OO_\infty)}(\alpha)\,\mathbf{1}_{\OO_\infty}(u_2)
+\]
+(choosing $+$ for $+m\overline{r_0}$ and $-$ for $-m\overline{r_0}$), and evaluate
+\[
+I(m, b; f) := \int_{(F\backslash \AAf_F)^2} \sum_{\gamma \in Z(F)\backslash G(F)}
+f\bigl(g_1^{-1} n(-x_1)\gamma n(x_2) g_2\bigr)\,\overline{\psi(m x_1)}\psi(b x_2)\,dx_1\,dx_2
+\]
+at $g_1 := 1_f a(t^{i_0+2})_\infty$, $g_2 := g_{\mathfrak{b},f}^{-1} a(t^{j_0+n_h+2})_\infty$.
+
+\emph{Geometric side.} The Borel cell misses the big cell. For $\gamma \notin B(F)$ with $\tilde{C} = r_0 s_0 c$, the infinite torus coordinate is $\alpha = \tilde{C}^2 t^{i_0+j_0+n_h+4}/(\varepsilon r_0) = r_0 s_0^2 c^2 t^{i_0+j_0+n_h+4}/\varepsilon$. Since $r_0, s_0, c$ are monic and $2 d_{\mathrm{mod}} = 2 d_c + 2 d_{s_0} + d_{r_0}$, we have $\alpha \in \pm t^{k'}(1+t\OO_\infty)$ iff $\deg c = d_c$ and $\varepsilon = \pm 1$. Because $m t^{i_0+2}, b t^{j_0+n_h+2} \in t^2\OO_\infty$ (where $\psi_\infty \equiv 1$), the $(u_1, u_2)$-integral equals $1$ with Jacobian $|t^{i_0+j_0+n_h+4}|_\infty = q^{-4} |m|_\infty^{-1} |b|_\infty^{-1}$. By Lemma~\ref{lem:kuz-bruhat}(3),
+\[
+I_{\mathrm{geom}}(m, b; f) = q^{-4} |m|_\infty^{-1} |b|_\infty^{-1} e_{r_0}(b\overline{s_0})
+\sum_{\substack{c \in \Mset_{d_c} \\ (c,r_0)=1}} \Kl_{s_0 c}(\pm m\overline{r_0}, b).
+\]
+
+\emph{Spectral side and local Bessel transform.} The 1D spectrum vanishes since $m \ne 0$. On the cuspidal and Eisenstein spectra (with global $\chi = \chi_f \chi_\infty$, conductor $N_\chi^2 \mid Q_0$, $\chi|_{\F_q^\times} = 1$ fixing $\chi_\infty|_{\F_q^\times} = \chi_f|_{\F_q^\times}^{-1}$, and $\omega := \chi_\infty|_{1+t\OO_\infty}$), $R(f_f)$ acts as $\vol(K_0(Q_0))$ times orthogonal projection onto $K_0(Q_0)$-invariants. Define $\nu_{\phi_f}(m) := |m|_f^{-1/2} \rho_\pi W_{\phi_f}(a(m)_f)$ on an $L^2(K_f)$-orthonormal basis $\mathcal{B}(\pi_f^{K_0(Q_0)})$ (and analogously on $\mathcal{B}(\Ind(\chi_f,\chi_f^{-1})^{K_0(Q_0)})$ of dimension $\tau(Q_0/N_\chi^2)$, with the exact Moeglin--Waldspurger~\cite[II.1.12]{MoeglinWaldspurger1995} Plancherel weight independent of $\chi, s, Q_0$). By Lemma~\ref{lem:kuz-bruhat}(2), the factor $e_{r_0}(b\overline{s_0})$ cancels identically between the geometric and spectral sides, yielding
+\begin{equation*}
+\begin{aligned}
+&\sum_{\substack{c \in \Mset_{d_c} \\ (c,r_0)=1}} \Kl_{s_0 c}(\pm m\overline{r_0}, b)
+= q^2 |m|_\infty^{1/2} |b|_\infty^{1/2} \vol(K_0(Q_0)) \\
+&\quad \times \biggl(
+  \sum_{\substack{\pi\text{ cusp},\, N_\pi \mid Q_0 \\ c(\pi_\infty)=k'}}
+  \sum_{\phi_f \in \mathcal{B}(\pi_f^{K_0(Q_0)})}
+  \nu_{\phi_f}(m)\overline{\nu_{\pi_f(w_{r_0})\phi_f}(b)}\,\mathcal{H}_{\pi_\infty}(\pm c_0, k')
+  + \Eis_{K_0(Q_0)}
+\biggr),
+\end{aligned}
+\end{equation*}
+where $\mathcal{H}_{\pi_\infty}(c_0, k') = \frac{q}{q+1} q^{-k'} \widetilde{\Phi}_{\pi_\infty}(c_0, k')$ and $\widetilde{\Phi}_{\pi_\infty}(c_0, k') = \int_{1+t\OO_\infty} J_{\pi_\infty}^0(c_0 t^{-k'} u_0)\,d^\times u_0$ (using the $L^2$-isometry $W^0(g) = W(a(t^2)g)$ from $\mathcal{W}(\pi_\infty, \psi_\infty)$ to $\mathcal{W}(\pi_\infty, \psi_\infty^0)$, which absorbs $u_m, u_b \in 1+t\OO_\infty$ by translating $u_0$).
+
+We verify $|\widetilde{\Phi}_{\pi_\infty}(c_0, k')| \le 2$ and $\widetilde{\Phi}_{\pi_\infty}(c_0, k') = 0$ unless $c(\pi_\infty) = k'$ for every generic unitary $\pi_\infty$ of $\PGL_2(F_\infty)$ (recall $p \ge 3$ is odd and $k' \ge 4$, so $u_0 = s^2$ is a measure-preserving bijection on $1+t\OO_\infty$):
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Principal series} $\chi_\infty \boxplus \chi_\infty^{-1}$ (unitary or complementary, with $\chi_\infty|_{\F_q^\times}$ possibly nontrivial!): $J^0(\xi') = (1-q^{-1})^2 |\xi'|_\infty^{1/2} \int_{F_\infty^\times} \chi_\infty^{-1}(\xi')\chi_\infty^2(w)\psi_\infty^0(w+\xi' w^{-1})\,d^\times w$. For odd $k' = 2a'+1$, putting $w = t^{-a'}sv$ makes the $s$-integral enforce $v_t(v + c_0 t^{-1} v^{-1}) \ge a'-1 \ge 1$, impossible since $v_t(v) \ne v_t(c_0 t^{-1}v^{-1})$. For even $k' = 2a'$ ($a' \ge 2$), putting $w = t^{-a'}sv$ gives $\chi_\infty^{-1}(t^{-2a'}s^2)\chi_\infty^2(t^{-a'}s) = 1$ identically, and the $s$-integral gives $(q-1)^{-1}\psi_\infty^0(t^{-a'}(v+c_0 v^{-1}))\mathbf{1}_{v_t(v+c_0 v^{-1}) \ge a'-1}$. If $-c_0 \notin (\F_q^\times)^2$ this vanishes. If $-c_0 = v_0^2$ ($v_0 \in \OO_\infty^\times$), Hensel's lemma yields exactly two roots $\pm v_0$; writing $v = \pm v_0(1+t^{a'-1}\gamma)$ ($\gamma \in \OO_\infty$, measure $((q-1)q^{a'-2})^{-1}d\gamma$) gives $\psi_\infty^0 = \psi_0(\mp 2 v_0 \gamma_0)$ (distinct since $q$ is odd), while $\chi_\infty^2(\pm v_0) = \chi_\infty^2(v_0)$ has modulus $1$ (since $\chi_\infty^2(-1) = 1$). The $\gamma$-integral vanishes unless $c(\omega) = a'$ (note $c(\chi_\infty) = 1$ gives $\omega^2 = 1$, killed by $\int_{\F_q}\psi_0(\mp 2 v_0 \gamma_0) = 0$) and matches at most one branch, giving $|\widetilde{\Phi}| = (1-q^{-1})^2 q^{a'} (q-1)^{-2} q^{-(a'-2)} = 1$. In particular, all complementary series ($\chi_\infty^2 = 1 \implies c(\chi_\infty) \le 1 < a'$) vanish identically.
+\item \emph{Steinberg twists} $\mathrm{St} \otimes \eta$ ($\eta^2 = 1$): $c(\eta) \le 1$ (as $q$ is odd), and averaging $J^0_{\mathrm{St}\otimes\eta}(\xi') = (1-q^{-1})^2\eta(\xi')\int |w|_\infty \psi_\infty^0(w+\xi' w^{-1})\,d^\times w$ over $u_0 \in 1+t\OO_\infty$ kills all shells $v_t(w) \ge 2-k'$; on $v_t(w) = 1-k'$, $\psi_\infty^0(t^{1-k'}v)$ reads $[t^{k'-2}]v$ with $k'-2 \ge 2$, integrating to $0$.
+\item \emph{Unramified quadratic SC} $\pi(\theta)$ ($E = \F_{q^2}((t))$, $N(x+w\sqrt{\nu}) = x^2-\nu w^2$): $J^0(\xi') = -(1-q^{-2})|\xi'|_\infty^{1/2}\int_{E^1}\theta^{-1}(z_{\xi'}u)\psi_\infty^0(\Tr(z_{\xi'}u))\,d^\times u$ for $\xi' \in t^{2\Z}\OO_\infty^\times$ (zero for odd $k'$). For $k'=2a'$, $s$-integration forces $v_t(x_0) \ge a'-1$ and $-\nu w_0^2 \equiv c_0 \pmod{t^{a'}}$ ($0$ roots if $-c_0 \in (\F_q^\times)^2$, $2$ roots $\pm r_0$ otherwise), yielding per-branch magnitude $(1-q^{-2})q^{a'}(q-1)^{-1}((q+1)q^{a'-2})^{-1} = 1$, hence $|\widetilde{\Phi}| \le 2$ and vanishing unless $c(\pi(\theta)) = 2c(\theta) = k'$.
+\item \emph{Ramified quadratic SC} $\pi(\theta)$ ($E = F_\infty(\varpi_E)$, $\varpi_E^2 = \delta_0 t$, $\delta_0 \in \{1,\nu\}$): $J^0(\xi') = \gamma(E,\psi_\infty^0)\,2(1-q^{-1})q^{-1/2}|\xi'|_\infty^{1/2}\int_{E^1}\theta^{-1}(z_{\xi'}u)\psi_\infty^0(\Tr(z_{\xi'}u))\,d^\times u$ for $\xi' \in N(E^\times)$, with $|\gamma| = 1$. Even $k'$ gives $x_0^2 - \delta_0 t w_0^2 = c_0$ with $v_t(x_0) \ge a'-1 \ge 1$, impossible. Odd $k' = 2a'+1$ gives $t x_0^2 - \delta_0 w_0^2 = c_0$ with $v_t(x_0) \ge a'-1$ ($0$ or $2$ roots), index $[E^1 : E^1 \cap (1+\varpi_E^{2a'-1}\OO_E)] = 2q^{a'-1}$, and per-branch magnitude $2(1-q^{-1})q^{-1/2}\cdot q^{a'+1/2}\cdot (q-1)^{-1}\cdot (2q^{a'-1})^{-1} = 1$, hence $|\widetilde{\Phi}| \le 2$ and vanishing unless $c(\pi(\theta)) = 1 + c_E(\theta) = k'$.
+\end{itemize}
+Thus $|\mathcal{H}_{\pi_\infty}(\pm c_0, k')| \le \frac{2q}{q+1} q^{-k'} = \frac{2}{q^3(q+1)} q^{-k_0}$ uniformly for all $\pi_\infty$.
+
+\emph{Zero-loss $K_0(Q_0) \times K_0(t^{k'})$ spectral large sieve.} Set $X_{i_0} := \{\sum_{r=1}^{i_0+1} x_r t^r : x_r \in \F_q\}$ ($|X_{i_0}| = q^{i_0+1}$), $g_{i_0}(x) := n(x) a(t^{i_0+2})$, and $c_x := \sum_{m_0 \in \Mset_{i_0}} a_{m_0}\overline{\psi_\infty(m_0 x)}$ ($\|c\|_2^2 = q^{i_0+1}\|a\|_2^2$). Define $\Phi(g_f, g_\infty) := \sum_{x \in X_{i_0}} \overline{c_x} \sum_{\gamma \in Z(F)\backslash G(F)} \mathbf{1}_{Z(\AAf_f)K_0(Q_0) \times g_{i_0}(x)K_0(t^{k'})}(\gamma g)$. Since $W_{\pi_\infty}^{\mathrm{new}}(a(y)) = \mathbf{1}_{v_t(y)=2}$ identically for every $\pi_\infty$ with $c(\pi_\infty) = k' \ge 2$~\cite{Casselman1973}, and $\nu_{\phi_f}(c_m m_0) = \nu_{\phi_f}(m_0)$ for all $c_m \in \F_q^\times$, Parseval on $X_{i_0}$ gives
+\[
+\overline{\langle \Phi, \varphi \rangle}
+= \vol(K_0(Q_0))\vol(K_0(t^{k'}))\, q^{i_0/2 + 1} \sum_{m_0 \in \Mset_{i_0}} a_{m_0} \nu_{\phi_f}(m_0)
+\]
+for every newform and oldform $\phi_f \in \pi_f^{K_0(Q_0)}$ (and analogously for Eisenstein series, with no $(m_0, Q_0)=1$ condition). In the symmetric Gram matrix $M_{x,y}(Q_0) = \#\{\gamma \in \Gamma_0(Q_0) : g_{i_0}(y)^{-1}\gamma g_{i_0}(x) \in K_0(t^{k'})\}$, $c = 0$ gives $q - 1$ pairs ($d=1$, $a \in \F_q^\times$, $b=0$, $y=ax$); $c \ne 0$ satisfies $Q_0 \mid c$ and $\deg c \le i_0 + 2 - k'$, so writing $c \in Q_0 \Mset_{r'}$ ($0 \le r' \le i_0 + 2 - k' - d_{\mathrm{lev}}$), $cx + d \in \OO_\infty^\times$ fixes $d_{\ge 1}$ with $q-1$ choices of $d_0$, $ad \equiv \varepsilon \pmod c$ and $a - cy \in \OO_\infty^\times$ leave $\le q-1$ choices of $(a,b)$, and $y$ is uniquely pinned mod $t^{i_0+2}$. Hence $\sum_y M_{x,y}(Q_0) \le (q-1)(1 + q^{i_0+3-k'-d_{\mathrm{lev}}})$. Bessel's inequality divided by $\vol(K_0(Q_0))\vol(K_0(t^{k'}))^2 q^{i_0+2}$ (using $\vol(K_0(t^{k'}))^{-1} = (q+1)q^{k'-1}$) gives
+\begin{equation}
+\label{eq:k0-sieve}
+\vol(K_0(Q_0))\left(
+  \sum_{\pi,\phi_f} \left|\sum_{m_0 \in \Mset_{i_0}} a_{m_0}\nu_{\phi_f}(m_0)\right|^2
+  + \Eis_{K_0(Q_0)}
+\right)
+\;\le\; \frac{q^2 - 1}{q^2}\bigl(q^{k'} + q^{i_0 + 3 - d_{\mathrm{lev}}}\bigr)\|a\|_2^2.
+\end{equation}
+The same bound holds with $\nu_{\phi_f}$ replaced by $\nu_{\pi_f(w_{r_0})\phi_f}$ because $\pi_f(w_{r_0})$ is unitary.
+
+\emph{Factoring $h$ and concluding.} Since $(h, Q_0) = 1$, every $v \mid h$ is spherical in $\pi_v$ (and unchanged by $w_{r_0}$). Factoring $n = c_n g n'$ uniquely with $g \in \Mset_{\le j_0}$, $g \mid h^\infty$, $(n', h) = 1$ gives $\nu_{\pi_f(w_{r_0})\phi_f}(h n) = \lambda_\pi(gh)\nu_{\pi_f(w_{r_0})\phi_f}(n')$. By Drinfeld--Lafforgue ($\theta = 0$)~\cite{Drinfeld1983,Lafforgue2002} for cuspidal $\pi$ and unitarity for Eisenstein series, $|\lambda_\pi(gh)| \le \tau(gh) \le q^{O_q((j_0+n_h)/\log(j_0+n_h+2))}$. By Rankin's trick with $\eta = 1/\log(n_h+2)$ (using $\omega(h) \ll_q n_h/\log(n_h+2)$), $\#\{g \in \Mset_{\le j_0} : g \mid h^\infty\} \le q^{\eta j_0}(1 - q^{-\eta})^{-\omega(h)} = q^{O_q((j_0+n_h)/\log(j_0+n_h+2))}$. Applying Minkowski's inequality,~\eqref{eq:k0-sieve}, Cauchy--Schwarz, and $|m|_\infty^{1/2}|b|_\infty^{1/2} = q^{d_{\mathrm{mod}} + k_0/2}$ with $k' = k_0 + 4$ yields the lemma (with constant $2q(q-1)$ times the $h$-factor).
+\end{proof}
+
+\begin{lemma}[Nonpositive-shift block $k_0 \le 0$ with repaired M\"obius variable {\textup{[T]}}]
+\label{lem:kuz-neg}
+Let $i_0, j_0 \in \Z_{\ge 0}$ satisfy $k_0 := i_0 + j_0 + n_h - 2 d_{\mathrm{mod}} \le 0$, and set $\ell_\infty := -k_0 \ge 0$. Under the hypotheses of Theorem~\ref{thm:kuz-q0}, on $m \in \Vset_{i_0+1}\setminus\{0\}$ and $n \in \Vset_{j_0+1}\setminus\{0\}$,
+\[
+\left\|\sum_{\substack{c \in \Mset_{d_c} \\ (c,r_0)=1}} \Kl_{s_0 c}(\pm m\overline{r_0},\; h n)\right\|_{2 \to 2}
+\;\ll_q\; (1 + \ell_\infty)\,\tau(h)^2\, q^{\,d_{\mathrm{mod}} + \frac{(i_0 + 1 - d_{\mathrm{lev}})_+ + (j_0 + 1 - d_{\mathrm{lev}})_+}{2}}.
+\]
+\end{lemma}
+
+\begin{proof}
+Pull the unit-modulus factor $e_{r_0}(n\overline{s_0})$ (which is independent of $c$ and $m$) outside the $c$-sum; this does not alter the $2 \to 2$ operator norm. First consider the unfiltered sum
+\[
+\mathcal{U}(m, n; h, d_c) := \sum_{\substack{c \in \Mset_{d_c} \\ (c,r_0)=1}} e_{r_0}(n\overline{s_0})
+\sum_{\substack{a', e' \bmod s_0 c \\ a' e' \equiv h \pmod{s_0 c}}} e_{s_0 c}(m \overline{r_0} a' + n e').
+\]
+(We prove the bound for $+\,m\overline{r_0}$; replacing $m$ by $-m$ handles $-\,m\overline{r_0}$ identically.) Set $J_\infty^{(2)} := 1 + t^2\Mat_2(\OO_\infty)$ ($\vol(J_\infty^{(2)}) = [K_\infty : J_\infty^{(2)}]^{-1} = q^{-4}(q^2-1)^{-1}$), $X_{i_0} := \{\sum_{k=1}^{i_0+1} x_k t^k\}$, $g_{i_0}(x) := n(x) a(t^{i_0})$, $g_{j_0}^{\mathfrak{b}}(y) := g_{\mathfrak{b},f}^{-1} n(y) a(t^{j_0})$, $f_f := \mathbf{1}_{Z(\AAf_f) K_0(Q_0)\operatorname{diag}(h,1)K_0(Q_0)}$, and
+\[
+f_\infty := \sum_{\beta \in \F_q} \mathbf{1}_{J_\infty^{(2)} \mathfrak{w} a(-\lc(h)^{-1} t^{-\ell_\infty}(1+\beta t)) J_\infty^{(2)}}.
+\]
+For every $\ell_\infty \ge 0$ and $k_L, k_R \in J_\infty^{(2)}$, writing $\alpha = -\lc(h)^{-1} t^{-\ell_\infty}(1+\beta t)$, the $(2,1)$-entry of $k_L \mathfrak{w} a(\alpha) k_R$ lies in $\alpha(1 + t^2 \OO_\infty)$ (since $v_t(t^4 \alpha^{-1}) = 4 + \ell_\infty \ge 4$), while the Bruhat coordinates $u_1, u_2$ lie in $t^2 \OO_\infty$. Hence each summand equals $N(t^2\OO_\infty)\mathfrak{w}a(\alpha(1+t^2\OO_\infty))N(t^2\OO_\infty)$, has Bruhat volume $\frac{q}{q+1} q^{\ell_\infty} q^{-4} \frac{1}{(q-1)q} = \vol(J_\infty^{(2)}) q^{\ell_\infty}$, and misses $B(F)$.
+
+Form $\Phi_{i_0}(g) := \sum_{x \in X_{i_0}} \overline{c_x} \sum_{\gamma \in Z(F)\backslash G(F)} \mathbf{1}_{Z(\AAf_f)K_0(Q_0) \times g_{i_0}(x)J_\infty^{(2)}}(\gamma g)$ with coefficients $c_x := \sum_{m \in \Vset_{i_0+1}\setminus\{0\}} a_m \overline{\psi_\infty(mx)}$ ($\|c\|_2^2 = q^{i_0+1}\|a\|_2^2$), and analogously $\Phi_{j_0}^{\mathfrak{b}}$ with $g_{j_0}^{\mathfrak{b}}(y)$ and $b_n$.
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Geometric side.} Because $(h, Q_0) = 1$, at $v \mid r_0$ and $v \mid s_0$ we have $h \in \OO_v^\times$, forcing $\tilde{C} = r_0 s_0 c$ with $(c, r_0) = 1$ and $e \equiv c \pmod{r_0}$; at $v \nmid Q_0$, $M_v \in \GL_2(\OO_v)\operatorname{diag}(h,1)\GL_2(\OO_v) \iff M_v \in \Mat_2(\OO_v)$ (since $\det M_v = \varepsilon h$), and $A_{11} + s_0 A_{12} = -s_0 c x_1 \in \OO_v$, $A_{22} = r_0 s_0 c x_2 \in \OO_v$ force $x_1 = a/(s_0 c) + \delta_1$, $x_2 = e/(r_0 s_0 c) + \delta_2$ ($\delta_1, \delta_2 \in \OO_v$) with $a e \equiv -\varepsilon h \pmod{s_0 c}$. At $\infty$, matching $-\lc(h)^{-1}t^{-\ell_\infty}(1+\beta t)(1+t^2\OO_\infty)$ forces $\deg c = d_c$ and $\varepsilon = -1$, so $a e \equiv h \pmod{s_0 c}$. Setting $e \equiv r_0 e' \pmod{s_0 c}$ and $a' := r_0 a \pmod{s_0 c}$ gives $a' e' \equiv h \pmod{s_0 c}$ and phase $e_{r_0}(n\overline{s_0}) e_{s_0 c}(m\overline{r_0}a' + n e')$. The constraints $r_1 - x \in t^{i_0+2}\OO_\infty$ and $r_2 + y \in t^{j_0+2}\OO_\infty$ uniquely pin $(x,y) \in X_{i_0} \times X_{j_0}$ (since $\deg a < \deg(s_0 c)$ and $\deg e < \deg(r_0 s_0 c)$), giving
+\[
+\langle R(f)\Phi_{j_0}^{\mathfrak{b}}, \Phi_{i_0}\rangle
+= \vol(K_0(Q_0))^2 \vol(J_\infty^{(2)})^2 \sum_{m,n} \overline{a_m} b_n\, \mathcal{U}(m, n; h, d_c).
+\]
+\item \emph{Spectral bound.} Since $m \ne 0$, $\sum_{x \in X_{i_0}} \overline{c_x} = 0$, annihilating all 1D determinant characters (including at $i_0 = 0$). By Drinfeld--Lafforgue ($\theta = 0$)~\cite{Drinfeld1983,Lafforgue2002} at $v \mid h$ (as $(h, Q_0)=1$), $\|R(f_f)|_{\perp\mathrm{1D}}\|_{\mathrm{op}} \le \vol(K_0(Q_0))\tau(h)q^{n_h/2}$. At $\infty$, every summand of $f_\infty$ sits inside $K_\infty a(t^{-\ell_\infty}) K_\infty$ and has volume $\vol(J_\infty^{(2)}) q^{\ell_\infty}$; by Cowling--Haagerup--Howe and the Harish-Chandra $\Xi$-function bound $\Xi(a(t^{-\ell_\infty})) \le (\ell_\infty + 1) q^{-\ell_\infty/2}$ for tempered $\pi_\infty$, using $\vol(J_\infty^{(2)})[K_\infty:J_\infty^{(2)}] = 1$ gives $\|R(f_\infty)|_{\perp\mathrm{1D}}\|_{\mathrm{op}} \le q(\ell_\infty + 1) q^{\ell_\infty/2}$.
+\item \emph{Gram matrix.} For $M_{x,y} = \#\{\gamma \in \Gamma_0(Q_0) : g_{i_0}(y)^{-1}\gamma g_{i_0}(x) \in J_\infty^{(2)}\}$, $c = 0$ gives $1$ pair ($a=d=1, b=0, y=x$). For $c \ne 0$, $Q_0 \mid c$ and $\deg c \le i_0 - 2$: scaling fixes $cx + d \in 1 + t^2\OO_\infty$ (determining $d$ uniquely), $\det\gamma = \varepsilon \in \F_q^\times$ and $a - cy \in 1 + t^2\OO_\infty$ determine $a$ uniquely ($\deg a < \deg c$ when $\deg c \ge 1$; $a = \varepsilon, b = 0$ when $c = 1$), $b = (ad-\varepsilon)/c$ is unique, and $y$ is pinned mod $t^{i_0+2}$. Thus $\sum_y M_{x,y} \le 1 + \sum_{r'=0}^{i_0-2-d_{\mathrm{lev}}}(q-1)q^{r'} \le q^{(i_0 - d_{\mathrm{lev}})_+}$ (and $= 1$ when $i_0 < d_{\mathrm{lev}} + 2$). Right-multiplication by $g_{\mathfrak{b},f}^{-1}$ is unitary, so $\|\Phi_{j_0}^{\mathfrak{b}}\|_2$ obeys the symmetric bound with $j_0$.
+\end{itemize}
+Applying Cauchy--Schwarz, dividing by $\vol(K_0(Q_0))^2 \vol(J_\infty^{(2)})^2$, and using $(\ell_\infty + n_h + i_0 + j_0)/2 = d_{\mathrm{mod}}$ gives
+\begin{equation}
+\label{eq:unfilt-bound}
+\|\mathcal{U}(\cdot,\cdot; h, d_c)\|_{2 \to 2}
+\;\le\; q^5(q^2-1)(1+\ell_\infty)\tau(h)\,q^{\,d_{\mathrm{mod}} + \frac{(i_0 - d_{\mathrm{lev}})_+ + (j_0 - d_{\mathrm{lev}})_+}{2}}.
+\end{equation}
+
+\emph{Repaired M\"obius removal to obtain $\Kl_{s_0 c}(m\overline{r_0}, h n)$.}
+Observe that when $(a', s_0 c) = 1$, $a' e' \equiv h \pmod{s_0 c}$ gives $e' \equiv h \overline{a'} \pmod{s_0 c}$ and $e_{s_0 c}(m\overline{r_0} a' + n e') = e_{s_0 c}(m\overline{r_0} a' + h n \overline{a'})$, producing $\Kl_{s_0 c}(m\overline{r_0}, h n)$ (whereas enforcing $(e', s_0 c) = 1$ would instead produce $\Kl_{s_0 c}(m\overline{r_0} h, n)$, which differs from $\Kl_{s_0 c}(m\overline{r_0}, h n)$ whenever a prime $\pi$ satisfies $\pi^2 \mid s_0 c$, $\pi \mid (m, h)$, $\pi \nmid n$; e.g.\ $\Kl_{T^2}(T^2, 1) = 0 \ne q\Kl_T(1,1) = \Kl_{T^2}(T, T)$).
+
+Insert $\mathbf{1}_{(a', s_0 c) = 1} = \sum_{b_0 \mid (a', s_0 c)} \mu(b_0)$ (over monic $b_0$). Whenever $b_0 \mid (a', s_0 c)$ and $a' e' \equiv h \pmod{s_0 c}$, we have $b_0 \mid h$; since $(h, Q_0) = 1$, this forces $(b_0, Q_0) = 1$ and $b_0 \mid (c, h)$. Writing $a' = b_0 a_0$, $c = b_0 c'$, $h = b_0 h'$, the variable $e'$ runs over $e_0 + s_0 c' u$ ($e_0 \bmod s_0 c'$, $u \bmod b_0$), and summing $e_{s_0 c}(n(e_0 + s_0 c' u)) = e_{s_0 c}(n e_0) e_{b_0}(n u)$ over $u \bmod b_0$ yields $|b_0|\mathbf{1}_{b_0 \mid n}$. Setting $n = b_0 n'$ (which is empty if $\deg b_0 > j_0$), we obtain the exact identity
+\[
+\begin{aligned}
+\sum_{\substack{c \in \Mset_{d_c} \\ (c,r_0)=1}} e_{r_0}(n\overline{s_0}) \Kl_{s_0 c}(m\overline{r_0}, h n)
+&= \sum_{\substack{b_0 \in \Mset,\; b_0 \mid h \\ \deg b_0 \le \min(d_c, j_0)}}
+\mu(b_0)\, |b_0|\,\mathbf{1}_{b_0 \mid n}\, e_{r_0}\bigl((b_0 - 1)n'\overline{s_0}\bigr) \\
+&\qquad\qquad \times \mathcal{U}\!\left(m, \frac{n}{b_0};\, \frac{h}{b_0},\, d_c - \deg b_0\right).
+\end{aligned}
+\]
+For each fixed $b_0$, the factor $e_{r_0}((b_0-1)n'\overline{s_0})$ is a column-diagonal unitary phase (preserving $\|\cdot\|_{2\to 2}$), and the shifts $(d_{\mathrm{mod}}, i_0, j_0, n_h) \mapsto (d_{\mathrm{mod}} - \deg b_0, i_0, j_0 - \deg b_0, n_h - \deg b_0)$ preserve $\ell_\infty$ identically while multiplying~\eqref{eq:unfilt-bound} by
+\[
+|b_0|\, q^{-\deg b_0 + \frac{(j_0 - \deg b_0 - d_{\mathrm{lev}})_+ - (j_0 - d_{\mathrm{lev}})_+}{2}} \;\le\; 1.
+\]
+Summing over at most $\tau(h)$ divisors $b_0 \mid h$ by the triangle inequality (and noting $e_{r_0}(n\overline{s_0})$ is unitary on the left-hand side) yields the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:kuz-q0}]
+Partition $\Vset_i \setminus \{0\} = \bigsqcup_{i_0=0}^{i-1}\bigsqcup_{c_m\in\F_q^\times} c_m \Mset_{i_0}$ and $\Vset_j \setminus \{0\} = \bigsqcup_{j_0=0}^{j-1}\allowbreak\bigsqcup_{c_n\in\F_q^\times} c_n \Mset_{j_0}$ into $(q-1)^2 ij$ blocks. Apply Lemma~\ref{lem:kuz-pos} to blocks with $k_0 > 0$ and Lemma~\ref{lem:kuz-neg} to blocks with $k_0 \le 0$ (noting $\tau(h)^2 \le q^{O_q(n_h/\log(n_h+2))}$ and $1 + \ell_\infty \le 1 + 2 d_{\mathrm{mod}}$). For every $0 \le i_0 \le i$ and $0 \le j_0 \le j$, writing $\mathcal{T}_0 := \max(1, q^{(i_0+j_0+n_h)/2 - d_{\mathrm{mod}}})$,
+\[
+\mathcal{T}_0^{-2}\bigl(\mathcal{T}_0^2 + q^{i_0 - d_{\mathrm{lev}}}\bigr)\bigl(\mathcal{T}_0^2 + q^{j_0 - d_{\mathrm{lev}}}\bigr)
+= \mathcal{T}_0^2 + q^{i_0 - d_{\mathrm{lev}}} + q^{j_0 - d_{\mathrm{lev}}}
++ q^{-2 d_{\mathrm{lev}}}\min\!\bigl(q^{i_0+j_0},\, q^{2 d_{\mathrm{mod}} - n_h}\bigr)
+\]
+has all four terms nondecreasing in $(i_0, j_0)$. Summing over all $(q-1)^2 i j$ blocks by the triangle inequality completes the proof. (At the degenerate boundary $d_c = d_{s_0} = d_{r_0} = 0$, $d_{\mathrm{mod}} = 0$ and $\Kl_1 = 1$, whose operator norm $\sqrt{(q^i-1)(q^j-1)} \le q^{(i+j)/2} \le q^{d_{\mathrm{mod}}}\mathcal{T}$ satisfies~\eqref{eq:kuz-q0} trivially.)
+\end{proof}
+
+\begin{remark}[Necessity of $q$-dependence {\textup{[T][N]}}]
+\label{rem:kuz-q-dep}
+At $r_0 = 1, s_0 = T, d_c = 1, i = j = 1, h = 1$ ($d_{\mathrm{mod}} = 2$, $k_0 = -2$), every entry of the $(q-1)\times(q-1)$ matrix $\sum_{c \in \Mset_1} \Kl_{Tc}(m, n)$ equals $q^2 - 1$ for $q \in \{3, 5, 7, 9\}$ (for instance, at $q=3$: $\Kl_{T^2}(1,1) + \Kl_T(1,1)^2 + \Kl_T(1,1)^2 = 6 + 1 + 1 = 8$; at $q=5$: $10 + 14 = 24$; at $q=7$: $14 + 34 = 48$). Thus the spectral norm is $(q-1)(q^2-1)$ while the un-constant RHS of~\eqref{eq:kuz-q0} is $2 q^2$, giving ratio $\frac{(q-1)(q^2-1)}{2q^2} \sim \frac{q}{2}$ ($0.8889$ at $q=3$, $3.9506$ at $q=9$). Hence the dependence of the implied constant on $q$ in Theorem~\ref{thm:kuz-q0} is genuinely necessary.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:branch1-rigidity} (Cartier-Kernel Rigidity) and 134-Field Threshold Map}
+\label{sec:branch1}
+
+\begin{proof}[Proof of Theorem~\ref{thm:branch1-rigidity}]
+\emph{Part~\textup{(i)}.} By bilinearity of $W$,
+\[
+W\bigl(ED, (C - ED_* z^p)\mathfrak{R}\bigr) - W(ED, C\mathfrak{R})
+= -z^p W(ED, E\mathfrak{R}D_*)
+= -z^p E^2 W(D, \mathfrak{R}D_*).
+\]
+Since $c_* \ge 1$ includes $z = 1 \in \Vset_{c_*}$ and $E \ne 0$, this vanishes identically iff $W(D, \mathfrak{R}D_*) = D^2(\mathfrak{R}D_*/D)' = 0$, iff $\mathfrak{R}D_*/D \in \F_q(T)^p$. For every monic irreducible $\pi$, this is equivalent to $v_\pi(\mathfrak{R}) + v_\pi(D_*) - v_\pi(D) \equiv 0 \pmod p$. Because $D$ is squarefree ($v_\pi(D) \in \{0,1\}$) and $(D, \mathfrak{R}) = 1$, every $\pi \mid D$ has $v_\pi(\mathfrak{R}) = 0$ and $v_\pi(D_*) \equiv 1 \pmod p$; since $v_\pi(D_*) \ge 0$, this forces $v_\pi(D_*) \ge 1$, i.e., $D \mid D_*$, and hence $\mathfrak{R}D_*/D \in \F_q[T] \cap \F_q(T)^p = \F_q[T]^p$. For every $\pi \mid \mathfrak{R}$ (so $\pi \nmid D$), $v_\pi(D_*) \equiv -e_\pi \pmod p$, whose uniquely minimal nonnegative solution is $(-e_\pi) \bmod p \in \{0,\dots,p-1\}$. Setting $e_\pi = 1$ gives $D_* = D \mathfrak{R}^{p-1}$. (If $D$ is non-squarefree, e.g.\ $D = T^p$, or if $(D,\mathfrak{R}) > 1$, e.g.\ $D = \mathfrak{R} = T$, then $D \mid D_*$ fails.)
+
+\emph{Cartier residue criterion.} Let $B$ be monic squarefree and $F_0 \in \F_q[T]$. Then $\Car(F_0/B^2) = 0$ iff $F_0/B^2 = G'$ for some $G \in \F_q(T)$, which requires $\Res_\alpha((F_0/B^2)\,dT) = 0$ at every root $\alpha$ of $B$ in $\overline{\F}_q$. Expanding $B(T) = B'(\alpha)(T-\alpha) + \frac{1}{2}B''(\alpha)(T-\alpha)^2 + \cdots$ (valid for odd $p \ge 3$) yields $B(T)^{-2} = B'(\alpha)^{-2}(T-\alpha)^{-2}(1 - \frac{B''(\alpha)}{B'(\alpha)}(T-\alpha) + \cdots)$, so vanishing residue is equivalent to $B' F_0' \equiv B'' F_0 \pmod B$. When $F_0 = Q_1^j Z$ with $(Q_1, B) = (Z, B) = 1$, this becomes
+\begin{equation}
+\label{eq:car-log}
+\frac{Z'}{Z} \;\equiv\; \frac{B''}{B'} - j\,\frac{Q_1'}{Q_1} \pmod B.
+\end{equation}
+
+\emph{Part~\textup{(ii)}.} Direct differentiation with $-(p-k) \equiv k \pmod p$ gives $W(B, C\mathfrak{R}_0^k) = \mathfrak{R}_0^{k-1} K_k$ ($1 \le k \le p$) and $W(ED_*, C_z) = W(B\mathfrak{R}_0^{p-k}, C) = \mathfrak{R}_0^{p-k-1} K_k$ ($1 \le k \le p-1$), where $K_k = B(C'\mathfrak{R}_0 + k C\mathfrak{R}_0') - B' C\mathfrak{R}_0$. Since $W(B, U)/B^2 = (U/B)'$ always lies in $\ker\Car$, we have $\Car(\mathfrak{R}_0^{k-1} K_k / B^2) = 0$.
+\begin{itemize}[leftmargin=1.5em]
+\item For $k = 1$: $\mathfrak{R}_0^{k-1} = 1$, so $\Car(K_1/B^2) = 0$ directly.
+\item For $2 \le k \le p-1$: $j := k - 1 \in \{1,\dots,p-2\}$ is invertible in $\F_p$. If $(B, K_k) = 1$ and $\Car(K_k/B^2) = 0$, subtracting~\eqref{eq:car-log} for $j = k-1$ and $j = 0$ gives $(k-1)\mathfrak{R}_0'/\mathfrak{R}_0 \equiv 0 \pmod B$, i.e.\ $B \mid \mathfrak{R}_0'$. Since $\mathfrak{R}_0$ is nonconstant squarefree over the perfect field $\F_q$, $\mathfrak{R}_0' \ne 0$ and $\deg \mathfrak{R}_0' < \deg \mathfrak{R}_0$, so $B \nmid \mathfrak{R}_0'$ holds automatically whenever $\deg B \ge \deg \mathfrak{R}_0$.
+\item For $k = p$: $(\mathfrak{R}_0^p)' = 0$ gives $W(B, C\mathfrak{R}_0^p) = \mathfrak{R}_0^p W(B, C)$ and $D_* = D$, so $z^p$ multiplies $W(ED, ED z^p) = 0$ and drops out.
+\end{itemize}
+
+\emph{Part~\textup{(iii)}.} Fix a monic irreducible $\pi \mid Q$. Since $(Q, B) = 1$, expand $U/B = \sum_{s \ge 0} c_s \pi^s$ in the completion $\F_q[T]_\pi \cong \F_{|\pi|}[[\pi]]$ using the unique Teichm\"uller subfield $\F_{|\pi|} \hookrightarrow \F_q[T]_\pi$ (every $c_s \in \F_{|\pi|}$ satisfies $c_s^{|\pi|} = c_s$, hence $c_s' = 0$). Differentiating gives
+\[
+\frac{(U/B)'}{\pi'} = c_1 + 2 c_2 \pi + \cdots + (p-1) c_{p-1} \pi^{p-2} + p c_p \pi^{p-1} + \cdots.
+\]
+Because $\pi$ is irreducible over the perfect field $\F_q$, $\pi' \not\equiv 0 \pmod \pi$. For $1 \le k \le p-1$, since $1, \dots, k \in \F_p^\times$, we have $\pi^k \mid W(B, U) \iff \pi^k \mid (U/B)' \iff c_1 = \cdots = c_k = 0$. By CRT across $\pi \mid Q$, when $d_U \ge (k+1)\deg Q$, every tuple $(c_0, c_1, \dots, c_k) \in \prod_{\pi\mid Q}(\F_{|\pi|}^\times \times \F_{|\pi|}^k)$ has exact count $q^{d_U - (k+1)\deg Q}$ of monic lifts $U \in \Mset_{d_U}$; since $\#\{U \in \Mset_{d_U} : (U,Q)=1\} = q^{d_U}\prod_{\pi\mid Q}(1 - |\pi|^{-1})$, the exact proportion with $Q^k \mid W(B, U)$ is $|Q|^{-k}$. (For $d_U = k\deg Q$, the leading-coefficient constraint breaks exactness; e.g.\ $p=5, Q=T, k=1, d_U=1$ gives $1/4 \ne 1/5$.)
+
+For $1 \le k \le p-2$, $K_1 = W(B,U)/Q^k$ obeys $\Car(Q^k K_1/B^2) = 0$; by~\eqref{eq:car-log}, if $(B, K_1) = 1$ then $\Car(K_1/B^2) = 0 \iff B \mid Q'$, impossible whenever $\deg B \ge \deg Q$. For $k = p-1$, $c_1 = \cdots = c_{p-1} = 0$ and the $\pi^{p-1}$-coefficient $p c_p = 0$ vanishes automatically, so $\pi^p \mid (U/B)' \iff \pi^p \mid W(B, U)$, and $U/B \equiv c_0 \pmod{\pi^p}$ with $c_0 \in \F_{|\pi|}^\times = (\F_{|\pi|}^\times)^p$ (writing $c_0 = c_\pi^p$). Since $\Car(Q^p K_1/B^2) = Q \Car(K_1/B^2)$, we have $\Car(K_1/B^2) = 0$ identically. (If $Q$ is non-squarefree, e.g.\ $Q = T^2$ over $\F_3$ and $U = B(1 + T^5)$, then $Q^{p-1} = T^4 \mid W(B,U)$ while $T^5 \nmid W(B,U)$.)
+\end{proof}
+
+\subsection{Why \texorpdfstring{$r_{\max} = m/(p-1)$}{r\_max = m/(p-1)} locks all \texorpdfstring{$p^e$}{p\^{}e}-Cartier towers, \texorpdfstring{$Q^p \mid K$}{Q\^{}p | K} fusions, and \texorpdfstring{$134$}{134} odd fields}
+
+In~\cite{Chen2026} (\texttt{sec:row-multiple}), combining the orbit-deletion ceiling $s_D + (p-1)r_{\mathfrak{R}} < m$ (Theorem~\ref{thm:branch1-rigidity}(i)) with the multiplicative mixing floor $r_{\mathfrak{R}} > \Delta$ (which requires $\mathfrak{R}$-independence of $f_{E,D}(z)$, locked to $k = 1$ by Theorem~\ref{thm:branch1-rigidity}(ii)) produces $r_{\max} = m/(p-1)$. None of the standard extensions escapes this wall:
+\begin{itemize}[leftmargin=2.2em]
+\item \emph{Higher Hasse--Schmidt / $p^e$-Cartier towers ($e \ge 2$) {\textup{[T][X]}}:} By Lucas's theorem, $\bigcap_{j=1}^{p^e-1} \ker(D_j) = \F_q[T^{p^e}]$, forcing $D_* = D \mathfrak{R}^{p^e-1}$ and shrinking the ceiling to $m/(p^e-1)$. Boosting $\mathfrak{R} = \mathfrak{R}_0^k$ beats $m/(p-1)$ iff $k \ge p^e - p + 2$; no such $k \le p^e - 1$ satisfies $p \mid (k-1)$, so $\mathfrak{R}_0^{k-1}$ couples nontrivially into~$\Car$.
+\item \emph{$Q^p \mid K$ fused inside \texttt{prop:odd-variance} {\textup{[T][X]}}:} With $s_D = 0$, $a_P = m/(p-1)$, $l = \deg Q$, $d_1 = m + a_P - pl$, $a_1 = a_P - l$, $\tau_{\mathrm{new}} = \Delta - a_P - l$, we get $d_1 - v - 3a_1 - 2\tau_{\mathrm{new}} = (1 - 4v + u) - (p-5)l$ (zero gain at $p=5$, strictly worse for $p \ge 7$). For $U = C\mathfrak{R}_0^k$, $a = r_0$ cancels identically back to $1 - 4v + u$.
+\item \emph{Parseval floor on Hayes mixing {\textup{[T][X]}}:} For $\nu = N_p^{-1}\mathbf{1}_{\Pset_r \bmod E}$ ($N_p = |\Pset_r|$), Parseval on $G_E = (\F_q[T]/E)^\times$ forces $\max_{\chi \ne 1} |\widehat{\nu}(\chi)|^2 \ge \frac{|G_E|/N_p - 1}{|G_E| - 1}$ ($0.092683$ vs.\ $q^{-r} = 0.04$ on $\F_5[T], \deg E = 3, r = 2$; $0.324895$ vs.\ $0.111111$ on $\F_3[T], \deg E = 4, r = 2$), unbeatable by Weil--Deligne or Katz.
+\item \emph{Bagshaw §16 reciprocal energy {\textup{[T][X]}}:} On both $T_5^{\mathrm{surv}}(9/28)$ and $T_7^{\mathrm{surv}}(13/66)$, $\max(8v + 5u) = 11/2 < 6$ (deficit $1/2$).
+\end{itemize}
+
+Table~\ref{tab:134-fields} records the exact rational impact across the $134$ open odd fields $q < 719$ ($p \ge 5$, $q \ne 625$; note $625 = 5^4 > 433 > \exp(\Psi(3/8, 17/40)) \in (432, 433)$ is already closed by Branch~I, and at $p = 3$, Branch~I $\{3v - u < 1\}$ covers $\Delta_{\mathrm{rem}}$ with exact leftover area $0$, whereas Branch~II $\{4v - u < 1\}$ leaves the full triangle of area $1/231$). Crucially, $v_{\mathrm{BI}}(1/3) = (p+1)/(3p) > 3/8 \iff p \in \{3, 5, 7\}$, so imposing $u \ge 3/8$ for $p \ge 11$ depends on the separate excision of~\cite[Remark~5.3]{Chen2026}; without $u \ge 3/8$, uniform $r = 3/7$ closes only $63/134$ fields, whereas $r = 1/2$ closes all $134/134$ unconditionally.
+
+\begin{table}[ht]
+\centering
+\caption{Exact \texttt{Fraction}-certified closure map across the $134$ open odd fields $q < 719$ ($125$ primes, $9$ proper powers: $25, 49, 121, 125, 169, 289, 343, 361, 529$).}
+\label{tab:134-fields}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Rule for $r_{\max}/m$} & \textbf{$u \ge 3/8$?} & \textbf{Closed / 134} & \textbf{Primes} & \textbf{Proper powers} \\
+\midrule
+Branch I: $1/(p-1)$ & Yes & $0$ & $0$ & $\emptyset$ \\
+$\SMob$: $(2p-1)/((p-1)(2p-3))$ & Yes & $0$ & $0$ & $\emptyset$ \\
+Branch I $+ 0.05$ & Yes & $0$ & $0$ & $\emptyset$ \\
+Branch I $+ 0.10$ & Yes & $5$ & $5$ & $\emptyset$ \\
+$L < l$: $1/(p-2)$ & Yes & $0$ & $0$ & $\emptyset$ \\
+Diagonal wall: $(p-2)/((p-1)(p-3))$ & Yes & $0$ & $0$ & $\emptyset$ \\
+Uniform $r = 1/4$ & Yes & $45$ & $44$ & $\{529\}$ \\
+Uniform $r = 1/3$ & Yes & $58$ & $56$ & $\{361, 529\}$ \\
+Uniform $r = 3/7$ & Yes & $134$ & $125$ & all $9$ \\
+Uniform $r = 3/7$ & No & $63$ & $60$ & $\{343, 361, 529\}$ \\
+Uniform $r = 1/2$ & No & $134$ & $125$ & all $9$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Proof of Theorem~\ref{thm:smob} (\texorpdfstring{$\SMob$}{S\_Mob}) and Corollary~\ref{cor:smob-wedge}}
+\label{sec:smob}
+
+\begin{proof}[Proof of Theorem~\ref{thm:smob}]
+\emph{Step 1: Congruence parametrization modulo $Q_2^p \pi_*^2$.}
+First assume $\pi_* \nmid Q_2$. For each prime $\pi \mid Q_2$ (recall $\pi \nmid DPJh$), set $E_t := E_0 + J t_2$ and $C_t := C_0 + \lambda A t_2$, so $J C_t - \lambda E_t A = h$ implies $\pi \nmid (E_t, C_t)$. If $\pi \mid E_t$ then $\pi^p \mid K(t_2)$ forces $\pi^p \mid E_t$, i.e.\ $t_2 \equiv -E_0/J \pmod{\pi^p}$ (labeled $f = \infty$). Otherwise $\pi^p \mid W(E_t D, C_t P) \iff (C_t P)/(E_t D) \equiv f^p \pmod{\pi^p}$ for a unique $f \in \F_q[T]/(\pi)$. Solving for $t_2$ yields the bijection $t_2 \equiv M(f^p) \pmod{\pi^p}$ for $f \in \PP^1(\F_q[T]/\pi)\setminus\{f_0\}$, where
+\[
+M(z) := -\frac{E_0}{J} + \frac{h P}{J^2 D}(z - \alpha)^{-1},
+\qquad
+\alpha := \frac{\lambda A P}{J D},
+\qquad
+\alpha' = \frac{\lambda \mathfrak{H}}{(JD)^2},
+\]
+and $f_0 \in \F_q[T]/\pi$ satisfies $f_0^p \equiv \alpha \pmod\pi$ (excluded since $h P \not\equiv 0 \pmod\pi$). Thus $Q_2^p \mid K(t_2)$ consists of exactly $q^l$ classes mod $Q_2^p$.
+
+At $\pi_*$, expanding $K(t_2) = D P W(E_t, C_t) + E_t C_t W(D, P)$ shows the coefficient of $t_2'$ is $D P(\lambda E_t A - J C_t) = -D P h$. Hence $K(t_0 + \pi_* v) \equiv K(t_0) - D P h \pi_*' v \pmod{\pi_*}$; because $-D P h \pi_*'$ is a unit mod $\pi_*$ (note $\pi_* \nmid J$ is not even required here), each $t_0 \in \Vset_{d_*}$ yields a unique $v \in \Vset_{d_*}$, so $\pi_* \mid K(t_2)$ is a disjoint union of exactly $q^{d_*}$ residue classes $t_2 \equiv t_*(t_0) \pmod{\pi_*^2}$.
+
+If $p l + 2 d_* \le \Delta$, every residue class mod $Q_2^p \pi_*^2$ occurs $q^{\Delta - pl - 2d_*}$ times in $\Mset_\Delta$, so the probability is identically $q^{-d_*}$. Otherwise set $L := p l + 2 d_* - \Delta \ge 1$. Monic orthogonality $\mathbf{1}_{t_2 \equiv t_{\mathrm{cls}} \pmod{Q_2^p \pi_*^2}}$ on $t_2 = T^\Delta + u$ ($u \in \Vset_\Delta$) together with CRT gives
+\begin{equation}
+\label{eq:smob-fourier}
+\begin{aligned}
+q^{(p-1)l}\mathbb{P}_{t_2\in\Mset_\Delta}[Q_2^p \pi_* \mid K(t_2)]
+&= q^{-d_*} + q^{-l-2d_*} \sum_{0 \ne r \in \Vset_L}
+\Bigl(\sum_{t_0 \in \Vset_{d_*}} e_{\pi_*^2}\bigl(r U_*(T^\Delta - t_*(t_0))\bigr)\Bigr) \\
+&\qquad\qquad \times e_{Q_2^p}\bigl(r U_{Q_2}(T^\Delta + E_0/J)\bigr)
+\prod_{\pi \mid Q_2} \SMob(\pi; r_\pi),
+\end{aligned}
+\end{equation}
+where $U_{Q_2} \equiv \pi_*^{-2} \pmod{Q_2^p}$, $U_\pi \equiv (Q_2/\pi)^{-p} \pmod{\pi^p}$, $r_\pi := -U_\pi U_{Q_2} r h P/(J^2 D) \bmod \pi^p$, and (setting $a := -\alpha$, $Q := |\pi| = q^{\deg \pi}$, $\F_Q := \F_q[T]/(\pi)$)
+\[
+\SMob(\pi; r_\pi) := 1 + \sum_{\substack{f \in \F_Q \\ f^p \not\equiv -a \bmod \pi}}
+e_{\pi^p}\!\left(\frac{r_\pi}{f^p + a}\right).
+\]
+
+\emph{Step 2: Exact reduction to a degree-$\le p-1$ Weil--Carlitz--Uchiyama sum.}
+Suppose $\pi \nmid \mathfrak{H}$, so $a' = -\alpha' \not\equiv 0 \pmod\pi$. Embed $\F_Q$ uniquely into the completion $\F_q[T]_\pi \cong \F_Q[[\pi]]$ via Teichm\"uller lifts (every $c \in \F_Q$ satisfies $c^Q = c$, hence $c' = 0$). Since $(\tilde{f} + \pi g)^p \equiv \tilde{f}^p \pmod{\pi^p}$, we may restrict $f$ to $\F_Q$. Write $a = a_{(0)} + \pi\delta$ with $a_{(0)} \in \F_Q$ and $\delta = \sum_{s \ge 0} a_{(s+1)}\pi^s \in \F_Q[[\pi]]$; differentiating gives $a_{(1)} = a'/\pi' \bmod \pi \in \F_Q^\times$. Choose $f_0 \in \F_Q$ with $f_0^p = -a_{(0)}$, and substitute $y := (f - f_0)^{-p}$ (a bijection $\F_Q\setminus\{f_0\} \xrightarrow{\sim} \F_Q^\times$, with $f = \infty$ corresponding to $y = 0$). Expanding $(f^p + a)^{-1} = y/(1 + \pi\delta y) \equiv \sum_{j=0}^{p-1} (-1)^j \pi^j \delta^j y^{j+1} \pmod{\pi^p}$ and applying the residue theorem
+\[
+e_{\pi^p}(Z) = \psi_0\bigl(-\Res_\infty((Z/\pi^p)\,dT)\bigr)
+= \psi_0\bigl(+\Res_\pi((Z/\pi^p)\,dT)\bigr)
+= \psi_p\Bigl(\Tr_{\F_Q/\F_p}\bigl([\pi^{p-1}](Z/\pi')\bigr)\Bigr)
+\]
+(writing $\tilde{\psi}_0 := \psi_p \circ \Tr_{\F_Q/\F_p}$ and $u := r_\pi/\pi' \in \F_Q[[\pi]]/(\pi^p)$) gives the exact identity
+\begin{equation}
+\label{eq:smob-exact}
+\SMob(\pi; r_\pi)
+= \sum_{y \in \F_Q} \tilde{\psi}_0\!\Bigl(\underbrace{(b_0 + b_{p-1}^{1/p})}_{\tilde{b}_0} y + b_1 y^2 + \cdots + b_{p-2} y^{p-1}\Bigr),
+\qquad
+b_j := (-1)^j [\pi^{p-1-j}](u \delta^j) \in \F_Q,
+\end{equation}
+using $\Tr_{\F_Q/\F_p}(b_{p-1} y^p) = \Tr_{\F_Q/\F_p}(b_{p-1}^{1/p} y)$ (valid for all $q = p^{f_0}$). Since every degree $1 \le \deg \le p - 1$ is coprime to $p$, the Weil--Carlitz--Uchiyama bound~\cite{Weil1948,CarlitzUchiyama1957} gives:
+\begin{itemize}[leftmargin=1.5em]
+\item If $(\tilde{b}_0, b_1, \dots, b_{p-2}) \ne 0$, then $|\SMob(\pi; r_\pi)| \le (p-2)\sqrt{Q}$ (and $= 0$ if $b_1 = \cdots = b_{p-2} = 0$, $\tilde{b}_0 \ne 0$).
+\item If $v_\pi(r_\pi) = k \in \{1,\dots,p-1\}$, then $b_{p-1} = \cdots = b_{p-k} = 0$ and $b_{p-1-k} = (-1)^{p-1-k} c_k a_{(1)}^{p-1-k} \ne 0$ (where $u = c_k \pi^k + \cdots$), giving $|\SMob(\pi; r_\pi)| \le (p-1-k)\sqrt{Q}$ (and $= 0$ for $k = p-1$).
+\end{itemize}
+
+\emph{Step 3: Degenerate kernel identity and $Q_2$-averaging.}
+Write $w := r_\pi/a' = u/(d(\pi\delta)/d\pi) = \sum_{s=0}^{p-1} w_s \pi^s \in \F_Q[[\pi]]/(\pi^p)$. For the constant term $w_0 \in \F_Q$ and any $0 \le j \le p-2$, $w_0 (d(\pi\delta)/d\pi)\delta^j = \frac{w_0}{j+1}\pi^{-j}\frac{d((\pi\delta)^{j+1})}{d\pi}$ has zero $[\pi^{p-1-j}]$-coefficient (a formal derivative has no $\pi^{p-1}$ term), while for $j = p-1$ (odd $p$) it contributes $b_{p-1} = w_0 a_{(1)}^p$. Applying induction on $s = 1, \dots, p-2$ with $j = p - 1 - s \in \{1, \dots, p-2\}$ yields $b_j = (-1)^j w_s a_{(1)}^{j+1}$ for $\tilde{w} = w - w_0$. Thus $b_1 = \cdots = b_{p-2} = 0 \iff w_1 = \cdots = w_{p-2} = 0 \iff (r_\pi/a')' \equiv 0 \pmod{\pi^{p-2}}$. Because $r_\pi/a' \equiv \lambda^{-1}(Q_2/\pi)^{-p}\frac{r h P D}{\pi_*^2 \mathfrak{H}} \pmod{\pi^p}$ and $\lambda^{-1}(Q_2/\pi)^{-p}$ has zero derivative:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item If $|\SMob(\pi; r_\pi)| > (p-2)\sqrt{Q}$, then $\pi^{p-2} \mid W(\pi_*^2 \mathfrak{H},\, r h P D)$.
+\item If $W(\pi_*^2 \mathfrak{H},\, r h P D) = 0$ identically, then $r h P D/(\pi_*^2 \mathfrak{H}) = Z^p$ ($Z \in F^\times$). For any $\pi \mid Q_2$ with $\pi \nmid \mathfrak{H}$ and $\pi^p \nmid r$, we have $v_\pi(r) = p v_\pi(Z) = 0$, so $r_\pi/a' \equiv \lambda^{-1}(Z/(Q_2/\pi))^p \equiv c_0 \pmod{\pi^p}$ (since $\F_q$ is perfect, $\lambda^{-1} \in \F_q^p$), forcing $w_{p-1} = 0$, $b_0 = \cdots = b_{p-2} = 0$, $\tilde{b}_0 = c_0^{1/p} a_{(1)} \ne 0$, and hence $\SMob(\pi; r_\pi) = 0$ identically.
+\end{enumerate}
+
+For each $(Q_2, r)$ with $\pi_* \nmid Q_2$, partition the squarefree $Q_2 = Q_{\mathrm{bad}} Q_0 Q_S Q_3$, where $Q_{\mathrm{bad}} := (Q_2, \mathfrak{H})$, $Q_0$ collects primes $\pi \mid (Q_2/Q_{\mathrm{bad}})$ with $\pi^p \mid r$, $Q_S$ collects remaining primes with $|\SMob(\pi; r_\pi)| > (p-2)\sqrt{|\pi|}$, and $Q_3$ collects the rest. Since $\deg(D P J h) \le 4 C_{\deg} n$, only $O_{\theta, C_{\deg}}(1)$ primes in $[\theta n/2, \theta n]$ are excluded from $\Qset_l$, so $\#\Qset_l \asymp_{k,\theta} q^l/n^k$, and for any fixed divisor $G \mid Q_2$ of degree $s$ composed of $j \le k$ primes in $[\theta n/2, \theta n]$, $\mathbb{P}_{Q_2 \in \Qset_l}[G \mid Q_2] \ll_{k,\theta} n^k q^{-s}$.
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Case $W(\pi_*^2\mathfrak{H}, r h P D) \ne 0$:} Swap $r$ outside ($q^L$ choices). Since $\mathfrak{H} \ne 0$ has degree $\le 2 C_{\deg} n$, $r$ has degree $< L \le (1+2\theta)C_{\deg} n$, and $W(\pi_*^2\mathfrak{H}, r h P D) \ne 0$ has degree $O(C_{\deg} n)$, each of $Q_{\mathrm{bad}}, Q_0, Q_S$ has $O_{\theta, C_{\deg}}(1)$ choices (using~(a) and $p-2 \ge 1$). Putting $s = \deg(Q_{\mathrm{bad}} Q_0 Q_S)$, we have $|\SMob(Q_2; r)| \le (p-2)^k q^{s + (l-s)/2} = (p-2)^k q^{(l+s)/2}$ and $|\sum_{t_0}| \le q^{d_*}$. Multiplying gives
+\[
+\ll_{q,\theta,C_{\deg}} n^{O_{\theta,C_{\deg}}(1)} q^{-l - 2d_* + d_* + L + (l+s)/2 - s}
+\;\le\; n^{O_{\theta,C_{\deg}}(1)} q^{(p-1/2)l - \Delta + d_*}.
+\]
+\item \emph{Case $W(\pi_*^2\mathfrak{H}, r h P D) = 0$:} By~(b), the term vanishes unless $Q_S = Q_3 = 1$, i.e.\ $Q_2 = Q_{\mathrm{bad}} Q_0$ ($l_0 = \deg Q_0$, $l_{\mathrm{bad}} = l - l_0$). Let $H_1' \in \Mset$ be the unique monic polynomial with $v_\pi(H_1') = v_\pi(\pi_*^2 \mathfrak{H}/(hPD)) \bmod p \in \{0,\dots,p-1\}$ for all $\pi$ (independent of $Q_2, r$). Then $r = Q_0^p H_1' \tilde{Z}^p$ with $0 \ne \tilde{Z} \in \F_q[T]$ (absorbing $\F_q^\times$ into $\tilde{Z}^p$) and $\deg \tilde{Z} < (L - p l_0)/p = l_{\mathrm{bad}} + (2 d_* - \Delta)/p$, giving at most $q^{1 + l_{\mathrm{bad}} + (2 d_* - \Delta)/p}$ choices of $\tilde{Z}$ (and $0$ if $l_{\mathrm{bad}} + (2d_*-\Delta)/p \le 0$). Summing over $O_{\theta,C_{\deg}}(1)$ choices of $Q_{\mathrm{bad}}$, $\le q^{l_0}$ choices of $Q_0$, and $\tilde{Z}$, with $|\SMob(Q_2; r)| \le q^l$ and $\mathbb{P}[Q_{\mathrm{bad}} Q_0 \mid Q_2] \ll n^k q^{-l_{\mathrm{bad}}-l_0}$, gives
+\[
+\ll_{q,\theta,C_{\deg}} n^{O_{\theta,C_{\deg}}(1)} q^{-l - 2d_* + d_* + l + l_0 - (l_{\mathrm{bad}} + l_0) + 1 + l_{\mathrm{bad}} + (2d_*-\Delta)/p}
+= n^{O_{\theta,C_{\deg}}(1)} q^{-d_* + 1 + (2d_* - \Delta)/p}.
+\]
+\item \emph{Event $\pi_* \mid Q_2$:} Empty if $d_* < \theta n/2$; otherwise write $Q_2 = \pi_* Q_2'$ ($\deg Q_2' = l - d_*$, $\mathbb{P}[\pi_* \mid Q_2] \ll n^k q^{-d_*}$), use modulus $Q_2^p = (Q_2')^p \pi_*^p$ (degree $pl$, so $L' = pl - \Delta$; if $L' \le 0$ only the main term $\ll n^k q^{-d_*}$ appears), and bound $|\SMob(\pi_*)| \le q^{d_*}$ trivially. For $L' > 0$, note $\pi_*^p$ factors out of $W(\pi_*^p \mathfrak{H}, r h P D) = \pi_*^p W(\mathfrak{H}, r h P D)$; the same $W \ne 0$ and $W = 0$ arguments on $Q_2'$ yield $\ll n^{O_{\theta,C_{\deg}}(1)}(q^{-d_*} + q^{(p-1/2)l - \Delta - d_*/2} + q^{-\Delta/p})$.
+\end{itemize}
+Adding the contributions and using~\eqref{eq:smob-threshold}, $2\theta < \min(\delta'/2, \Delta/(2n))$, and $d_* > \sqrt{n}$ gives~\eqref{eq:smob-main}.
+\end{proof}
+
+\begin{remark}[Status of Corollary~\ref{cor:smob-wedge} and $\Kl_3$ provisos]
+With $a_P = m/(p-1) - \varepsilon$, $l = \frac{2m}{(p-1)(2p-3)} + 2\varepsilon$, and $r_{\SMob}(p) = \frac{2p-1}{(p-1)(2p-3)}$, the rank condition $S - 2pl > 0$ reduces to $2p^2 - 9p + 3 > 0$ (true for all odd primes $p \ge 5$, false at $p = 3$), while the $t_1 = t_2$ diagonal wall $(p-2)l < \Delta$ stops at $\frac{p-2}{(p-1)(p-3)}$ ($3/8$ at $p=5$, $5/24$ at $p=7$). On $T_5^{\mathrm{surv}}$, exact rational computation shows $T_5^{\mathrm{surv}}(5/16)$ is \emph{not} inside $\Delta_{\mathrm{ABC}} = \{5u+23v>12\}$ ($s_1$ hits $-11/84$, $s_2$ hits $-1/16$), whereas $T_5^{\mathrm{surv}}(9/28)$ lies strictly inside $\{31v + 4u > 15\}$ (min $+3/296$ on $s_1$, $+9/151$ on $s_2$), and only $T_5^{\mathrm{surv}}(3/8)$ lies inside $\Delta_{\mathrm{ABC}}$ (min $+3/44$). Even at $3/8$, the fixed-$h$ $\Kl_3$ completion provisos remain obstructed ($4\rho - 2 \ge 1/5$ and $D' - m \ge 1/5$).
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:s521} (Repaired \texttt{S5.2-1})}
+\label{sec:s521}
+
+\begin{proof}[Proof of Theorem~\ref{thm:s521}]
+For each $M \in \Mset_{r_M}$ and $A_1 \in \Mset_{x_0}$ with $(A_1, M) = 1$ (forced by $A_1 A_2 \equiv a \pmod M$ since $a \in \F_q^\times$), write $A_2 = T^{y_0} + u$ ($u \in \Vset_{y_0}$). Since $y_0 \le r_M$, monic orthogonality mod $M$ gives
+\[
+\mathbf{1}_{A_2 \equiv a \overline{A_1} \pmod M}
+= q^{-r_M} \sum_{\ell \in \Vset_{r_M}} \sum_{u \in \Vset_{y_0}}
+e_M\bigl(\ell(T^{y_0} + u - a\overline{A_1})\bigr)
+= \frac{q^{y_0}}{|M|} \sum_{\ell \in \Vset_{r_M - y_0}}
+e_M\bigl(\ell(T^{y_0} - a\overline{A_1})\bigr),
+\]
+because $[T^{-1}](\ell T^s / M) = 0$ for all $0 \le s < y_0$ holds iff $\deg \ell < r_M - y_0$. The $\ell = 0$ term equals $\frac{q^{y_0}}{|M|}\sum_{(A_1,M)=1}\alpha_{A_1}$ \emph{exactly}, cancelling the main term in~\eqref{eq:s521-main} identically. (Replacing $q^{y_0}/|M|$ by $\#\{A_2 \in \Mset_{y_0}:(A_2,M)=1\}/\varphi(M)$ introduces error $\le \frac{2^{\omega(M)}}{\varphi(M)} q^{x_0} = q^{x_0 - r_M + o_q(n)}$ per $M$, whose sum of squares over $\Mset_{r_M}$ is $\ll_{q,\varepsilon} q^{\varepsilon n + 2x_0 - r_M} \le q^{\varepsilon n + 3x_0}$ for all $x_0, r_M \ge 1$.)
+
+If $r_M = y_0$, then $\Vset_0 = \{0\}$ leaves no $\ell \ne 0$ terms and the LHS is $0$. Assume $r_M > y_0$, so $L_0 := r_M - y_0 = r_M + x_0 - n \ge 1$. Applying Cauchy--Schwarz over $\ell \in \Vset_{L_0}\setminus\{0\}$ (at most $q^{L_0}$ terms) yields
+\[
+\begin{aligned}
+\mathrm{LHS}
+&\;\le\; \frac{q^{2 y_0 + L_0}}{q^{2 r_M}}
+\sum_{0 \ne \ell \in \Vset_{L_0}}
+\sum_{M \in \Mset_{r_M}}
+\left|\sum_{\substack{A_1 \in \Mset_{x_0} \\ (A_1, M)=1}} \alpha_{A_1} e_M(-\ell a \overline{A_1})\right|^2 \\
+&\;=\; q^{n - x_0 - r_M}
+\sum_{0 \ne \ell \in \Vset_{L_0}}
+\sum_{M \in \Mset_{r_M}}
+\left|\sum_{(A_1,M)=1} \alpha_{A_1} e_M(-\ell a \overline{A_1})\right|^2.
+\end{aligned}
+\]
+Expanding the square over $A_1, A_2 \in \Mset_{x_0}$:
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Diagonal $A_1 = A_2$:} Bounded by $q^{n - x_0 - r_M} \cdot q^{r_M + x_0 - n} \cdot q^{r_M} \cdot q^{x_0} = q^{x_0 + r_M}$.
+\item \emph{Off-diagonal $A_1 \ne A_2$:} Set $G := \gcd(A_1, A_2)$ ($\deg G = g \in [0, x_0 - 1]$), $A_1 = G Q_1$, $A_2 = G Q_2$ ($(Q_1, Q_2) = 1$, $Q_1 \ne Q_2 \in \Mset_{x_0 - g}$, $\deg(Q_2 - Q_1) \le x_0 - g - 1$), and $K := G Q_1 Q_2$ ($\deg K = 2 x_0 - g$). When $q$ is even, $A_1, A_2$ are squarefree so $K$ is squarefree. For $(M, K) = 1$, consider $\frac{\ell a(Q_2 - Q_1)}{M K}$. We have
+\[
+\deg\bigl(\ell a (Q_2 - Q_1)\bigr) \le (r_M + x_0 - n - 1) + 0 + (x_0 - g - 1) = \deg(M K) - n - 2 \le \deg(M K) - 3,
+\]
+so $\Res_\infty\bigl(\frac{\ell a(Q_2-Q_1)}{MK}\,dT\bigr) = 0$ identically. By the residue theorem on $\PP^1$ (exact $\F_q[T]$ reciprocity, valid in every characteristic $p \ge 2$),
+\begin{equation}
+\label{eq:s521-recip}
+e_M\bigl(\ell a(\overline{A_1} - \overline{A_2})\bigr)
+= e_M\bigl(\ell a(Q_2 - Q_1)\overline{K}\bigr)
+= e_K\bigl(-\ell a(Q_2 - Q_1)\overline{M}\bigr)
+= e_K\bigl(\ell a(Q_1 - Q_2)\overline{M}\bigr)
+\end{equation}
+(so $e_M(\ell a(\overline{A_2}-\overline{A_1})) = e_K(\ell a(Q_2-Q_1)\overline{M})$). Put $b := \ell a(Q_1 - Q_2)$.
+\end{itemize}
+
+Fix $g \in [0, x_0 - 1]$. Applying monic orthogonality to $M \in \Mset_{r_M}$ with $(M, K) = 1$:
+\begin{itemize}[leftmargin=1.5em]
+\item If $2 x_0 - g \le r_M$: each unit residue mod $K$ occurs exactly $q^{r_M - (2x_0 - g)}$ times in $\Mset_{r_M}$, giving $\sum_{M \in \Mset_{r_M}, (M,K)=1} e_K(b \overline{M}) = q^{r_M - (2x_0 - g)} \Kl_K(b, 0)$.
+\item If $2 x_0 - g > r_M$: completing $M = T^{r_M} + u$ mod $K$ gives
+\[
+\sum_{\substack{M \in \Mset_{r_M} \\ (M,K)=1}} e_K(b\overline{M})
+= q^{r_M - (2x_0 - g)} \sum_{k \in \Vset_{2x_0 - g - r_M}} e_K(k T^{r_M})\, \Kl_K(b, -k).
+\]
+\end{itemize}
+In both cases the prefactor is $q^{n - x_0 - r_M} \cdot q^{r_M - (2x_0 - g)} = q^{n - 3x_0 + g}$.
+
+We bound the $k = 0$ (Ramanujan) and $k \ne 0$ (Kloosterman) sums uniformly for both squarefree $K$ (all $q \ge 2$) and arbitrary $K$ (odd $q \ge 3$). Let $d := \gcd(K, b)$ (for $k = 0$) or $d := \gcd(K, b, k)$ (for $k \ne 0$). Factor $d = d_\ell d_{G,Q}$ where $d_\ell := \gcd(d, \ell)$ and $d_{G,Q} := d / d_\ell$. Since $d_{G,Q} \mid (Q_1 - Q_2)$ and $(Q_1 Q_2, Q_1 - Q_2) = 1$, every prime $\pi \mid d_{G,Q}$ satisfies $\pi \nmid Q_1 Q_2$, so $v_\pi(K) = v_\pi(G)$ and $d_{G,Q} \mid G$. Further factor $d_\ell = d_G d_1 d_2$ with $d_G \mid G, d_1 \mid Q_1, d_2 \mid Q_2$ (at most $\tau_3(d_\ell)$ choices, and whenever $v_\pi(d_{G,Q}) \ge 1$ we have $v_\pi(d_1) = v_\pi(d_2) = 0$ and $v_\pi(d_G) + v_\pi(d_{G,Q}) \le v_\pi(G)$, so $d_G d_{G,Q} \mid G$ holds identically even when $G$ is non-squarefree!).
+
+\emph{Contribution of $k = 0$:} Recall $|\Kl_K(b, 0)| \le |\gcd(K, b)| = |d_\ell||d_{G,Q}|$ (since at every prime power $\pi^e \| K$, if $v_\pi(b) \ge e$ the sum is $\varphi(\pi^e) < |\pi|^e$; if $v_\pi(b) = e-1$ it is $-|\pi|^{e-1}$; if $v_\pi(b) < e-1$ it is $0$). Sum in order:
+\begin{enumerate}[label=\arabic*.,leftmargin=1.8em]
+\item Fix monic $d_G, d_1, d_2$ ($\deg \le x_0$); put $d_\ell = d_G d_1 d_2$. Sum over $\ell \in \Vset_{L_0}\setminus\{0\}$ divisible by $d_\ell$: at most $q^{L_0}/|d_\ell|$.
+\item Fix $Q_1, Q_2 \in \Mset_{x_0-g}$ ($Q_1 \ne Q_2$) with $d_1 \mid Q_1$, $d_2 \mid Q_2$: at most $q^{2(x_0-g)}/(|d_1||d_2|)$ (and $0$ if $\deg d_1 > x_0-g$ or $\deg d_2 > x_0-g$).
+\item For fixed $Q_1 \ne Q_2$, sum over monic $d_{G,Q} \mid (Q_1 - Q_2)$ (at most $\tau(Q_1 - Q_2)$ choices, since $Q_1 - Q_2 \ne 0$) and over $G \in \Mset_g$ divisible by $d_G d_{G,Q}$: at most $q^g/(|d_G||d_{G,Q}|)$ (and $0$ if $\deg(d_G d_{G,Q}) > g$).
+\end{enumerate}
+Multiplying by $|d_\ell||d_{G,Q}|$ cancels $|d_1 d_2 d_G d_{G,Q}|$ identically, leaving
+\[
+\begin{aligned}
+&q^{n - 3x_0 + g} \cdot q^{r_M + x_0 - n} \cdot q^{2(x_0 - g)} \cdot q^g
+\cdot \Bigl(\sum_{\deg d_G, d_1, d_2 \le x_0} \frac{1}{|d_1||d_2||d_G|}\Bigr) \max_{Q_1 \ne Q_2}\tau(Q_1 - Q_2) \\
+&\qquad \;\ll_q\; (x_0+1)^3\, q^{r_M + O_q(x_0/\log(x_0+2))},
+\end{aligned}
+\]
+which is $\ll_{q,\varepsilon} q^{\varepsilon n + x_0 + r_M}$.
+
+\emph{Contribution of $k \ne 0$ (when $2x_0 - g > r_M$):} By Weil's bound~\cite{Weil1948} (for squarefree $K$, all $q \ge 2$) and Sali\'e/stationary-phase evaluation at prime powers $\pi^e$ ($e \ge 2$, odd $q \ge 3$), $|\Kl_K(b, -k)| \le 2^{\omega(K)} |K|^{1/2} |\gcd(K, b, k)|^{1/2} = 2^{\omega(K)} q^{(2x_0 - g)/2} |d_\ell|^{1/2} |d_{G,Q}|^{1/2}$. In addition to steps~1--3 above, summing over $k \in \Vset_{2x_0 - g - r_M}\setminus\{0\}$ divisible by $d_\ell d_{G,Q}$ gives at most $q^{2x_0 - g - r_M}/(|d_\ell||d_{G,Q}|)$ (and $0$ if $\deg(d_\ell d_{G,Q}) \ge 2x_0 - g - r_M$). Multiplying all factors yields
+\[
+\begin{aligned}
+&q^{n - 3x_0 + g} \cdot q^{(2x_0 - g)/2} \cdot q^{2x_0 - g - r_M} \cdot q^{r_M + x_0 - n} \cdot q^{2(x_0 - g)} \cdot q^g \\
+&\qquad \times 2^{\omega(K)} \sum_{d_G, d_1, d_2} \frac{1}{|d_1|^{5/2}|d_2|^{5/2}|d_G|^{5/2}}
+\sum_{d_{G,Q}\mid(Q_1-Q_2)} \frac{1}{|d_{G,Q}|^{3/2}}
+\end{aligned}
+\]
+\[
+\;\ll_q\; q^{3x_0 - \frac{3}{2}g + O_q(x_0/\log(x_0+2))} \;\ll_{q,\varepsilon}\; q^{\varepsilon n + 3x_0}.
+\]
+Summing over $g \in [0, x_0 - 1]$ (at most $n$ terms) and adding the diagonal $q^{x_0 + r_M}$ proves~\eqref{eq:s521-main}.
+
+Finally, comparing $q^{x_0 + r_M} + q^{3x_0}$ against $q^{2n - r_M}$ yields $\alpha + \gamma < 2 - \gamma \iff \gamma < 1 - \alpha/2$ and $3\alpha < 2 - \gamma \iff \gamma < 2 - 3\alpha$. Since $\min(2\alpha, 2-3\alpha) \le 1 - \alpha/2$ for all $\alpha \in \R$ (with equality at $\alpha = 2/5$), \eqref{eq:s521-window} ensures exponential saving; it is nonempty iff $1 - \alpha < 2\alpha$ ($\alpha > 1/3$) and $1 - \alpha < 2 - 3\alpha$ ($\alpha < 1/2$), attaining $\gamma_{\max} = 4/5$ at $\alpha = 2/5$.
+\end{proof}
+
+\begin{remark}[Corrected margins on $T_5^{\mathrm{surv}}$ and $T_7^{\mathrm{surv}}$]
+On the exact surviving polygons $T_5^{\mathrm{surv}}(1/4)$, $T_5^{\mathrm{surv}}(9/28)$, $T_7^{\mathrm{surv}}(1/6)$, and $T_7^{\mathrm{surv}}(13/66)$ (including \emph{both} $s_1$ and $s_2$, with $\alpha$ playing the role of $v$ and $\gamma = 1 - u$), exact rational optimization gives:
+\begin{itemize}[leftmargin=1.5em]
+\item $\min(\gamma - (1-\alpha)) = 2/47$ ($T_5(1/4)$), $18/335$ ($T_5(9/28)$), $1/37$ ($T_7(1/6)$), $13/397$ ($T_7(13/66)$);
+\item $\min(2\alpha - \gamma) = 9/40$ ($T_5(1/4)$), $73/296$ ($T_5(9/28)$), $11/56$ ($T_7(1/6)$), $131/632$ ($T_7(13/66)$);
+\item $\min(2 - 3\alpha - \gamma) = \mathbf{1/40 = 0.0250}$ at $(u, \alpha) = (3/8, 9/20)$ on all four polygons (correcting the earlier $1/16 = 0.0625$, which inadvertently truncated $s_2$ via the $s_1$-only half-plane $u + 6\alpha \le 3$);
+\item $\min(1 - \alpha/2 - \gamma) = \mathbf{3/20 = 0.1500}$ at $(3/8, 9/20)$ (correcting $5/32 = 0.15625$).
+\end{itemize}
+Thus Theorem~\ref{thm:s521} still covers $100\%$ of both $T_5^{\mathrm{surv}}$ and $T_7^{\mathrm{surv}}$ for $h = 1$ and smooth $A_2$, but does not close moving Goldbach ($\deg h = n$, where $\Res_\infty$ fails to vanish) or prime $A_2, J$.
+\end{remark}
+
+\section{Epistemic Summary and References}
+\label{sec:refs}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of audited epistemic status and external dependencies.}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Result} & \textbf{Tag} & \textbf{Key external dependencies} & \textbf{Referee disposition} \\
+\midrule
+Thm.~\ref{thm:kuz-q0} (\texttt{KUZ-Th($Q_0$)}) & \textup{[T]} & Drinfeld--Lafforgue ($\theta=0$), Casselman, MW~\cite{MoeglinWaldspurger1995} & \texttt{PASS\_WITH\_FIX} \\
+Thm.~\ref{thm:branch1-rigidity} (Branch-I rigidity) & \textup{[T]} & Elementary algebra (zero RH, zero Weil) & \texttt{PASS\_WITH\_FIX} \\
+Table~\ref{tab:134-fields} ($u \ge 3/8$ rows) & \textup{[T*]} & \cite{Chen2026} \texttt{Remark~5.3} for $p \ge 11$ (none for $r = 1/2$) & \texttt{PASS\_WITH\_FIX} \\
+Thm.~\ref{thm:smob} ($\SMob$ bound) & \textup{[T]} & Weil~\cite{Weil1948}, Carlitz--Uchiyama~\cite{CarlitzUchiyama1957} & \texttt{PASS\_WITH\_FIX} \\
+Cor.~\ref{cor:smob-wedge} ($9/28$, $13/66$) & \textup{[T*]} & \cite{Chen2026} \texttt{hexagon:2612.01695v1} (unrefereed AI) & \texttt{PASS\_WITH\_FIX} \\
+Thm.~\ref{thm:s521} (\texttt{S5.2-1}, repaired) & \textup{[T]} & Weil~\cite{Weil1948} (+ Sali\'e for non-sqf.\ odd $q$) & \texttt{DOWNGRADE} $\to$ fixed \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{CarlitzUchiyama1957}
+L.~Carlitz and S.~Uchiyama,
+\emph{Bounds for exponential sums},
+Duke Math.\ J.\ \textbf{24} (1957), 37--41.
+
+\bibitem{Casselman1973}
+W.~Casselman,
+\emph{On some results of Atkin and Lehner},
+Math.\ Ann.\ \textbf{201} (1973), 301--314.
+
+\bibitem{Chen2026}
+S.~Chen,
+\emph{Critical polynomials and factorization patterns},
+preprint, \texttt{hexagon:2612.01695v1} (Dec.\ 2026); unrefereed, primarily AI-generated text (OpenAI ChatGPT~6.3 Astra), no human-checked parts noted on landing page.
+
+\bibitem{DeshouillersIwaniec1982}
+J.-M.~Deshouillers and H.~Iwaniec,
+\emph{Kloosterman sums and Fourier coefficients of cusp forms},
+Invent.\ Math.\ \textbf{70} (1982), 219--288.
+
+\bibitem{Drinfeld1983}
+V.~G.~Drinfeld,
+\emph{Two-dimensional $\ell$-adic representations of the fundamental group of a curve over a finite field and automorphic forms on $\GL(2)$},
+Amer.\ J.\ Math.\ \textbf{105} (1983), 85--114.
+
+\bibitem{Gorodetsky2020}
+O.~Gorodetsky,
+\emph{Mean values of arithmetic functions in short intervals and in arithmetic progressions in the large-degree limit},
+Mathematika \textbf{66} (2020), 373--394; \texttt{arXiv:1810.00483v2}.
+
+\bibitem{Lafforgue2002}
+L.~Lafforgue,
+\emph{Chtoucas de Drinfeld et correspondance de Langlands},
+Invent.\ Math.\ \textbf{147} (2002), 1--241.
+
+\bibitem{Li2026}
+R.~Li,
+\emph{Primes in arithmetic progressions to large moduli with multilinear weights},
+preprint, \texttt{arXiv:2611.29075} (Dec.\ 2026).
+
+\bibitem{MoeglinWaldspurger1995}
+C.~Moeglin and J.-L.~Waldspurger,
+\emph{Spectral Decomposition and Eisenstein Series},
+Cambridge Tracts in Math.\ \textbf{113}, Cambridge Univ.\ Press, 1995.
+
+\bibitem{Pascadi2025}
+A.~Pascadi,
+\emph{On the exponents of distribution of primes and smooth numbers},
+preprint, \texttt{arXiv:2505.00653} (2025).
+
+\bibitem{Polymath8}
+D.~H.~J.~Polymath,
+\emph{New equidistribution estimates of Zhang type},
+Algebra Number Theory \textbf{8} (2014), 2067--2199; \texttt{arXiv:1402.0811}.
+
+\bibitem{Weil1948}
+A.~Weil,
+\emph{On some exponential sums},
+Proc.\ Nat.\ Acad.\ Sci.\ U.S.A.\ \textbf{34} (1948), 204--207.
+
+\end{thebibliography}
+
+\end{document}

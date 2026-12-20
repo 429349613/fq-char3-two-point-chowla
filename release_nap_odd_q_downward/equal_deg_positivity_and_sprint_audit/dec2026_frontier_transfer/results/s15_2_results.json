@@ -1,0 +1,986 @@
+{
+  "wave": "S15-2",
+  "author": "nap",
+  "date_utc": "2026-12-20",
+  "status": "ALL_CHECKS_PASSED",
+  "spark_E1": {
+    "paper": "arXiv:2612.04734v2",
+    "exact_M_F_checks": [
+      {
+        "q": 3,
+        "F": "X^2",
+        "kappa": 1,
+        "exceptional": true,
+        "M_F_exact": 2
+      },
+      {
+        "q": 3,
+        "F": "X^2",
+        "kappa": 2,
+        "exceptional": true,
+        "M_F_exact": 4
+      },
+      {
+        "q": 3,
+        "F": "X^2",
+        "kappa": 3,
+        "exceptional": true,
+        "M_F_exact": 8
+      },
+      {
+        "q": 3,
+        "F": "X^2+1",
+        "kappa": 1,
+        "exceptional": false,
+        "M_F_exact": 2
+      },
+      {
+        "q": 3,
+        "F": "X^2+1",
+        "kappa": 2,
+        "exceptional": false,
+        "M_F_exact": 4
+      },
+      {
+        "q": 3,
+        "F": "X^2+1",
+        "kappa": 3,
+        "exceptional": false,
+        "M_F_exact": 8
+      },
+      {
+        "q": 3,
+        "F": "X^2+1",
+        "kappa": 4,
+        "exceptional": false,
+        "cluster_lb": 9,
+        "expected_table": 12,
+        "note": "eq:clusterFF lower bound (q^2=9) confirms Q^{1/2} failure"
+      },
+      {
+        "q": 3,
+        "F": "X^3",
+        "kappa": 1,
+        "exceptional": false,
+        "M_F_exact": 3
+      },
+      {
+        "q": 3,
+        "F": "X^3",
+        "kappa": 2,
+        "exceptional": false,
+        "M_F_exact": 9
+      },
+      {
+        "q": 3,
+        "F": "X^2(X-1)^3",
+        "kappa": 1,
+        "exceptional": true,
+        "M_F_exact": 3
+      },
+      {
+        "q": 3,
+        "F": "X^3(X^2-1)",
+        "kappa": 1,
+        "exceptional": false,
+        "M_F_exact": 2
+      },
+      {
+        "q": 5,
+        "F": "X^2",
+        "kappa": 1,
+        "exceptional": true,
+        "M_F_exact": 2
+      },
+      {
+        "q": 5,
+        "F": "X^2",
+        "kappa": 2,
+        "exceptional": true,
+        "M_F_exact": 4
+      },
+      {
+        "q": 5,
+        "F": "X^2+1",
+        "kappa": 1,
+        "exceptional": false,
+        "M_F_exact": 2
+      },
+      {
+        "q": 5,
+        "F": "X^2+1",
+        "kappa": 2,
+        "exceptional": false,
+        "M_F_exact": 5
+      },
+      {
+        "q": 5,
+        "F": "X^4",
+        "kappa": 1,
+        "exceptional": true,
+        "M_F_exact": 4
+      },
+      {
+        "q": 5,
+        "F": "X^5",
+        "kappa": 1,
+        "exceptional": false,
+        "M_F_exact": 5
+      },
+      {
+        "q": 7,
+        "F": "X^2",
+        "kappa": 1,
+        "exceptional": true,
+        "M_F_exact": 2
+      },
+      {
+        "q": 7,
+        "F": "X^3",
+        "kappa": 1,
+        "exceptional": true,
+        "M_F_exact": 3
+      }
+    ],
+    "family_criterion_checks": [
+      {
+        "family": "X^2 (V1 mod E^2)",
+        "p": 5,
+        "deg_k": 2,
+        "exceptional": true,
+        "bezout_logq_k": 0.430677,
+        "critical_loss_lb_exp": 0.0
+      },
+      {
+        "family": "X^2 (V1 mod E^2)",
+        "p": 7,
+        "deg_k": 2,
+        "exceptional": true,
+        "bezout_logq_k": 0.356207,
+        "critical_loss_lb_exp": 0.0
+      },
+      {
+        "family": "X^2 + 1 (shifted sq)",
+        "p": 5,
+        "deg_k": 2,
+        "exceptional": false,
+        "bezout_logq_k": null,
+        "critical_loss_lb_exp": 0.4
+      },
+      {
+        "family": "X^2 + T (shifted sq)",
+        "p": 5,
+        "deg_k": 2,
+        "exceptional": false,
+        "bezout_logq_k": null,
+        "critical_loss_lb_exp": 0.4
+      },
+      {
+        "family": "X^5 (S_Mob Q^5|K)",
+        "p": 5,
+        "deg_k": 5,
+        "exceptional": false,
+        "bezout_logq_k": null,
+        "critical_loss_lb_exp": 0.8
+      },
+      {
+        "family": "X^7 (S_Mob Q^7|K)",
+        "p": 7,
+        "deg_k": 7,
+        "exceptional": false,
+        "bezout_logq_k": null,
+        "critical_loss_lb_exp": 0.857143
+      },
+      {
+        "family": "X^4 (RB-FQ-52 D*R^{p-1})",
+        "p": 5,
+        "deg_k": 4,
+        "exceptional": true,
+        "bezout_logq_k": 0.861353,
+        "critical_loss_lb_exp": 0.0
+      },
+      {
+        "family": "X^6 (RB-FQ-52 D*R^{p-1})",
+        "p": 7,
+        "deg_k": 6,
+        "exceptional": true,
+        "bezout_logq_k": 0.920782,
+        "critical_loss_lb_exp": 0.0
+      },
+      {
+        "family": "X*(X-1)^5 (mixed exc)",
+        "p": 5,
+        "deg_k": 6,
+        "exceptional": true,
+        "bezout_logq_k": 1.113283,
+        "critical_loss_lb_exp": 0.0
+      },
+      {
+        "family": "X^5*(X^2-1) (nonexc)",
+        "p": 5,
+        "deg_k": 7,
+        "exceptional": false,
+        "bezout_logq_k": null,
+        "critical_loss_lb_exp": 0.4
+      }
+    ],
+    "exponent_comparison": {
+      "q5_X2_bezout_exp": 0.430677,
+      "q7_X2_bezout_exp": 0.356207,
+      "q5_X4_bezout_exp": 0.861353,
+      "q7_X6_bezout_exp": 0.920782,
+      "q5_X5_exact_loss_exp": 0.8,
+      "q7_X7_exact_loss_exp": 0.857143,
+      "general_nonexc_min_loss_exp": 0.333333,
+      "V1_1b_DE_FQ_104_T5_excess": "87/296",
+      "V1_1b_DE_FQ_104_T7_excess": "153/632",
+      "V1_1b_DE_FQ_104_V2_excess": "7/22"
+    },
+    "verdict_ceiling": "ALIVE_TOOL",
+    "note": "Zhao holds for X^2 (V1 mod E^2) and X^{p-1} (D_*=DR^{p-1}), fails for X^2+h and X^p (Q^p|K, loss 1-1/p); does not break DE-FQ-104 codimension-1 multiplicity lock or DE-FQ-102 Branch-I wall."
+  },
+  "spark_E2": {
+    "paper": "hexagon:2612.04483v1",
+    "occupancy_vs_half_bound": [
+      {
+        "q": 5,
+        "deg_n": 4,
+        "M_n_size": 625,
+        "sqrt_M_n": 25.0,
+        "set": "quadratic_G2_or_TG2_plus_1",
+        "size": 25,
+        "all_pass_half_bound": true,
+        "primes": [
+          {
+            "pi": "T",
+            "norm_pi": 5,
+            "occ": 3,
+            "half_bound": 3,
+            "passes_half": true,
+            "M_pi": 0.8
+          },
+          {
+            "pi": "T + 1",
+            "norm_pi": 5,
+            "occ": 3,
+            "half_bound": 3,
+            "passes_half": true,
+            "M_pi": 0.8
+          },
+          {
+            "pi": "T + 2",
+            "norm_pi": 5,
+            "occ": 3,
+            "half_bound": 3,
+            "passes_half": true,
+            "M_pi": 0.8
+          },
+          {
+            "pi": "T^2 + T + 1",
+            "norm_pi": 25,
+            "occ": 13,
+            "half_bound": 13,
+            "passes_half": true,
+            "M_pi": 0.96
+          },
+          {
+            "pi": "T^2 + 4T + 1",
+            "norm_pi": 25,
+            "occ": 13,
+            "half_bound": 13,
+            "passes_half": true,
+            "M_pi": 0.96
+          }
+        ]
+      },
+      {
+        "q": 5,
+        "deg_n": 4,
+        "M_n_size": 625,
+        "sqrt_M_n": 25.0,
+        "set": "parity_adversary_lambda_pos",
+        "size": 325,
+        "all_pass_half_bound": false,
+        "primes": [
+          {
+            "pi": "T",
+            "norm_pi": 5,
+            "occ": 5,
+            "half_bound": 3,
+            "passes_half": false,
+            "M_pi": 0.0462
+          },
+          {
+            "pi": "T + 1",
+            "norm_pi": 5,
+            "occ": 5,
+            "half_bound": 3,
+            "passes_half": false,
+            "M_pi": 0.0462
+          },
+          {
+            "pi": "T + 2",
+            "norm_pi": 5,
+            "occ": 5,
+            "half_bound": 3,
+            "passes_half": false,
+            "M_pi": 0.0462
+          },
+          {
+            "pi": "T^2 + T + 1",
+            "norm_pi": 25,
+            "occ": 25,
+            "half_bound": 13,
+            "passes_half": false,
+            "M_pi": 0.0615
+          },
+          {
+            "pi": "T^2 + 4T + 1",
+            "norm_pi": 25,
+            "occ": 25,
+            "half_bound": 13,
+            "passes_half": false,
+            "M_pi": 0.0615
+          }
+        ]
+      },
+      {
+        "q": 5,
+        "deg_n": 4,
+        "M_n_size": 625,
+        "sqrt_M_n": 25.0,
+        "set": "twin_primes_P_and_P+1",
+        "size": 25,
+        "all_pass_half_bound": false,
+        "primes": [
+          {
+            "pi": "T",
+            "norm_pi": 5,
+            "occ": 3,
+            "half_bound": 3,
+            "passes_half": true,
+            "M_pi": 0.64
+          },
+          {
+            "pi": "T + 1",
+            "norm_pi": 5,
+            "occ": 3,
+            "half_bound": 3,
+            "passes_half": true,
+            "M_pi": 0.64
+          },
+          {
+            "pi": "T + 2",
+            "norm_pi": 5,
+            "occ": 3,
+            "half_bound": 3,
+            "passes_half": true,
+            "M_pi": 0.64
+          },
+          {
+            "pi": "T^2 + T + 1",
+            "norm_pi": 25,
+            "occ": 16,
+            "half_bound": 13,
+            "passes_half": false,
+            "M_pi": 0.28
+          },
+          {
+            "pi": "T^2 + 4T + 1",
+            "norm_pi": 25,
+            "occ": 16,
+            "half_bound": 13,
+            "passes_half": false,
+            "M_pi": 0.28
+          }
+        ]
+      },
+      {
+        "q": 5,
+        "deg_n": 4,
+        "M_n_size": 625,
+        "sqrt_M_n": 25.0,
+        "set": "linear_F_p_slice_c_{n-1}=0",
+        "size": 125,
+        "all_pass_half_bound": false,
+        "primes": [
+          {
+            "pi": "T",
+            "norm_pi": 5,
+            "occ": 5,
+            "half_bound": 3,
+            "passes_half": false,
+            "M_pi": 0.0
+          },
+          {
+            "pi": "T + 1",
+            "norm_pi": 5,
+            "occ": 5,
+            "half_bound": 3,
+            "passes_half": false,
+            "M_pi": 0.0
+          },
+          {
+            "pi": "T + 2",
+            "norm_pi": 5,
+            "occ": 5,
+            "half_bound": 3,
+            "passes_half": false,
+            "M_pi": 0.0
+          },
+          {
+            "pi": "T^2 + T + 1",
+            "norm_pi": 25,
+            "occ": 25,
+            "half_bound": 13,
+            "passes_half": false,
+            "M_pi": 0.0
+          },
+          {
+            "pi": "T^2 + 4T + 1",
+            "norm_pi": 25,
+            "occ": 25,
+            "half_bound": 13,
+            "passes_half": false,
+            "M_pi": 0.0
+          }
+        ]
+      },
+      {
+        "q": 7,
+        "deg_n": 3,
+        "M_n_size": 343,
+        "sqrt_M_n": 18.52,
+        "set": "quadratic_G2_or_TG2_plus_1",
+        "size": 7,
+        "all_pass_half_bound": true,
+        "primes": [
+          {
+            "pi": "T",
+            "norm_pi": 7,
+            "occ": 1,
+            "half_bound": 4,
+            "passes_half": true,
+            "M_pi": 1.0
+          },
+          {
+            "pi": "T + 1",
+            "norm_pi": 7,
+            "occ": 4,
+            "half_bound": 4,
+            "passes_half": true,
+            "M_pi": 0.8571
+          },
+          {
+            "pi": "T + 2",
+            "norm_pi": 7,
+            "occ": 4,
+            "half_bound": 4,
+            "passes_half": true,
+            "M_pi": 0.8571
+          },
+          {
+            "pi": "T^2 + 1",
+            "norm_pi": 49,
+            "occ": 7,
+            "half_bound": 25,
+            "passes_half": true,
+            "M_pi": 1.0
+          },
+          {
+            "pi": "T^2 + 3T + 1",
+            "norm_pi": 49,
+            "occ": 7,
+            "half_bound": 25,
+            "passes_half": true,
+            "M_pi": 1.0
+          }
+        ]
+      },
+      {
+        "q": 7,
+        "deg_n": 3,
+        "M_n_size": 343,
+        "sqrt_M_n": 18.52,
+        "set": "parity_adversary_lambda_pos",
+        "size": 147,
+        "all_pass_half_bound": false,
+        "primes": [
+          {
+            "pi": "T",
+            "norm_pi": 7,
+            "occ": 7,
+            "half_bound": 4,
+            "passes_half": false,
+            "M_pi": 0.0
+          },
+          {
+            "pi": "T + 1",
+            "norm_pi": 7,
+            "occ": 7,
+            "half_bound": 4,
+            "passes_half": false,
+            "M_pi": 0.0
+          },
+          {
+            "pi": "T + 2",
+            "norm_pi": 7,
+            "occ": 7,
+            "half_bound": 4,
+            "passes_half": false,
+            "M_pi": 0.0
+          },
+          {
+            "pi": "T^2 + 1",
+            "norm_pi": 49,
+            "occ": 48,
+            "half_bound": 25,
+            "passes_half": false,
+            "M_pi": 0.1224
+          },
+          {
+            "pi": "T^2 + 3T + 1",
+            "norm_pi": 49,
+            "occ": 48,
+            "half_bound": 25,
+            "passes_half": false,
+            "M_pi": 0.1224
+          }
+        ]
+      },
+      {
+        "q": 7,
+        "deg_n": 3,
+        "M_n_size": 343,
+        "sqrt_M_n": 18.52,
+        "set": "twin_primes_P_and_P+1",
+        "size": 21,
+        "all_pass_half_bound": false,
+        "primes": [
+          {
+            "pi": "T",
+            "norm_pi": 7,
+            "occ": 5,
+            "half_bound": 4,
+            "passes_half": false,
+            "M_pi": 0.4762
+          },
+          {
+            "pi": "T + 1",
+            "norm_pi": 7,
+            "occ": 5,
+            "half_bound": 4,
+            "passes_half": false,
+            "M_pi": 0.4762
+          },
+          {
+            "pi": "T + 2",
+            "norm_pi": 7,
+            "occ": 5,
+            "half_bound": 4,
+            "passes_half": false,
+            "M_pi": 0.4762
+          },
+          {
+            "pi": "T^2 + 1",
+            "norm_pi": 49,
+            "occ": 19,
+            "half_bound": 25,
+            "passes_half": true,
+            "M_pi": 0.381
+          },
+          {
+            "pi": "T^2 + 3T + 1",
+            "norm_pi": 49,
+            "occ": 19,
+            "half_bound": 25,
+            "passes_half": true,
+            "M_pi": 0.381
+          }
+        ]
+      },
+      {
+        "q": 7,
+        "deg_n": 3,
+        "M_n_size": 343,
+        "sqrt_M_n": 18.52,
+        "set": "linear_F_p_slice_c_{n-1}=0",
+        "size": 49,
+        "all_pass_half_bound": false,
+        "primes": [
+          {
+            "pi": "T",
+            "norm_pi": 7,
+            "occ": 7,
+            "half_bound": 4,
+            "passes_half": false,
+            "M_pi": 0.0
+          },
+          {
+            "pi": "T + 1",
+            "norm_pi": 7,
+            "occ": 7,
+            "half_bound": 4,
+            "passes_half": false,
+            "M_pi": 0.0
+          },
+          {
+            "pi": "T + 2",
+            "norm_pi": 7,
+            "occ": 7,
+            "half_bound": 4,
+            "passes_half": false,
+            "M_pi": 0.0
+          },
+          {
+            "pi": "T^2 + 1",
+            "norm_pi": 49,
+            "occ": 49,
+            "half_bound": 25,
+            "passes_half": false,
+            "M_pi": 0.0
+          },
+          {
+            "pi": "T^2 + 3T + 1",
+            "norm_pi": 49,
+            "occ": 49,
+            "half_bound": 25,
+            "passes_half": false,
+            "M_pi": 0.0
+          }
+        ]
+      }
+    ],
+    "fq_spectator_eq_fourth_checks": [
+      {
+        "q": 5,
+        "pi": "T^2 + 2",
+        "norm_pi": 25,
+        "mode": "QR_set",
+        "J_pi": 1.083333,
+        "fourth_moment_lhs": 1.000579,
+        "max_ghat": 1.0,
+        "rhs_bound": 1.083333,
+        "gauss_and_parseval_err_ok": true
+      },
+      {
+        "q": 5,
+        "pi": "T^2 + 2",
+        "norm_pi": 25,
+        "mode": "random_flat_set",
+        "J_pi": 1.083333,
+        "fourth_moment_lhs": 0.095486,
+        "max_ghat": 0.416667,
+        "rhs_bound": 0.188079,
+        "gauss_and_parseval_err_ok": true
+      },
+      {
+        "q": 7,
+        "pi": "T^2 + 1",
+        "norm_pi": 49,
+        "mode": "QR_set",
+        "J_pi": 1.041667,
+        "fourth_moment_lhs": 1.000072,
+        "max_ghat": 1.0,
+        "rhs_bound": 1.041667,
+        "gauss_and_parseval_err_ok": true
+      },
+      {
+        "q": 7,
+        "pi": "T^2 + 1",
+        "norm_pi": 49,
+        "mode": "random_flat_set",
+        "J_pi": 1.041667,
+        "fourth_moment_lhs": 0.066479,
+        "max_ghat": 0.333333,
+        "rhs_bound": 0.115741,
+        "gauss_and_parseval_err_ok": true
+      }
+    ],
+    "minor_2x2_trials": 12,
+    "bulkparseval_check": {
+      "l1_M_prime": 0.08,
+      "l1_M_tilde": 0.43,
+      "everglaise_4M_l2_rhs": 1.332,
+      "everglaise_holds": true,
+      "note": "Correction to our mental draft: l1(M, prime) <= 2*l1(M, tilde) via nonunits uses factor 2, so 4M*l2 IS sharp up to constant!"
+    },
+    "verdict_ceiling": "ALIVE_TOOL_ONLY_FOR_INVERSE_LS_DEAD_FOR_T5_SURV"
+  },
+  "spark_E3": {
+    "pouly_int_example_verified": true,
+    "pouly_entropy_budgets": {
+      "beta_lo": 0.190721,
+      "beta": 0.3,
+      "beta_hi": 0.520656
+    },
+    "pouly_fq_examples": [
+      {
+        "q": 5,
+        "P": "Y^2 + T",
+        "n": "T^2",
+        "d": "T",
+        "e": "T^3 + 1",
+        "c": "2",
+        "t": "3",
+        "outputs": [
+          "T^2 + T",
+          "2T^3 + 3T + 2",
+          "2T^3 + T^2 + 2",
+          "4T^3 + 3T^2 + 3T + 4"
+        ],
+        "Omega_sum_mod2": 1,
+        "verified_exact": true
+      },
+      {
+        "q": 5,
+        "twin_quadratic_verified": 12,
+        "twin_prime_outputs": 0,
+        "sample": {
+          "q": 5,
+          "P": "Y(Y+1)",
+          "d": "T^2 + T + 2",
+          "e": "T^2 + T + 3",
+          "c": "T + 2",
+          "t": "T + 3",
+          "outputs": [
+            "2T^2 + 2T + 4",
+            "4T^3 + 4T^2 + 4",
+            "2T^2 + T + 1",
+            "4T^4 + T^2 + 4T"
+          ],
+          "D_r_degs": [
+            [
+              2,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              5,
+              3
+            ]
+          ]
+        },
+        "note": "P(y)=y(y+1)=D*r forces compositeness whenever deg(D), deg(r) >= 1 (parity/primality barrier)."
+      },
+      {
+        "q": 7,
+        "P": "Y^2 + T",
+        "n": "T^2 + T",
+        "d": "T",
+        "e": "T^3 + 2T^2 + T + 1",
+        "c": "2",
+        "t": "3",
+        "outputs": [
+          "T^2 + 2T",
+          "2T^3 + 2T^2 + 3T + 2",
+          "5T^3 + 4T^2 + 6T + 5",
+          "3T^3 + 2T^2 + 2T + 3"
+        ],
+        "Omega_sum_mod2": 1,
+        "verified_exact": true
+      },
+      {
+        "q": 7,
+        "twin_quadratic_verified": 8,
+        "twin_prime_outputs": 3,
+        "sample": {
+          "q": 7,
+          "P": "Y(Y+1)",
+          "d": "T^2 + 3T + 1",
+          "e": "T^2 + 3T + 2",
+          "c": "T + 2",
+          "t": "T + 3",
+          "outputs": [
+            "2T^2 + 6T + 2",
+            "4T^3 + T^2 + T",
+            "2T^2 + 5T + 2",
+            "4T^4 + 6T^2 + 5T + 6"
+          ],
+          "D_r_degs": [
+            [
+              2,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              5,
+              3
+            ]
+          ]
+        },
+        "note": "P(y)=y(y+1)=D*r forces compositeness whenever deg(D), deg(r) >= 1 (parity/primality barrier)."
+      }
+    ],
+    "richter_teravainen_fq": [
+      {
+        "q": 5,
+        "diag_suppression": [
+          {
+            "ell": 1,
+            "K": 2,
+            "box_size": 2,
+            "K_minus_ell": 0.5,
+            "Sigma_1": 17,
+            "Sigma_2": 6,
+            "diag_frac": 0.7391
+          },
+          {
+            "ell": 2,
+            "K": 2,
+            "box_size": 4,
+            "K_minus_ell": 0.25,
+            "Sigma_1": 31,
+            "Sigma_2": 24,
+            "diag_frac": 0.5636
+          },
+          {
+            "ell": 3,
+            "K": 2,
+            "box_size": 8,
+            "K_minus_ell": 0.125,
+            "Sigma_1": 65,
+            "Sigma_2": 146,
+            "diag_frac": 0.3081
+          },
+          {
+            "ell": 4,
+            "K": 2,
+            "box_size": 16,
+            "K_minus_ell": 0.0625,
+            "Sigma_1": 127,
+            "Sigma_2": 616,
+            "diag_frac": 0.1709
+          }
+        ],
+        "explicit_3term_GP_in_Pq_minus_1": {
+          "A": "T + 1",
+          "B": "T",
+          "P0": "T + 2",
+          "P1": "T^2 + T + 1",
+          "P2": "T^3 + T^2 + 1"
+        },
+        "parity_blindness_check": {
+          "n": 4,
+          "num_primes": 150,
+          "num_even_Omega_Wrough": 55,
+          "deg1_divisors_on_primes": [
+            0
+          ],
+          "deg1_divisors_on_even_rough": [
+            0
+          ],
+          "note": "GPY majorant Lambda^{GY}_R is identically 1 on both primes and W-rough even-Omega composites."
+        }
+      },
+      {
+        "q": 7,
+        "diag_suppression": [
+          {
+            "ell": 1,
+            "K": 2,
+            "box_size": 2,
+            "K_minus_ell": 0.5,
+            "Sigma_1": 27,
+            "Sigma_2": 2,
+            "diag_frac": 0.931
+          },
+          {
+            "ell": 2,
+            "K": 2,
+            "box_size": 4,
+            "K_minus_ell": 0.25,
+            "Sigma_1": 49,
+            "Sigma_2": 36,
+            "diag_frac": 0.5765
+          },
+          {
+            "ell": 3,
+            "K": 2,
+            "box_size": 8,
+            "K_minus_ell": 0.125,
+            "Sigma_1": 90,
+            "Sigma_2": 136,
+            "diag_frac": 0.3982
+          },
+          {
+            "ell": 4,
+            "K": 2,
+            "box_size": 16,
+            "K_minus_ell": 0.0625,
+            "Sigma_1": 193,
+            "Sigma_2": 704,
+            "diag_frac": 0.2152
+          }
+        ],
+        "explicit_3term_GP_in_Pq_minus_1": {
+          "A": "T + 4",
+          "B": "T",
+          "P0": "T + 5",
+          "P1": "T^2 + 4T + 1",
+          "P2": "T^3 + 4T^2 + 1"
+        },
+        "parity_blindness_check": {
+          "n": 4,
+          "num_primes": 588,
+          "num_even_Omega_Wrough": 231,
+          "deg1_divisors_on_primes": [
+            0
+          ],
+          "deg1_divisors_on_even_rough": [
+            0
+          ],
+          "note": "GPY majorant Lambda^{GY}_R is identically 1 on both primes and W-rough even-Omega composites."
+        }
+      }
+    ],
+    "verdict_ceiling": "ALIVE_TOOL_FOR_AUX_PROBLEMS_DEAD_FOR_PARITY_BREAKING"
+  },
+  "spark_E4": {
+    "paper": "hexagon:2612.04011v1 Appendix D (+ Appendix E)",
+    "exact_rational_exponents_verified": true,
+    "final_budget_exp": "-7449941/76000000000000000",
+    "theta_0_internal_a_from_same_s": "36841497/475000000",
+    "theta_0_internal_a_float": 0.07756105,
+    "theta_7_64_a_float": 0.12280499,
+    "double_coset_checks": 44,
+    "contour_shift_max_err": 0.0,
+    "K_TU_bound_ratios": [
+      0.0356,
+      0.0561,
+      0.0433,
+      0.0599,
+      0.0423,
+      0.1606,
+      0.1263
+    ],
+    "holomorphic_J_max_ratio": 0.557937,
+    "modulus_sum_max_ratio": 5.5383,
+    "exc_ineq_checks": 276,
+    "packet_kloosterman_identity_err": 0.0,
+    "fq5_bilateral_norm_check": {
+      "num_h": 20,
+      "abs_sum": 14.095993,
+      "a_l1": 1.0,
+      "a_l2": 0.204124,
+      "b_l2": 1.0,
+      "l1_over_l2_saving": 4.899
+    },
+    "single_N_limit_note": "lambda_0 = (25/57)*a -> 0 as a -> 0 (ratio=0.438596), so zero power saving for 1+1.",
+    "verdict_ceiling": "ALIVE_TOOL_SOUND_NO_FATAL_GAP_FOUND_BUT_STILL_POSITIVE_EXCEPTIONAL_SET"
+  }
+}

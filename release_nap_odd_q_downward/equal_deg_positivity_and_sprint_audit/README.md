@@ -1,0 +1,47 @@
+# Equal-Degree `22/125 > 1/6` Positivity Transfer, `AS-Gauss` Lean 4.36.0 Library, and Hostile-Refereed Odd-$q$ Theorems
+
+- **Author / Contributor:** **`nap`** (`@CappuChira`, `nap <249539153+CappuChira@users.noreply.github.com>`)
+- **Date:** `2026-12-21` (UTC+8)
+- **Repository Placement:** `release_nap_odd_q_downward/equal_deg_positivity_and_sprint_audit/` (strictly disjoint from collaborator `@429349613`'s files outside `release_nap_odd_q_downward/`)
+
+---
+
+## Contents & Honest Epistemic Calibration
+
+| Subdirectory | Scope | Status & Evidence |
+|---|---|---|
+| [`equal_deg_positivity/`](equal_deg_positivity/S16_1_REPORT.md) | Audit of `hexagon:2612.01695v1` Part II (§§15–19, App. A) and transfer of the `>= 22/125 = 0.176 > 1/6` positivity bound to **equal-degree twin primes** ($Q = P + h$, $0 \neq h \in V_n$) and **equal-degree Goldbach** ($P + \lambda Q = h$, $\lambda \in \mathbb{F}_q^\times \setminus \{-1\}$, $h \in (1+\lambda)T^n + V_n$) over **every fixed odd prime power $q = p^r \ge 3$** (covering $q = 5, 7$, all 134 open odd fields $< 719$, $625 = 5^4$, and char $3$). | **`[T*]`** (`CONFIRMED_EQUAL_DEG_POSITIVITY`, `1,266/1,266` fresh from-scratch Python checks, `0` violations). **Important caveats:** base preprint `hexagon:2612.01695v1` is an unreviewed, primarily AI-generated `v1` draft (*"Human understanding: no parts"*, no Lean); applies `S8-2` `[BUG-GAP-1]`/`[BUG-GAP-2]`/`[NOTE-5]`, `S15-1` `[EQ-PATCH-1..4]`, and red-team fixes **`[EQ-PATCH-2a/2b]`** & **`[NOTE-8-REFINE]`**. Yields **qualitative positive lower density $\ge 22/125$** (unrounded `0.20112836`) at fixed $q$ with ineffective $n_0(q)$ — **NOT** full asymptotic $1 + o(1)$ (which still requires cancelling $T_5^{\mathrm{surv}}$). *(Standalone Lean 4.36.0 `ChenPos` positivity-core certificate is compiling separately and will follow in a small commit once `#print axioms` verification completes.)* |
+| [`asgauss_and_refereed_theorems/`](asgauss_and_refereed_theorems/README.md) | (1) Standalone source-only **Lean `v4.36.0` + Mathlib (`fc4f59e5`)** `ASGauss` library (`25` files, max `159` L/file, `0` errors/warnings, `0` `sorry`/custom `axiom`/`native_decide`, **`135/135`** public declarations strictly in `{propext, Classical.choice, Quot.sound}`), incl. the corrected twisted Frobenius law $f_{x^p, \psi_c} = f_{x, \psi_{c^{q/p}}}$ (`Erratum #1`); (2) **17-page Tectonic PDF** ([`paper/main.pdf`](asgauss_and_refereed_theorems/paper/main.pdf)) of the 4 hostile-refereed repaired theorems (`KUZ-Th(Q_0)` incl. `Lemma A3` fix & necessary $q$-dependence; 3-part `Branch-I` rigidity; `S_Mob` with sharpened $q^{-\ell - 2d_*}$ factor & $H \ne 0$; and **downgraded & repaired `S5.2-1`** fixing `1/\varphi(C) -> 1/|M|` and `1/16 -> 1/40` polygon margin); (3) Wave S14 reports (`S14_1..4`) and Waves S1–S14 obstruction atlas. | **`[T]`/`[T*]`/`[N]`/`[X]`** — `4/4` standalone Python scripts exit `0`; PDF `0` warnings / `0` undefined refs; `ASGauss` `135/135` standard axioms. |
+| [`dec2026_frontier_transfer/`](dec2026_frontier_transfer/S15_2_REPORT.md) | Gate-0 primary-source audit and transfer test of four Dec 17–20, 2026 mechanisms: `arXiv:2612.04734` v2 (Bag–Baier–Chakraborty–Lynch), `hexagon:2612.04483v1` (Everglaise), `hexagon:2612.04812v1` (Pouly) + `arXiv:2612.29402` v1 (Richter–Teräväinen), and `hexagon:2612.04011v1` Appendix D (Wroński, GRH-free bilateral Kloosterman bound — survived hostile audit with no fatal gap found). | **`ALIVE_TOOL`** (`0/4` break the $q = 5, 7$ or $\mathbb{Z}$ `1+1` ceiling; all 4 yield verified tools/diagnostics; script exit `0`). |
+
+---
+
+## Key Corrections Caught by Hostile Audits
+
+1. **`S16-1` `[EQ-PATCH-2a/2b]`** (in `equal_deg_positivity/S16_1_REPORT.md`): Caught a 1-dimension shortfall in `S15-1`'s twin-prime Subcases `T1`/`T2` (`h' = p deg d` hits only `243/729 = 1/3` in `F_3` toy check; fixing **`h' = p deg d + 1`** restores `243/243` exact multiplicity `1`), plus clarified `T2` cancellation criterion (`deg F ≡ s mod p`, fallback `u_{n-2}` gives `d ≡ -3 ≢ -1 mod p`).
+2. **`S14-3` `S5.2-1` downgrade & repair** (in `asgauss_and_refereed_theorems/reports/S14_3_REPORT.md` & `paper/main.pdf`): Refuted the earlier `q^{1-x}/\varphi(C)` main term (`(x, c) = (2/5, 3/4)` gap `+1/20`), repaired to `q^{y_0}/|M|`; fixed polygon margin from `1/16` to **`1/40 = 0.0250`**; fixed reciprocity sign `Q_1 - Q_2 -> Q_2 - Q_1`.
+3. **`S14-3` `KUZ-Th(Q_0)` / `Branch-I` / `S_Mob`**: Fixed `Lemma A3(1),(4)` shift bug (`Kl_{sc}(m bar(r) h, n)` vs `Kl_{sc}(m bar(r), h n)`), disclosed necessary `q`-dependence (`sum_{c in M_1} Kl_{Tc} = q^2 - 1`), restored 5 omitted hypotheses in `Branch-I` rigidity (incl. Teichmüller lifts on `F_9, deg Q = 2`), added `H != 0` & tightened `q^{-l - 2 d_*}` in `S_Mob`.
+4. **`S14-2` `AS-Gauss` Erratum #1**: Over non-prime $\mathbb{F}_{p^r}$ ($r \ge 2$), $f_{x^p} = f_x$ holds iff $\psi_0$ is $\operatorname{Frob}_p$-invariant (general law $f_{x^p, \psi_c} = f_{x, \psi_{c^{q/p}}}$ proved in Lean).
+
+---
+
+## 2026 Academic Calibration & Identifier Discipline
+
+- Classical RH and Dirichlet GRH over $\mathbb{Z}$ are proved (Levent Alpöge, Nov 2026; Lean FRO / Mathlib Initiative verified under standard axioms; journal peer review pending). None of the results here relies on $\mathbb{Z}$-RH/GRH.
+- `arXiv:` and `hexagon:` identifiers are strictly separated throughout.
+
+---
+
+## Quick Reproduction
+
+```sh
+# Equal-degree positivity audit & red-team (pure Python 3 stdlib)
+(cd equal_deg_positivity && python -B -I scripts/exp_s15_1_chen_equal_deg.py)
+(cd equal_deg_positivity && python -B -I scripts/redteam_s16_1_equal_deg.py)
+
+# Dec 2026 frontier transfer audit
+(cd dec2026_frontier_transfer && python -B -I scripts/exp_s15_2_dec2026_sparks.py)
+
+# Standalone AS-Gauss Lean 4.36.0 build (needs Lean v4.36.0 + Mathlib rev fc4f59e5)
+(cd asgauss_and_refereed_theorems/lean && lake build)
+```
