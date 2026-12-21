@@ -1,0 +1,746 @@
+{
+ "author": "nap",
+ "first_violations": [],
+ "l3810_max_ratio_to_bound": "1/2",
+ "script": "probe_c1_2_part2_core.py",
+ "seconds": {
+  "cartier": 3.68,
+  "hankel": 8.97,
+  "hankel_extra": 0.48,
+  "l6674": 0.01,
+  "total": 30.19,
+  "wronskian_l3810": 17.05
+ },
+ "suites": {
+  "C1_car_of_derivative_zero_F_2": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_car_of_derivative_zero_F_25": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_car_of_derivative_zero_F_3": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_car_of_derivative_zero_F_4": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_car_of_derivative_zero_F_5": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_car_of_derivative_zero_F_7": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_car_of_derivative_zero_F_9": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_car_p_linear_F_2": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_car_p_linear_F_25": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_car_p_linear_F_3": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_car_p_linear_F_4": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_car_p_linear_F_5": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_car_p_linear_F_7": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_car_p_linear_F_9": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_car_pow_eq_neg_dp1_F_2": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_car_pow_eq_neg_dp1_F_25": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_car_pow_eq_neg_dp1_F_3": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_car_pow_eq_neg_dp1_F_4": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_car_pow_eq_neg_dp1_F_5": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_car_pow_eq_neg_dp1_F_7": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_car_pow_eq_neg_dp1_F_9": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_iter_deriv_p_zero_F_2": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_iter_deriv_p_zero_F_25": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_iter_deriv_p_zero_F_3": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_iter_deriv_p_zero_F_4": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_iter_deriv_p_zero_F_5": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_iter_deriv_p_zero_F_7": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_iter_deriv_p_zero_F_9": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_top_leibniz_wilson_F_2": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_top_leibniz_wilson_F_25": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_top_leibniz_wilson_F_3": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_top_leibniz_wilson_F_4": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_top_leibniz_wilson_F_5": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_top_leibniz_wilson_F_7": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C1_top_leibniz_wilson_F_9": {
+   "checks": 60,
+   "violations": 0
+  },
+  "C2_gcd_sq_dvd_F_2": {
+   "checks": 37,
+   "violations": 0
+  },
+  "C2_gcd_sq_dvd_F_25": {
+   "checks": 58,
+   "violations": 0
+  },
+  "C2_gcd_sq_dvd_F_3": {
+   "checks": 46,
+   "violations": 0
+  },
+  "C2_gcd_sq_dvd_F_4": {
+   "checks": 51,
+   "violations": 0
+  },
+  "C2_gcd_sq_dvd_F_5": {
+   "checks": 54,
+   "violations": 0
+  },
+  "C2_gcd_sq_dvd_F_7": {
+   "checks": 51,
+   "violations": 0
+  },
+  "C2_gcd_sq_dvd_F_9": {
+   "checks": 54,
+   "violations": 0
+  },
+  "C2_index_q_pow_b_F_2": {
+   "checks": 12,
+   "violations": 0
+  },
+  "C2_index_q_pow_b_F_25": {
+   "checks": 6,
+   "violations": 0
+  },
+  "C2_index_q_pow_b_F_3": {
+   "checks": 14,
+   "violations": 0
+  },
+  "C2_index_q_pow_b_F_4": {
+   "checks": 6,
+   "violations": 0
+  },
+  "C2_index_q_pow_b_F_5": {
+   "checks": 11,
+   "violations": 0
+  },
+  "C2_index_q_pow_b_F_7": {
+   "checks": 9,
+   "violations": 0
+  },
+  "C2_index_q_pow_b_F_9": {
+   "checks": 9,
+   "violations": 0
+  },
+  "C2_lift_in_lattice_F_2": {
+   "checks": 37,
+   "violations": 0
+  },
+  "C2_lift_in_lattice_F_25": {
+   "checks": 58,
+   "violations": 0
+  },
+  "C2_lift_in_lattice_F_3": {
+   "checks": 46,
+   "violations": 0
+  },
+  "C2_lift_in_lattice_F_4": {
+   "checks": 51,
+   "violations": 0
+  },
+  "C2_lift_in_lattice_F_5": {
+   "checks": 54,
+   "violations": 0
+  },
+  "C2_lift_in_lattice_F_7": {
+   "checks": 51,
+   "violations": 0
+  },
+  "C2_lift_in_lattice_F_9": {
+   "checks": 54,
+   "violations": 0
+  },
+  "C3_criterion_B_iff_Bp_F_2": {
+   "checks": 37,
+   "violations": 0
+  },
+  "C3_criterion_B_iff_Bp_F_25": {
+   "checks": 58,
+   "violations": 0
+  },
+  "C3_criterion_B_iff_Bp_F_3": {
+   "checks": 46,
+   "violations": 0
+  },
+  "C3_criterion_B_iff_Bp_F_4": {
+   "checks": 51,
+   "violations": 0
+  },
+  "C3_criterion_B_iff_Bp_F_5": {
+   "checks": 54,
+   "violations": 0
+  },
+  "C3_criterion_B_iff_Bp_F_7": {
+   "checks": 51,
+   "violations": 0
+  },
+  "C3_criterion_B_iff_Bp_F_9": {
+   "checks": 54,
+   "violations": 0
+  },
+  "C3_exact_decomposition_F_2": {
+   "checks": 37,
+   "violations": 0
+  },
+  "C3_exact_decomposition_F_25": {
+   "checks": 58,
+   "violations": 0
+  },
+  "C3_exact_decomposition_F_3": {
+   "checks": 46,
+   "violations": 0
+  },
+  "C3_exact_decomposition_F_4": {
+   "checks": 51,
+   "violations": 0
+  },
+  "C3_exact_decomposition_F_5": {
+   "checks": 54,
+   "violations": 0
+  },
+  "C3_exact_decomposition_F_7": {
+   "checks": 51,
+   "violations": 0
+  },
+  "C3_exact_decomposition_F_9": {
+   "checks": 54,
+   "violations": 0
+  },
+  "C3_exact_duality_exhaustive_F_2": {
+   "checks": 576,
+   "violations": 0
+  },
+  "C3_exact_duality_exhaustive_F_25": {
+   "checks": 3750,
+   "violations": 0
+  },
+  "C3_exact_duality_exhaustive_F_3": {
+   "checks": 4374,
+   "violations": 0
+  },
+  "C3_exact_duality_exhaustive_F_4": {
+   "checks": 1536,
+   "violations": 0
+  },
+  "C3_exact_duality_exhaustive_F_5": {
+   "checks": 3875,
+   "violations": 0
+  },
+  "C3_exact_duality_exhaustive_F_7": {
+   "checks": 5145,
+   "violations": 0
+  },
+  "C3_exact_duality_exhaustive_F_9": {
+   "checks": 729,
+   "violations": 0
+  },
+  "C3_integrality_car_F_2": {
+   "checks": 37,
+   "violations": 0
+  },
+  "C3_integrality_car_F_25": {
+   "checks": 58,
+   "violations": 0
+  },
+  "C3_integrality_car_F_3": {
+   "checks": 46,
+   "violations": 0
+  },
+  "C3_integrality_car_F_4": {
+   "checks": 51,
+   "violations": 0
+  },
+  "C3_integrality_car_F_5": {
+   "checks": 54,
+   "violations": 0
+  },
+  "C3_integrality_car_F_7": {
+   "checks": 51,
+   "violations": 0
+  },
+  "C3_integrality_car_F_9": {
+   "checks": 54,
+   "violations": 0
+  },
+  "C3_residue_formula_mod_B_F_2": {
+   "checks": 37,
+   "violations": 0
+  },
+  "C3_residue_formula_mod_B_F_25": {
+   "checks": 58,
+   "violations": 0
+  },
+  "C3_residue_formula_mod_B_F_3": {
+   "checks": 46,
+   "violations": 0
+  },
+  "C3_residue_formula_mod_B_F_4": {
+   "checks": 51,
+   "violations": 0
+  },
+  "C3_residue_formula_mod_B_F_5": {
+   "checks": 54,
+   "violations": 0
+  },
+  "C3_residue_formula_mod_B_F_7": {
+   "checks": 51,
+   "violations": 0
+  },
+  "C3_residue_formula_mod_B_F_9": {
+   "checks": 54,
+   "violations": 0
+  },
+  "C5_dual_basis_degree_law_F_3": {
+   "checks": 36,
+   "violations": 0
+  },
+  "C5_dual_basis_degree_law_F_5": {
+   "checks": 15,
+   "violations": 0
+  },
+  "C5_sum_degrees_pb_plus_binom_F_3": {
+   "checks": 12,
+   "violations": 0
+  },
+  "C5_sum_degrees_pb_plus_binom_F_5": {
+   "checks": 3,
+   "violations": 0
+  },
+  "H_A_direct_F_2": {
+   "checks": 565,
+   "violations": 0
+  },
+  "H_A_direct_F_3": {
+   "checks": 1024,
+   "violations": 0
+  },
+  "H_A_direct_F_5": {
+   "checks": 705,
+   "violations": 0
+  },
+  "H_B_rank_le_F_2": {
+   "checks": 33541,
+   "violations": 0
+  },
+  "H_B_rank_le_F_3": {
+   "checks": 37291,
+   "violations": 0
+  },
+  "H_B_rank_le_F_5": {
+   "checks": 41384,
+   "violations": 0
+  },
+  "H_C_rank_eq_F_2": {
+   "checks": 2260,
+   "violations": 0
+  },
+  "H_C_rank_eq_F_3": {
+   "checks": 4842,
+   "violations": 0
+  },
+  "H_C_rank_eq_F_5": {
+   "checks": 5125,
+   "violations": 0
+  },
+  "H_D2_kernel_only_l1_F_2": {
+   "checks": 1036,
+   "violations": 0
+  },
+  "H_D2_kernel_only_l1_F_3": {
+   "checks": 1053,
+   "violations": 0
+  },
+  "H_D_kernel_F_2": {
+   "checks": 2260,
+   "violations": 0
+  },
+  "H_D_kernel_F_3": {
+   "checks": 4842,
+   "violations": 0
+  },
+  "H_D_kernel_F_5": {
+   "checks": 5125,
+   "violations": 0
+  },
+  "H_K_kernel_general_F_2": {
+   "checks": 982,
+   "violations": 0
+  },
+  "H_K_kernel_general_F_3": {
+   "checks": 1159,
+   "violations": 0
+  },
+  "H_K_kernel_general_F_5": {
+   "checks": 524,
+   "violations": 0
+  },
+  "H_N_rank_count_F_2": {
+   "checks": 55,
+   "violations": 0
+  },
+  "H_N_rank_count_F_3": {
+   "checks": 30,
+   "violations": 0
+  },
+  "H_N_rank_count_F_5": {
+   "checks": 14,
+   "violations": 0
+  },
+  "H_R_reduced_iff_det_F_2": {
+   "checks": 340,
+   "violations": 0
+  },
+  "H_R_reduced_iff_det_F_3": {
+   "checks": 819,
+   "violations": 0
+  },
+  "H_R_reduced_iff_det_F_5": {
+   "checks": 650,
+   "violations": 0
+  },
+  "L_count_le_2q_F_2": {
+   "checks": 163,
+   "violations": 0
+  },
+  "L_count_le_2q_F_3": {
+   "checks": 299,
+   "violations": 0
+  },
+  "L_count_le_2q_F_4": {
+   "checks": 163,
+   "violations": 0
+  },
+  "L_count_le_2q_F_5": {
+   "checks": 160,
+   "violations": 0
+  },
+  "L_count_le_2q_F_7": {
+   "checks": 114,
+   "violations": 0
+  },
+  "L_count_le_2q_F_9": {
+   "checks": 117,
+   "violations": 0
+  },
+  "L_count_le_q_degenerate_F_2": {
+   "checks": 103,
+   "violations": 0
+  },
+  "L_count_le_q_degenerate_F_3": {
+   "checks": 167,
+   "violations": 0
+  },
+  "L_count_le_q_degenerate_F_4": {
+   "checks": 93,
+   "violations": 0
+  },
+  "L_count_le_q_degenerate_F_5": {
+   "checks": 91,
+   "violations": 0
+  },
+  "L_count_le_q_degenerate_F_7": {
+   "checks": 64,
+   "violations": 0
+  },
+  "L_count_le_q_degenerate_F_9": {
+   "checks": 67,
+   "violations": 0
+  },
+  "L_shift_derivative_F_2": {
+   "checks": 20,
+   "violations": 0
+  },
+  "L_shift_derivative_F_3": {
+   "checks": 30,
+   "violations": 0
+  },
+  "L_shift_derivative_F_4": {
+   "checks": 16,
+   "violations": 0
+  },
+  "L_shift_derivative_F_5": {
+   "checks": 16,
+   "violations": 0
+  },
+  "L_shift_derivative_F_7": {
+   "checks": 16,
+   "violations": 0
+  },
+  "L_shift_derivative_F_9": {
+   "checks": 16,
+   "violations": 0
+  },
+  "L_shift_stays_monic_F_2": {
+   "checks": 20,
+   "violations": 0
+  },
+  "L_shift_stays_monic_F_3": {
+   "checks": 30,
+   "violations": 0
+  },
+  "L_shift_stays_monic_F_4": {
+   "checks": 16,
+   "violations": 0
+  },
+  "L_shift_stays_monic_F_5": {
+   "checks": 16,
+   "violations": 0
+  },
+  "L_shift_stays_monic_F_7": {
+   "checks": 16,
+   "violations": 0
+  },
+  "L_shift_stays_monic_F_9": {
+   "checks": 16,
+   "violations": 0
+  },
+  "P_card_le_three": {
+   "checks": 157,
+   "violations": 0
+  },
+  "P_no_mark_in_strip": {
+   "checks": 572,
+   "violations": 0
+  },
+  "P_paper_L6674_instance": {
+   "checks": 1,
+   "violations": 0
+  },
+  "P_s23_3_parameters": {
+   "checks": 256,
+   "violations": 0
+  },
+  "W_L3800_identity_F_25": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_L3800_identity_F_3": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_L3800_identity_F_4": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_L3800_identity_F_5": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_L3800_identity_F_7": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_L3800_identity_F_9": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_mul_pow_pred_F_25": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_mul_pow_pred_F_3": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_mul_pow_pred_F_4": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_mul_pow_pred_F_5": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_mul_pow_pred_F_7": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_mul_pow_pred_F_9": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_row_relation_F_25": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_row_relation_F_3": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_row_relation_F_4": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_row_relation_F_5": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_row_relation_F_7": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_row_relation_F_9": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_translation_invariance_F_25": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_translation_invariance_F_3": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_translation_invariance_F_4": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_translation_invariance_F_5": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_translation_invariance_F_7": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_translation_invariance_F_9": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_twojets_second_F_25": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_twojets_second_F_3": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_twojets_second_F_4": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_twojets_second_F_5": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_twojets_second_F_7": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_twojets_second_F_9": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_twojets_third_F_25": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_twojets_third_F_3": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_twojets_third_F_4": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_twojets_third_F_5": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_twojets_third_F_7": {
+   "checks": 50,
+   "violations": 0
+  },
+  "W_twojets_third_F_9": {
+   "checks": 50,
+   "violations": 0
+  }
+ },
+ "total_checks": 174565,
+ "total_violations": 0
+}

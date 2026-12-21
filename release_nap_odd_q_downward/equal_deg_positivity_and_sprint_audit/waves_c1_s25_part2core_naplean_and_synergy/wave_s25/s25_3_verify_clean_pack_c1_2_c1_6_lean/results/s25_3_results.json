@@ -1,0 +1,260 @@
+{
+  "author": "nap",
+  "mode": "static",
+  "overall_verdict": "PASS",
+  "packages": {
+    "NapNewTheorems": {
+      "axioms_bad_count": 0,
+      "axioms_log_count": 157,
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axioms_verdict_pass": true,
+      "bad_imports": 0,
+      "code_forbidden_hits": 0,
+      "decl_count_regex": 157,
+      "decl_kinds_regex": {
+        "abbrev": 1,
+        "def": 20,
+        "instance": 3,
+        "theorem": 133
+      },
+      "distinct_imports": 36,
+      "encoding_issues": 0,
+      "errors": [],
+      "internal_imports": 6,
+      "lake_dir_present": false,
+      "lib_file_count": 7,
+      "lib_raw_forbidden_detail": [],
+      "lib_raw_forbidden_hits": 0,
+      "lib_sha256": "e6c28f75abb42dff8e8482189556569f3feccc26b88b94130058007f8c3b7a86",
+      "lib_submodules": 6,
+      "lib_total_bytes": 112125,
+      "lib_total_lines": 2336,
+      "live_build": null,
+      "mathlib_imports": 30,
+      "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "package": "NapNewTheorems",
+      "pii_issues": 0,
+      "signature_checks": 14,
+      "signature_checks_passed": 14,
+      "signature_details": [
+        {
+          "anchor": "\u2203! G : K[X], F = F\u2080 + G ^ p",
+          "decl": "theorem existsUnique_add_pow_of_derivative_eq",
+          "file": "NapNewTheorems/FrobeniusFibre.lean",
+          "pass": true
+        },
+        {
+          "anchor": "8 * b - 3 * d - 2",
+          "decl": "theorem natDegree_collisionPoly_le_report",
+          "file": "NapNewTheorems/S24FrobeniusSplitting.lean",
+          "pass": true
+        },
+        {
+          "anchor": "collisionPoly H M\u2081 M\u2082 \u2260 0",
+          "decl": "theorem card_irreducible_dvd_collisionPoly_le_seven",
+          "file": "NapNewTheorems/S24FrobeniusSplitting.lean",
+          "pass": true
+        },
+        {
+          "anchor": "7 * Fintype.card F ^ (b - (b + p - 1) / p)",
+          "decl": "theorem card_proper_hits_le",
+          "file": "NapNewTheorems/S24FrobeniusSplitting.lean",
+          "pass": true
+        },
+        {
+          "anchor": "(degenerateSet b M\u2081 M\u2082).ncard",
+          "decl": "theorem ncard_hitSet_le",
+          "file": "NapNewTheorems/S24FrobeniusSplitting.lean",
+          "pass": true
+        },
+        {
+          "anchor": "7 * Fintype.card F ^ (b - (b + p - 1) / p)",
+          "decl": "theorem ncard_hitSet_one_X_le",
+          "file": "NapNewTheorems/S24FrobeniusSplitting.lean",
+          "pass": true
+        },
+        {
+          "anchor": "QB B ((\u03b1 + z ^ p) % B ^ 2) \u2223 B",
+          "decl": "theorem no_sqf_sqf_overlap_mod",
+          "file": "NapNewTheorems/S24FrobeniusSplitting.lean",
+          "pass": true
+        },
+        {
+          "anchor": "Real.sqrt ((q : \u211d) ^ (L + 1 - k) * ((q : \u211d) ^ k - 1))",
+          "decl": "theorem UL_quotient_bound",
+          "file": "NapNewTheorems/S22QuotientL1.lean",
+          "pass": true
+        },
+        {
+          "anchor": "cartier p r (h ^ p * g) = h * cartier p r g",
+          "decl": "theorem cartier_pow_mul",
+          "file": "NapNewTheorems/S22Cartier.lean",
+          "pass": true
+        },
+        {
+          "anchor": "Fintype.card (UL F L) = Fintype.card F ^ L",
+          "decl": "theorem card_UL",
+          "file": "NapNewTheorems/S22ULConcrete.lean",
+          "pass": true
+        },
+        {
+          "anchor": "p * i \u2264 L",
+          "decl": "theorem UL_pow_char_eq_one_iff",
+          "file": "NapNewTheorems/S22ULConcrete.lean",
+          "pass": true
+        },
+        {
+          "anchor": "hL : L = p * (k - 1) + 1",
+          "decl": "theorem UL_cartier_fourier_l1_bound",
+          "file": "NapNewTheorems/S22ULConcrete.lean",
+          "pass": true
+        },
+        {
+          "anchor": "\u03c7 (I + G ^ p) = \u03c7 (r + G)",
+          "decl": "theorem frobenius_inverse_reduction",
+          "file": "NapNewTheorems/S20QVdC.lean",
+          "pass": true
+        },
+        {
+          "anchor": "\u03c7 (Q.eval (G ^ p)) * b G",
+          "decl": "theorem qvdc_step_frobenius",
+          "file": "NapNewTheorems/S20QVdC.lean",
+          "pass": true
+        }
+      ],
+      "text_files_scanned": 15,
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "verdict": "PASS"
+    },
+    "Part2Core": {
+      "axioms_bad_count": 0,
+      "axioms_log_count": 158,
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axioms_verdict_pass": true,
+      "bad_imports": 0,
+      "code_forbidden_hits": 0,
+      "decl_count_regex": 158,
+      "decl_kinds_regex": {
+        "def": 15,
+        "theorem": 143
+      },
+      "distinct_imports": 37,
+      "encoding_issues": 0,
+      "errors": [],
+      "internal_imports": 10,
+      "lake_dir_present": false,
+      "lib_file_count": 11,
+      "lib_raw_forbidden_detail": [],
+      "lib_raw_forbidden_hits": 0,
+      "lib_sha256": "442dceba655056de736ebfbf829798042cbd88718b13a940ca4e741247529ad1",
+      "lib_submodules": 10,
+      "lib_total_bytes": 115704,
+      "lib_total_lines": 2354,
+      "live_build": null,
+      "mathlib_imports": 27,
+      "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "package": "Part2Core",
+      "pii_issues": 0,
+      "signature_checks": 14,
+      "signature_checks_passed": 14,
+      "signature_details": [
+        {
+          "anchor": "lam * lamInv = 1",
+          "decl": "theorem wronsk_row_expansion",
+          "file": "Part2Core/Wronskian.lean",
+          "pass": true
+        },
+        {
+          "anchor": "C lam * J * (C\u2080 - C lamInv * A * t\u2081)",
+          "decl": "theorem row_relation_pencil",
+          "file": "Part2Core/Wronskian.lean",
+          "pass": true
+        },
+        {
+          "anchor": "if \u03c0 \u2223 H * X ^ 2 then 1 else 2",
+          "decl": "theorem card_jet_zeros_le",
+          "file": "Part2Core/L3810.lean",
+          "pass": true
+        },
+        {
+          "anchor": "2 * Fintype.card K ^ (2 * \u2113 - min \u2113 \u03c0.natDegree)",
+          "decl": "theorem l3810_card_le",
+          "file": "Part2Core/L3810.lean",
+          "pass": true
+        },
+        {
+          "anchor": "p * \u2113 \u2264 \u0394",
+          "decl": "theorem monic_shift",
+          "file": "Part2Core/L3810.lean",
+          "pass": true
+        },
+        {
+          "anchor": "1 - 2 * dk \u2264 a - \u03b5",
+          "decl": "theorem odd_pattern_test_eq_zero_of_safe",
+          "file": "Part2Core/L6674.lean",
+          "pass": true
+        },
+        {
+          "anchor": "U * derivative B + V * B = 1",
+          "decl": "theorem cartier_decomposition_char",
+          "file": "Part2Core/CartierDual.lean",
+          "pass": true
+        },
+        {
+          "anchor": "B ^ p \u2223 derivative^[p - 1]",
+          "decl": "theorem mem_cartierLattice_iff_pairing",
+          "file": "Part2Core/CartierDual.lean",
+          "pass": true
+        },
+        {
+          "anchor": "B \u2223 cartier p (X * Y * B ^ (p - 2))",
+          "decl": "theorem mem_cartierLattice_iff_dvd_cartier",
+          "file": "Part2Core/CartierOp.lean",
+          "pass": true
+        },
+        {
+          "anchor": "B * \u2211 i, x i * y i",
+          "decl": "theorem cartier_dot",
+          "file": "Part2Core/CartierOp.lean",
+          "pass": true
+        },
+        {
+          "anchor": "(hankel a Q.natDegree Q.natDegree).det \u2260 0",
+          "decl": "theorem odd_rec_direct",
+          "file": "Part2Core/HankelRec.lean",
+          "pass": true
+        },
+        {
+          "anchor": "(hankel a l\u2081 l\u2082).rank = Q.natDegree + t\u2081",
+          "decl": "theorem odd_rec_rank_eq",
+          "file": "Part2Core/HankelRec.lean",
+          "pass": true
+        },
+        {
+          "anchor": "Q \u2223 toPoly l\u2082 c \u2227 (toPoly l\u2082 c).degree < (l\u2082 - t\u2081 : \u2115)",
+          "decl": "theorem odd_rec_kernel",
+          "file": "Part2Core/HankelRec.lean",
+          "pass": true
+        },
+        {
+          "anchor": "Fintype.card K ^ (2 * r + 1)",
+          "decl": "theorem card_hankel_rank_eq_le",
+          "file": "Part2Core/HankelCount.lean",
+          "pass": true
+        }
+      ],
+      "text_files_scanned": 22,
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "verdict": "PASS"
+    }
+  },
+  "verifier": "verify_c1_2_c1_6_lean.py"
+}
