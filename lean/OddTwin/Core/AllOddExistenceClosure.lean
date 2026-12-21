@@ -35,10 +35,8 @@ zero Sawin 2024, zero Stacks, zero Chen 2026) and closes:
      asymptotic upper bound `m₀ * ∑ w(m) L_{r, y}(m)² ≤ (1 + η) * (m₀ / r)` (`κ → 0⁺`).
    - Exact super-exponential vanishing `modelMeasure_markZc_tendsto_zero` (`|Λ_n(markZc n c I)| → 0`).
 3. **Section 3 — Empirical-to-Model Closure of Proposition 4.2 (`eight_box_middle_bound`)**:
-   - Defines `AllOddBoxEngines F` (honestly holding `core : AllOddTwoEngineCore F` plus the two
-     paper engines Cor 2.4(1) minimal-prime deletion and Prop 2.6 four-margin reflection deletion —
-     zero `eight_box_middle_bound`, zero `zero_auto_middle_bound`, zero unsigned vanishing, zero
-     `L_{R/2}`, zero Buchstab assumptions!).
+   - Uses the two-engine core and three inputs restricted to the actual ordered boxes.
+     First-variable deletion keeps the signed complement square on the second variable.
    - Proves `allOdd_eightBox_single_box_bound` for every nonzero box via `L`-mesh refinement,
      `allOdd_prop44_stratified_unsigned_vanish`, `modelMeasure_minDeletedBandType_le_density`,
      `roughSelberg_second_moment_upper`, and `roughPartMass_le_eightBoxDensity`.
@@ -4653,33 +4651,87 @@ theorem eight_box_dY_lt_l :
       decide (eightBoxDeleted a b l e ∨ dY < l)) = true := by
   norm_num [eightBoxDeleted, eightBoxKnots, List.range_succ, min_def]
 
-/-- **Honest Minimal Engine Bundle for Proposition 4.2 (Zero `eight_box_middle_bound`!)**:
-Holds *only* `AllOddTwoEngineCore F` plus the two elementary paper engines from Section 2:
-Cor 2.4(1) minimal-prime deletion on `empiricalPairMeasure` and Prop 2.6 four-margin reflection
-cancellation on `roughDiscrepancy`. Zero `eight_box_middle_bound`, zero `zero_auto_middle_bound`,
-zero unsigned vanishing, zero `L_{R/2}`, zero Buchstab assumptions! -/
+/-- Signed companion of the stratified majorant. Only the marked subset is
+restricted by dY. The complement keeps its sign and the complete sieve square.
+The signed band is half-open, including when its upper endpoint is a knot. -/
+def signedBoxSquare (n r : ℕ) (dY l e c : ℝ) (lam : ℕ → Multiset ℕ → ℝ)
+    (m : Multiset ℕ) : ℝ :=
+  ∑ u : Finset ↥(partLabels m),
+    if (∀ x ∈ u, dY * (n : ℝ) < (x.1.1 : ℝ)) ∧ mass (partWeight n m) u ∈ Set.Ico l e then
+      (mass (partWeight n m) u - c) * mobiusSign uᶜ *
+        (∑ d : Finset ↥(partLabels m),
+          if Disjoint d u ∧ (∑ x ∈ d, x.1.1) ≤ r
+          then mobiusSign d * lam n (d.val.map fun x => x.1.1) else 0) ^ 2
+    else 0
+
+/-- Taking absolute values enlarges Ico to Icc and preserves the square. -/
+theorem abs_signedBoxSquare_le (n r : ℕ) (dY l e c : ℝ)
+    (lam : ℕ → Multiset ℕ → ℝ) (m : Multiset ℕ) :
+    |signedBoxSquare n r dY l e c lam m| ≤
+      stratifiedSquareType n r dY l e (fun v => |v - c|) lam m := by
+  unfold signedBoxSquare stratifiedSquareType
+  refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun u _ => ?_)
+  split_ifs with h h' h'
+  · rw [abs_mul, abs_mul, abs_pow, sq_abs,
+      show |mobiusSign uᶜ| = 1 by unfold mobiusSign; rw [abs_pow, abs_neg, abs_one, one_pow],
+      mul_one]
+  · exact (h' ⟨h.1, h.2.1, h.2.2.le⟩).elim
+  · rw [abs_zero]; positivity
+  · rw [abs_zero]
+
+/-- The w = 0 specialization of the corrected first-variable transport.
+The input is required only on the eight surviving boxes. The Y threshold on
+the left applies to the full type. On the right it applies only to u, before
+the complement square is expanded. No second whole-type cutoff is imposed. -/
+def EightBoxFirstVariable (F : Type*) [Field F] [Fintype F] : Prop :=
+  ∀ i j : ℕ, i < 4 → j ≤ i →
+    let a := eightBoxKnots[i]?.getD 0
+    let b := eightBoxKnots[i + 1]?.getD 0
+    let l := eightBoxKnots[j]?.getD 0
+    let e := eightBoxKnots[j + 1]?.getD 0
+    let dY := min (1 - 2 * b) ((1 + a) / 4) - 1 / 10000
+    let R := min ((1 - 2 * e) / 6) (199 / 100 * dY)
+    let dX := min l (1 - 2 * e - 2 * R) - 1 / 10000
+    ¬ eightBoxDeleted a b l e →
+    VanishesUniformly (F := F) (fun κ n slope h =>
+      let zI := markZc n (425 / 1000) (Set.Ico (a : ℝ) (b : ℝ))
+      let zJ := markZc n (425 / 1000) (Set.Ico (l : ℝ) (e : ℝ))
+      let r := Nat.floor (((R : ℝ) / 2) * (n : ℝ))
+      empiricalPairMeasure F κ n slope h zI (minGeMark n dY zJ) -
+        empiricalPairMeasure F κ n slope h (minGeMark n dX zI)
+          (signedBoxSquare n r dY l e (425 / 1000) (roughSelbergLam (roughCutoff κ n) r)))
+
+/-- Analytic inputs for the ordered boxes of Proposition 4.2. The two
+deletions have different endpoints and cannot be interchanged. -/
 structure AllOddBoxEngines (F : Type*) [Field F] [Fintype F] : Prop where
-  /-- Elementary two-engine core (Prop 2.3 + Cor 2.4(1) + Prop 2.6 for Lemma 4.1). -/
   core : AllOddTwoEngineCore F
-  /-- **Cor 2.4(1) minimal-prime deletion on `Y`** (at `dY < min (1 - 2b) ((1 + a) / 4)`). -/
+  /-- The initial Y deletion includes the bottom-left empty box. -/
   min_prime_deletion_Y :
-    ∀ (c a b l e dY : ℝ), 0 < c → 0 < dY → dY < min (1 - 2 * b) ((1 + a) / 4) →
+    ∀ i j : ℕ, i < 4 → j ≤ i →
+      let a := eightBoxKnots[i]?.getD 0
+      let b := eightBoxKnots[i + 1]?.getD 0
+      let l := eightBoxKnots[j]?.getD 0
+      let e := eightBoxKnots[j + 1]?.getD 0
+      let dY := min (1 - 2 * b) ((1 + a) / 4) - 1 / 10000
       VanishesUniformly (F := F) (fun κ n slope h =>
-        empiricalPairMeasure F κ n slope h (markZc n c (Set.Ico a b)) (markZc n c (Set.Ico l e)) -
-        empiricalPairMeasure F κ n slope h (markZc n c (Set.Ico a b)) (minGeMark n dY (markZc n c (Set.Ico l e))))
-  /-- **Cor 2.4(1) minimal-prime deletion on `X`** (at `dX < min l (1 - 2 * (e + R))`). -/
-  min_prime_deletion_X :
-    ∀ (c a b l e dY dX R : ℝ), 0 < c → 0 < dX → 0 < R → dX < min l (1 - 2 * (e + R)) →
-      VanishesUniformly (F := F) (fun κ n slope h =>
-        empiricalPairMeasure F κ n slope h (markZc n c (Set.Ico a b)) (minGeMark n dY (markZc n c (Set.Ico l e))) -
-        empiricalPairMeasure F κ n slope h (minGeMark n dX (markZc n c (Set.Ico a b))) (minGeMark n dY (markZc n c (Set.Ico l e))))
-  /-- **Prop 2.6 four-margin reflection cancellation** on deleted boxes. -/
+        let zI := markZc n (425 / 1000) (Set.Ico (a : ℝ) (b : ℝ))
+        let zJ := markZc n (425 / 1000) (Set.Ico (l : ℝ) (e : ℝ))
+        empiricalPairMeasure F κ n slope h zI zJ -
+          empiricalPairMeasure F κ n slope h zI (minGeMark n dY zJ))
+  first_variable_square : EightBoxFirstVariable F
+  /-- Reflection on the ordered grid, with all four strict margins. -/
   reflection_vanish :
-    ∀ (c a b l e : ℝ), 0 < c →
-      17 / 50 ≤ l → 0 < 2 * a + 3 * l - 2 → 0 < 4 * a + 3 * l - 3 →
-      0 < 9 * a + 2 * l - 5 → 0 < 1 - 3 * b + 2 * l →
+    ∀ i j : ℕ, i < 4 → j ≤ i →
+      let a := eightBoxKnots[i]?.getD 0
+      let b := eightBoxKnots[i + 1]?.getD 0
+      let l := eightBoxKnots[j]?.getD 0
+      let e := eightBoxKnots[j + 1]?.getD 0
+      (17 ≤ 50 * l ∧ 0 < 2 * a + 3 * l - 2 ∧ 0 < 4 * a + 3 * l - 3 ∧
+        0 < 9 * a + 2 * l - 5 ∧ 0 < 1 - 3 * b + 2 * l) →
       VanishesUniformly (F := F) (fun κ n slope h =>
-        roughDiscrepancy F κ n slope h (markZc n c (Set.Ico a b)) (markZc n c (Set.Ico l e)))
+        roughDiscrepancy F κ n slope h
+          (markZc n (425 / 1000) (Set.Ico (a : ℝ) (b : ℝ)))
+          (markZc n (425 / 1000) (Set.Ico (l : ℝ) (e : ℝ))))
 
 /-- Exact pointwise bound: `|minGeMark n d (markZc n c (Set.Ico a b)) m| ≤ minDeletedWeightedBandType n ⌊d*n⌋ ⌊d*n⌋ a b (fun t => |t - c|) m`
 for `b < 1/2`. -/
@@ -5000,15 +5052,7 @@ theorem allOdd_eightBox_deleted_box_vanish {F : Type*} [Field F] [Fintype F]
       simp [a, b, l, e, eightBoxKnots] at * <;> norm_num
   rcases hdel with hed | hrefl
   · set dY : ℚ := min (1 - 2 * b) ((1 + a) / 4) - 1 / 10000
-    have hdY0 : (0 : ℝ) < (dY : ℝ) := by
-      have : (0 : ℚ) < dY := by
-        have hb' := hknots.2.2.1; have ha' := hknots.1
-        have : min (1 - 2 * b) ((1 + a) / 4) ≥ 5 / 100 := by
-          exact le_min (by linarith) (by linarith)
-        dsimp only [dY]; linarith
-      exact_mod_cast this
-    have hdelY := H.min_prime_deletion_Y (425 / 1000) (a : ℝ) (b : ℝ) (l : ℝ) (e : ℝ) (dY : ℝ)
-      (by norm_num) hdY0 (by exact_mod_cast (show dY < min (1 - 2 * b) ((1 + a) / 4) by dsimp only [dY]; linarith))
+    have hdelY := H.min_prime_deletion_Y i j hi hj
     have hvan_mI := modelMeasure_markZc_tendsto_zero (F := F) (a := a) (b := b) (c := (425 / 1000 : ℚ))
       (by linarith [hknots.2.2.1]) (Set.Ico (a : ℝ) (b : ℝ)) (fun _ ht => ⟨ht.1, ht.2.le⟩)
     have hvan_mJ := modelMeasure_markZc_tendsto_zero (F := F) (a := l) (b := e) (c := (425 / 1000 : ℚ))
@@ -5036,7 +5080,7 @@ theorem allOdd_eightBox_deleted_box_vanish {F : Type*} [Field F] [Fintype F]
       have hedR : (e : ℝ) ≤ (dY : ℝ) := (Rat.cast_le (K := ℝ)).mpr hed
       dsimp only
       rw [minGeMark_markZc_eq_zero_of_le hn1 hl0R hedR, mul_zero, ite_self]
-    have h1' := h1 slope h hh; rw [hzero, sub_zero] at h1'
+    have h1' := h1 slope h hh; dsimp only at h1'; rw [hzero, sub_zero] at h1'
     have hmod : |modelMeasure κ n (markZc n (425 / 1000) (Set.Ico (a : ℝ) (b : ℝ))) *
         modelMeasure κ n (markZc n (425 / 1000) (Set.Ico (l : ℝ) (e : ℝ)))| ≤ ε / 2 := by
       rw [abs_mul]
@@ -5047,20 +5091,7 @@ theorem allOdd_eightBox_deleted_box_vanish {F : Type*} [Field F] [Fintype F]
         (markZc n (425 / 1000) (Set.Ico (l : ℝ) (e : ℝ))))
       (modelMeasure κ n (markZc n (425 / 1000) (Set.Ico (a : ℝ) (b : ℝ))) *
         modelMeasure κ n (markZc n (425 / 1000) (Set.Ico (l : ℝ) (e : ℝ))))]
-  · obtain ⟨h17, h1, h2, h3, h4⟩ := hrefl
-    have h17R : (17 / 50 : ℝ) ≤ (l : ℝ) := by
-      have h := (Rat.cast_le (K := ℝ)).mpr (show (17 / 50 : ℚ) ≤ l by linarith)
-      push_cast at h; exact h
-    have h1R : (0 : ℝ) < 2 * (a : ℝ) + 3 * (l : ℝ) - 2 := by
-      have h := (Rat.cast_lt (K := ℝ)).mpr h1; push_cast at h; exact h
-    have h2R : (0 : ℝ) < 4 * (a : ℝ) + 3 * (l : ℝ) - 3 := by
-      have h := (Rat.cast_lt (K := ℝ)).mpr h2; push_cast at h; exact h
-    have h3R : (0 : ℝ) < 9 * (a : ℝ) + 2 * (l : ℝ) - 5 := by
-      have h := (Rat.cast_lt (K := ℝ)).mpr h3; push_cast at h; exact h
-    have h4R : (0 : ℝ) < 1 - 3 * (b : ℝ) + 2 * (l : ℝ) := by
-      have h := (Rat.cast_lt (K := ℝ)).mpr h4; push_cast at h; exact h
-    exact H.reflection_vanish (425 / 1000) (a : ℝ) (b : ℝ) (l : ℝ) (e : ℝ) (by norm_num)
-      h17R h1R h2R h3R h4R
+  · exact H.reflection_vanish i j hi hj hrefl
 
 set_option maxHeartbeats 2400000 in
 /-- **Single-Box Empirical-to-Model Bound (Prop 4.2, all 8 nonzero boxes)**:
@@ -5096,7 +5127,7 @@ theorem allOdd_eightBox_single_box_bound {F : Type*} [Field F] [Fintype F]
     simp only [List.all_eq_true, List.mem_range, decide_eq_true_eq] at h
     exact h i hi j (by omega)
   have hdYl : dY < l := hdYl_all.resolve_left hndel
-  obtain ⟨hdY0, hR0, hR2dY, hdX0, hdXl, hdX_room⟩ := hok_all.resolve_left hndel
+  obtain ⟨hdY0, hR0, _, hdX0, hdXl, _⟩ := hok_all.resolve_left hndel
   have hknots : 0 < a ∧ a ≤ b ∧ b ≤ 475 / 1000 ∧ 0 < l ∧ l ≤ e ∧ e ≤ 475 / 1000 ∧ l ≤ a := by
     have h1 : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by omega
     have h2 : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 := by omega
@@ -5222,11 +5253,11 @@ theorem allOdd_eightBox_single_box_bound {F : Type*} [Field F] [Fintype F]
   have hvan_mJ := modelMeasure_markZc_tendsto_zero (F := F) (a := l) (b := e) (c := (425 / 1000 : ℚ))
     (by linarith) (Set.Ico (l : ℝ) (e : ℝ)) (fun _ ht => ⟨ht.1, ht.2.le⟩)
   rw [show ((425 / 1000 : ℚ) : ℝ) = (425 / 1000 : ℝ) by push_cast; rfl] at hvan_mI hvan_mJ
-  have hvan_delY := H.min_prime_deletion_Y (425 / 1000) (a : ℝ) (b : ℝ) (l : ℝ) (e : ℝ) (dY : ℝ)
-    (by norm_num) hdY0R (by exact_mod_cast (show dY < min (1 - 2 * b) ((1 + a) / 4) by dsimp only [dY]; linarith))
-  have hvan_delX := H.min_prime_deletion_X (425 / 1000) (a : ℝ) (b : ℝ) (l : ℝ) (e : ℝ) (dY : ℝ) (dX : ℝ) (R : ℝ)
-    (by norm_num) hdX0R hR0R (by exact_mod_cast (show dX < min l (1 - 2 * (e + R)) by
-      dsimp only [dX]; rw [show 1 - 2 * (e + R) = 1 - 2 * e - 2 * R by ring]; linarith))
+  let zJs (κ : ℝ) (n : ℕ) :=
+    let r := Nat.floor (((R : ℝ) / 2) * (n : ℝ))
+    signedBoxSquare n r dY l e (425 / 1000) (roughSelbergLam (roughCutoff κ n) r)
+  have hvan_delY := H.min_prime_deletion_Y i j hi hj
+  have hvan_delX := H.first_variable_square i j hi hj hndel
   let UI (n : ℕ) := minDeletedWeightedBandType n (Nat.floor ((dX : ℝ) * (n : ℝ))) (Nat.floor ((dX : ℝ) * (n : ℝ)))
     (a : ℝ) (b : ℝ) (fun t => |t - 425 / 1000|)
   let BY (κ : ℝ) (n : ℕ) := stratifiedSquareType n (Nat.floor (((R : ℝ) / 2) * (n : ℝ)))
@@ -5307,8 +5338,7 @@ theorem allOdd_eightBox_single_box_bound {F : Type*} [Field F] [Fintype F]
       (max (Nat.ceil (1 / ((dY : ℝ) - (dY' : ℝ))))
         (max (Nat.ceil (2 / ((l : ℝ) - (dY : ℝ))))
           (max (Nat.ceil (2 / ((a : ℝ) - (dX : ℝ))))
-            (max (Nat.ceil (2 / ((1 - (b : ℝ)) - (dX : ℝ))))
-              (Nat.ceil (1 / ((dY : ℝ) - (R : ℝ) / 2)))))))))
+            (Nat.ceil (2 / ((1 - (b : ℝ)) - (dX : ℝ)))))))))
   have hslack_ev : ∀ᶠ n : ℕ in atTop,
       ((PX + 5 / (n : ℝ)) * ((1 / (1 - η)) ^ 2 * DX1 * DX2)) *
       (((PY + 5 / (n : ℝ)) * ((1 / (1 - η)) * DY)) * ((1 + η) / ((R : ℝ) / 2))) ≤
@@ -5367,33 +5397,23 @@ theorem allOdd_eightBox_single_box_bound {F : Type*} [Field F] [Fintype F]
   have hn_adX : 2 / ((a : ℝ) - (dX : ℝ)) ≤ (n : ℝ) :=
     (Nat.le_ceil _).trans (by exact_mod_cast ((le_max_left _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans (le_max_right _ _)))))).trans hn)
   have hn_1bdX : 2 / ((1 - (b : ℝ)) - (dX : ℝ)) ≤ (n : ℝ) :=
-    (Nat.le_ceil _).trans (by exact_mod_cast ((le_max_left _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans (le_max_right _ _))))))).trans hn)
-  have hn_dYR : 1 / ((dY : ℝ) - (R : ℝ) / 2) ≤ (n : ℝ) :=
-    (Nat.le_ceil _).trans (by exact_mod_cast ((le_max_right _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans (le_max_right _ _))))))).trans hn)
+    (Nat.le_ceil _).trans (by exact_mod_cast ((le_max_right _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans (le_max_right _ _)))))).trans hn)
   -- Step 1: `|Λ(zI) * Λ(zJ)| ≤ ε / 8`
   have hmod_prod : |modelMeasure κ n (zI n) * modelMeasure κ n (zJ n)| ≤ ε / 8 := by
     rw [abs_mul]
     exact (mul_le_mul (hmI slope h hh) (hmJ slope h hh) (abs_nonneg _) zero_le_one).trans_eq (one_mul _)
-  -- Step 2: `|emp(zI, zJ) - emp(zId, zJd)| ≤ ε / 4`
+  -- Y is first cut globally, then extended with its signed square before the X cut.
   have hdel_err : |empiricalPairMeasure F κ n slope h (zI n) (zJ n) -
-      empiricalPairMeasure F κ n slope h (zId n) (zJd n)| ≤ ε / 4 := by
+      empiricalPairMeasure F κ n slope h (zId n) (zJs κ n)| ≤ ε / 4 := by
     have htri := abs_sub_le (empiricalPairMeasure F κ n slope h (zI n) (zJ n))
       (empiricalPairMeasure F κ n slope h (zI n) (zJd n))
-      (empiricalPairMeasure F κ n slope h (zId n) (zJd n))
+      (empiricalPairMeasure F κ n slope h (zId n) (zJs κ n))
     have hd1 : |empiricalPairMeasure F κ n slope h (zI n) (zJ n) -
         empiricalPairMeasure F κ n slope h (zI n) (zJd n)| ≤ ε / 8 := hdY_ev slope h hh
     have hd2 : |empiricalPairMeasure F κ n slope h (zI n) (zJd n) -
-        empiricalPairMeasure F κ n slope h (zId n) (zJd n)| ≤ ε / 8 := hdX_ev slope h hh
+        empiricalPairMeasure F κ n slope h (zId n) (zJs κ n)| ≤ ε / 8 := hdX_ev slope h hh
     linarith only [htri, hd1, hd2]
-  -- Step 3: pointwise domination `|emp(zId, zJd)| ≤ emp(BY κ n, UI n)` (with `absSub425Clamp`!)
-  have hr_lt : ((Nat.floor (((R : ℝ) / 2) * (n : ℝ)) : ℕ) : ℝ) < (dY : ℝ) * (n : ℝ) := by
-    have hfl : (Nat.floor (((R : ℝ) / 2) * (n : ℝ)) : ℝ) ≤ ((R : ℝ) / 2) * (n : ℝ) := Nat.floor_le (by positivity)
-    have hdYR : (R : ℝ) / 2 < (dY : ℝ) := by
-      have hR2 : (R : ℝ) < 2 * (dY : ℝ) := by exact_mod_cast hR2dY
-      linarith only [hR2]
-    have h1 : (1 : ℝ) ≤ (n : ℝ) * ((dY : ℝ) - (R : ℝ) / 2) :=
-      (div_le_iff₀ (by linarith only [hdYR] : (0 : ℝ) < (dY : ℝ) - (R : ℝ) / 2)).mp hn_dYR
-    linarith only [hfl, h1]
+  -- The signed square is dominated by the existing nonnegative Y majorant.
   have hUI_nn : ∀ m, 0 ≤ UI n m := fun m => Finset.sum_nonneg fun _ _ => by split_ifs <;> positivity
   have hBY_eq_unclamped : ∀ m : Multiset ℕ,
       BY κ n m = stratifiedSquareType n (Nat.floor (((R : ℝ) / 2) * (n : ℝ)))
@@ -5406,7 +5426,7 @@ theorem allOdd_eightBox_single_box_bound {F : Type*} [Field F] [Fintype F]
           (le_trans (by exact_mod_cast hl0.le) hu.2.1)
           (le_trans hu.2.2 (by linarith))
       · rfl
-  have hemp_dom : |empiricalPairMeasure F κ n slope h (zId n) (zJd n)| ≤
+  have hemp_dom : |empiricalPairMeasure F κ n slope h (zId n) (zJs κ n)| ≤
       empiricalPairMeasure F κ n slope⁻¹ (invShift F slope h) (BY κ n) (UI n) := by
     rw [show empiricalPairMeasure F κ n slope⁻¹ (invShift F slope h) (BY κ n) (UI n) =
         empiricalPairMeasure F κ n slope h (UI n) (BY κ n) by
@@ -5423,7 +5443,7 @@ theorem allOdd_eightBox_single_box_bound {F : Type*} [Field F] [Fintype F]
     · rw [ite_eq_left hA, ite_eq_left hA, abs_mul, hBY_eq_unclamped]
       exact mul_le_mul
         (abs_minGeMark_markZc_le_band hn1 hdX0R.le (by linarith) _)
-        (abs_minGeMark_markZc_le_stratifiedSquare hn1 (by linarith) hr_lt _)
+        (abs_signedBoxSquare_le _ _ _ _ _ _ _ _)
         (abs_nonneg _) (hUI_nn _)
     · rw [ite_eq_right hA, ite_eq_right hA, abs_zero]
   -- Step 4: `|D_dir(BY κ n, UI n)| ≤ ε / 4` via `abs_directedRoughDiscrepancy_subsetUnsignedMark_nonneg_le`!
@@ -5845,8 +5865,8 @@ theorem allOdd_eightBox_single_box_bound {F : Type*} [Field F] [Fintype F]
     unfold directedRoughDiscrepancy at this; linarith
   have hfinal_emp : |empiricalPairMeasure F κ n slope h (zI n) (zJ n)| ≤ P_tot + 3 * ε / 4 := by
     have htri := abs_sub (empiricalPairMeasure F κ n slope h (zI n) (zJ n) -
-        empiricalPairMeasure F κ n slope h (zId n) (zJd n))
-      (-empiricalPairMeasure F κ n slope h (zId n) (zJd n))
+        empiricalPairMeasure F κ n slope h (zId n) (zJs κ n))
+      (-empiricalPairMeasure F κ n slope h (zId n) (zJs κ n))
     simp only [sub_neg_eq_add, sub_add_cancel, abs_neg] at htri
     linarith [hemp_dom, hemp_BY_UI, hBY_UI_le, hdel_err,
       show modelMeasure κ n (BY κ n) * modelMeasure κ n (UI n) =

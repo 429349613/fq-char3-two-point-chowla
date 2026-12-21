@@ -35,7 +35,8 @@ Imports all machine-checked components across `OddTwin`, `CslibFrontier`, and
 - Characteristic-three rough discrepancy, unsigned divisor sieve, syzygy-lattice
   and single-row engines, Heath--Brown and fourth-moment reflection engines
 - Conservative stratified quadrature and semiprime repair certificates
-  (`E(q) <= 0.00389`, `E(5^a) <= 0.000039`, `E(7^a) <= 0.000237`)
+  with explicit analytic transfer hypotheses. The eight-box estimate requires
+  the signed complement-square transport on the eight retained boxes.
 - Fixed-shift period packing, denominator-CRT, and rank-adapted rough majorants
 - Large-odd Schur--Weyl and Sawin-margin assembly (`q >= 1087`, `q = 625`)
 - Finite-level `K_4` bootstrap, hyperbola polytope geometry, and `E(q) < 1`

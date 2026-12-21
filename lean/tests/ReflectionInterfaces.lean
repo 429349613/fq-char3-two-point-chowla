@@ -61,6 +61,13 @@ variable [CharP F 3]
   B.honest_four_margin_envelope (1/2) (1/2) (1/2) (1/2) (1/2)
     {1/2} {1/2} id id le_rfl le_rfl
 
+-- Both projections must retain the same small-cutoff tail and exponent slack.
+example (h : Prop26BlockSieveBridge F) : Prop26HonestBlockSieveBridge F :=
+  ⟨h.discrepancy_four_margin_envelope⟩
+
+example (h : Prop26HonestBlockSieveBridge F) : Prop26BlockSieveBridge F :=
+  ⟨h.honest_four_margin_envelope⟩
+
 -- A consumer must still work with the original, unrestricted rectangle signature.
 theorem conditionalEndpoint (row : Prop33MinimalResidual F)
     (block : Prop26HonestBlockSieveBridge F) (peel : Char3MinPrimePeelingBridge F) :

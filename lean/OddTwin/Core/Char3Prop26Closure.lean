@@ -68,6 +68,95 @@ open OddTwin.RoughDiscrepancy OddTwin.Char3ConcreteUnsigned
 open OddTwin.Char3SingleRowAndReflection OddTwin.Char3ReflectionEngine
 open Cslib.NumberTheory
 
+-- Both entry points use the same small-cutoff limiting argument.
+namespace OddTwin.Char3Prop26Final
+
+/-- **Unconditional `VanishesUniformly` Deduction from an Honest `O_L(κ^L) + q^{ε_s n}` Envelope**. -/
+theorem prop26_vanishesUniformly_of_honest_envelope {F : Type*} [Field F] [Fintype F]
+    {uLo uHi vLo vHi δ : ℚ} (hδ : 0 < δ)
+    (hRect : ∀ u v : ℚ, uLo ≤ u → u ≤ uHi → vLo ≤ v → v ≤ vHi →
+      ReflectionMargins u v δ δ δ δ)
+    (D : ℝ → ℕ → Fˣ → F[X] → ℝ)
+    (henv : ∀ {ε_s : ℝ}, 0 < ε_s → ∃ (L : ℕ) (C_κ κ₀ : ℝ), 1 ≤ L ∧ 0 ≤ C_κ ∧ 0 < κ₀ ∧
+      ∀ κ : ℝ, 0 < κ → κ ≤ κ₀ →
+        ∃ (C₁ C₂ C₃ C₄ : ℝ), 0 ≤ C₁ ∧ 0 ≤ C₂ ∧ 0 ≤ C₃ ∧ 0 ≤ C₄ ∧
+          ∀ᶠ n in Filter.atTop, ∀ (slope : Fˣ) (h : F[X]), h ∈ admissibleShift F n slope →
+            ∃ u v : ℚ, uLo ≤ u ∧ u ≤ uHi ∧ vLo ≤ v ∧ v ≤ vHi ∧
+              |D κ n slope h| ≤
+                C_κ * κ ^ L +
+                C₁ * (Fintype.card F : ℝ) ^ (-((2 * (v : ℝ) + 3 * (u : ℝ) - 2 - ε_s) * n)) +
+                C₂ * (Fintype.card F : ℝ) ^ (-((4 * (v : ℝ) + 3 * (u : ℝ) - 3 - ε_s) * n)) +
+                C₃ * (Fintype.card F : ℝ) ^ (-(((9 * (v : ℝ) + 2 * (u : ℝ) - 5) / 4 - ε_s) * n)) +
+                C₄ * (Fintype.card F : ℝ) ^ (-(((1 - 3 * (v : ℝ) + 2 * (u : ℝ)) / 2 - ε_s) * n))) :
+    VanishesUniformly (F := F) D := by
+  have hδR : (0 : ℝ) < (δ : ℝ) := by exact_mod_cast hδ
+  have hq1 : (1 : ℝ) < (Fintype.card F : ℝ) := by exact_mod_cast Fintype.one_lt_card (α := F)
+  have hq0 : (0 : ℝ) < (Fintype.card F : ℝ) := by linarith
+  have hlogq : 0 < Real.log (Fintype.card F : ℝ) := Real.log_pos hq1
+  obtain ⟨L, C_κ, κ₀, hL1, hCκ, hκ₀, hB⟩ := henv (ε_s := (δ : ℝ) / 8) (by positivity)
+  intro ε hε
+  let κ₁ : ℝ := min (min κ₀ 1) (ε / (2 * (C_κ + 1)))
+  have hκ₁_pos : 0 < κ₁ := lt_min (lt_min hκ₀ zero_lt_one) (by positivity)
+  refine ⟨κ₁, hκ₁_pos, fun κ hκpos hκle => ?_⟩
+  have hκ_le0 : κ ≤ κ₀ := hκle.trans ((min_le_left _ _).trans (min_le_left _ _))
+  have hκ_le1 : κ ≤ 1 := hκle.trans ((min_le_left _ _).trans (min_le_right _ _))
+  have hκ_eps : κ ≤ ε / (2 * (C_κ + 1)) := hκle.trans (min_le_right _ _)
+  have htail : C_κ * κ ^ L ≤ ε / 2 := by
+    have hpow : κ ^ L ≤ κ := by
+      calc κ ^ L ≤ κ ^ 1 := pow_le_pow_of_le_one hκpos.le hκ_le1 hL1
+        _ = κ := pow_one κ
+    have h1 : C_κ * κ ≤ (C_κ + 1) * (ε / (2 * (C_κ + 1))) :=
+      mul_le_mul (by linarith) hκ_eps hκpos.le (by linarith)
+    have h2 : (C_κ + 1) * (ε / (2 * (C_κ + 1))) = ε / 2 := by field_simp [show C_κ + 1 ≠ 0 by linarith]
+    calc C_κ * κ ^ L ≤ C_κ * κ := mul_le_mul_of_nonneg_left hpow hCκ
+      _ ≤ ε / 2 := h1.trans_eq h2
+  obtain ⟨C₁, C₂, C₃, C₄, hC₁, hC₂, hC₃, hC₄, hev⟩ := hB κ hκpos hκ_le0
+  let Ctot : ℝ := C₁ + C₂ + C₃ + C₄ + 1
+  have hCtot : 0 < Ctot := by linarith
+  let N₀ : ℕ := Nat.ceil (8 * Real.log (2 * Ctot / ε) / ((δ : ℝ) * Real.log (Fintype.card F : ℝ)))
+  filter_upwards [hev, Filter.eventually_ge_atTop N₀] with n hn hnN slope h hadm
+  obtain ⟨u, v, hu1, hu2, hv1, hv2, hDle⟩ := hn slope h hadm
+  obtain ⟨m1, m2, m3, m4⟩ := hRect u v hu1 hu2 hv1 hv2
+  have hm1 : (δ : ℝ) ≤ 2 * (v : ℝ) + 3 * (u : ℝ) - 2 := by exact_mod_cast m1
+  have hm2 : (δ : ℝ) ≤ 4 * (v : ℝ) + 3 * (u : ℝ) - 3 := by exact_mod_cast m2
+  have hm3 : (δ : ℝ) ≤ 9 * (v : ℝ) + 2 * (u : ℝ) - 5 := by exact_mod_cast m3
+  have hm4 : (δ : ℝ) ≤ 1 - 3 * (v : ℝ) + 2 * (u : ℝ) := by exact_mod_cast m4
+  have hexp_le : (Fintype.card F : ℝ) ^ (-((δ : ℝ) / 8 * (n : ℝ))) ≤ ε / (2 * Ctot) := by
+    have hnR : 8 * Real.log (2 * Ctot / ε) / ((δ : ℝ) * Real.log (Fintype.card F : ℝ)) ≤ (n : ℝ) :=
+      (Nat.le_ceil _).trans (by exact_mod_cast hnN)
+    have hmul : Real.log (2 * Ctot / ε) ≤ (δ : ℝ) / 8 * (n : ℝ) * Real.log (Fintype.card F : ℝ) := by
+      have hdpos : 0 < (δ : ℝ) * Real.log (Fintype.card F : ℝ) := mul_pos hδR hlogq
+      have := (div_le_iff₀ hdpos).mp hnR; linarith
+    have he := Real.exp_le_exp.mpr (neg_le_neg hmul)
+    rw [← Real.log_inv, inv_div, Real.exp_log (by positivity)] at he
+    have hrp : (Fintype.card F : ℝ) ^ (-((δ : ℝ) / 8 * (n : ℝ))) =
+        Real.exp (-((δ : ℝ) / 8 * (n : ℝ) * Real.log (Fintype.card F : ℝ))) := by
+      rw [Real.rpow_def_of_pos hq0]; congr 1; ring
+    exact hrp.le.trans he
+  have hterm : ∀ {M : ℝ}, (δ : ℝ) / 8 ≤ M →
+      (Fintype.card F : ℝ) ^ (-(M * (n : ℝ))) ≤ ε / (2 * Ctot) := fun {M} hM =>
+    (Real.rpow_le_rpow_of_exponent_le hq1.le
+      (neg_le_neg (mul_le_mul_of_nonneg_right hM (Nat.cast_nonneg n)))).trans hexp_le
+  have hsum :
+      C₁ * (Fintype.card F : ℝ) ^ (-((2 * (v : ℝ) + 3 * (u : ℝ) - 2 - (δ : ℝ) / 8) * n)) +
+      C₂ * (Fintype.card F : ℝ) ^ (-((4 * (v : ℝ) + 3 * (u : ℝ) - 3 - (δ : ℝ) / 8) * n)) +
+      C₃ * (Fintype.card F : ℝ) ^ (-(((9 * (v : ℝ) + 2 * (u : ℝ) - 5) / 4 - (δ : ℝ) / 8) * n)) +
+      C₄ * (Fintype.card F : ℝ) ^ (-(((1 - 3 * (v : ℝ) + 2 * (u : ℝ)) / 2 - (δ : ℝ) / 8) * n)) ≤
+        ε / 2 := by
+    have t1 := mul_le_mul_of_nonneg_left (hterm (by linarith : (δ : ℝ) / 8 ≤ 2 * (v : ℝ) + 3 * (u : ℝ) - 2 - (δ : ℝ) / 8)) hC₁
+    have t2 := mul_le_mul_of_nonneg_left (hterm (by linarith : (δ : ℝ) / 8 ≤ 4 * (v : ℝ) + 3 * (u : ℝ) - 3 - (δ : ℝ) / 8)) hC₂
+    have t3 := mul_le_mul_of_nonneg_left (hterm (by linarith : (δ : ℝ) / 8 ≤ (9 * (v : ℝ) + 2 * (u : ℝ) - 5) / 4 - (δ : ℝ) / 8)) hC₃
+    have t4 := mul_le_mul_of_nonneg_left (hterm (by linarith : (δ : ℝ) / 8 ≤ (1 - 3 * (v : ℝ) + 2 * (u : ℝ)) / 2 - (δ : ℝ) / 8)) hC₄
+    have hfin : (C₁ + C₂ + C₃ + C₄) * (ε / (2 * Ctot)) ≤ ε / 2 := by
+      have hle : C₁ + C₂ + C₃ + C₄ ≤ Ctot := by dsimp only [Ctot]; linarith
+      calc (C₁ + C₂ + C₃ + C₄) * (ε / (2 * Ctot))
+          ≤ Ctot * (ε / (2 * Ctot)) := mul_le_mul_of_nonneg_right hle (by positivity)
+        _ = ε / 2 := by field_simp [hCtot.ne']
+    linarith
+  linarith
+
+end OddTwin.Char3Prop26Final
+
 namespace OddTwin.Char3Prop26Closure
 
 noncomputable section
@@ -4997,20 +5086,10 @@ theorem reflection_of_ordered_support {F : Type*} [Field F] [Fintype F]
       modelMeasure, ZRawType, ZRaw] using hε.le
   exact ordered hu hv
 
-/-- **Conditional exponential envelope (`Prop26BlockSieveBridge F`) — Block-Sieve Roughness & `modelMeasure` Reduction**:
-Given:
-- our unconditional `ZRawType_eq_complement_divisor_sum`,
-- our unconditional `zero_frequency_moebius_sum_bound`,
-- our unconditional `heath_brown_typeI_kloosterman_saving`,
-- our unconditional `heath_brown_typeII_weak_dispersion_saving`,
-- our `heath_brown_typeII_strong_dispersion_saving` (from `StrongReflectionDiffBound F`),
-- and our unconditional `reflection_four_margin_parameter_algebra`,
-this structure requests a bound on the actual directed discrepancy, including
-the comparison term, for each ordered rectangle.
-This stronger variant asks for pure exponential decay at every positive cutoff.
-For a small-cutoff tail use the separate bridge in Char3Prop26Final. -/
-structure Prop26BlockSieveBridge (F : Type*) [Field F] [Fintype F] [CharP F 3] : Prop where
-  discrepancy_four_margin_envelope :
+/-- Block sieve with its small-cutoff tail and exponent slack. The constants
+for the tail are chosen before κ. The powers in n only control the remaining
+terms. Pure exponential decay at each fixed positive cutoff is not assumed. -/
+def SmallCutoffReflectionEnvelope (F : Type*) [Field F] [Fintype F] [CharP F 3] : Prop :=
     ∀ (uLo uHi vLo vHi δ : ℚ) (I J : Set ℝ) (f g : ℝ → ℝ),
       uLo ≤ uHi → vLo ≤ vHi → 0 < δ →
       (∀ t ∈ I, (uLo : ℝ) ≤ t ∧ t ≤ (uHi : ℝ)) →
@@ -5027,14 +5106,21 @@ structure Prop26BlockSieveBridge (F : Type*) [Field F] [Fintype F] [CharP F 3] :
           reflectionKernelAtZero (R₀ := R₀) H ψ α ≤
             B_α ^ 4 * C * (Fintype.card F : ℝ) ^ (ε * ((a + H : ℕ) : ℝ)) *
               (Fintype.card F : ℝ) ^ (-(τ : ℤ))) →
-      ∀ κ > 0, ∃ (C₁ C₂ C₃ C₄ : ℝ), 0 ≤ C₁ ∧ 0 ≤ C₂ ∧ 0 ≤ C₃ ∧ 0 ≤ C₄ ∧
-        ∀ᶠ n in Filter.atTop, ∀ (slope : Fˣ) (h : F[X]), h ∈ admissibleShift F n slope →
-          ∃ u v : ℚ, uLo ≤ u ∧ u ≤ uHi ∧ vLo ≤ v ∧ v ≤ vHi ∧
-            |directedRoughDiscrepancy F κ n slope h (ZRawType n J g) (ZRawType n I f)| ≤
-              C₁ * (Fintype.card F : ℝ) ^ (-((2 * (v : ℝ) + 3 * (u : ℝ) - 2) * n)) +
-              C₂ * (Fintype.card F : ℝ) ^ (-((4 * (v : ℝ) + 3 * (u : ℝ) - 3) * n)) +
-              C₃ * (Fintype.card F : ℝ) ^ (-(((9 * (v : ℝ) + 2 * (u : ℝ) - 5) / 4) * n)) +
-              C₄ * (Fintype.card F : ℝ) ^ (-(((1 - 3 * (v : ℝ) + 2 * (u : ℝ)) / 2) * n))
+      ∀ {ε_s : ℝ}, 0 < ε_s → ∃ (L : ℕ) (C_κ κ₀ : ℝ), 1 ≤ L ∧ 0 ≤ C_κ ∧ 0 < κ₀ ∧
+        ∀ κ : ℝ, 0 < κ → κ ≤ κ₀ →
+          ∃ (C₁ C₂ C₃ C₄ : ℝ), 0 ≤ C₁ ∧ 0 ≤ C₂ ∧ 0 ≤ C₃ ∧ 0 ≤ C₄ ∧
+            ∀ᶠ n in Filter.atTop, ∀ (slope : Fˣ) (h : F[X]), h ∈ admissibleShift F n slope →
+              ∃ u v : ℚ, uLo ≤ u ∧ u ≤ uHi ∧ vLo ≤ v ∧ v ≤ vHi ∧
+                |directedRoughDiscrepancy F κ n slope h (ZRawType n J g) (ZRawType n I f)| ≤
+                  C_κ * κ ^ L +
+                  C₁ * (Fintype.card F : ℝ) ^ (-((2 * (v : ℝ) + 3 * (u : ℝ) - 2 - ε_s) * n)) +
+                  C₂ * (Fintype.card F : ℝ) ^ (-((4 * (v : ℝ) + 3 * (u : ℝ) - 3 - ε_s) * n)) +
+                  C₃ * (Fintype.card F : ℝ) ^ (-(((9 * (v : ℝ) + 2 * (u : ℝ) - 5) / 4 - ε_s) * n)) +
+                  C₄ * (Fintype.card F : ℝ) ^ (-(((1 - 3 * (v : ℝ) + 2 * (u : ℝ)) / 2 - ε_s) * n))
+
+/-- Conditional reflection input for callers supplying a difference estimate. -/
+structure Prop26BlockSieveBridge (F : Type*) [Field F] [Fintype F] [CharP F 3] : Prop where
+  discrepancy_four_margin_envelope : SmallCutoffReflectionEnvelope F
 
 /-- **Exact `ConcreteChar3TwoEngineCore.concrete_prop26_reflection` Closure Theorem**:
 Matches the EXACT signature of `ConcreteChar3TwoEngineCore.concrete_prop26_reflection` (Field #12)
@@ -5057,12 +5143,13 @@ theorem concrete_prop26_reflection_of_bridges (F : Type*) [Field F] [Fintype F] 
         directedRoughDiscrepancy F κ n slope h (ZRawType n J g) (ZRawType n I f)) := by
   intro uLo uHi vLo vHi δ I J f g hδ hI hJ hf hg hRect
   refine reflection_of_ordered_support hI hJ fun hu hv => ?_
-  refine reflection_vanishesUniformly_of_four_margin_envelope hδ hRect
+  refine OddTwin.Char3Prop26Final.prop26_vanishesUniformly_of_honest_envelope hδ hRect
     (fun κ n slope h =>
       directedRoughDiscrepancy F κ n slope h (ZRawType n J g) (ZRawType n I f)) ?_
+  intro ε_s hε_s
   exact hSieve.discrepancy_four_margin_envelope uLo uHi vLo vHi δ I J f g
     hu hv hδ hI hJ hf hg hRect
-    (fun {ε} hε => lemma25_strong_reflection_bound_of_diff_bound hDiff hε)
+    (fun {ε} hε => lemma25_strong_reflection_bound_of_diff_bound hDiff hε) hε_s
 
 end Prop26ClosureAssembly
 

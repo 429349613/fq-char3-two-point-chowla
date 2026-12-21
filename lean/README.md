@@ -9,10 +9,18 @@ Companion Lean `4.36.0` (Mathlib4 commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd8
 lake --wfail build OddTwin AxiomsCheck
 lake env lean -DwarningAsError=true AxiomsCheck.lean
 lake env lean -DwarningAsError=true tests/ReflectionInterfaces.lean
+lake env lean -DwarningAsError=true tests/EightBoxInterfaces.lean
 ```
 
 - **Top-level umbrella:** `OddTwin.AllFiniteFields` (re-exported by `OddTwin.lean`)
-- **Scope:** 553 publicly audited transitive modules across `OddTwin.*`, `CslibFrontier.*`, `HayesCharacters.*`, 9,099 audited declarations, zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms. Every audited declaration depends strictly on subsets of `{propext, Classical.choice, Quot.sound}`.
+- **Scope:** 553 publicly audited transitive modules across `OddTwin.*`, `CslibFrontier.*`, `HayesCharacters.*`, 9,106 audited declarations, zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms. Every audited declaration depends strictly on subsets of `{propext, Classical.choice, Quot.sound}`.
+
+## Eight-box interfaces
+
+The [signed-square audit](tests/EightBoxInterfaces.md) describes the corrected
+first-variable transport, its [desk compatibility test](tests/EightBoxInterfaces.lean)
+and the remaining analytic hypotheses. The two test files are outside the
+umbrella declaration count.
 
 ## Reflection interfaces
 

@@ -18,16 +18,15 @@ import Mathlib.Tactic.Ring
   K4 Bootstrap Algebra, and Möbius–Hyperbola Core Compression
 
 This module formalizes:
-1. Unconditional asymptotic existence and quantitative lower/upper bounds for both
+1. Conditional asymptotic existence and quantitative lower/upper bounds for both
    twin primes (`slope = 1`) and same-degree binary Goldbach representations
    (`slope = -1`) over any finite field `F` with `2 < Fintype.card F` whenever
    `OddTwin.E F ≤ ENNReal.ofReal c` with `0 ≤ c < 1` (and exact `1 + o(1)` asymptotics
    when `OddTwin.E F = 0`).
-2. Exact arithmetic envelope assembly for all published bounds (`0.263842` 8-box,
-   `0.016477` zero-automorphic, `0.002075` pre-breach, `0.001965592` / `0.001889404`
-   post-breach universal, `0.000011893` for `p = 5`, `0.000072232` for `p = 7`),
-   producing end-to-end Twin Primes and Goldbach theorems from explicitly typed
-   analytic bridge hypotheses.
+2. Arithmetic consequences of explicit bounds on E. The eight-box and zero-automorphic
+   constants occur in the manuscript. The legacy pre/post-breach and characteristic-specific
+   thresholds below require their own E bounds. An auxiliary integral or a single orientation
+   alone does not supply those bounds.
 3. The Theorem 6.2 K4 breach algebra, including:
    - the repaired saving exponent `tauFullRepaired` matching Lemma 2.5(1) for `R₀ > 2(a + H)`
      and agreeing with `OddTwin.Certs.Polytope.tauFull` throughout `R₀ ≤ 2(a + H)`;
@@ -314,23 +313,22 @@ noncomputable def eightBoxErrorBound : ℝ :=
 /-- Zero-automorphic universal bound `E(q) ≤ 0.016477` (Proposition 4.5(1)). -/
 noncomputable def zeroAutoErrorBound : ℝ := 16477 / 1000000
 
-/-- Pre-breach universal bound `E(q) ≤ 0.002075` (Proposition 4.5(2)). -/
+/-- Legacy pre-breach threshold. The auxiliary integral alone does not bound E. -/
 noncomputable def preBreachErrorBound : ℝ := 2075 / 1000000
 
-/-- Post-breach universal polynomial-envelope bound `1,965,592 × 10⁻⁹` (Proposition 4.5(3)). -/
+/-- Legacy polynomial-envelope threshold for conditional arithmetic. -/
 noncomputable def postBreachPolyBound : ℝ := 1965592 / 10 ^ 9
 
-/-- Post-breach universal logarithmic-envelope bound `1,889,404 × 10⁻⁹` (Theorem 1.1(4)). -/
+/-- Legacy logarithmic-envelope threshold, before any doubling or transfer losses. -/
 noncomputable def postBreachLogBound : ℝ := 1889404 / 10 ^ 9
 
-/-- Characteristic-five post-breach bound `11,893 × 10⁻⁹ < 0.0000119` (Table 2). -/
+/-- Legacy conditional threshold. The manuscript uses 205892 / 10^9 for characteristic five. -/
 noncomputable def char5ErrorBound : ℝ := 11893 / 10 ^ 9
 
-/-- Characteristic-seven post-breach bound `72,232 × 10⁻⁹ < 0.0000723` (Table 2). -/
+/-- Legacy conditional threshold. The manuscript uses 542457 / 10^9 for characteristic seven. -/
 noncomputable def char7ErrorBound : ℝ := 72232 / 10 ^ 9
 
-/-- Exact certified arithmetic inequalities relating every envelope constant to the
-paper's headline thresholds and verifying strict separation below `1`. -/
+/-- Arithmetic comparisons of the constants, independent of their analytic attainability. -/
 theorem envelope_bounds_arithmetic :
     (1 - eightBoxErrorBound = (263842 : ℝ) / 1000000 ∧
       (1 : ℝ) / 6 < 1 - eightBoxErrorBound ∧
@@ -385,10 +383,8 @@ theorem twin_and_goldbach_of_eightBox_bridge (F : Type*) [Field F] [Fintype F]
     rw [hsub] at hlo
     exact ⟨hlo, hex⟩
 
-/-- End-to-end post-breach universal bridge: once the analytic quadrature bridge
-`E(F) ≤ postBreachLogBound` (`0.001889404`, or even the doubled `0.003778808 < 0.004`)
-is supplied, `E(F) < 0.001890 < 1` and both Twin Primes and Binary Goldbach hold with
-asymptotic relative density exceeding `99.8110%` (`1 - 0.001890`). -/
+/-- This implication needs the single threshold as an upper bound on E itself.
+The doubled threshold has its separate, weaker conclusion below. -/
 theorem twin_and_goldbach_of_postBreach_bridge (F : Type*) [Field F] [Fintype F]
     (hq : 2 < Fintype.card F) (h2 : (2 : F) ≠ 0)
     (hBridge : OddTwin.E F ≤ ENNReal.ofReal postBreachLogBound) :
@@ -426,7 +422,7 @@ theorem twin_and_goldbach_of_postBreach_bridge (F : Type*) [Field F] [Fintype F]
     rw [hsum] at hlo
     exact ⟨hlo, hex⟩
 
-/-- End-to-end characteristic-5 and characteristic-7 bridge theorems. -/
+/-- Conditional consequences of the legacy characteristic-five threshold. -/
 theorem twin_and_goldbach_of_char5_bridge (F : Type*) [Field F] [Fintype F]
     (hq : 2 < Fintype.card F) (h2 : (2 : F) ≠ 0)
     (hBridge : OddTwin.E F ≤ ENNReal.ofReal char5ErrorBound) :
@@ -461,6 +457,7 @@ theorem twin_and_goldbach_of_char5_bridge (F : Type*) [Field F] [Fintype F]
     rw [hsum] at hlo
     exact ⟨hlo, hex⟩
 
+/-- Conditional consequences of the legacy characteristic-seven threshold. -/
 theorem twin_and_goldbach_of_char7_bridge (F : Type*) [Field F] [Fintype F]
     (hq : 2 < Fintype.card F) (h2 : (2 : F) ≠ 0)
     (hBridge : OddTwin.E F ≤ ENNReal.ofReal char7ErrorBound) :

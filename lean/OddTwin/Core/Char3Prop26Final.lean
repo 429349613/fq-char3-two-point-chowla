@@ -11668,13 +11668,9 @@ section Prop26ClosureFinal
 /-!
 ### Remark on `Prop26BlockSieveBridge F` (`Char3Prop26Closure.lean`)
 
-The pre-existing structure `Prop26BlockSieveBridge F` in `Char3Prop26Closure.lean` is strictly
-stronger than `VanishesUniformly` (and strictly stronger than the paper's Lemma 2.1(1) block-sieve
-replacement in `main.tex` lines 639–658):
-1. It quantifies `∀ κ > 0` instead of `∃ κ₀ > 0, ∀ κ ∈ (0, κ₀]`.
-2. Its right-hand side omits the `O_L(κ^L)` block-sieve tail and the `q^{ε n}` subexponential slack
-   (demanding exponential decay in `n` for EVERY fixed `κ > 0`, whereas the actual tail only
-   vanishes as `κ ↓ 0`).
+Both reflection inputs now share SmallCutoffReflectionEnvelope. It provides a
+small positive cutoff range, the sieve tail and exponent slack. The common
+limiting argument lives in Char3Prop26Closure and keeps its original name.
 
 Below we prove unconditionally:
 - `prop26_reflection_degree_params`: full Proposition 2.6 parameter margins (`main.tex` eq. 2.17–2.21,
@@ -11683,8 +11679,7 @@ Below we prove unconditionally:
   `modelMeasure κ n (ZRawType n J g) * modelMeasure κ n (ZRawType n I f)` whenever `uHi, vHi ≤ 1 - δ`.
 - `prop26_analytic_building_blocks`: packaged unconditional Type-I, zero-frequency Möbius, weak
   Type-II, and (via `strongReflectionDiffBound_unconditional`) strong Type-II reflection bounds.
-- `prop26_vanishesUniformly_of_honest_envelope`: exact `VanishesUniformly` deduction from an honest
-  `O_L(κ^L) + 4-margin q^{-(margin - ε_s) n}` envelope.
+
 The conditional theorem `concrete_prop26_reflection_of_block_sieve` supplies
 Field #12 from `Prop26HonestBlockSieveBridge F`. Its hypothesis uses all
 bounded weights on the stated supports. Proposition 2.6 in the paper is
@@ -11798,125 +11793,14 @@ theorem prop26_analytic_building_blocks (F : Type*) [Field F] [Fintype F] :
    fun hε => heath_brown_typeII_weak_dispersion_saving hε,
    fun hε => heath_brown_typeII_strong_dispersion_unconditional hε⟩
 
-/-- **Unconditional `VanishesUniformly` Deduction from an Honest `O_L(κ^L) + q^{ε_s n}` Envelope**. -/
-theorem prop26_vanishesUniformly_of_honest_envelope {F : Type*} [Field F] [Fintype F]
-    {uLo uHi vLo vHi δ : ℚ} (hδ : 0 < δ)
-    (hRect : ∀ u v : ℚ, uLo ≤ u → u ≤ uHi → vLo ≤ v → v ≤ vHi →
-      ReflectionMargins u v δ δ δ δ)
-    (D : ℝ → ℕ → Fˣ → F[X] → ℝ)
-    (henv : ∀ {ε_s : ℝ}, 0 < ε_s → ∃ (L : ℕ) (C_κ κ₀ : ℝ), 1 ≤ L ∧ 0 ≤ C_κ ∧ 0 < κ₀ ∧
-      ∀ κ : ℝ, 0 < κ → κ ≤ κ₀ →
-        ∃ (C₁ C₂ C₃ C₄ : ℝ), 0 ≤ C₁ ∧ 0 ≤ C₂ ∧ 0 ≤ C₃ ∧ 0 ≤ C₄ ∧
-          ∀ᶠ n in Filter.atTop, ∀ (slope : Fˣ) (h : F[X]), h ∈ admissibleShift F n slope →
-            ∃ u v : ℚ, uLo ≤ u ∧ u ≤ uHi ∧ vLo ≤ v ∧ v ≤ vHi ∧
-              |D κ n slope h| ≤
-                C_κ * κ ^ L +
-                C₁ * (Fintype.card F : ℝ) ^ (-((2 * (v : ℝ) + 3 * (u : ℝ) - 2 - ε_s) * n)) +
-                C₂ * (Fintype.card F : ℝ) ^ (-((4 * (v : ℝ) + 3 * (u : ℝ) - 3 - ε_s) * n)) +
-                C₃ * (Fintype.card F : ℝ) ^ (-(((9 * (v : ℝ) + 2 * (u : ℝ) - 5) / 4 - ε_s) * n)) +
-                C₄ * (Fintype.card F : ℝ) ^ (-(((1 - 3 * (v : ℝ) + 2 * (u : ℝ)) / 2 - ε_s) * n))) :
-    VanishesUniformly (F := F) D := by
-  have hδR : (0 : ℝ) < (δ : ℝ) := by exact_mod_cast hδ
-  have hq1 : (1 : ℝ) < (Fintype.card F : ℝ) := by exact_mod_cast Fintype.one_lt_card (α := F)
-  have hq0 : (0 : ℝ) < (Fintype.card F : ℝ) := by linarith
-  have hlogq : 0 < Real.log (Fintype.card F : ℝ) := Real.log_pos hq1
-  obtain ⟨L, C_κ, κ₀, hL1, hCκ, hκ₀, hB⟩ := henv (ε_s := (δ : ℝ) / 8) (by positivity)
-  intro ε hε
-  let κ₁ : ℝ := min (min κ₀ 1) (ε / (2 * (C_κ + 1)))
-  have hκ₁_pos : 0 < κ₁ := lt_min (lt_min hκ₀ zero_lt_one) (by positivity)
-  refine ⟨κ₁, hκ₁_pos, fun κ hκpos hκle => ?_⟩
-  have hκ_le0 : κ ≤ κ₀ := hκle.trans ((min_le_left _ _).trans (min_le_left _ _))
-  have hκ_le1 : κ ≤ 1 := hκle.trans ((min_le_left _ _).trans (min_le_right _ _))
-  have hκ_eps : κ ≤ ε / (2 * (C_κ + 1)) := hκle.trans (min_le_right _ _)
-  have htail : C_κ * κ ^ L ≤ ε / 2 := by
-    have hpow : κ ^ L ≤ κ := by
-      calc κ ^ L ≤ κ ^ 1 := pow_le_pow_of_le_one hκpos.le hκ_le1 hL1
-        _ = κ := pow_one κ
-    have h1 : C_κ * κ ≤ (C_κ + 1) * (ε / (2 * (C_κ + 1))) :=
-      mul_le_mul (by linarith) hκ_eps hκpos.le (by linarith)
-    have h2 : (C_κ + 1) * (ε / (2 * (C_κ + 1))) = ε / 2 := by field_simp [show C_κ + 1 ≠ 0 by linarith]
-    calc C_κ * κ ^ L ≤ C_κ * κ := mul_le_mul_of_nonneg_left hpow hCκ
-      _ ≤ ε / 2 := h1.trans_eq h2
-  obtain ⟨C₁, C₂, C₃, C₄, hC₁, hC₂, hC₃, hC₄, hev⟩ := hB κ hκpos hκ_le0
-  let Ctot : ℝ := C₁ + C₂ + C₃ + C₄ + 1
-  have hCtot : 0 < Ctot := by linarith
-  let N₀ : ℕ := Nat.ceil (8 * Real.log (2 * Ctot / ε) / ((δ : ℝ) * Real.log (Fintype.card F : ℝ)))
-  filter_upwards [hev, Filter.eventually_ge_atTop N₀] with n hn hnN slope h hadm
-  obtain ⟨u, v, hu1, hu2, hv1, hv2, hDle⟩ := hn slope h hadm
-  obtain ⟨m1, m2, m3, m4⟩ := hRect u v hu1 hu2 hv1 hv2
-  have hm1 : (δ : ℝ) ≤ 2 * (v : ℝ) + 3 * (u : ℝ) - 2 := by exact_mod_cast m1
-  have hm2 : (δ : ℝ) ≤ 4 * (v : ℝ) + 3 * (u : ℝ) - 3 := by exact_mod_cast m2
-  have hm3 : (δ : ℝ) ≤ 9 * (v : ℝ) + 2 * (u : ℝ) - 5 := by exact_mod_cast m3
-  have hm4 : (δ : ℝ) ≤ 1 - 3 * (v : ℝ) + 2 * (u : ℝ) := by exact_mod_cast m4
-  have hexp_le : (Fintype.card F : ℝ) ^ (-((δ : ℝ) / 8 * (n : ℝ))) ≤ ε / (2 * Ctot) := by
-    have hnR : 8 * Real.log (2 * Ctot / ε) / ((δ : ℝ) * Real.log (Fintype.card F : ℝ)) ≤ (n : ℝ) :=
-      (Nat.le_ceil _).trans (by exact_mod_cast hnN)
-    have hmul : Real.log (2 * Ctot / ε) ≤ (δ : ℝ) / 8 * (n : ℝ) * Real.log (Fintype.card F : ℝ) := by
-      have hdpos : 0 < (δ : ℝ) * Real.log (Fintype.card F : ℝ) := mul_pos hδR hlogq
-      have := (div_le_iff₀ hdpos).mp hnR; linarith
-    have he := Real.exp_le_exp.mpr (neg_le_neg hmul)
-    rw [← Real.log_inv, inv_div, Real.exp_log (by positivity)] at he
-    have hrp : (Fintype.card F : ℝ) ^ (-((δ : ℝ) / 8 * (n : ℝ))) =
-        Real.exp (-((δ : ℝ) / 8 * (n : ℝ) * Real.log (Fintype.card F : ℝ))) := by
-      rw [Real.rpow_def_of_pos hq0]; congr 1; ring
-    exact hrp.le.trans he
-  have hterm : ∀ {M : ℝ}, (δ : ℝ) / 8 ≤ M →
-      (Fintype.card F : ℝ) ^ (-(M * (n : ℝ))) ≤ ε / (2 * Ctot) := fun {M} hM =>
-    (Real.rpow_le_rpow_of_exponent_le hq1.le
-      (neg_le_neg (mul_le_mul_of_nonneg_right hM (Nat.cast_nonneg n)))).trans hexp_le
-  have hsum :
-      C₁ * (Fintype.card F : ℝ) ^ (-((2 * (v : ℝ) + 3 * (u : ℝ) - 2 - (δ : ℝ) / 8) * n)) +
-      C₂ * (Fintype.card F : ℝ) ^ (-((4 * (v : ℝ) + 3 * (u : ℝ) - 3 - (δ : ℝ) / 8) * n)) +
-      C₃ * (Fintype.card F : ℝ) ^ (-(((9 * (v : ℝ) + 2 * (u : ℝ) - 5) / 4 - (δ : ℝ) / 8) * n)) +
-      C₄ * (Fintype.card F : ℝ) ^ (-(((1 - 3 * (v : ℝ) + 2 * (u : ℝ)) / 2 - (δ : ℝ) / 8) * n)) ≤
-        ε / 2 := by
-    have t1 := mul_le_mul_of_nonneg_left (hterm (by linarith : (δ : ℝ) / 8 ≤ 2 * (v : ℝ) + 3 * (u : ℝ) - 2 - (δ : ℝ) / 8)) hC₁
-    have t2 := mul_le_mul_of_nonneg_left (hterm (by linarith : (δ : ℝ) / 8 ≤ 4 * (v : ℝ) + 3 * (u : ℝ) - 3 - (δ : ℝ) / 8)) hC₂
-    have t3 := mul_le_mul_of_nonneg_left (hterm (by linarith : (δ : ℝ) / 8 ≤ (9 * (v : ℝ) + 2 * (u : ℝ) - 5) / 4 - (δ : ℝ) / 8)) hC₃
-    have t4 := mul_le_mul_of_nonneg_left (hterm (by linarith : (δ : ℝ) / 8 ≤ (1 - 3 * (v : ℝ) + 2 * (u : ℝ)) / 2 - (δ : ℝ) / 8)) hC₄
-    have hfin : (C₁ + C₂ + C₃ + C₄) * (ε / (2 * Ctot)) ≤ ε / 2 := by
-      have hle : C₁ + C₂ + C₃ + C₄ ≤ Ctot := by dsimp only [Ctot]; linarith
-      calc (C₁ + C₂ + C₃ + C₄) * (ε / (2 * Ctot))
-          ≤ Ctot * (ε / (2 * Ctot)) := mul_le_mul_of_nonneg_right hle (by positivity)
-        _ = ε / 2 := by field_simp [hCtot.ne']
-    linarith
-  linarith
-
 /-- **Small-cutoff bridge for Proposition 2.6 (Lemma 2.1(1) Block-Sieve Replacement)**:
-unlike the pre-existing `Prop26BlockSieveBridge F`, this quantifies `∃ κ₀ > 0, ∀ κ ∈ (0, κ₀]`
+This quantifies `∃ κ₀ > 0, ∀ κ ∈ (0, κ₀]`
 and carries the true `O_L(κ^L)` block-sieve tail and `q^{ε_s n}` subexponential slack.
 Both endpoint pairs are ordered before requesting a point of the rectangle.
 It receives our unconditional Lemma 2.5(2) strong reflection bound
 `lemma25_strong_reflection_bound_unconditional`. -/
 structure Prop26HonestBlockSieveBridge (F : Type*) [Field F] [Fintype F] [CharP F 3] : Prop where
-  honest_four_margin_envelope :
-    ∀ (uLo uHi vLo vHi δ : ℚ) (I J : Set ℝ) (f g : ℝ → ℝ),
-      uLo ≤ uHi → vLo ≤ vHi → 0 < δ →
-      (∀ t ∈ I, (uLo : ℝ) ≤ t ∧ t ≤ (uHi : ℝ)) →
-      (∀ t ∈ J, (vLo : ℝ) ≤ t ∧ t ≤ (vHi : ℝ)) →
-      (∀ t ∈ I, |f t| ≤ 1) →
-      (∀ t ∈ J, |g t| ≤ 1) →
-      (∀ u v : ℚ, uLo ≤ u → u ≤ uHi → vLo ≤ v → v ≤ vHi →
-        ReflectionMargins u v δ δ δ δ) →
-      (∀ {ε : ℝ}, 0 < ε → ∃ C : ℝ, 0 < C ∧
-        ∀ {a R₀ H τ : ℕ}, 0 < H → H ≤ a → 0 < τ → τ ≤ min a (2 * H) →
-          max R₀ (max (3 * a + H - R₀) (2 * a)) + τ ≤ 2 * (a + H) →
-          ∀ (ψ : AddChar F ℂ), ψ ≠ 1 → ∀ (α : M F a → ℂ) {B_α : ℝ}, 0 ≤ B_α →
-          (∀ A : M F a, ‖α A‖ ≤ B_α) →
-          reflectionKernelAtZero (R₀ := R₀) H ψ α ≤
-            B_α ^ 4 * C * (Fintype.card F : ℝ) ^ (ε * ((a + H : ℕ) : ℝ)) *
-              (Fintype.card F : ℝ) ^ (-(τ : ℤ))) →
-      ∀ {ε_s : ℝ}, 0 < ε_s → ∃ (L : ℕ) (C_κ κ₀ : ℝ), 1 ≤ L ∧ 0 ≤ C_κ ∧ 0 < κ₀ ∧
-        ∀ κ : ℝ, 0 < κ → κ ≤ κ₀ →
-          ∃ (C₁ C₂ C₃ C₄ : ℝ), 0 ≤ C₁ ∧ 0 ≤ C₂ ∧ 0 ≤ C₃ ∧ 0 ≤ C₄ ∧
-            ∀ᶠ n in Filter.atTop, ∀ (slope : Fˣ) (h : F[X]), h ∈ admissibleShift F n slope →
-              ∃ u v : ℚ, uLo ≤ u ∧ u ≤ uHi ∧ vLo ≤ v ∧ v ≤ vHi ∧
-                |directedRoughDiscrepancy F κ n slope h (ZRawType n J g) (ZRawType n I f)| ≤
-                  C_κ * κ ^ L +
-                  C₁ * (Fintype.card F : ℝ) ^ (-((2 * (v : ℝ) + 3 * (u : ℝ) - 2 - ε_s) * n)) +
-                  C₂ * (Fintype.card F : ℝ) ^ (-((4 * (v : ℝ) + 3 * (u : ℝ) - 3 - ε_s) * n)) +
-                  C₃ * (Fintype.card F : ℝ) ^ (-(((9 * (v : ℝ) + 2 * (u : ℝ) - 5) / 4 - ε_s) * n)) +
-                  C₄ * (Fintype.card F : ℝ) ^ (-(((1 - 3 * (v : ℝ) + 2 * (u : ℝ)) / 2 - ε_s) * n))
+  honest_four_margin_envelope : SmallCutoffReflectionEnvelope F
 
 /-- **Field #12 (`ConcreteChar3ReducedClosureCore.concrete_prop26_reflection`)** closed from the
 UNCONDITIONAL `lemma25_strong_reflection_bound_unconditional` and `Prop26HonestBlockSieveBridge F`. -/
@@ -11932,13 +11816,8 @@ theorem concrete_prop26_reflection_of_block_sieve (F : Type*) [Field F] [Fintype
         ReflectionMargins u v δ δ δ δ) →
       VanishesUniformly (F := F) (fun κ n slope h =>
         directedRoughDiscrepancy F κ n slope h (ZRawType n J g) (ZRawType n I f)) := by
-  intro uLo uHi vLo vHi δ I J f g hδ hI hJ hf hg hRect
-  refine reflection_of_ordered_support hI hJ fun hu hv => ?_
-  refine prop26_vanishesUniformly_of_honest_envelope hδ hRect _ ?_
-  intro ε_s hε_s
-  exact hSieve.honest_four_margin_envelope uLo uHi vLo vHi δ I J f g
-    hu hv hδ hI hJ hf hg hRect
-    (fun {ε} hε => lemma25_strong_reflection_bound_unconditional hε) hε_s
+  exact concrete_prop26_reflection_of_bridges F (strongReflectionDiffBound_unconditional F)
+    ⟨hSieve.honest_four_margin_envelope⟩
 
 end Prop26ClosureFinal
 
