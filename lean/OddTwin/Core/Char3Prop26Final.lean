@@ -14,8 +14,8 @@ import Mathlib.Tactic
 /-!
 # Characteristic-Three End-to-End Closure Part B: Lemma 2.5(2), Prop 2.6, and Field #11 Peeling
 
-This module closes the remaining analytic engines assigned to Lane 3 over every finite field `F`
-of characteristic `3` (with Lemma 2.5(2) proved for every finite field `F`).
+This module proves Lemma 2.5(2) over every finite field. In characteristic three
+the block-sieve envelope and the two empirical peeling estimates remain hypotheses.
 -/
 
 @[expose] public section
@@ -11666,7 +11666,7 @@ end Lemma25StrongUnconditional
 section Prop26ClosureFinal
 
 /-!
-### Remark on `Prop26BlockSieveBridge F` (`Char3Prop26Closure.lean:4981-5006`)
+### Remark on `Prop26BlockSieveBridge F` (`Char3Prop26Closure.lean`)
 
 The pre-existing structure `Prop26BlockSieveBridge F` in `Char3Prop26Closure.lean` is strictly
 stronger than `VanishesUniformly` (and strictly stronger than the paper's Lemma 2.1(1) block-sieve
@@ -11685,9 +11685,11 @@ Below we prove unconditionally:
   Type-II, and (via `strongReflectionDiffBound_unconditional`) strong Type-II reflection bounds.
 - `prop26_vanishesUniformly_of_honest_envelope`: exact `VanishesUniformly` deduction from an honest
   `O_L(κ^L) + 4-margin q^{-(margin - ε_s) n}` envelope.
-We then isolate `Prop26HonestBlockSieveBridge F` (the strictly minimal atomic Lemma 2.1(1)
-block-sieve roughness replacement with honest `O_L(κ^L)` and `q^{ε_s n}` slack) and export
-`concrete_prop26_reflection_of_block_sieve` matching Field #12 identically.
+The conditional theorem `concrete_prop26_reflection_of_block_sieve` supplies
+Field #12 from `Prop26HonestBlockSieveBridge F`. Its hypothesis uses all
+bounded weights on the stated supports. Proposition 2.6 in the paper is
+stated on an ordered high region for bounded piecewise-linear product weights.
+The extension to this interface remains an analytic obligation.
 -/
 
 /-- **Unconditional Proposition 2.6 Degree & Margin Algebra** (`main.tex` lines 632–657):
@@ -11880,15 +11882,16 @@ theorem prop26_vanishesUniformly_of_honest_envelope {F : Type*} [Field F] [Finty
     linarith
   linarith
 
-/-- **Minimal Honest Atomic Bridge for Proposition 2.6 (Lemma 2.1(1) Block-Sieve Replacement)**:
+/-- **Small-cutoff bridge for Proposition 2.6 (Lemma 2.1(1) Block-Sieve Replacement)**:
 unlike the pre-existing `Prop26BlockSieveBridge F`, this quantifies `∃ κ₀ > 0, ∀ κ ∈ (0, κ₀]`
 and carries the true `O_L(κ^L)` block-sieve tail and `q^{ε_s n}` subexponential slack.
-It receives our UNCONDITIONAL Lemma 2.5(2) strong reflection bound
+Both endpoint pairs are ordered before requesting a point of the rectangle.
+It receives our unconditional Lemma 2.5(2) strong reflection bound
 `lemma25_strong_reflection_bound_unconditional`. -/
 structure Prop26HonestBlockSieveBridge (F : Type*) [Field F] [Fintype F] [CharP F 3] : Prop where
   honest_four_margin_envelope :
     ∀ (uLo uHi vLo vHi δ : ℚ) (I J : Set ℝ) (f g : ℝ → ℝ),
-      0 < δ →
+      uLo ≤ uHi → vLo ≤ vHi → 0 < δ →
       (∀ t ∈ I, (uLo : ℝ) ≤ t ∧ t ≤ (uHi : ℝ)) →
       (∀ t ∈ J, (vLo : ℝ) ≤ t ∧ t ≤ (vHi : ℝ)) →
       (∀ t ∈ I, |f t| ≤ 1) →
@@ -11930,9 +11933,11 @@ theorem concrete_prop26_reflection_of_block_sieve (F : Type*) [Field F] [Fintype
       VanishesUniformly (F := F) (fun κ n slope h =>
         directedRoughDiscrepancy F κ n slope h (ZRawType n J g) (ZRawType n I f)) := by
   intro uLo uHi vLo vHi δ I J f g hδ hI hJ hf hg hRect
+  refine reflection_of_ordered_support hI hJ fun hu hv => ?_
   refine prop26_vanishesUniformly_of_honest_envelope hδ hRect _ ?_
   intro ε_s hε_s
-  exact hSieve.honest_four_margin_envelope uLo uHi vLo vHi δ I J f g hδ hI hJ hf hg hRect
+  exact hSieve.honest_four_margin_envelope uLo uHi vLo vHi δ I J f g
+    hu hv hδ hI hJ hf hg hRect
     (fun {ε} hε => lemma25_strong_reflection_bound_unconditional hε) hε_s
 
 end Prop26ClosureFinal

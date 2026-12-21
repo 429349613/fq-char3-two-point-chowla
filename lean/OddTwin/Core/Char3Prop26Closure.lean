@@ -55,7 +55,7 @@ standard axioms `{propext, Classical.choice, Quot.sound}`:
    - Unconditional Lemma 2.5(2) tail bound `lemma25_strong_tail_bound`.
    - Complete Lemma 2.5(2) strong bound `lemma25_strong_reflection_bound_of_diff_bound`, strong Type-II
      dispersion `heath_brown_typeII_strong_dispersion_saving`, and exact signature-matching
-     `concrete_prop26_reflection_of_bridges` from the two isolated minimal atomic bridges
+     `concrete_prop26_reflection_of_bridges` from the two explicit hypotheses
      `StrongReflectionDiffBound F` and `Prop26BlockSieveBridge F`.
 -/
 
@@ -4966,7 +4966,38 @@ theorem heath_brown_typeII_strong_dispersion_saving [Fintype F]
           (Fintype.card F : ℝ) ^ (4 * a + 7 * R₀) *
           (Fintype.card F : ℝ) ^ (-(τ : ℤ)) := by ring
 
-/-- **Minimal Atomic Bridge #2 (`Prop26BlockSieveBridge F`) — Block-Sieve Roughness & `modelMeasure` Reduction**:
+/-- A reversed endpoint pair forces one support to be empty. The directed
+discrepancy is then identically zero. Singleton intervals remain admissible. -/
+theorem reflection_of_ordered_support {F : Type*} [Field F] [Fintype F]
+    {uLo uHi vLo vHi : ℚ} {I J : Set ℝ} {f g : ℝ → ℝ}
+    (hI : ∀ t ∈ I, (uLo : ℝ) ≤ t ∧ t ≤ (uHi : ℝ))
+    (hJ : ∀ t ∈ J, (vLo : ℝ) ≤ t ∧ t ≤ (vHi : ℝ))
+    (ordered : uLo ≤ uHi → vLo ≤ vHi →
+      VanishesUniformly (F := F) (fun κ n slope h =>
+        directedRoughDiscrepancy F κ n slope h (ZRawType n J g) (ZRawType n I f))) :
+    VanishesUniformly (F := F) (fun κ n slope h =>
+      directedRoughDiscrepancy F κ n slope h (ZRawType n J g) (ZRawType n I f)) := by
+  by_cases hu : uLo ≤ uHi
+  case neg =>
+    have hI0 : I = ∅ := Set.eq_empty_of_forall_notMem fun t ht =>
+      hu (by exact_mod_cast (hI t ht).1.trans (hI t ht).2)
+    subst I
+    intro ε hε
+    refine ⟨1, one_pos, fun κ _ _ => Filter.Eventually.of_forall fun n slope h _ => ?_⟩
+    simpa [directedRoughDiscrepancy, empiricalPairMeasure, AsymmetricRough.pairSum,
+      modelMeasure, ZRawType, ZRaw] using hε.le
+  by_cases hv : vLo ≤ vHi
+  case neg =>
+    have hJ0 : J = ∅ := Set.eq_empty_of_forall_notMem fun t ht =>
+      hv (by exact_mod_cast (hJ t ht).1.trans (hJ t ht).2)
+    subst J
+    intro ε hε
+    refine ⟨1, one_pos, fun κ _ _ => Filter.Eventually.of_forall fun n slope h _ => ?_⟩
+    simpa [directedRoughDiscrepancy, empiricalPairMeasure, AsymmetricRough.pairSum,
+      modelMeasure, ZRawType, ZRaw] using hε.le
+  exact ordered hu hv
+
+/-- **Conditional exponential envelope (`Prop26BlockSieveBridge F`) — Block-Sieve Roughness & `modelMeasure` Reduction**:
 Given:
 - our unconditional `ZRawType_eq_complement_divisor_sum`,
 - our unconditional `zero_frequency_moebius_sum_bound`,
@@ -4974,14 +5005,14 @@ Given:
 - our unconditional `heath_brown_typeII_weak_dispersion_saving`,
 - our `heath_brown_typeII_strong_dispersion_saving` (from `StrongReflectionDiffBound F`),
 - and our unconditional `reflection_four_margin_parameter_algebra`,
-this structure isolates ONLY the Lemma 2.1(1) block-sieve roughness replacement (replacing
-`X, Y ∈ Rough F n y` by short squarefree moduli `(T₀, W₀)` of degree `O(√κ n)` and controlling the
-unsigned sieve tail + `modelMeasure` comparison at error `O_L(κ^L)`), converting the Type-I/Type-II
-exponential-sum bounds into the four-margin envelope on `directedRoughDiscrepancy`. -/
+this structure requests a bound on the actual directed discrepancy, including
+the comparison term, for each ordered rectangle.
+This stronger variant asks for pure exponential decay at every positive cutoff.
+For a small-cutoff tail use the separate bridge in Char3Prop26Final. -/
 structure Prop26BlockSieveBridge (F : Type*) [Field F] [Fintype F] [CharP F 3] : Prop where
   discrepancy_four_margin_envelope :
     ∀ (uLo uHi vLo vHi δ : ℚ) (I J : Set ℝ) (f g : ℝ → ℝ),
-      0 < δ →
+      uLo ≤ uHi → vLo ≤ vHi → 0 < δ →
       (∀ t ∈ I, (uLo : ℝ) ≤ t ∧ t ≤ (uHi : ℝ)) →
       (∀ t ∈ J, (vLo : ℝ) ≤ t ∧ t ≤ (vHi : ℝ)) →
       (∀ t ∈ I, |f t| ≤ 1) →
@@ -5008,7 +5039,7 @@ structure Prop26BlockSieveBridge (F : Type*) [Field F] [Fintype F] [CharP F 3] :
 /-- **Exact `ConcreteChar3TwoEngineCore.concrete_prop26_reflection` Closure Theorem**:
 Matches the EXACT signature of `ConcreteChar3TwoEngineCore.concrete_prop26_reflection` (Field #12)
 over EVERY finite field `F` of characteristic `3`, assembled cleanly from our unconditional
-Sections 1–5 engines and the two isolated minimal atomic bridges (`StrongReflectionDiffBound F`
+Sections 1–5 engines and the two explicit hypotheses (`StrongReflectionDiffBound F`
 and `Prop26BlockSieveBridge F`) with zero `sorry`, zero `admit`, zero `native_decide`, and zero
 custom axioms. -/
 theorem concrete_prop26_reflection_of_bridges (F : Type*) [Field F] [Fintype F] [CharP F 3]
@@ -5025,10 +5056,12 @@ theorem concrete_prop26_reflection_of_bridges (F : Type*) [Field F] [Fintype F] 
       VanishesUniformly (F := F) (fun κ n slope h =>
         directedRoughDiscrepancy F κ n slope h (ZRawType n J g) (ZRawType n I f)) := by
   intro uLo uHi vLo vHi δ I J f g hδ hI hJ hf hg hRect
+  refine reflection_of_ordered_support hI hJ fun hu hv => ?_
   refine reflection_vanishesUniformly_of_four_margin_envelope hδ hRect
     (fun κ n slope h =>
       directedRoughDiscrepancy F κ n slope h (ZRawType n J g) (ZRawType n I f)) ?_
-  exact hSieve.discrepancy_four_margin_envelope uLo uHi vLo vHi δ I J f g hδ hI hJ hf hg hRect
+  exact hSieve.discrepancy_four_margin_envelope uLo uHi vLo vHi δ I J f g
+    hu hv hδ hI hJ hf hg hRect
     (fun {ε} hε => lemma25_strong_reflection_bound_of_diff_bound hDiff hε)
 
 end Prop26ClosureAssembly

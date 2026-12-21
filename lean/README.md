@@ -8,10 +8,17 @@ Companion Lean `4.36.0` (Mathlib4 commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd8
 ```bash
 lake --wfail build OddTwin AxiomsCheck
 lake env lean -DwarningAsError=true AxiomsCheck.lean
+lake env lean -DwarningAsError=true tests/ReflectionInterfaces.lean
 ```
 
 - **Top-level umbrella:** `OddTwin.AllFiniteFields` (re-exported by `OddTwin.lean`)
-- **Scope:** 563 `.lean` files (553 publicly audited transitive modules across `OddTwin.*`, `CslibFrontier.*`, `HayesCharacters.*`, 196,122 lines), 9,094 audited public theorems, zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms. Every audited declaration depends strictly on subsets of `{propext, Classical.choice, Quot.sound}`.
+- **Scope:** 553 publicly audited transitive modules across `OddTwin.*`, `CslibFrontier.*`, `HayesCharacters.*`, 9,099 audited declarations, zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms. Every audited declaration depends strictly on subsets of `{propext, Classical.choice, Quot.sound}`.
+
+## Reflection interfaces
+
+[The support audit](tests/ReflectionInterfaces.md) explains the two ordered-box
+premises for Proposition 2.6. The regression checks run separately from the
+umbrella audit. Its declaration count does not include the test file.
 
 ## Third-Party Attribution
 
