@@ -1,0 +1,139 @@
+# ChenPos Lean 4.36.0 — Exact #print axioms Audit Log
+# Author: nap
+# Toolchain: leanprover/lean4:v4.36.0
+# Mathlib rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+# Modules: 28 (+ root ChenPos.lean = 29 .lean files, max 159 lines/file, total 3138 lines)
+# Public theorems/lemmas checked: 127/127
+# Distinct axioms used: ['Classical.choice', 'Quot.sound', 'propext']
+# Axiom usage counts: {'Classical.choice': 98, 'Quot.sound': 98, 'propext': 109}
+# Return code: 0
+# Disallowed axioms / sorryAx: 0
+# OVERALL: PASS
+
+'ChenPos.log12Hi4_le_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.M0_le_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.i0Certs_ok' depends on axioms: [propext]
+'ChenPos.I0Real_le_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.I0Real_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.i1Certs_ok' depends on axioms: [propext]
+'ChenPos.I1Real_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.i2Certs_ok' depends on axioms: [propext]
+'ChenPos.i2Logs_ok' depends on axioms: [propext]
+'ChenPos.I2Real_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.i3Cert_ok' depends on axioms: [propext]
+'ChenPos.i3Log_ok' depends on axioms: [propext]
+'ChenPos.I3Real_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.sum_I_lt_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.stripBoundReal_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.eq_deg_twin_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.eq_deg_goldbach_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.eq_deg_goldbach_lt_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.eq_deg_goldbach_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.existsUnique_pth_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.explicit_pth_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.eq_deg_diag_twin_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.eq_deg_diag_goldbach_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.eq_deg_diag_goldbach_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.eq_deg_row_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.eq_deg_row_monic_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.eq_deg_row_monic_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.eq_deg_row_K_mod_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.eq_deg_wronsk_frob_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.eq_deg_tworows_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.exp_one_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.agm_const_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.omega0_ind_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.log_scaled_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.log_rat_hi_of_div2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.log_rat_lo_of_div2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.omega0_vtest_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.omega0_aux_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.log_atanh_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.log_1_2_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.ln2_lo_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.ln2_hi_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.master_closure_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.master_closure_gt_one_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.master_positivity_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.master_positivity_of_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.midGroup1_complete' does not depend on any axioms
+'ChenPos.midGroup1_safe_and_bound' does not depend on any axioms
+'ChenPos.midGroup1_retained_count' does not depend on any axioms
+'ChenPos.midGroup1_sum_le' depends on axioms: [propext]
+'ChenPos.midGroup1_exact_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.midGroup2_complete' does not depend on any axioms
+'ChenPos.midGroup2_safe_and_bound' does not depend on any axioms
+'ChenPos.midGroup2_retained_count' does not depend on any axioms
+'ChenPos.midGroup2_sum_le' depends on axioms: [propext]
+'ChenPos.midGroup2_exact_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.midGroup3_complete' does not depend on any axioms
+'ChenPos.midGroup3_safe_and_bound' does not depend on any axioms
+'ChenPos.midGroup3_retained_count' does not depend on any axioms
+'ChenPos.midGroup3_sum_le' depends on axioms: [propext]
+'ChenPos.midGroup3_exact_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.midGroup4_complete' does not depend on any axioms
+'ChenPos.midGroup4_safe_and_bound' does not depend on any axioms
+'ChenPos.midGroup4_retained_count' does not depend on any axioms
+'ChenPos.midGroup4_sum_le' depends on axioms: [propext]
+'ChenPos.midGroup4_exact_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.midGroup5_complete' does not depend on any axioms
+'ChenPos.midGroup5_safe_and_bound' does not depend on any axioms
+'ChenPos.midGroup5_retained_count' does not depend on any axioms
+'ChenPos.midGroup5_sum_le' depends on axioms: [propext]
+'ChenPos.midGroup5_exact_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.dYpQ_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.R1Q_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.dXpQ_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.JQ_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.rectSafeQ_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.rectTermQ_le_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.groupSumQ_le_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.mid_retained_total_eq_257' does not depend on any axioms
+'ChenPos.mid_active_total_eq_317' does not depend on any axioms
+'ChenPos.mid_rule4_pairs_check' does not depend on any axioms
+'ChenPos.mid_all_active_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.midTotalQ_le_2501' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.midTotalQ_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.muFin_sdiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.muFin_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.mass_sdiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.halfWeight_add_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.sum_powerset_sdiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.sum_powerset_muFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.sum_powerset_muFin_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.Q_plus_two_D4_eq_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.sum_union_muFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.W_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.Afun_sq_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.W_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.W_supp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.W_coeff_eq_mu_c_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.p_eq_one_sub_mu_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.mu_mul_T_eq_neg_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.p_sub_Z_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.WH_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.WH_eq_one_of_min_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.appA_exact_params' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.appA_safety' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.wRamp_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.wRamp_eq_on_BC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.wRamp_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.hasDerivAt_EposAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.hasDerivAt_wAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.wRamp_integral_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.wRamp_tail_le_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.selberg_weight_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.selberg_euler_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.one_sub_log_five_halves_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.G0_five_halves_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.G0_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.G0_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.M0_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.M0_le_of_log_hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.M0_three_halves_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.D4ub_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.WubQ_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.low_ub_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.WubReal_le_WubQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.low_ub_real_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenPos.small_marks_safety' depends on axioms: [propext, Classical.choice, Quot.sound]
