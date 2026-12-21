@@ -1,0 +1,392 @@
+{
+  "meta": {
+    "author": "nap",
+    "targets": [
+      "arXiv:2610.20242v2",
+      "zenodo:25208409"
+    ],
+    "python_mode": "stdlib-only",
+    "rh_grh_status": "Classic RH and Dirichlet GRH proved by Alpoege (2026-11-20), Lean FRO verified (2026-11-21); peer review pending."
+  },
+  "lww_eq811_eq818": {
+    "eq811_violations": 0,
+    "eq811_violation_samples": [],
+    "eq811_max_err_over_rhs": 1.0,
+    "eq818_minor_slip_rho01_Ah": 1.442695,
+    "eq818_minor_slip_rho01_claimed": 1.234568,
+    "eq818_slip_threshold_rho_lt": 0.167445,
+    "eq818_Bh_u100_rho05_R0_10": 418597763053.91,
+    "eq818_note": "Fix: use (2/(1-rho))^{K-i} instead of (1-rho)^{-2(K-i)} for 0 < rho < 1; holds as stated for rho in [0.2, 1)."
+  },
+  "lww_eq1085": {
+    "l": 5,
+    "X": 6000,
+    "Y": 3,
+    "H": 2000,
+    "d_max": 681,
+    "lhs_sum_tau_sq": 221340,
+    "rhs_literal_eq1085": 183070.45,
+    "lhs_over_H_logH3": 0.252,
+    "pointwise_prime_101_tau_sq": 4,
+    "pointwise_prime_101_trunc_tau3": 1,
+    "note": "Literal pointwise inequality tau(n)^2 <= sum_{d|n, d<=n^{3/4}} tau_3(d) fails on primes (4 vs 1), and global eq (1085) needs an implied constant << (Shiu/Nair); Xu avoids divisor bounds in APs entirely."
+  },
+  "lww_eq1085_tau4": {
+    "H_100_sum_tau_sq": 3046,
+    "H_100_sum_sum_tau3_div": 3575,
+    "tau_sq_le_tau4_check_k0_29": true
+  },
+  "lww_partition_mobius_eq3457": {
+    "m=2": {
+      "bell": 2,
+      "exact_ok": 2,
+      "rank_bound_ok": true,
+      "by_rank": {
+        "0": 1,
+        "1": 1
+      }
+    },
+    "m=3": {
+      "bell": 5,
+      "exact_ok": 5,
+      "rank_bound_ok": true,
+      "by_rank": {
+        "0": 1,
+        "1": 3,
+        "2": 2
+      }
+    },
+    "m=4": {
+      "bell": 15,
+      "exact_ok": 15,
+      "rank_bound_ok": true,
+      "by_rank": {
+        "0": 1,
+        "1": 6,
+        "2": 11,
+        "3": 6
+      }
+    },
+    "m=5": {
+      "bell": 52,
+      "exact_ok": 52,
+      "rank_bound_ok": true,
+      "by_rank": {
+        "0": 1,
+        "1": 10,
+        "2": 35,
+        "3": 50,
+        "4": 24
+      }
+    }
+  },
+  "conjugacy_and_xu_sec73": {
+    "lww_prop42_cases_exact_zero_err": 289,
+    "xu_sec73_cases_exact_zero_err": 260
+  },
+  "lww_eq3842_vandercorput": {
+    "rows": [
+      {
+        "N": 300,
+        "k": 6,
+        "label": "u=N",
+        "u": 300,
+        "actual_abs_S_over_N": 0.00367,
+        "lww_rhs_no_const": 6.410007,
+        "ratio_le_rhs": true,
+        "ik04_fixed_k_term2_exp": 0.01815,
+        "ik04_fixed_k_term2_fails_gt_0": true
+      },
+      {
+        "N": 300,
+        "k": 6,
+        "label": "u=N^1.5",
+        "u": 5196,
+        "actual_abs_S_over_N": 0.047585,
+        "lww_rhs_no_const": 6.222386,
+        "ratio_le_rhs": true,
+        "ik04_fixed_k_term2_exp": 0.01008,
+        "ik04_fixed_k_term2_fails_gt_0": true
+      },
+      {
+        "N": 300,
+        "k": 6,
+        "label": "u=N^2",
+        "u": 90000,
+        "actual_abs_S_over_N": 0.060982,
+        "lww_rhs_no_const": 6.040254,
+        "ratio_le_rhs": true,
+        "ik04_fixed_k_term2_exp": 0.00202,
+        "ik04_fixed_k_term2_fails_gt_0": true
+      },
+      {
+        "N": 300,
+        "k": 6,
+        "label": "u=N^3",
+        "u": 27000000,
+        "actual_abs_S_over_N": 0.026996,
+        "lww_rhs_no_const": 5.733074,
+        "ratio_le_rhs": true,
+        "ik04_fixed_k_term2_exp": -0.01411,
+        "ik04_fixed_k_term2_fails_gt_0": false
+      },
+      {
+        "N": 1000,
+        "k": 6,
+        "label": "u=N",
+        "u": 1000,
+        "actual_abs_S_over_N": 0.002432,
+        "lww_rhs_no_const": 7.450502,
+        "ratio_le_rhs": true,
+        "ik04_fixed_k_term2_exp": 0.01815,
+        "ik04_fixed_k_term2_fails_gt_0": true
+      },
+      {
+        "N": 1000,
+        "k": 6,
+        "label": "u=N^1.5",
+        "u": 31622,
+        "actual_abs_S_over_N": 0.047062,
+        "lww_rhs_no_const": 7.187215,
+        "ratio_le_rhs": true,
+        "ik04_fixed_k_term2_exp": 0.01008,
+        "ik04_fixed_k_term2_fails_gt_0": true
+      },
+      {
+        "N": 1000,
+        "k": 6,
+        "label": "u=N^2",
+        "u": 1000000,
+        "actual_abs_S_over_N": 0.03022,
+        "lww_rhs_no_const": 6.933229,
+        "ratio_le_rhs": true,
+        "ik04_fixed_k_term2_exp": 0.00202,
+        "ik04_fixed_k_term2_fails_gt_0": true
+      },
+      {
+        "N": 1000,
+        "k": 6,
+        "label": "u=N^3",
+        "u": 1000000000,
+        "actual_abs_S_over_N": 0.041308,
+        "lww_rhs_no_const": 6.498622,
+        "ratio_le_rhs": true,
+        "ik04_fixed_k_term2_exp": -0.01411,
+        "ik04_fixed_k_term2_fails_gt_0": false
+      }
+    ],
+    "audit_finding": "Actual |S_N(u)|/N << N^{-eta_delta} IS TRUE (by picking k' = ceil(log|u|/log N)+2 <= k+1 in van der Corput's k'-th derivative test), whereas applying IK04 Thm 8.4 with the fixed large k (k*delta>2) directly gives a positive exponent on the second term for |u|=N."
+  },
+  "gate1_parity_mimic_dispersion": {
+    "params": {
+      "X_lo": 120000,
+      "X_hi": 240000,
+      "U": 16,
+      "V": 16,
+      "Z_cut": 13,
+      "P1": [
+        3,
+        5
+      ],
+      "P2": [
+        7,
+        11,
+        13
+      ],
+      "A_size": 6,
+      "Y_mean": 41.33,
+      "V_prod": 0.1657,
+      "m_pos_cnt_le4000": 209,
+      "m_neg_cnt_le4000": 544
+    },
+    "a_eq_1_Y_eq_1": {
+      "Q1_mu": 1910199.67,
+      "Q1_pos": 4008600.3,
+      "L1_mu_worst_adv": 158115.0,
+      "L1_pos_worst_adv": 202058.48,
+      "T1_mu_mobius": -182.67,
+      "T1_mu_prime": -17762.16,
+      "T1_mu_liouville": -739.74,
+      "T1_mu_selberg_odd": -42276.93,
+      "CS_bound_a1_mu": 478773.39,
+      "CS_over_L1_mu": 3.028,
+      "CS_bound_a1_pos": 693564.73,
+      "note": "At a=1, Q1_mu/X >> 1 and CS_bound/L1_mu >> 1: Cauchy-Schwarz is completely trivial, and adversarial c(h)=sgn(S1(h)) captures 100% of L1_mu!"
+    },
+    "single_fixed_a_35": {
+      "Q_single_mu": 81160.48,
+      "L1_single_mu_adv": 6716.65,
+      "CS_single_mu": 16681.26,
+      "CS_over_L1_single": 2.4836,
+      "note": "Even with a=35, |A|=1 has ONLY the diagonal a=b, so CS stays trivial! It is |A| multiplicity, not size of a, that enables cancellation."
+    },
+    "marked_A_size_6": {
+      "H_span": 9583,
+      "total_abs_unaveraged_mu": 251064.25,
+      "total_abs_unaveraged_pos": 319905.64,
+      "mu_decomp": {
+        "h_support": 2637,
+        "Q_tot": 28304593.52,
+        "Q_diag": 18307251.57,
+        "Q_shared": 5480145.82,
+        "Q_off": 4517196.13,
+        "L1_worst_case_adv": 251064.25
+      },
+      "pos_decomp": {
+        "h_support": 2637,
+        "Q_tot": 53666571.49,
+        "Q_diag": 38109780.15,
+        "Q_shared": 8535123.85,
+        "Q_off": 7021667.49,
+        "L1_worst_case_adv": 319905.64
+      },
+      "adv_ratio_mu_L1_over_unavg": 1.0,
+      "adv_ratio_pos_L1_over_unavg": 1.0,
+      "Q_off_over_diag_mu": 0.2467,
+      "Q_off_over_diag_pos": 0.1842,
+      "CS_mu_A": 286661.17,
+      "CS_pos_A": 394722.91,
+      "CS_mu_over_CS_pos": 0.7262,
+      "TY_mu_mobius": -1405.0,
+      "TY_mu_prime": -50383.56,
+      "TY_mu_selberg_odd": -101800.71,
+      "note": "With rough cut Z_cut=13 and X=120k, alpha=mu*R_Z yields Q_tot = 28.3M vs positive 53.7M (CS ratio 0.726)."
+    },
+    "dense_A_size_20_full_cancellation": {
+      "Xd_lo": 10000,
+      "Xd_hi": 30000,
+      "A_size": 20,
+      "unavg_mu": 10097.47,
+      "unavg_pos": 76599.78,
+      "adv_ratio_mu": 0.8032,
+      "adv_ratio_pos": 1.0,
+      "mu_decomp": {
+        "h_support": 531,
+        "Q_tot": 197618.51,
+        "Q_diag": 86555.42,
+        "Q_shared": 48057.07,
+        "Q_off": 63006.02,
+        "off_over_diag": 0.7279,
+        "L1_adv": 8110.28
+      },
+      "pos_decomp": {
+        "h_support": 649,
+        "Q_tot": 20706366.88,
+        "Q_diag": 4554401.24,
+        "Q_shared": 6677776.13,
+        "Q_off": 9474189.51,
+        "off_over_diag": 2.0802,
+        "L1_adv": 76599.78
+      },
+      "note": "In dense |A|=20 with unrestricted m,n>=10 (genuine Mobius cancellation), Q_off/Q_diag = small/negative for mu vs large positive for 1, and L1_adv/unavg collapses for mu even against worst-case c_adv(h)=sgn(S_Y(h))!"
+    }
+  },
+  "a1_and_K_obstructions": {
+    "regimes": [
+      {
+        "regime": "LWW_orig_A10",
+        "K": 2601,
+        "r": 0.5,
+        "j": 0.01,
+        "b": 0.75,
+        "m": 2.0,
+        "p_exp": 0.2,
+        "A_target": 10.0,
+        "margins": {
+          "C1_logS_lt_L": 0.05,
+          "C2_Mcut_gt_RKJlogp": 1.29,
+          "C3_ind_saving_gt_2A": 4.01,
+          "C4_holder_R_ge_logd0Y": 0.29,
+          "C5_B_gt_RKJlogp": 0.04
+        },
+        "feasible": true
+      },
+      {
+        "regime": "K1_impossible_test",
+        "K": 1,
+        "r": 0.5,
+        "j": 0.4,
+        "b": 0.95,
+        "m": 0.92,
+        "p_exp": "0+ (polylog)",
+        "A_target": 0.1,
+        "margins": {
+          "C1_logS_lt_L": 0.05,
+          "C2_Mcut_gt_RKJlogp": 0.02,
+          "C3_ind_saving_gt_2A": -0.72,
+          "C4_holder_R_ge_logd0Y": 0.1,
+          "C5_B_gt_RKJlogp": 0.05
+        },
+        "feasible": false
+      },
+      {
+        "regime": "K2_impossible_test",
+        "K": 2,
+        "r": 0.4,
+        "j": 0.35,
+        "b": 0.85,
+        "m": 0.78,
+        "p_exp": "0+ (polylog)",
+        "A_target": 0.1,
+        "margins": {
+          "C1_logS_lt_L": 0.15,
+          "C2_Mcut_gt_RKJlogp": 0.03,
+          "C3_ind_saving_gt_2A": -0.28,
+          "C4_holder_R_ge_logd0Y": 0.05,
+          "C5_B_gt_RKJlogp": 0.1
+        },
+        "feasible": false
+      },
+      {
+        "regime": "Polylog_Tstar_A10",
+        "K": 230,
+        "r": 0.5,
+        "j": 0.1,
+        "b": 0.75,
+        "m": 0.65,
+        "p_exp": "0+ (polylog)",
+        "A_target": 10.0,
+        "margins": {
+          "C1_logS_lt_L": 0.25,
+          "C2_Mcut_gt_RKJlogp": 0.05,
+          "C3_ind_saving_gt_2A": 2.35,
+          "C4_holder_R_ge_logd0Y": 0.4,
+          "C5_B_gt_RKJlogp": 0.15
+        },
+        "feasible": true
+      }
+    ],
+    "exact_K1_no_go": "C2 requires m > r+j, C3 requires j > m+2A => r + 2A < 0, impossible for any J, R, a, A > 0.",
+    "exact_K2_no_go": "C2 (m > r+j) + C3 (2j > m+2A) + C4 (r >= j) => 2j > 2j + 2A => 0 > 2A, impossible for any J, R, a, A > 0!",
+    "exact_K3_note": "For K=3: C2+C3+C4 => j > 2A + 2*p_exp, while C1+C4 => 2j < 1 - 2*p_exp => requires A < 1/4 (too small for E_0 > A+4C+2 > 7). Needs K > 4*A + O(1) in unmodified framework.",
+    "polylog_cofactor_Tstar": {
+      "K": 360,
+      "A_op": 15,
+      "A0": 20,
+      "A1_major": 59.5,
+      "C_star": 295.0,
+      "C0_rank": 624.0,
+      "C1_min": 3893760.0,
+      "log10_C_tot_approx": 350.4,
+      "status": "[T*] heuristic parameter sketch (NOT Lean-checked); suggests Xu's exp(2K L^{1/5}) can likely tighten to (log N)^{C_tot} with fixed huge C_tot, while K=0 (a=1) remains strictly blocked."
+    }
+  },
+  "f5_score_transfer_mini": {
+    "q": 5,
+    "P1_irred_deg2_count": 10,
+    "determinant_identity_checks_0err": 500,
+    "mu_decomp_deg2x2": {
+      "Q_tot": 530,
+      "Q_diag": 310,
+      "Q_off": 220,
+      "off_over_diag": 0.7097
+    },
+    "pos_decomp_deg2x2": {
+      "Q_tot": 2500,
+      "Q_diag": 660,
+      "Q_off": 1840,
+      "off_over_diag": 2.7879
+    },
+    "note": "Exact F_5[T] algebra matches LWW bMA - aM'A' = a - b with shift 1 (no T=[[1,0],[1/2,-1/2]] conjugation needed!), and Q_off cancels sharply for mu(A) vs positive 1."
+  }
+}
