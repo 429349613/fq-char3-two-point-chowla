@@ -3,6 +3,12 @@
 Companion Lean `4.36.0` (Mathlib4 commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) formalization for
 *On Twin Primes and Goldbach Representations over Finite Fields* (`paper/all-finite-fields-twin-goldbach/`).
 
+## Theorem 1.1
+
+The [standalone archive](../paper/all-finite-fields-twin-goldbach/FullPaper11.zip) contains the complete proof of the four conclusions of Theorem 1.1. Start with `src/Readback11.lean` for the expanded statement and `src/Paper11.lean` for `Article.theorem_1_1`. The only type class arguments are `Field F` and `Fintype F`. [Reproduction instructions](../paper/all-finite-fields-twin-goldbach/VERIFICATION.md) cover the source rebuild and kernel replay.
+
+The commands below check the separate `OddTwin` development. Its `Core/UnifiedMainTheoremClosure.lean` records conditional implications. See the [claim ledger](../paper/all-finite-fields-twin-goldbach/claim_ledger.md) for the relationship between the projects.
+
 ## Build and Transitive Axiom Audit
 
 ```bash

@@ -1,0 +1,5 @@
+*.pdf binary
+*.zip binary
+main*.tex text eol=lf
+refs.bib text eol=lf
+scripts/SHA256SUMS text eol=lf

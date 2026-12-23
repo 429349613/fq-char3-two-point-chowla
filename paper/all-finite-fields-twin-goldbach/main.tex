@@ -10,7 +10,7 @@
 \usepackage{array}
 \setlength{\emergencystretch}{2em}
 \usepackage{xurl}
-\usepackage[unicode,hidelinks,pdfauthor={Changlong Du, Zihao Shen, and HY Wang},pdfcreator={},pdfproducer={}]{hyperref}
+\usepackage[unicode,hidelinks,pdfauthor={Changlong Du, Zihao Shen, and Haoyu Wang},pdfcreator={},pdfproducer={}]{hyperref}
 \ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
 
 \theoremstyle{plain}
@@ -74,8 +74,8 @@
 \address{University of Oxford \textup{(ORCID: \texttt{0009-0004-8224-569X})}}
 \email{zihao.shen@bnc.ox.ac.uk}
 
-\author[HY Wang]{HY Wang}
-\address{Northeast Agricultural University (NEAU)}
+\author[Haoyu Wang]{Haoyu Wang}
+\address{Northeast Agricultural University \textup{(ORCID: \texttt{0009-0004-8109-1764})}}
 \email{mianyuanchaofanhenhaochi@neau.edu.cn}
 
 \subjclass[2020]{Primary 11T55; Secondary 11N36, 11P32, 11L05, 11F72, 11T23}
@@ -87,10 +87,12 @@
 \raggedbottom
 
 \begin{abstract}
-We establish unconditional uniform existence for both the twin-prime and binary Goldbach conjectures over every fixed finite field $\F_q[T]$ ($q = p^a \ge 2$), together with exact Hardy--Littlewood asymptotics outside a finite set of small odd fields.
+We establish unconditional uniform existence for both the twin-prime and binary Goldbach conjectures in the polynomial ring $\F_q[T]$ over every fixed finite field $\F_q$ ($q = p^a \ge 2$), together with exact Hardy--Littlewood asymptotics outside a finite set of small odd fields.
 We obtain exact $1 + o_q(1)$ asymptotics uniformly over all admissible shifts and reflections for every $q = 2^a \ge 2$, every $q = 3^a \ge 3$, every odd prime power $q \ge 1087$, and $q = 625$.
-On the remaining $189$ odd prime powers with $p \ge 5$, we unconditionally pierce the $5v + 2u = 3$ barrier via an unrestricted rough-denominator fourth-moment multiplicative bootstrap, giving a uniform two-sided relative error of at most $\EunivClean$ (above $\EunivCleanPct$ precision), with $E(5^a) \le \EfiveClean$ and $E(7^a) \le \EsevenClean$.
+On the remaining $189$ odd prime powers of characteristic $p \ge 5$, the uniform two-sided relative error is at most $\EunivClean$ (above $\EunivCleanPct$ precision).
+A fourth-moment estimate for rough denominators extends the region of cancellation past $5v+2u=3$. Together with characteristic-specific estimates it gives $E(5^a) \le \EfiveClean$ and $E(7^a) \le \EsevenClean$.
 We also establish a M\"obius--hyperbola decomposition with exponential cancellation over $52.26\%$ of the upper triangle across all fixed $q \ge 2$, alongside exact spectral, deweighting, and parity obstructions.
+All four parts of the main theorem, including the uniform existence of twin primes and binary Goldbach representations over every fixed finite field, have been formally verified in Lean~4.
 \end{abstract}
 
 \maketitle
@@ -195,6 +197,7 @@ All odd $q \ge 5$ (post-breach) & $E(q) \le \EunivClean$ ($> \EunivCleanPct$) & 
 Parts~\textup{(1)}--\textup{(3)} of Theorem~\ref{thm:all-fields} prove exact $1 + o_q(1)$ asymptotics for every fixed finite field except the $189$ odd prime powers $q < 1087$ with $p \ge 5$ and $q \ne 625$ (namely, the $178$ prime fields $p \in [5, 1069]$ and the $11$ proper powers $\{25, 49, 121, 125, 169, 289, 343, 361, 529, 841, 961\}$).
 Every one of these $189$ fields is covered unconditionally by Part~\textup{(4)} with at least $\EunivCleanPct$ two-sided precision.
 Although the pointwise fourth-moment argument for arbitrary weights collapses on $\DeltaRem$ (Proposition~\ref{prop:reflection-collapse}), our unrestricted rough-denominator multiplicative bootstrap in Theorem~\ref{thm:frontier}\textup{(1)} unconditionally deletes the relatively open breach triangle $\DeltaBreach = \DeltaRem \cap \{14u + 8v > 9,\; u + 6v > 3\}$ (area $\frac{1}{6384}$) for all odd $q \ge 3$, sharpening the corresponding quadrature bounds $E(q) \le \EunivPreBreach$, $E(5^a) \le \EfivePreBreach$, and $E(7^a) \le \EsevenPreBreach$ to $\EunivClean$, $\EfiveClean$, and $\EsevenClean$.
+A different choice of grid weights in Proposition~\ref{prop:univ-odd-clean}\textup{(1)} already gives the general bound $E(q)\le\EunivClean$ before removing this triangle.
 \end{remark}
 
 In odd characteristic, our universal single-level $\mathrm{PGL}_2(\theta = 0)$ deletion region leaves the residual triangle
@@ -216,7 +219,7 @@ Let $\F_q$ be a fixed finite field ($q = p^r \ge 2$).
 \qquad \Area(\DeltaBreach) \;=\; \frac{1}{6384},
 \]
 with vertices $(\frac{7}{18}, \frac{4}{9})$, $(\frac{15}{38}, \frac{33}{76})$, and $(\frac{3}{7}, \frac{3}{7})$. The deletion is uniform over all $\lambda \in \F_q^\times$ and admissible $h$, and $\inf_{\DeltaBreach}(5v+2u-3)=-\frac{3}{76}$.
-\item \textup{(Expanded three-killer region, $\kl_3$ prime pairs, and short-divisor peeling.)} For every odd $q \ge 3$ on the one-sided semiprime reduction $A = P_1 P_2$ ($\deg P_1 = z n \in [\frac{u+v}{3}n, \frac{1-v}{2}n]$), trilinear dispersion eliminates cofactor subproducts in $(z, 1-u-z)$ on $\DeltaABC := \DeltaRem \cap \{5u + 23v > 12\}$ (area $\frac{3}{7469}$); axis-swapped Type~I $\mathrm{PGL}_2$ eliminates every constant-weight Type~I smooth cofactor of normalized degree $\eta_1 \ge \frac{3-v-3u}{4} + \delta$ on $\DeltaRem \cap \{5v + 3u > 3,\; v > u\}$ ($79.08\%$ of $\DeltaRem$), enlarging the combined three-killer domain to $\DeltaRem \cap \{6v + u > 3\}$ (area $\frac{1}{1925} = 12.00\%$ of $\DeltaRem$); a $\kl_3$ hyper-Kloosterman estimate (Grothendieck--Ogg--Shafarevich dimension $8$, constant $8$) controls the non-degenerate completed CRT component of every two-smooth-axis bridge on $\DeltaABC$ (with the explicit exclusions and separate provisos stated in Proposition~\ref{prop:abc-killers}\textup{(3)}); and for squarefree $C_0 \in \Rset_{m n}(y)$ and $0 < t < m/2$, $W(C_0) := -\sum_{D \mid C_0,\,\deg D \le t n}(\mu * \mu)(D)$ equals $\mu(C_0)$ whenever $C_0$ has a prime factor of degree at least $(m - t)n$.
+\item \textup{(Expanded three-killer region, $\kl_3$ prime pairs, and short-divisor peeling.)} For every odd $q \ge 3$ on the one-sided semiprime reduction $A = P_1 P_2$ ($\deg P_1 = z n \in [\frac{u+v}{3}n, \frac{1-v}{2}n]$), trilinear dispersion eliminates cofactor subproducts in $(z, 1-u-z)$ subject to the Weil--Hayes character bound in Proposition~\ref{prop:abc-killers}\textup{(1)} on $\DeltaABC := \DeltaRem \cap \{5u + 23v > 12\}$ (area $\frac{3}{7469}$); axis-swapped Type~I $\mathrm{PGL}_2$ eliminates every constant-weight Type~I smooth cofactor of normalized degree $\eta_1 \ge \frac{3-v-3u}{4} + \delta$ on $\DeltaRem \cap \{5v + 3u > 3,\; v > u\}$ ($79.08\%$ of $\DeltaRem$), enlarging the combined three-killer domain to $\DeltaRem \cap \{6v + u > 3\}$ (area $\frac{1}{1925} = 12.00\%$ of $\DeltaRem$); a $\kl_3$ hyper-Kloosterman estimate (Grothendieck--Ogg--Shafarevich dimension $8$, constant $8$) controls the non-degenerate completed CRT component of every two-smooth-axis bridge on $\DeltaABC$ (with the explicit exclusions and separate provisos stated in Proposition~\ref{prop:abc-killers}\textup{(3)}); and for squarefree $C_0 \in \Rset_{m n}(y)$ and $0 < t < m/2$, $W(C_0) := -\sum_{D \mid C_0,\,\deg D \le t n}(\mu * \mu)(D)$ equals $\mu(C_0)$ whenever $C_0$ has a prime factor of degree at least $(m - t)n$.
 \item \textup{(Jointly smoothed $(C, P)$ dispersion and linear-window cancellation.)} For every odd $q \ge 3$ on $\DeltaRem \setminus \{V_1\}$, the diagonal, zero-mode, singular $U_2 \mid J_1$, and $k = 0$ strata satisfy unconditional exponential savings (with $S_{k=0}^{(\chi \ne \chi_0)} \equiv 0$ whenever $M_0 > d_J$, in the notation of Section~\ref{subsec:cp-disp}).
 For $k \ne 0$, on every compact subset of $\DeltaRem \cap \{3v + 2u > 2\}$, collision factorization $F_1 F_2 = -\ell^2 + Q_0 J$ yields a power saving in the restricted sphere variance averaged over any linear shift window $h \in h_0 + \V_{(1-\varepsilon)n}$.
 \item \textup{(Unconditional M\"obius--hyperbola core compression.)} On the unrough M\"obius--hyperbola decomposition $\Psi_n(H) = L_n(H) + U_n(H)$ for all fixed $q \ge 2$ (twin primes) and all odd $q \ge 3$ (binary Goldbach), a Weil-RH and Parseval wing bound eliminates all $e_1 > \frac{1}{2}n$ and $e_2 > \frac{1}{2}n$ ($50\%$ of the upper triangle $\mathcal{T}$), and a self-contained Atkin--Lehner $\mathrm{PGL}_2(\theta = 0)$ and Heath--Brown strip argument eliminates $e_1 + e_2 > \frac{6}{7}n$ (uniform strip width $\frac{1}{7}$).
@@ -226,9 +229,10 @@ Together with direct fourth-moment dispersion, this eliminates proportion $\frac
 
 \subsection*{Proof overview and organization}
 Because Part~\textup{(1)} of Theorem~\ref{thm:all-fields} is already proved in full detail and formalized end-to-end in characteristic two in~\cite{Du2026Char2}, the body of this paper is devoted to the analytic proofs of Parts~\textup{(2)}--\textup{(4)} and Theorem~\ref{thm:frontier} (building on~\cite{Chen2026Critical} for the $p \ge 5$ critical-polynomial variance method in Lemma~\ref{lem:smooth-cartier} and Branch~II of Proposition~\ref{prop:single-row-all-odd}, and on~\cite{Sawin2024} for squarefree-progression equidistribution in Section~\ref{sec:large-odd}).
+Section~\ref{subsec:fv-lean} describes the scope of the formal proof of Theorem~\ref{thm:all-fields} and indicates where its arguments differ from those below.
 Section~\ref{sec:foundations} builds the full odd-characteristic analytic apparatus: the $\kappa n$-rough block sieve, comparison model, and Buchstab--Dickman densities (\S\ref{subsec:block-sieve}); the same-degree single-row Cartier--Pellet cancellation theorem in both Branches~I and~II together with minimal-prime deletion and the closed half-degree swap (\S\ref{subsec:single-row}); the fourth-moment reflection bound and four-margin high-region deletion (\S\ref{subsec:reflection}); the double-cusp $\mathrm{PGL}_2(\theta = 0)$ Kloosterman bound and unconditional deletion of $5v + 2u > 3$ leaving $\DeltaRem$ (\S\ref{subsec:pgl2-5v2u}); and the sixfold collapse of arbitrary-weight reflection on $\DeltaRem$ (\S\ref{subsec:collapse}).
 Section~\ref{sec:char3} gives the full proof of Theorem~\ref{thm:all-fields}\textup{(2)} ($E(3^a) = 0$ for every $a \ge 1$) via inverse cubic Frobenius, semilinear Cartier duality, the characteristic-three syzygy-lattice smoothness lemma, the cubic-divisibility single-row bound $5v - u < 2$, and exact global closure of the low and high mark triangles.
-Section~\ref{sec:universal-odd} proves Theorem~\ref{thm:all-fields}\textup{(4)}, presenting the complete elimination of small marks and the half-band, the hand-checkable $8$-box existence proof ($> 0.263842$), compression to $u \ge \frac{1}{3}$ and free below-$\frac{3}{8}$ reweighting, the stratified non-negative square upper envelope with sharp constant $12 \cdot \frac{71}{125}$, the conservative two-orientation outer-quadrature envelope and exact $\frac{36}{25}$ excess-split rational quadrature (zero-automorphic, pre-breach, and post-breach, with the transfer bounds formalized in Lean~4.36), and characteristic-specific refinements for $p = 5, 7$ and intermediate primes.
+Section~\ref{sec:universal-odd} proves Theorem~\ref{thm:all-fields}\textup{(4)}. We first obtain an elementary lower bound for existence using eight rectangles. We then control the residual discrepancy by stratified non-negative squares with an explicit factor $12\cdot71/125$, which gives the upper bound used in the grid quadrature.
 Section~\ref{sec:large-odd} proves Theorem~\ref{thm:all-fields}\textup{(3)} ($E(q) = 0$ for all odd $q \ge 1087$ and $q = 625$) from Sawin's squarefree-progression equidistribution~\cite{Sawin2024}, exact Schur--Weyl constants, and an elementary two-line analytic maximum of the entropy threshold on $\DeltaRem \cap \{v \ge \frac{3}{8}\}$.
 Section~\ref{sec:frontier} proves Theorem~\ref{thm:frontier}: the unrestricted rough-denominator four-row ($K_4$) bootstrap and unconditional deletion of $\DeltaBreach$ (Theorem~\ref{thm:k4-breach}), the six-row ($K_6$) bootstrap, the three killers and linear-window dispersion, the Walsh--Hadamard spectral obstruction, and the unconditional M\"obius--hyperbola core compression together with the joint-root-strata Euler identity (with explicit squarefree counterexamples to generic-fiber constancy) and proved Cartier-deweighting and parity obstructions.
 Finally, Section~\ref{sec:verification} records the verification certificates, formalization boundaries, and tool disclosure.
@@ -377,7 +381,9 @@ Because $K \bmod B^2$ satisfies $b$ linear residue conditions and the polynomial
 We factor $K = U V$ with $\deg U = b + w$, $\deg V = b + z$, $w + z = d$, drawing $U$ from disjoint prime-degree slots below $\theta n$ summed over the degree simplex (giving $\gg q^{b+w}/n$ candidates) and $V$ from disjoint prime slots below $\theta n$ multiplied by a short arbitrary monic cofactor of length $h_0 \in [\rho n, 2\rho n]$.
 On the $p$-power lattice $\mathcal{L}(c) := \{W_1 : W_1' \equiv c W_1 \pmod B\}$ (index $q^b$, scalar action $f \cdot W_1 = f^p W_1$) and its Cartier-dual lattice $\mathcal{L}(c^*)$ ($c^* := B''/B' - c$), minimal monic bases $\{U_i\}_{i=0}^{p-1}$ and $\{V_i^*\}_{i=0}^{p-1}$ satisfy $\deg V_i^* = 2b + p - 1 - \deg U_i$, and the pairing $\Car(U V/B^2)$ becomes the coordinate dot product $\sum_{i=0}^{p-1} x_i y_i$.
 Unbalanced lattices (containing a nonzero vector $W_1 \in \mathcal{L}(c)$ of degree $< b - \xi n$) occur with probability $\le q^{-\xi n + o(n)}$ (since $G = (W_1, B)$ satisfies $G^2 \mid W_1$ and fixes at most $|G|$ choices of $c$).
-For $p = 3$, taking $z = \lfloor d/3 \rfloor + j$ ($\alpha n \le j \le 2\alpha n$) and bounding the primitive triple syzygy lattice via cross products $y \times y'$ yields a self-contained second-moment error $q^{-j - \Omega_\kappa(n)}$ (proved in Lemma~\ref{lem:char3-syzygy}).
+For $p=3$, fix the residue and the leading digits of the product. For each $j$ in Lemma~\ref{lem:char3-syzygy}, the balanced classes contain $\gg q^{b+w}/n$ selected left factors of full rank.
+Multiply this count by the unweighted fiber size and subtract the first absolute moment in that lemma. The remaining weighted mass is $\gg q^{b+d-i-j_0-a_*}/n$.
+The right weight is bounded, and each product has bounded multiplicity even after summing over $j$.
 For $p \ge 5$, taking $w, z \approx d/2$ and invoking the Hankel-rank counting lemma of~\cite{Chen2026Critical} (which bounds the number of additive characters of Hankel rank $r_H \le 0.44 d$ by $q^{2 r_H/p + O(\xi n + i + j_0 + \log n)}$) yields net bilinear savings from $\frac{1}{2} - \frac{2}{p} > 0$ and $0.22 - \frac{1}{p} > 0$.
 Summing over $\gg \kappa^2 n$ choices of $w$ (each contributing $\gg 1/n$ of the class with bounded factorization multiplicity) yields the density $\gg \kappa^2$.
 \end{proof}
@@ -882,28 +888,91 @@ Part~\textup{(3)} holds because $|\pi| = 3^{a \deg \pi} \equiv 0 \pmod 3$, so $|
 
 To upgrade the characteristic-three single-row bound from Branch~I ($2\Delta \le m - \delta n$, i.e., $3v - u \le 1 - \delta$) to the strictly wider wedge $3\Delta \le 2m - \delta n$ (i.e., $5v - u \le 2 - \delta$), we combine the $p = 3$ syzygy-lattice refinement of Lemma~\ref{lem:smooth-cartier} with an auxiliary cubic divisibility weight $w_Q = q^{2\ell}\mathbf{1}_{Q^3 \mid K}$ and weighted $\F_q$-rank projection.
 
-\begin{lemma}[Characteristic-three Cartier smoothness via primitive triple syzygies]
+\begin{lemma}[Characteristic-three Cartier fibers and their averaged second moment]
 \label{lem:char3-syzygy}
-Let $q = 3^a$ ($a \ge 1$), let $B \in \M_b$ be $\kappa n$-rough and squarefree, let $d \asymp n$ satisfy $d \not\equiv 2 \pmod 3$, and set $z := \lfloor d/3 \rfloor + j$ with $\alpha n \le j \le 2\alpha n$ ($0 < \alpha \ll \kappa^2$) and $w := d - z$.
-Write $m_0 := w/3$, $k_0 := z/3$, and $E_0 := \xi n + i + j_0 + 1$ (with $\xi \ll \alpha$).
-On every balanced Cartier-dual lattice pair $(\mathcal{L}(c), \mathcal{L}(c^*))$ of Lemma~\ref{lem:smooth-cartier}, the coordinate dot-product map $y \mapsto \sum_{\nu=0}^2 x_\nu y_\nu$ from the smooth $V$-box to $\V_{a_*}$ is surjective outside $q^{w - j + O(E_0 + \log n)}$ choices of $x$, and summing over primitive $x$ and pairs $(y, y')$ in the orthogonal complement $x \cdot y = x \cdot y' = 0$ matching the prescribed congruence and top-digit data on $V, V'$, the normalized selection-weight $L^2$ deviation satisfies
+Use the data of Lemma~\ref{lem:smooth-cartier} with $q=3^a$, $a\ge1$, and fix a polynomial $K_0$ in the prescribed nonempty class. Put
 \[
-q^{-w - 2z + a_*} \sum_{x \text{ prim.}} \sum_{\substack{y, y' \\ x \cdot y = x \cdot y' = 0}} \bigl(w(V)\mathbf{1}_{(V, B) = 1} - 1\bigr)\bigl(w(V')\mathbf{1}_{(V', B) = 1} - 1\bigr)
-\;\ll\; q^{-j - \Omega_\kappa(n)}.
+ s=i+j_0,\quad a_*=\lfloor(d-s)/3\rfloor,\quad
+ z=\lfloor d/3\rfloor+j,\quad w=d-z,\quad r=\lfloor j/240\rfloor .
+\]
+Take $\alpha n\le j\le 2\alpha n$, where $\alpha$ is a sufficiently small fixed multiple of $\kappa^2$. Choose $e=\lfloor\xi n\rfloor$ with $0<\xi\ll\alpha$. Thus $s\le r$ and $e\le24r$ for large $n$. Call $c\bmod B$ balanced if both lattices in the dual pair have minimum degree at least $b-e$.
+
+Use the prime products of Lemma~\ref{lem:smooth-cartier}. Denote the selected left factors in $\mathcal{L}(c)$ by $\mathcal U_c$. Normalize the indicator $w(V)$ of the right selection to have mean one on $\M_{b+z}$, before imposing coprimality with $B$. For $U\in\mathcal U_c$ let $\mathcal F_c(U)$ consist of the monic $V\in\mathcal L(c^*)$ of degree $b+z$ for which $UV$ has the same residue modulo $I=M^3$ and the same top $j_0$ digits as $K_0$, and $\Car(UV/B^2)=0$. Write
+\[
+ W(V)=w(V)\mathbf{1}_{(V,B)=1}-1,\qquad
+ E_c(U)=\sum_{V\in\mathcal F_c(U)}W(V),\qquad
+ S_c=\sum_{U\in\mathcal U_c}|E_c(U)|^2 .
+\]
+In each balanced class, $|\mathcal F_c(U)|=q^{z-s-a_*}$ except for at most $q^{w-j+O(e+s+\log n)}$ selected $U$. For each fixed choice of the product data,
+\[
+ q^{-b-2z}\sum_{c\ {\rm balanced}} S_c\le q^{-j-16r},
+ \qquad
+ \sum_{c\ {\rm balanced}}\sum_{U\in\mathcal U_c}|E_c(U)|
+ \le \frac{q^{b+w+z-s-a_*}}{n}\,q^{-6r}.
 \]
 \end{lemma}
 
 \begin{proof}
-For a primitive triple $x = (x_0, x_1, x_2) \in R^3$ of degree $\le m_0 + O(E_0)$, the syzygy lattice $\{y \in R^3 : x \cdot y = 0\}$ is a free $R$-module of rank $2$ with reduced basis of degrees $r_1 \le r_2$ satisfying $r_1 + r_2 = \max_\nu \deg x_\nu$ (generated via cross products).
-Hence the kernel dimension in degree $\le t$ is $\sum_{\nu=1}^2 (t + 1 - r_\nu)_+$.
-Whenever the longer basis vector exceeds the surjectivity bound, there exists a primitive syzygy of degree $r \le m_0 - k_0 + O(E_0)$; enumerating at most $q^{3r + 3}$ such syzygies, each annihilating at most $q^{2 m_0 - r + O(E_0)}$ triples $x$, leaves at most $q^{2 m_0 + 2(m_0 - k_0) + O(E_0 + \log n)} = q^{w - j + O(E_0 + \log n)}$ bad $x$ (since $2 k_0 - m_0 = j + O(1)$).
-In the second moment over pairs $(y, y')$:
-\begin{itemize}[leftmargin=2em]
-\item Proportional pairs $(y, y')$ of content degree $s$ contribute at most $q^{3 k_0 - s + O(E_0)}$ pairs times $q^{2 m_0 - k_0 + s + O(E_0)}$ admissible $x$, yielding relative bound $q^{-2j + O(E_0) + o(n)}$.
-\item Linearly independent pairs pin the primitive direction of $x$ uniquely via $y \times y'$ divided by its content of degree $s_* := \deg(y \times y')_{i_0} - \deg x_{i_0} \in [0, j + O(E_0)]$.
-Detecting content degree $s_*$ by M\"obius inversion $\sum_{A_1 A_2 \mid (y \times y'),\, \deg A_1 = s_*} \mu(A_2)$ splits into normal degrees $M' \le 2 k_0 - 2j + O(E_0)$ (at most $q^{3 M' + 3}$ normals, each admitting $\le q^{2 k_0 - M' + O(E_0)}$ pairs, again giving $q^{-2j + O(E_0) + o(n)}$) and truncated terms ($q^{2j + o(n)}$ moduli) controlled by the short-modulus projection error of $w(V)$ on $O(j + E_0)$ digits.
-\end{itemize}
-Because $w = 2 a_* - j + O(1)$, applying Cauchy--Schwarz to pass from this second moment to the $L^1$ deviation gives relative error $q^{a_* - w/2 - j/2 - \Omega_\kappa(n)} = q^{-\Omega_\kappa(n)}$, yielding the claimed exponential saving.
+We first specify the selections. In each degree $H=b+w,b+z$, take a fixed number of disjoint prime-degree intervals of lengths proportional to $n$, leaving one residual degree. All degrees are below $\theta n$. The residual degree lies in $[\rho n,2\rho n]$, below the other intervals, and $2\rho n<z/2$. Such intervals are obtained by splitting $H$ into distinct positive proportions, taking sufficiently short intervals about all but the smallest part, and using the remainder for that part. The proportions and $\rho$ may be chosen separately for the two sides, uniformly for $H/n$ in a fixed compact subinterval of $(0,\infty)$. On the left the residual factor is prime, and on the right it is an arbitrary monic polynomial. Unique factorization and the prime polynomial theorem give $\gg q^{b+w}/n$ left choices and $\gg q^{b+z}$ right choices. In particular $w(V)\ll1$. We require $(U,BM)=1$. This discards an exponentially small fraction. Since all primes of $U$ have degree $\gg n$, the number of factorizations of a given product is bounded even after summing over $j$.
+
+Write $U=\sum U_\nu x_\nu^3$ and $V=\sum V_\nu^* y_\nu^3$ in the dual bases. Every selected $U$ is squarefree, so $x$ is primitive. A common divisor of its coordinates would have its cube dividing $U$. Put $m_0=w/3$, $k_0=z/3$. On a balanced pair all six basis degrees lie between $b-e$ and $b+2+e$. The difference space for the prescribed data on $V$ is
+\[
+ M^3\bigl(\mathcal L(c^*)\cap\V_{b+z-s}\bigr).
+\]
+Indeed $U$ is monic and invertible modulo $I$, and $M$ is prime to $B$ by roughness. The dimensions of the monic slice and this difference space are $z$ and $z-s$, respectively, by counting free coefficients in the three distinct degree classes modulo $3$. Thus the data are attainable. For one lift $V_0$, the polynomial $\Car(UV_0/B^2)$ lies in $M\V_{a_*}$ by subtracting $K_0$ and using Cartier semilinearity. After removing $M^3$ from the differences, the linear map to be tested is $y\mapsto x\cdot y$ with target $\V_{a_*}$.
+
+Let $m=\max_\nu\deg x_\nu=m_0+O(e+1)$. The two row-reduced syzygies of $x$ have degrees $r_1\le r_2$ with $r_1+r_2=m$, since their cross product is a unit multiple of $x$. On the uniform box $\deg y_\nu<t$ the kernel has dimension $\sum_{\nu=1}^2(t-r_\nu)_+$, where the sum runs over the two syzygies. Take $t=\lfloor(z-s-e-3)/3\rfloor$. This box is contained in the difference window after division by $M^3$. If $r_2\le t$, dimension gives the whole image $\V_{m+t}$ on the box. The coordinate giving the leading term of $U$ supplies any further leading coefficients up to degree $a_*-1$, by $\deg V_\nu^*=2b+2-\deg U_\nu$. This proves the fiber count. Otherwise $x$ has a primitive syzygy of degree $u\le m_0-k_0+O(e+s+1)$. There are at most $q^{3u+3}$ choices. Applying the same kernel count to this syzygy gives at most $q^{2m_0-u+O(e+1)}$ choices of $x$ per syzygy. Summing over $u$ gives the asserted exception bound, since $2k_0-m_0=j+O(1)$.
+
+We next control the right weight on short residue and high-digit classes. Put $h=3300r$. For every monic $A$ of degree at most $501r$, partition the monic slice of $\mathcal{L}(c^*)$ by the residue modulo $A^3$ and the top $h$ digits. Write $J_c(A)$ for the sum, over these cells, of the absolute values of their sums of $W$. We claim that
+\[
+ \sum_{c\ {\rm balanced}} J_c(A)\le q^{b+z-5000r}.
+\]
+Here and below $\kappa$ is sufficiently small and $n$ sufficiently large. In particular $(A,B)=1$. The unweighted cells have equal sizes by the difference-space count above, with $A,h$ in place of $M,j_0$.
+
+For the weighted count, fix the degrees of the prime factors of $V$ and let $h_0$ denote its residual degree. On monic polynomials $R$ prime to $AB$ consider the homomorphism
+\[
+ R\longmapsto
+ \left(R'/R\bmod B,\ R\bmod A^3,\ T^{-\deg R}R\bmod T^{-h-1}\right).
+\]
+Its target is the product of the additive group modulo $B$, the units modulo $A^3$, and the leading units to depth $h$. It is onto. Indeed $R=1+BL$ modulo $B^2$ prescribes the first coordinate through $B'L$, independently of the other two by the Chinese remainder theorem and the freedom in the high coefficients. Thus every nontrivial character pulls back to a nonprincipal Hayes character. For each prime degree $l\gg n$ the normalized character sum is $O(n^{O(1)}q^{-l/2})$ by the Weil--Hayes bound~\cite{Hayes1965,Rhin1972,Gorodetsky2020}. The few prime divisors of $AB$ can be omitted at exponentially small cost. Multiplication over the prime slots and Parseval give total variation error at most
+\[
+ q^{(3\deg A+h-z+h_0)/2+o(n)} .
+\]
+Averaging the residual monic factor makes the middle coordinate uniform over the whole ring modulo $A^3$, since $h_0\ge3\deg A$. Its logarithmic derivative and leading digits translate the other two uniform coordinates. Discarding factors not prime to $B$ costs $q^{-\kappa n+o(n)}$. These errors are uniform in the slot degrees. Multiplying by $q^{b+z}$ proves the claim, since $r=O(\kappa^2 n)$ and $h_0<z/2$. The same character estimate for $U'/U\bmod B$ alone gives total variation error $q^{-w/2+o(n)}+q^{-\kappa n+o(n)}$. Thus, by the unbalanced-class count in Lemma~\ref{lem:smooth-cartier}, the balanced classes retain $\gg q^{b+w}/n$ left factors.
+
+Call a balanced class good if $J_c(A)\le q^{z-2200r}$ for every such $A$. Summing the claim over $A$ shows that at most $q^{b-1699r}$ balanced classes are not good. In a good class, first group the $U$ by their residues modulo $M^3$ and their top $j_0$ digits. There are at most $q^s$ groups. In each group the product restrictions give a common indicator on $V$. Multiply the entire deviation $W(V)$ by this indicator. The resulting weight retains the projection bound for tests modulo $D^3$ with $\deg D<500r$, using $A=DM$ and reserving the prescribed high digits. This order of restriction and centering is essential.
+
+For each group enlarge the outer sum of squares to all primitive triples with
+\[
+ m_-=\lfloor(w-e)/3\rfloor\le\max\deg x_\nu\le m_+=\lfloor(w+e)/3\rfloor .
+\]
+Keep the indicator just fixed. Expand the square in $y,y'$, whose coordinates have degree $<k=\lfloor(z+e)/3\rfloor+1$. For proportional pairs, write both as multiples of a primitive vector of degree $u<k$. There are at most $q^{3u+3+2(k-u)}$ pairs and $q^{2(m_++1)-u}$ choices of $x$ per pair by the kernel formula. Their total is at most $q^{2k+2m_++o(n)}$.
+
+For independent pairs put $Z=y\times y'$, $l=\max\deg Z_\nu$, and let $G$ be the monic gcd of its coordinates. The primitive normals are the $q-1$ unit multiples of $Z/G$. For a normal of degree $m$, detect $\deg G=l-m$ by
+\[
+ \sum_{\substack{A_1 A_2\mid G\\\deg A_1=l-m}}\mu(A_2).
+\]
+Terms with $\deg(A_1A_2)\ge500r$ require a primitive normal of degree $u\le2k-2-500r$. Both reduced syzygy degrees of this normal are $<k$ because $y,y'$ are independent. Hence at most $q^{4k-2u}$ pairs correspond to each of at most $q^{3u+3}$ normals of degree $u$. Even allowing $q^{o(n)}$ divisors, these terms cost at most $q^{6k-500r+o(n)}$.
+
+For the remaining terms fix $y',m,l,A_1,A_2$. The test on $y$ uses its residue modulo $D=A_1A_2$ and at most $2k-m_-+1$ leading coefficients per coordinate, since $l\ge m_-$. These data follow from $V\bmod D^3$ and its top $h$ digits. Indeed the determinant of the basis matrix in cube coordinates has degree $b$ by the index formula. Each prime dividing $B$ divides the determinant, since the differential congruence imposes a nonzero linear condition modulo that prime. Hence the determinant is a unit times $B$ and the matrix is invertible modulo $D$. The three basis elements have distinct leading degrees modulo $3$. Successive leading-term elimination recovers the required coefficients within $h$ digits, since $3(2k-m_-+1)+2e+6<h$. Thus the inner sum is bounded by $q^{z-2200r}$. There are $q^z$ choices of $V'$ and at most $q^{500r+o(n)}$ choices of the other parameters.
+
+Summing the three bounds over the groups and using $240r\le j<240(r+1)$ gives
+\[
+ q^{-2z}S_c
+ \ll q^{s+o(n)}
+ \left(q^{2k+2m_+-2z}+q^{6k-500r-2z}+q^{-1700r}\right)
+ \le q^{-j-18r}.
+\]
+For a remaining balanced class, the proportional-pair bound still holds and each independent pair has at most $q-1$ primitive normals. Thus $q^{-2z}S_c\le q^{2r}$ suffices there. In total,
+\[
+ q^{-b-2z}\sum_{c\ {\rm balanced}} S_c
+ \le q^{-j-18r}+q^{-1697r}\le q^{-j-16r}.
+\]
+Cauchy--Schwarz over at most $q^{b+w}$ rows bounds the first moment by
+\[
+ q^{b+w/2+z-j/2-8r}\le q^{b+w+z-s-a_*-7r}.
+\]
+Here $w+j\ge2a_*$ and $s\le r$. Finally $n\le q^r$ for sufficiently large $n$. This proves the stated estimate on the scale of the selected left factors.
 \end{proof}
 
 \begin{proposition}[Characteristic-three single-row bound on $5v - u < 2$]
@@ -944,13 +1013,17 @@ m_1 - S = d, \qquad a_P + \ell - \Delta_0 = d, \qquad a_P - 3\ell = 23 d, \qquad
 \]
 with $M' := m_1 + a_P - 3\ell = m_1 + 23d$ and $c = \lceil d/3 \rceil \gg_\delta n$.
 Fix $\theta > 0$ with $100\theta n < \min(c, \Delta_0/2 - \lfloor(\ell + \Delta_0/2)/2\rfloor, S - 6\ell)$, and draw independently a prime $D \in \Pset_s$, a product $P = \prod_i P_i \in \M_{a_P}$ of boundedly many primes with $2\deg P_i \le s$, and a product $Q = \prod_j Q_j \in \M_\ell$ of boundedly many primes with $\deg Q_j \le \theta n$ (requiring $D P Q$ squarefree and coprime to $E J F$, at failure cost $q^{-\Omega(n)}$).
+Choose each prime degree proportional to $n$ and set the weight to zero for disqualified tuples.
 Put $B := E D$, $D^* := D P^2$, $K := W(B, C P)$, and define the auxiliary cubic-divisibility weight
 \[
 w_Q(x) \;:=\; q^{2\ell}\, \mathbf{1}_{Q^3 \mid K}, \qquad
 g_{D P Q}(x) \;:=\; w_Q(x)\, \mathbf{1}_{\{K \ne 0,\; (K, E D P) = 1,\; K/Q^3 \text{ is }\theta n\text{-smooth}\}},
 \]
 letting $g(x) := \E_{D, P, Q}[g_{D P Q}(x)]$.
-Because $K = W(B, C P) = B^2 (C P / B)'$ is a derivative in characteristic three, $Q^3 \mid K$ imposes exactly $2\ell$ independent linear conditions modulo $Q^3$ (as every cubic exponent vanishes under $d/dT$), and both $K$ and $w_Q$ are invariant under cubic shifts $x \mapsto x + D^* z^3$ ($z \in \V_c$, fitting inside $\V_{m_1}$ since $S = m_1 - d < m_1$).
+Since $B$ is invertible modulo $Q^3$, the condition $Q^3\mid K$ is equivalent to the vanishing of $K/B^2=((C_0/E-x)P/D)'$ modulo $Q^3$.
+Differentiation descends to this quotient ring. Its kernel is the cube subring of dimension $\ell$ over $\F_q$, as one sees on the representatives of degree $<3\ell$.
+Since $P/D$ is a unit and $m_1\ge3\ell$, this gives $2\ell$ independent affine constraints on $x$.
+Translating $x$ by $D^*z^3$ changes the expression being differentiated by $-(Pz)^3$, leaving $K$ and $w_Q$ unchanged. Here $z\in\V_c$ and $S+3(c-1)<m_1$.
 Thus $w_Q(x)\, dx$ is a probability measure on $\V_{m_1}$, and dividing out $Q^3$ yields $K_1 := K / Q^3 = W(B, L)$ of degree at most $2b + M' - s - 1$ (normalizing the top nonzero coefficient as in Proposition~\ref{prop:single-row-all-odd} whenever fixed leading digits vanish), where the quotient $L$ satisfies the exact target residue
 \[
 L \;\equiv\; (F / J)\, P Q^{-3} \pmod E.
@@ -959,16 +1032,27 @@ L \;\equiv\; (F / J)\, P Q^{-3} \pmod E.
 We complete the estimate in three steps:
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
 \item \emph{Uniform short-class lower bound.} Fix $I = I_j$ (a cube of bounded degree $i$) and top $h_0$ digits.
-Allowing $L \bmod E$ to vary freely gives smooth density $f_\sigma := \E_{z \in G_E} f_\sigma(z) \gg_\delta \kappa^2$ by Lemma~\ref{lem:char3-syzygy}.
+Allowing $L \bmod E$ to vary freely gives smooth density $f_\sigma := \E_{z \in G_E} f_\sigma(z) \gg_\delta \kappa^2$ by Lemma~\ref{lem:smooth-cartier}, which uses Lemma~\ref{lem:char3-syzygy} in characteristic three.
 By Lemma~\ref{lem:char3-duality}\textup{(3)}, $3 \nmid |G_E|$, so $\chi^{-3}$ is nonprincipal whenever $\chi \ne \chi_0$ on $G_E$.
 Hence the Hayes prime estimate gives $|\sum_{t \in G_E} \nu(t)\chi(t)| \le q^{-(a_P + \ell)/2 + o(n)}$ for the law $\nu$ of $P Q^{-3} \bmod E$.
 By multiplicative Parseval and injectivity of $J \mapsto F/J \bmod E$, the mean-square deviation over $(E, J)$ is at most $q^{\Delta_0 - a_P - \ell + o(n)} = q^{-d + o(n)}$, proving $1 \ge \E_{x \in \mathcal{C}} g(x) \gg_\delta \kappa^2$ on every short class $\mathcal{C}$ outside $q^{u_0 + v_0 - \Omega(n)}$ exceptional rows.
 \item \emph{Weighted $\F_q$-rank projection and coarse deweighting over all $\F_{3^a}$.}
 By Lemma~\ref{lem:char3-duality}\textup{(2)}, every additive character of $\V_{m_1}$ has the form $\chi_\xi(x) = \psi(\xi(x))$ with $\xi \in \operatorname{Hom}_{\F_q}(\V_{m_1}, \F_q)$, and the Frobenius pullback~\eqref{eq:frob-pullback} gives $\psi(\xi(D^* z^3)) = \psi(\sum_{k < c} \iota(\xi(D^* T^{3k})) z_k)$.
-Hence $\chi_\xi$ is trivial on $D^* \V_c^3$ if and only if $D^*$ lies in the kernel of the $\F_q$-linear matrix $T_\xi := (\xi(T^{i' + 3k}))_{i' < S,\, k < c}$ over $\F_q$.
-Defining $t(\xi) := \operatorname{rank}_{\F_q}(T_\xi|_{\V_S})$, any minimal $\F_q$-linear column relation $\sum_{k=0}^{r_0} c_k \xi(T^{i' + 3k}) = 0$ yields $U(T) := \sum_{k=0}^{r_0} \iota(c_k) T^k \in \V_{r_0 + 1} \setminus \{0\}$ with $U^3 = \sum_{k=0}^{r_0} c_k T^{3k}$ annihilating $\xi(U^3 \V_S)$.
-For low ranks $t(\xi) < b_0 n$, Bessel's inequality under $w_Q\, dx$ bounds the weighted Fourier energy by $q^{-\eta t(\xi)}$; for high ranks $t(\xi) \ge b_0 n$, imposing the unit cutoff $\mathbf{1}_{(C, Q) = 1}$ (at cost $\ll q^{-\Omega(n)}$) and decomposing along disjoint residue lines over the cube subring $k_Q := \prod_{\pi \mid Q} A_\pi^3$ (where $A_\pi := \F_q[T]/\pi^3$) bounds the high-rank energy by $q^{-\Omega(n)}$.
-Splitting $t(\xi) > j$ into bands with rank-adapted rough majorants $W_b \ge \mathbf{1}_{\mathcal{R}}$ (as in Proposition~\ref{prop:single-row-all-odd}) yields the weighted coarse deweighting bound $\E_{x \in \V_{m_1}}[\mathbf{1}_{\mathcal{R}}|g - g^{[j]}|] \ll (1 + j)^{C_1} q^{-\eta_1 j} V_y(F) + q^{-\eta_2 n}$.
+Define the $\F_q$-linear map $T_\xi:\V_{S+1}\to\F_q^c$ by $T_\xi(Y)=(\xi(YT^{3k}))_{k<c}$. Thus $\chi_\xi$ is trivial on $D^*\V_c^3$ if and only if $T_\xi(D^*)=0$.
+Writing $D^*=T^S+Y_0$ with $Y_0\in\V_S$, this condition becomes $T_\xi(Y_0)=-T_\xi(T^S)$. Its solution set is either empty or an affine space of codimension $t(\xi)=\operatorname{rank}_{\F_q}(T_\xi|_{\V_S})$.
+If $t(\xi)\le r_0<c$, the first $r_0+1$ coordinate functionals on $\V_S$ satisfy a nontrivial relation with coefficients $c_k$. Then $U=\sum_{k=0}^{r_0}\iota(c_k)T^k\ne0$ satisfies $\xi(U^3\V_S)=0$.
+If a nonzero $\xi$ factors through reduction modulo $L$ with $\deg L\le S$ and all prime factors of $L$ of degree $>r_0$, then $U$ is a unit modulo $L$. Thus $U^3\V_S$ maps onto the entire quotient ring, a contradiction.
+Apply the direction and weighted projection estimates of Shen~\cite[Lemma~3.5 and Proposition~3.6]{Shen2026Pairs}, with $m,R,a$ there equal to $m_1,P,a_P$ here.
+The degree margins give $a_P-3\ell\gg_\delta n$ and $6\deg Q_j\le S-6\ell$, and the indicator multiplying $w_Q$ is invariant under $D^*\V_c^3$.
+Writing $G=\E_{D,P,Q}[g_{D P Q}\mathbf{1}_{(C,Q)=1}]$, we obtain
+\[
+ \|g-G\|_1\ll q^{-\eta n},\qquad
+ \sum_{t(\xi)\ge r}|\widehat G(\xi)|^2\ll q^{-\eta r}\quad(r\ge0).
+\]
+The first estimate uses the bijection from the cube subring modulo $\pi^3$ onto the residue field modulo $\pi$ for each $\pi\mid Q$.
+The second uses Bessel's inequality on the affine space at low ranks. At high ranks the unit restriction makes the distinct residue lines disjoint on the restricted set.
+Let $g^{[j]}$ denote conditional expectation given the residue modulo $I_j=(\operatorname{lcm}_{L\ {\rm monic},\,\deg L\le j}L)^3$ and the top $3(j+1)$ digits.
+For fixed $j$ we have $S-\deg I_j\ge3$. Splitting $G$ into rank bands as in the second part of the same proposition and restoring $g$ in $L^1$ yields the weighted bound $\E_{x \in \V_{m_1}}[\mathbf{1}_{\mathcal{R}}|g - g^{[j]}|] \ll (1 + j)^{C_1} q^{-\eta_1 j} V_y(F) + q^{-\eta_2 n}$.
 \item \emph{Second moment after averaging $Q$ first, Pellet cancellation, and deweighting.}
 Fix $j = j(q, \delta, \kappa, L)$ (before sending $n \to \infty$) so that $\kappa^{-2}(1 + j)^{C_1} q^{-\eta_1 j} \le \kappa^L$, and set $a_{E, J} := 1/g^{[j]}$ on good rows (zero on bad rows), so $\|a_{E, J}\|_\infty \ll_\delta \kappa^{-2}$ and $\sum_\zeta |\widehat{a_{E, J}}(\zeta)| \ll_{q, \delta, j} \kappa^{-2}$.
 Writing $1 = a_{E, J} g + a_{E, J}(g^{[j]} - g)$ on good rows controls the deweighting error by $\kappa^L V_y(F) + O_\delta(\kappa^{-2} q^{-\eta_2 n})$.
@@ -1085,7 +1169,7 @@ By~\eqref{eq:exact-D-p1}, letting $n \to \infty$ and then $\kappa \downarrow 0$ 
 \label{sec:universal-odd}
 
 We now prove Part~\textup{(4)} of Theorem~\ref{thm:all-fields} uniformly across every fixed odd prime power $q = p^r \ge 5$ (and indeed every odd $q \ge 3$).
-We build the proof in four transparent stages: (i) exact elimination of small marks and the half-band $[\frac{19}{40}, \frac{1}{2}]$, giving an immediate hand-checkable $8$-box uniform existence proof ($> 0.263842$) with zero automorphic input; (ii) compression to the middle square $[\frac{1}{3}, \frac{19}{40})^2$, free below-$\frac{3}{8}$ reweighting, and the stratified non-negative square upper envelope with sharp constant $12 \cdot \frac{71}{125}$; (iii) the conservative two-orientation outer-quadrature envelope and exact $\frac{36}{25}$ excess-split rational quadrature yielding the zero-automorphic baseline ($\EelemBound$), the pre-breach $\mathrm{PGL}_2$ bound ($\EunivPreBreach$), and the unconditional post-breach bound ($\EunivClean < 0.004$, above $\EunivCleanPct$ precision) incorporating Theorem~\ref{thm:k4-breach}; and (iv) characteristic-specific refinements for $p = 5$, $p = 7$, and intermediate odd primes.
+The proof has four steps. (i) exact elimination of small marks and the half-band $[\frac{19}{40}, \frac{1}{2}]$, giving an immediate hand-checkable $8$-box uniform existence proof ($> 0.263842$) with zero automorphic input; (ii) compression to the middle square $[\frac{1}{3}, \frac{19}{40})^2$, free below-$\frac{3}{8}$ reweighting, and the stratified non-negative square upper envelope with sharp constant $12 \cdot \frac{71}{125}$; (iii) the conservative two-orientation outer-quadrature envelope and exact $\frac{36}{25}$ excess-split rational quadrature yielding the zero-automorphic baseline ($\EelemBound$), the pre-breach $\mathrm{PGL}_2$ bound ($\EunivPreBreach$), and the unconditional post-breach bound ($\EunivClean < 0.004$, above $\EunivCleanPct$ precision) incorporating Theorem~\ref{thm:k4-breach}; and (iv) characteristic-specific refinements for $p = 5$, $p = 7$, and intermediate odd primes.
 
 \subsection{Elimination of small marks and the half-band, and \texorpdfstring{$8$}{8}-box existence}
 \label{subsec:8box}
@@ -1212,6 +1296,7 @@ By symmetry, $D(g(v)(u - \frac{1}{3})) = o^*(1)$ as well, establishing~\eqref{eq
 \label{prop:stratified-squares}
 Fix a grid denominator $N \in 600\Z_{>0}$ and an ordered grid cell $[a, b) \times [l, e) \subset M^2$ with $b = a + 1/N$, $e = l + 1/N$, $l \le a$, and set $A := 1 - 2e$, $B := 1 - 2b$.
 Suppose $6B > A$, $2A < 3l$, and $4A < 3(1 - b)$.
+Assume that $g$ is affine on the interior of each coordinate interval and use the one-sided corner values from inside the cell. If a breakpoint is interior, subdivide there before applying bilinear interpolation on the resulting rectangles.
 Then the contribution of $[a, b) \times [l, e)$ to $|D(\mathcal{F})|$ (in one orientation, splitting the full diagonal cell equally between orientations) is bounded above by
 \begin{equation}
 \label{eq:stratified-cell}
@@ -1315,11 +1400,22 @@ E(q) \;\le\; \EunivClean \;<\; 0.004
 \end{proposition}
 
 \begin{proof}
-Each bound evaluates~\eqref{eq:outer-integral} via exact monotone rational outer Riemann upper sums using the conservative stratified-square envelope of Proposition~\ref{prop:stratified-squares} and the excess-split bound~\eqref{eq:excess-split} (without any off-diagonal cutoff sharpening, pair-specific non-PSD mask, $d' = 1 - 3u + v$ substitution, or joint semiprime elimination).
+Part~\textup{(1)} uses the cell estimate of Proposition~\ref{prop:stratified-squares} directly. Parts~\textup{(2)} and~\textup{(3)} apply~\eqref{eq:excess-split} to~\eqref{eq:outer-integral} and use rational upper Riemann sums.
 In Part~\textup{(1)}, the optimal constant $k_0$ minimizes a finite weighted $L^1$ sum of integer-scaled corner values and is verified by exact weighted-median duality.
-For $c=0.391$ put $C=10^9$, $t=(i+1)/N$ and $m_i=\min(9/20,\max(1/3+2/N,1/3+7(t-1/3)/2))$.
+For $c=0.428$ take $\sigma=3$, and for $c=0.391$ take $\sigma=7/2$. Put $C=10^9$, $t=(i+1)/N$ and $m_i=\min(9/20,\max(1/3+2/N,1/3+\sigma(t-1/3)))$.
 On $[i/N,t)$ take $g=\lfloor CN(t-c)(m_i-c)/(m_i-1/3)\rfloor/(CN)$ if $t<3/8$, and $g=0$ otherwise. Evaluate each corner from within its cell.
+For $c=0.428$ the choice $k_0=4769/216000000$ gives the upper bound $0.016476217569$.
 With $k_0=1247157000031/4320000000000000$, the $225{,}787$ retained cells give a two-orientation sum at most $0.003838301317<\EgltwoBaseBound<\EunivClean$.
+More explicitly, bound $\mathcal{B}_{\rm up}(i/N,(i+1)/N;d/N)$ by $N/i$ if $i+1\le2d$. If $2d\le i$ and $i+1\le3d$, use $N\min(K_{\rm B}/d,(1+\log x)/i)$ with $x=(i+1-d)/d$. In the remaining cases use $N\max(1/i,K_{\rm B}/d)$.
+Bound the logarithm by its tangent $\log t_0+(x-t_0)/t_0$ at $t_0=\lfloor256x\rfloor/256$, bounding $\log t_0$ from above by the inverse hyperbolic tangent series with its remainder.
+For Parts~\textup{(2)} and~\textup{(3)}, the values of $10^6g(u_m)$ in order from $m=0$ to $12$ are
+\[
+\begin{aligned}
+ (&557405,115149,42607,15256,-340,-10749,-13635,\\
+  &-15220,-15469,-14712,-13271,-11964,-10558).
+\end{aligned}
+\]
+Truncate this linear interpolant to zero above $3/8-\varepsilon$ and let $\varepsilon\downarrow0$. The error tends to zero because the integral envelope is bounded near that edge.
 This already gives~\eqref{eq:univ-odd-bound} before excising $\DeltaBreach$.
 In Parts~\textup{(2)} and~\textup{(3)}, the auxiliary logarithmic mesh integrals ($\le 0.002075$ pre-breach and $\le 0.001889404$ post-breach, with outward-rounded $10^{-18}$-precision rational interval bounds for $\log$ via $\operatorname{atanh}$ series) and the $36$-slab $\times 6$-cell purely rational excess covers ($\le 0.0014472019$ pre-breach and $\le 0.0011677614$ post-breach) are evaluated by exact rational arithmetic. The companion Lean~4.36 archive verifies the excess covers and the transfer from the mesh bounds (Section~\ref{sec:verification}).
 \end{proof}
@@ -1389,7 +1485,7 @@ On the Cartier side, replacing linear shifts $R$ by multiplicity-boosted powers 
 \section{Exact asymptotics for large odd prime powers (\texorpdfstring{$q \ge 1087$ and $q = 625$}{q >= 1087 and q = 625})}
 \label{sec:large-odd}
 
-We now give a complete, self-contained proof of Part~\textup{(3)} of Theorem~\ref{thm:all-fields}, establishing $E(q) = 0$ for every odd prime power $q \ge 1087$ and for $q = 625$ using solely Sawin's squarefree-progression equidistribution theorem~\cite{Sawin2024}, exact Schur--Weyl constants, Lemma~\ref{lem:compress-one-third}, and Proposition~\ref{prop:5v2u}.
+We now prove Part~\textup{(3)} of Theorem~\ref{thm:all-fields}, establishing $E(q) = 0$ for every odd prime power $q \ge 1087$ and for $q = 625$ using Sawin's squarefree-progression equidistribution theorem~\cite{Sawin2024}, exact Schur--Weyl constants, Lemma~\ref{lem:compress-one-third}, and Proposition~\ref{prop:5v2u}.
 
 \subsection{Sawin's squarefree-progression theorem and exact Schur--Weyl constants}
 \label{subsec:sawin-constants}
@@ -2032,7 +2128,7 @@ For any $x_0, x_1 \in \{1, \dots, N\}$, choosing $\lambda_k := \Lambda \sgn(\var
 Direct evaluation gives $\langle e_{x_1}, A e_{x_0}\rangle = \sum_{k=1}^N \lambda_k \varphi_k(x_1)\overline{\varphi_k(x_0)} = \Lambda \sum_{k=1}^N |\varphi_k(x_1)||\varphi_k(x_0)| = \Lambda \cdot N \cdot (1/N) = \Lambda$, realized explicitly over $\Z$ by the $8 \times 8$ Walsh--Hadamard matrix.
 \end{proof}
 
-Proposition~\ref{prop:walsh-hadamard} shows that breaking $5v + 2u = 3$ for fixed $h$ via the restricted sphere variance requires genuine eigenfunction decorrelation or higher-moment (at least Schatten-$6$) input beyond $\mathrm{PGL}_2(\theta = 0)$, cleanly marking the frontier for closing $E(q) = 0$ on the remaining $189$ small odd finite fields.
+Proposition~\ref{prop:walsh-hadamard} shows that the eigenvalue bound and the absolute values of the eigenvector coordinates alone cannot give the desired restricted sphere variance saving at a fixed $h$. The example places no lower bound on the order of a sufficient moment estimate.
 
 \subsection{Unconditional M\"obius--hyperbola core compression and four-variable hypersurface Euler identity}
 \label{subsec:mobius-hyperbola}
@@ -2064,7 +2160,7 @@ Moreover, in the monic Fourier expansion of $U_n(H)$, setting $m_1 := d_1 + d_2 
 |S(e_1, e_2)| \;\le\; q^{\max\!\left(e_1,\; \frac{3}{2}n - e_2\right) + O_q(n/\log n)}.
 \end{equation}
 In particular, every cell with $\alpha_1 > \frac{1}{2} + \delta$ or $\alpha_2 > \frac{1}{2} + \delta$ ($50\%$ of $\mathcal{T}$) satisfies $|S(e_1, e_2)| \ll q^{(1-\delta)n + o(n)}$.
-\item \textup{(Atkin--Lehner $\mathrm{PGL}_2(\theta = 0)$ strip method and combined $52.26\%$ elimination.)} Let $w_0 \in \M_{W_0}$ and $w_1 \in \M_{W_1}$ be coprime monics with $(w_0 w_1, H) = 1$, $d \ge W_1$, $i > 0$, $j \ge 0$, and $i + j + \deg H - W_0 \le 2d$.
+\item \textup{(Atkin--Lehner $\mathrm{PGL}_2(\theta = 0)$ strip method and combined $52.26\%$ elimination.)} Let $w_0 \in \M_{W_0}$ and $w_1 \in \M_{W_1}$ be coprime monics with $(w_0 w_1, H) = 1$, $W_1 \le d \le n$, $W_0 \le n$, $i > 0$, $j \ge 0$, and $i + j + \deg H - W_0 \le 2d$.
 Then on $r_1 \in \V_i \setminus \{0\}$ and $r_2 \in \V_j$,
 \begin{equation}
 \label{eq:atkin-lehner-gl2}
@@ -2087,7 +2183,14 @@ For $\chi \ne \chi_0$, the $E_1$-sum vanishes when $e_1 - \deg G_2 \ge d_2 - \de
 Applying Cauchy--Schwarz over $\chi \ne \chi_0$ and summing over $\widetilde{D}_2 \in \M_{d_2 - \deg G}$ yields~\eqref{eq:wing-bound}.
 
 For Part~\textup{(3)}, we establish~\eqref{eq:atkin-lehner-gl2} from Drinfeld's $\mathrm{GL}_2$ Ramanujan bound ($\theta = 0$)~\cite{Drinfeld1983} using left compact open subgroup $K_1 = K^0(w_0) \cap K_0(w_1)$, right subgroup $K_2 = K_0(w_0 w_1)$, and left test matrix $\tilde{g}_i(x) = \left(\begin{smallmatrix} w_0 & 0 \\ 0 & 1 \end{smallmatrix}\right) g_i(x)$: conjugating $\Gamma_1$ by $\operatorname{diag}(w_0, 1)$ produces $\Gamma_0(w_0 w_1)$ while shifting the determinant degree at $\infty$ from $\deg H$ to $\deg H - W_0$, keeping the archimedean parameter $\ell = 2d - i - j - (\deg H - W_0) \ge 0$.
+The degree restrictions give $\ell\le 3n$. As in Proposition~\ref{prop:gl2-kloosterman}, restoring the Fourier normalization gives the following product of the principal factors in the spherical and finite Hecke estimates,
+\[
+ q^{(i+j)/2}q^{(\ell+\deg H)/2}=q^{d+W_0/2}.
+\]
+The two Gram matrices give the respective positive-part terms, both at level of degree $W_0+W_1$.
+Since $\deg H\le n$, the spherical polynomial factor, the finite divisor sum and M\"obius inversion for the common divisor cost at most $(1+\ell)\tau(H)^2\ll_{q,\varepsilon}q^{\varepsilon n}$.
 Expanding $\mu(D_1)$ by Heath--Brown's identity~\cite{HeathBrown1982} with cutoff $\varepsilon n$ leaves smooth factors $c_1 \ge c_2 \ge \dots$; setting $\eta := 1 - \alpha_1 - \alpha_2$, pieces with a subproduct in $(\eta, \frac{1-\eta}{3})$ are eliminated by two-block dispersion, pieces with $5\alpha_1 + 8\alpha_2 > 6$ are eliminated directly on unexpanded squarefree $\mu(D_2)$ by Deligne's $\kl_3$ bound~\cite{Deligne1977}, and in the remaining pieces on $\alpha_1 + \alpha_2 > \frac{6}{7}$, $14\alpha_1 + 8\alpha_2 > 9$ (automatic on $[0, \frac{1}{2}]^2 \cap \{\alpha_1 + \alpha_2 > \frac{6}{7}\}$) we assign the two largest smooth factors (after pairing) to $(w_0, w_1)$ with $W_0 + W_1 < \frac{1}{2}n$ and eliminate them by~\eqref{eq:atkin-lehner-gl2}.
+In this application $W_0+W_1<n/2$, and the moduli come from denominators of degree $n-e_i$, so $d\le n$.
 Combining this strip with~\eqref{eq:wing-bound} ($\alpha_2 > \frac{1}{2}$) and direct unrough fourth-moment reflection ($T_0 = W_0 = 1$, which clips the half-triangle along $3\alpha_1 + 4\alpha_2 > 3$ and $2\alpha_1 + 9\alpha_2 > 5$) produces the exact $6$-vertex half-triangle core with vertices $(0,0)$, $(0,\frac{1}{2})$, $(\frac{1}{3},\frac{1}{2})$, $(\frac{7}{19},\frac{9}{19})$, $(\frac{19}{49},\frac{23}{49})$, and $(\frac{3}{7},\frac{3}{7})$ by rational polygon clipping.
 \end{proof}
 
@@ -2140,7 +2243,7 @@ Refining the decomposition $\{B_{r, s}\}$ by the joint root-multiplicity partiti
 By additivity over a finite compatible semialgebraic triangulation, a rank-one local system has the same compactly supported Euler characteristic as the constant sheaf $\Q$, so pushforward additivity gives~\eqref{eq:4var-euler}.
 
 For Part~\textup{(2)}, write $G := H - F$ and let $D_F, D_G \subset \M_3(\C)$ be the discriminant loci of $F$ and $G$.
-Every monic cubic with a repeated root is uniquely $(T - r)^2(T + c)$ (including the triple-root case $c = -r$), so $D_F \cong \C^2$ and $D_G \cong \C^2$ each satisfy $\chi_c = 1$; inclusion--exclusion yields $\chi_c(U_{3, 0, 0}) = 1 - 1 - 1 + \chi_c(D_F \cap D_G) = -1 + \chi_c(D_F \cap D_G)$.
+Every monic cubic with a repeated root is uniquely $(T - r)^2(T + c)$ (including the triple-root case $c = -r$), giving a constructible bijection of $\C^2$ with each of $D_F$ and $D_G$. Separating the triple-root locus from its complement gives $\chi_c = 1$ in both cases. Inclusion--exclusion yields $\chi_c(U_{3, 0, 0}) = 1 - 1 - 1 + \chi_c(D_F \cap D_G) = -1 + \chi_c(D_F \cap D_G)$.
 On $D_F \cap D_G$, let $r, s \in \C$ be the unique repeated roots of $F, G$ and set $d := s - r$.
 Squarefreeness of $H$ forces $d \ne 0$ (otherwise $H(s) = H'(s) = 0$).
 Writing $F = (T - r)^2(T + c)$ and imposing $F(s) = H(s)$ and $F'(s) = H'(s)$ gives $d^2(s + c) = H(s)$ and $2d(s + c) + d^2 = H'(s)$; for $d \ne 0$, the first equation determines $c$ uniquely and the second reduces equivalently to $d^3 - H'(s) d + 2 H(s) = 0$.
@@ -2158,7 +2261,7 @@ Finally, for $H(T) = T^n + (T - 1)^n$ ($n \ge 3$), any common root $x \in \C$ of
 \end{proof}
 
 Proposition~\ref{prop:4var-hypersurface}\textup{(3)} shows that mere squarefreeness of $H$ does not guarantee the generic-position root-count bound $r(F) + r(\lambda F + H) \ge n$ or a shift-independent generating function for $(-1)^n \chi_c(U_{n, e_1, e_2}, \mathcal{L})$ (and over $\overline{\F}_q$ in characteristic $\ne 2, 3$, the same free quadratic deck involution $z \mapsto -z$ on $z^2 = \operatorname{disc}(D_1)\operatorname{disc}(D_2)$ gives the identical signed Euler values $5$ and $7$ for $H = 2T^3 + T$ by the Deligne--Lusztig fixed-point formula).
-In coefficient space, avoiding an explicit nonzero Zariski-closed bad locus restores the generic-position bound $r(F) + r(H - F) \ge n$; moreover, for $H(T) = 2T^3 + T$ over any finite field $\F_q$ of odd characteristic, elementary character-sum counting directly yields $|S(1, 1)| \le 10 q^2$ (and $|S(1, 1)| \le 6 q^2$ for $\operatorname{char}(\F_q) \ge 5$), though this elementary bound is distinct from a cohomological trace formula (both assertions are formalized in Section~\ref{sec:verification}).
+In coefficient space, avoiding an explicit nonzero Zariski-closed bad locus restores the generic-position bound $r(F) + r(H - F) \ge n$; moreover, for $H(T) = 2T^3 + T$ over any finite field $\F_q$ of odd characteristic, elementary character-sum counting directly yields $|S(1, 1)| \le 10 q^2$ (and $|S(1, 1)| \le 6 q^2$ for $\operatorname{char}(\F_q) \ge 5$). The formal proofs of the root bound and the finite-field estimates are identified in Section~\ref{subsec:fv-lean}.
 Establishing universal asymptotic Betti-base bounds or cohomological obstructions on $U_{n, e_1, e_2}$ therefore requires stronger transversality hypotheses on $H$ than squarefreeness alone and remains open.
 
 \begin{remark}[Deweighting and parity obstructions on the unrough M\"obius--hyperbola core]
@@ -2179,55 +2282,57 @@ Thus the stated multiset identities alone do not determine the prime-pair mass. 
 \section{Formal verification, computational evidence, and disclosure}
 \label{sec:verification}
 
-This section documents the companion Lean~4.36 formalization archived in the main repository~\cite{DuShenWang2026Lean}, summarizes the accompanying zero-floating-point Python verification scripts, and records the role of AI tools. All Lean module and repository identifiers are confined to this section.
+We describe the scope of the formal proof, the independent finite computations and the use of AI tools.
 
-\subsection{Lean~4.36 formalization}
+\subsection{Formal verification in Lean 4.36.0}
 \label{subsec:fv-lean}
 
-{\sloppy
-Part~\textup{(1)} of Theorem~\ref{thm:all-fields} (characteristic two) is formalized end-to-end in Lean~4.36 in the companion archive~\cite{Du2026Char2} (\texttt{SuperPolyChar2}, \texttt{v1.0.0}).
-For Sections~\ref{sec:foundations}--\ref{sec:frontier} (Theorem~\ref{thm:all-fields}\textup{(2)}--\textup{(4)} and Theorem~\ref{thm:frontier}), a self-contained Lean~4.36 suite lives under \texttt{lean/} in the companion repository~\cite{DuShenWang2026Lean} (entry \texttt{OddTwin.AllFiniteFields}, incorporating a Lean~4.36 port and all-finite-field generalization of Ruiyi Zhang's Apache-2.0 Hayes-character library~\cite{Zhang2026Hayes}).
-Under \texttt{lake -{}-wfail build} and transitive kernel auditing (\texttt{AxiomsCheck.lean}), the suite ($553$ audited transitive modules across $563$ files, $9{,}094$ public theorems) compiles with zero errors, zero warnings, zero \texttt{sorry}/\texttt{admit}/\texttt{native\_decide}, and zero custom axioms (strictly \texttt{\{propext, Classical.choice, Quot.sound\}}).
-Table~\ref{tab:fv-correspondence} summarizes the verified suites.
-}
+The conclusions of all four parts of Theorem~\ref{thm:all-fields}, including uniform existence over every fixed finite field, have been formally verified in Lean~4.36.0.
+The archive \nolinkurl{FullPaper11.zip} in~\cite{DuShenWang2026Lean} contains the proof.
+Its main declaration, \nolinkurl{Article.theorem_1_1}, takes an arbitrary field with a finite enumeration and requires no additional analytic hypotheses.
+The equivalent statement in \nolinkurl{Readback11.lean} expands the counts, the singular series, the suprema and the quantifiers. Table~\ref{tab:fv-correspondence} identifies the principal files.
 
 \begin{table}[ht]
 \centering
-\caption{Lean~4.36 verification summary (\texttt{lean/} in~\cite{DuShenWang2026Lean} and~\cite{Du2026Char2}).}
+\caption{Theorem~\ref{thm:all-fields} in the main proof archive.}
 \label{tab:fv-correspondence}
-\scriptsize
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}@{}}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}@{}}
 \toprule
-Paper component & Lean module suite & Verified scope \\
+Part & Verified conclusion & Source files \\
 \midrule
-Theorem~\ref{thm:all-fields}\textup{(1)} ($p = 2$ twin primes \& Goldbach) & \texttt{SuperPolyChar2}~\cite{Du2026Char2} & End-to-end unconditional build \\
-Classical Hayes Weil-RH for every $\F_q$ & \texttt{HayesCharacters}, \texttt{HayesWeilRHAll} (from~\cite{Zhang2026Hayes}) & Unconditional square-root bound for all $q = p^a$ \\
-Characteristic-$3$ discrepancy, unsigned sieve, single-row \& reflection (\S\ref{sec:foundations}--\S\ref{sec:char3}) & \texttt{RoughDiscrepancy}, \texttt{Char3*} suites (\texttt{Char3Prop33*}, \texttt{Char3Prop26Final}) & Concrete discrepancy, unconditional unsigned vanishing, strong 4th-moment reflection, Heath--Brown Type~II dispersion, multi-row doubling, $K_1$ tails \\
-General odd $p \ge 5$ Prop.~\ref{prop:single-row-all-odd}, all-odd existence, conservative quadrature \& large-odd margins (\S\ref{sec:foundations}, \S\ref{sec:universal-odd}--\S\ref{sec:large-odd}) & \texttt{GeneralOdd*}, \texttt{AllOddExistence*}, \texttt{CutoffSemiprimeRepair}, \texttt{Section5LargeOddAssembly}, \nolinkurl{OddTwin/Track2/All.lean} & Linear slack, fixed-rank rarity, subset-$b(S)$ transfer, $y$-rough Selberg 2nd moment, $8$-box transfer, quadrature transfer from the mesh bounds, $C_1, C_2$, $\eta_{1087}, \eta_{625}$ \\
-$K_4$ exponent bounds, $\kl_3$/$\mathrm{PGL}_2$ reductions, $E(q) < 1$ bridge \& Prop.~\ref{prop:4var-hypersurface} (\S\ref{sec:frontier}) & \texttt{K4LPChecker}, \nolinkurl{OddTwin/Track3/All.lean}, \nolinkurl{OddTwin/Track4/All.lean}, \texttt{MainTheoremAssembly}, \texttt{Prop69RepairedMain} & LP checker soundness and triangle geometry, completed-CRT \& $D_3$ reductions, local $\mathrm{PGL}_2$ tree/Chebyshev bounds, twin-prime/Goldbach implications, cubic discriminant \& chart lift \\
+\textup{(1)} & Both uniform limits in characteristic two & \nolinkurl{UnifiedEven23.lean} \\
+\textup{(2)} & $E(3^a)=0$ for $a\ge1$ & \nolinkurl{RealThree.lean} \\
+\textup{(3)} & $E(q)=0$ for $p\ge5$, $q\ge1087$, and for $q=625$ & \nolinkurl{Large20.lean} \\
+\textup{(4)} & The two general error bounds and the lower bound for $N_{n,\lambda}$ & \nolinkurl{AllFieldsQuant.lean}, \nolinkurl{Statement11.lean} \\
+\textup{(4)} & The bounds for $q=5^a$ and $q=7^a$ & \nolinkurl{AllFive.lean}, \nolinkurl{AllSeven.lean} \\
+Conclusion & Uniform existence of both representations & \nolinkurl{AllFieldsExist.lean}, \nolinkurl{Paper11.lean} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-For $q\ge3$, \texttt{Char3UnsignedClosure} proves uniform vanishing for bounded mass weights below $1/2$ against tests bounded by $C_1+C_2\,2^{\#Y}$.
-For $J=0$ and $\beta(t)=\psi(-[T^{H-1}]t)$, \texttt{Char3Prop26Final} proves Lemma~\ref{lem:4th-moment-refl}\textup{(2)} and the corresponding Type~II estimate over finite fields.
-In characteristic three, \texttt{Char3Prop33EndToEnd} proves the Bessel bound on separated $Q^3$-cosets and the $K_1$ squareful tail estimate.
+The proof and its transitive dependencies contain no \texttt{sorry}, \texttt{admit} or \texttt{native\_decide}.
+An independent rebuild from source compiled all $2{,}224$ modules in the archive.
+The axiom audit covered $77{,}539$ declarations and found only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The Lean kernel also checked the exported proof terms in a fresh environment.
 
-The supplementary Lean files include the characteristic-five single-row estimate for $\lambda=h=1$ over $\F_5$, with $(n,un,vn)=(100000K,4000K,25000K)$ and $y=\lfloor\kappa n\rfloor$.
-For each fixed $L$, the estimate holds for sufficiently small $\kappa>0$ and all sufficiently large $K$, with distinct $(E,J)$ and a maximum over additive twists.
-The separate \texttt{K4LPCorpus} checks the partition of $3{,}108$ linear programs and the bounds for $3{,}094$ leaves.
-The proof of Theorem~\ref{thm:k4-breach} above uses the shared-prime estimate and divisor inversion directly.
+The formal proof uses the characteristic-two results of~\cite{Du2026Char2}, the Hayes-character library of Ruiyi Zhang~\cite{Zhang2026Hayes} and proofs contributed through the Goldbach Research Platform.
+For several estimates it follows a different argument from the one given here. For example, a stronger lower bound implies the stated eight-box bound, and the proof for powers of seven uses a different choice of weights.
+The verification concerns the conclusions of Theorem~\ref{thm:all-fields}. Some auxiliary results and intermediate arguments in Sections~\ref{sec:foundations}--\ref{sec:frontier} remain outside its scope.
 
-The supplementary audits cover $52$ additional $K_4$ modules ($61$ theorems) and $493$ characteristic-five modules ($3{,}836$ theorems).
-The remaining analytic assembly steps in Sections~\ref{sec:foundations}--\ref{sec:frontier}---specifically the final characteristic-three single-row, block-sieve reflection, and minimal-prime peeling bridges (Propositions~\ref{prop:char3-single-row}, \ref{prop:four-margin-refl}, Corollary~\ref{cor:min-prime-del}), the general-$p \ge 5$ Prop.~\ref{prop:single-row-all-odd} and full-grid quadrature/empirical-to-Buchstab links, the $p \ge 5$ inputs of~\cite{Chen2026Critical}, and the classical theorems of Drinfeld~\cite{Drinfeld1983}, Deligne~\cite{Deligne1980}, and Sawin~\cite[Theorem~1.7]{Sawin2024}---are given as written analytic proofs (isolated in Lean via typed interfaces with zero global axioms) and cross-checked below.
-Exact $E(q) = 0$ remains open on the $189$ odd prime powers $q < 1087$ ($p \ge 5$, $q \ne 625$).
+The repository also contains separate formal reductions. In particular, \nolinkurl{OddTwin.Core.UnifiedMainTheoremClosure} records implications with explicit analytic hypotheses, including inputs from Drinfeld~\cite{Drinfeld1983} and Sawin~\cite{Sawin2024}.
+The proof in \nolinkurl{FullPaper11.zip} does not take those hypotheses as inputs.
+The supplementary directory \nolinkurl{lemma32/} verifies the averaged moment estimate with fixed product data used in Lemma~\ref{lem:char3-syzygy}.
+The archive \nolinkurl{AdditionalProofs.zip} gives separate proofs of the four-margin deletion in Proposition~\ref{prop:four-margin-refl} and the hyperbola cancellation in Theorem~\ref{thm:frontier}\textup{(4)}. The strip argument uses estimates specific to that application.
+The generic root bound and the finite-field cubic estimates appear in \nolinkurl{Prop69RepairedMain.lean}.
+For the $189$ odd prime powers listed in Remark~1.2, Theorem~\ref{thm:all-fields} gives quantitative bounds and uniform existence. It does not assert $E(q)=0$ on this list.
 
 \subsection{Independent computational verification}
 \label{subsec:fv-python}
 
-All rational polytope geometry, outer Riemann quadrature bounds, cyclotomic $\Z[\zeta_3]$ and $\Z[\zeta_5]$ algebraic identities, hyper-Kloosterman Grothendieck--Ogg--Shafarevich checks, collision-CRT identities, and restricted sphere variance measurements in this paper are backed by twelve self-contained zero-floating-point Python~3.14 standard-library scripts in \texttt{scripts/} of the companion repository~\cite{DuShenWang2026Lean}, using exact integer, \texttt{Fraction}, and cyclotomic arithmetic (with AST self-audits confirming zero floating-point literals, zero complex literals, and zero floating-point division operators; \nolinkurl{verify_s308_breach_quadrature.py} imports sibling helper routines from \nolinkurl{verify_merged_clean_bounds.py}).
+Table~\ref{tab:certs} lists twelve verification scripts using the Python~3.14 standard library. They check polytope areas, quadrature bounds and finite-field identities using integers, rational numbers and the cyclotomic rings $\Z[\zeta_3]$ and $\Z[\zeta_5]$.
 The two additional scripts in the supplement are \nolinkurl{verify_branch_I_grid.py} for Table~\ref{tab:char-p-bounds} and \nolinkurl{verify_k4_reflection.py} for finite instances of the inversion and moment estimates in Section~\ref{subsec:k4-breach}.
-Each of the twelve original scripts was executed in two independent interpreter runs (\texttt{normal} and \texttt{-{}-reverse}, passing \texttt{-{}-out <path>} for \nolinkurl{verify_s309_hyperbola_oracle.py}) with identical canonical verification payloads and \nolinkurl{payload_sha256} digests (excluding wall-clock timings and run-order flags; \nolinkurl{verify_s306_ab_collision_ledger.py} emits a plain-text summary):
+The scripts in the table were run in both the usual and the reverse order. Their verification data agree after removing timing and run-order fields.
 
 \begin{table}[ht]
 \centering
@@ -2253,21 +2358,7 @@ Theorem~\ref{thm:mobius-hyperbola}, Remark~\ref{rem:hyperbola-obstructions} & \n
 \end{tabular}
 \end{table}
 
-The LF-normalized SHA-256 digests of the twelve bundled Python~3.14 verification scripts in \texttt{scripts/} are:
-\begin{itemize}[itemsep=2pt,topsep=4pt]
-\item \nolinkurl{verify_merged_clean_bounds.py}:\\{\scriptsize\nolinkurl{c0258dcfc0a5443a1508d5360f22362c315551b5c1f788438da09987d7cb8f92}};
-\item \nolinkurl{verify_s300_all_odd_fq_lower_bound.py}:\\{\scriptsize\nolinkurl{08b92b1e957f7938cfb091d88eb957637c2b7e41d5e552d95a440a6fabc6b780}};
-\item \nolinkurl{verify_s302_full_asymptotic_pocket.py}:\\{\scriptsize\nolinkurl{7b7a90f086d394e671b1e50d3c1cd639310f749f080ba8ace7e1d07a3c992c7f}};
-\item \nolinkurl{verify_s304_minor_arc_and_kl3.py}:\\{\scriptsize\nolinkurl{52b9a104f9a8c380259875916b10868c4b90435914bbfdfef9b9022fa180ef68}};
-\item \nolinkurl{verify_s305_cp_dispersion.py}:\\{\scriptsize\nolinkurl{e9bd126382b603bb5fcce87db709f5527401a5ecbcc1a087d229c1bac8922eb5}};
-\item \nolinkurl{verify_s306_ab_collision_ledger.py}:\\{\scriptsize\nolinkurl{c36619eff8300f7699bc82107ea09502b9f50e0170dd7ec132d990986e482259}};
-\item \nolinkurl{verify_s307_rk_cartier.py}:\\{\scriptsize\nolinkurl{da3fd4f7d3142aa6c55846ecada3d911c678147c9b520cadadc1dc0f3543b66b}};
-\item \nolinkurl{verify_s308_breach_quadrature.py}:\\{\scriptsize\nolinkurl{7971b439d6a41f207c8c3676fe7c2332bb0c16219adf3a181d8bfeaabac663c4}};
-\item \nolinkurl{verify_s308_redteam_oracle.py}:\\{\scriptsize\nolinkurl{09509074386eafde2b634c7e6be0116b4ef79fb218814833792aa886f6bc822b}};
-\item \nolinkurl{verify_s308_scout12_master.py}:\\{\scriptsize\nolinkurl{f2a5f01aa28701277cb0bbaaad3fe3e38da0c2d2cc0e3de57ea032d8554cf996}};
-\item \nolinkurl{verify_s308_scout13_master.py}:\\{\scriptsize\nolinkurl{793041c024609e931adfbfabbb9d50b7ce8ee73b107f7d9d19f96f7d17021973}};
-\item \nolinkurl{verify_s309_hyperbola_oracle.py}:\\{\scriptsize\nolinkurl{eec019c21d81120b2069932f99ec9e9f6bdf98b164cff7e97c396efa1762aafa}}.
-\end{itemize}
+The file \nolinkurl{scripts/SHA256SUMS} in~\cite{DuShenWang2026Lean} gives the SHA-256 digests of all fourteen scripts with LF line endings.
 Finite computation certifies exact rational inequalities, LP dual witnesses, and small-degree finite-field identities; it complements rather than replaces the asymptotic analytic proofs as $n \to \infty$.
 
 \subsection{AI assistance disclosure}
@@ -2279,6 +2370,7 @@ The authors bear full responsibility for all mathematical statements, proofs, an
 
 {\sloppy
 The authors thank the \texttt{OurGoldbachProofs} team (\url{https://github.com/OurGoldbachProofs}), the Goldbach Research Platform (\url{https://www.goldbach.tech}), the mathematics community on Zhihu (\url{https://www.zhihu.com}), and all community users and contributors for open mathematical discussion, problem curation, research infrastructure, and collaborative verification support.
+We thank the reader who raised the question of the second-moment normalization in Lemma~\ref{lem:char3-syzygy} in a \href{https://github.com/429349613/fq-char3-two-point-chowla/issues/2}{public discussion}.
 }
 
 {\raggedright

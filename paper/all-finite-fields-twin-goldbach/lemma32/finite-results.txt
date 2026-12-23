@@ -1,0 +1,2 @@
+PASS 624 digit, floor and exponent cases, and all r from 4 through 5999
+PASS 59049 products with bottom modulus T cubed and a fixed top digit

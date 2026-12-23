@@ -1,0 +1,160 @@
+{
+  "source_graph": "44f6840df211effd58c79d23856048880ae9f1e628daf1d487df5b728a652d24",
+  "packages": [
+    "mathlib",
+    "plausible",
+    "LeanSearchClient",
+    "importGraph",
+    "proofwidgets",
+    "aesop",
+    "Qq",
+    "batteries",
+    "Cli"
+  ],
+  "sources": {
+    "ClosedOnto": {
+      "sha256": "528f7bf97ed377c7b041b842a255640b92efef0515533370b10bb56110427d99",
+      "local": []
+    },
+    "ClosedPrim": {
+      "sha256": "9d6356ab40077a4af4919ce7b03d2f3fc7e79ca13d54072f6445b859af731c7d",
+      "local": [
+        "ClosedOnto"
+      ]
+    },
+    "SyzygyBasis": {
+      "sha256": "abd92153359697b7c9f4b9c64aa0a4a6c6fb555f82e15988bf7a5218449c7809",
+      "local": []
+    },
+    "SyzygyKernel": {
+      "sha256": "49b94cb7b8383895362b7e8e025e1bc8cfa051ed7731cd76b98010521bf5c034",
+      "local": [
+        "SyzygyBasis"
+      ]
+    },
+    "SyzygyPairs": {
+      "sha256": "2c4bfb3b00b1982c3024a7883a1e3db1e1b1b39737d74ce132d2f748b603522b",
+      "local": [
+        "SyzygyKernel"
+      ]
+    },
+    "SyzygyMoment": {
+      "sha256": "17c0122880ee2e2004d65b1011b66d9eb502fb0fbe72ee93e988a9318ce50ffd",
+      "local": [
+        "SyzygyPairs"
+      ]
+    },
+    "SyzygyNormalization": {
+      "sha256": "4045f82b372853d5858aab75457120f4be43f59fcbff6b58f31b601c543a9a55",
+      "local": [
+        "SyzygyMoment"
+      ]
+    },
+    "ClosedPrinted": {
+      "sha256": "d2440a579b2f8698116860e26bc308abe4946c70be2f6d2e53c6d4fd83301383",
+      "local": [
+        "SyzygyNormalization"
+      ]
+    },
+    "ClosedWindow": {
+      "sha256": "c4a8a8ad4210d44b26e14ce36504a9ba76ddc164b473e29bfe45cb7b4f14a5f1",
+      "local": [
+        "ClosedPrinted",
+        "ClosedOnto"
+      ]
+    },
+    "ClosedScale": {
+      "sha256": "e586f85cd1c7f51188f2e92d592f628670f9c018331d2683820541ec8537003e",
+      "local": [
+        "ClosedWindow"
+      ]
+    },
+    "Closed32": {
+      "sha256": "13a755a0a78afce2d498bda3ff9d99e90015d49f5355ca9986d2e9480ebc7cdc",
+      "local": [
+        "ClosedScale"
+      ]
+    },
+    "ClosedGood": {
+      "sha256": "36f6152ab97b2c6e86ba9a4bed83013285d43e43e5c8d062b983685b33768be9",
+      "local": [
+        "ClosedPrim",
+        "Closed32"
+      ]
+    },
+    "ClosedBox": {
+      "sha256": "5f356ea09879be842647a121a894e8076fbe05ca8b51e3615d69513491a59adb",
+      "local": [
+        "ClosedGood"
+      ]
+    },
+    "ClosedBad": {
+      "sha256": "8429e09318fd25947d4de3353eaee70d1ea0cfc08b6dae64a13bdb5c86d531a8",
+      "local": [
+        "ClosedBox"
+      ]
+    },
+    "ClosedRare": {
+      "sha256": "248c4949e91059c50da094193c07902d7ed77fd4e499e97443dd57fbc4634da4",
+      "local": [
+        "ClosedGood"
+      ]
+    },
+    "ClosedAverage": {
+      "sha256": "63480f6258fd094db6543fabe5d1b9da04fa79dd69c25279f671bb05f5225125",
+      "local": [
+        "ClosedBad",
+        "ClosedRare"
+      ]
+    },
+    "ClosedCauchy": {
+      "sha256": "494f063b55f153c70c0fb63ba3b267351700a67aaee28b1b866514c15204e3e4",
+      "local": [
+        "ClosedAverage"
+      ]
+    },
+    "ClosedCenters": {
+      "sha256": "3d354ec85f26a30cafdea674d16559b203af39d3a3733dad19a0cdf4cdc3bde1",
+      "local": [
+        "ClosedCauchy"
+      ]
+    },
+    "ClosedSelected": {
+      "sha256": "2d2fc8b9d4e61782c754c5ec3370893ac0cc24849619a1e6cce0596b2f0ee9b3",
+      "local": [
+        "ClosedCenters"
+      ]
+    },
+    "ClosedLevel": {
+      "sha256": "980c61e6e7ce0289d804dd84eec8ca916e42e766b107ec2b0f3778fdc1b8a5be",
+      "local": [
+        "ClosedGood"
+      ]
+    },
+    "ClosedSchedule": {
+      "sha256": "ea75302065f67fb88ea992696e171e6acb50035a3000dcf9992bdf557e68829b",
+      "local": [
+        "ClosedLevel"
+      ]
+    },
+    "ClosedAsymptotic": {
+      "sha256": "b48dd30b7e4df1c7ff7c09220bd5685ebd099bde67ed91b964eddf7521e37295",
+      "local": [
+        "ClosedSelected",
+        "ClosedSchedule"
+      ]
+    },
+    "Issue2Selection": {
+      "sha256": "8c0eb28b1fdc3f272d19ea5d262f1ab44d6149167d245ebd23aede4035e8e6a6",
+      "local": [
+        "ClosedAsymptotic"
+      ]
+    },
+    "AuditLemma32": {
+      "sha256": "51aeb33bf12a2214cca37ee1db88942faea45a17db3770d488424940e5288deb",
+      "local": [
+        "Issue2Selection"
+      ]
+    }
+  }
+}

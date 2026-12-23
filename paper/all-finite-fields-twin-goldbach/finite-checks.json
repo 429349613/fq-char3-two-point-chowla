@@ -1,0 +1,170 @@
+{
+  "python": "3.14.4",
+  "paper_scripts": [
+    {
+      "script": "verify_branch_I_grid.py",
+      "exit": 0,
+      "source_sha256": "ddb2fd6caec7ebeb12e1214a4f14666ace0a63f6f31f41e9fce8a5745f841b86",
+      "payload_sha256": "a1f956b66b6b406f906660d4b9db8450d33e2048c0e50e04a4631cf69a349b8c",
+      "bounds_in_billionths": {
+        "5": [
+          309428,
+          205892
+        ],
+        "7": [
+          896905,
+          542457
+        ],
+        "11": [
+          1681747,
+          1207462
+        ],
+        "13": [
+          1938310,
+          1450272
+        ],
+        "17": [
+          2310401,
+          1813918
+        ],
+        "19": [
+          2450565,
+          1953338
+        ],
+        "23": [
+          2671843,
+          2174904
+        ]
+      },
+      "reverse_run": "not applicable"
+    },
+    {
+      "script": "verify_k4_reflection.py",
+      "exit": 0,
+      "source_sha256": "d870bfacc0f6b6a78c6799080a4331bb32e413d6113f89e06c3b822ee5cc8bea",
+      "summary": "PASS: finite identities and exponent tests only.",
+      "reverse_run": "not applicable"
+    },
+    {
+      "script": "verify_merged_clean_bounds.py",
+      "exit": 0,
+      "source_sha256": "c0258dcfc0a5443a1508d5360f22362c315551b5c1f788438da09987d7cb8f92",
+      "payload_sha256": "905bb850e467c8a0f3d7932dc33459e3d4f703dd891cdbbec45eb01caebf6a96",
+      "reverse_run": "matched"
+    },
+    {
+      "script": "verify_s300_all_odd_fq_lower_bound.py",
+      "exit": 0,
+      "source_sha256": "08b92b1e957f7938cfb091d88eb957637c2b7e41d5e552d95a440a6fabc6b780",
+      "payload_sha256": "a8f72a29988ba5982425dafe2f529b81a29a8d18e74cc2afa940adac56888e76",
+      "reverse_run": "matched"
+    },
+    {
+      "script": "verify_s302_full_asymptotic_pocket.py",
+      "exit": 0,
+      "source_sha256": "7b7a90f086d394e671b1e50d3c1cd639310f749f080ba8ace7e1d07a3c992c7f",
+      "payload_sha256": "a636870c520d3b486e7d77c6a303a3fcd298a77851c28427a5f76970daa32df0",
+      "reverse_run": "matched"
+    },
+    {
+      "script": "verify_s304_minor_arc_and_kl3.py",
+      "exit": 0,
+      "source_sha256": "52b9a104f9a8c380259875916b10868c4b90435914bbfdfef9b9022fa180ef68",
+      "payload_sha256": "d4935db353522055a1d79aff9d8fb72338b63055cb1e1e2bdaacd13212e801a7",
+      "reverse_run": "matched"
+    },
+    {
+      "script": "verify_s305_cp_dispersion.py",
+      "exit": 0,
+      "source_sha256": "e9bd126382b603bb5fcce87db709f5527401a5ecbcc1a087d229c1bac8922eb5",
+      "payload_sha256": "ad6d8c99f9d3ca2ce63ceed2d151aedaa05ff6d8ac55a88c597c6d743f50ec2e",
+      "reverse_run": "matched"
+    },
+    {
+      "script": "verify_s306_ab_collision_ledger.py",
+      "exit": 0,
+      "source_sha256": "c36619eff8300f7699bc82107ea09502b9f50e0170dd7ec132d990986e482259",
+      "summary": "CRT: [(3, (280, 8)), (5, (9468, 84))] ledger: 481 checks: 10229 failures: 0",
+      "reverse_run": "matched"
+    },
+    {
+      "script": "verify_s307_rk_cartier.py",
+      "exit": 0,
+      "source_sha256": "da3fd4f7d3142aa6c55846ecada3d911c678147c9b520cadadc1dc0f3543b66b",
+      "payload_sha256": "4a08c270dd6e47cb3012655910bedcecdaa701630185010d91027c178e8f795a",
+      "reverse_run": "matched"
+    },
+    {
+      "script": "verify_s308_breach_quadrature.py",
+      "exit": 0,
+      "source_sha256": "7971b439d6a41f207c8c3676fe7c2332bb0c16219adf3a181d8bfeaabac663c4",
+      "payload_sha256": "7b07ea0bffee46194e217d545e7bcdb431eadbb2a7d90f83d5854d017861a5b9",
+      "reverse_run": "matched"
+    },
+    {
+      "script": "verify_s308_redteam_oracle.py",
+      "exit": 0,
+      "source_sha256": "09509074386eafde2b634c7e6be0116b4ef79fb218814833792aa886f6bc822b",
+      "payload_sha256": "d5992a9abaa274ce773a1a0858a1ae22148a10758d7e66ef38bc33938aee063c",
+      "reverse_run": "matched"
+    },
+    {
+      "script": "verify_s308_scout12_master.py",
+      "exit": 0,
+      "source_sha256": "f2a5f01aa28701277cb0bbaaad3fe3e38da0c2d2cc0e3de57ea032d8554cf996",
+      "payload_sha256": "e46dcccc98b6061f17b8c206517f38b9bd40a762b4d76d52e9c53f60af6edae5",
+      "reverse_run": "matched"
+    },
+    {
+      "script": "verify_s308_scout13_master.py",
+      "exit": 0,
+      "source_sha256": "793041c024609e931adfbfabbb9d50b7ce8ee73b107f7d9d19f96f7d17021973",
+      "payload_sha256": "f4f64627418d0d3a553f49ce241b2aebb9780ac3e569148c28b64158e99dda0d",
+      "reverse_run": "matched"
+    },
+    {
+      "script": "verify_s309_hyperbola_oracle.py",
+      "exit": 0,
+      "source_sha256": "eec019c21d81120b2069932f99ec9e9f6bdf98b164cff7e97c396efa1762aafa",
+      "payload_sha256": "c707ae6d0b9cf6cbe29704acbefd4aaf3f09bde48db4562c5a09e11ae020f853",
+      "reverse_run": "matched"
+    }
+  ],
+  "main_archive": {
+    "sha256": "84ce9321e07aa0f2b26f4df4f87c77d8fd8946d7f01fa5f6eb586ae0406d94dd",
+    "passed": 17,
+    "tests": [
+      "check_even23.py",
+      "check_quintic.py",
+      "seven_model_test.py",
+      "seven_audit.py",
+      "q7mark/field_rows.py",
+      "q7mark/verify_seven.py",
+      "q7single/check_single.py",
+      "q7cartier/check_rows.py",
+      "q7cartier/verify_pair.py",
+      "q7group/check_valid.py",
+      "q7group/check7.py",
+      "q7finish/hit.py",
+      "q7finish/scale.py",
+      "p5price/geometry_check.py",
+      "p5price/verify_joint.py",
+      "sawin53/share_check.py",
+      "sawin53/verify_hybrid.py"
+    ]
+  },
+  "lemma32": [
+    "PASS 624 digit, floor and exponent cases, and all r from 4 through 5999",
+    "PASS 59049 products with bottom modulus T cubed and a fixed top digit"
+  ],
+  "shift_one_729": {
+    "degrees": [
+      1,
+      2
+    ],
+    "counts": [
+      729,
+      132678
+    ]
+  }
+}
