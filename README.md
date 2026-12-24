@@ -131,3 +131,14 @@ All scripts use pure Python 3.14 standard library (`int`, `fractions.Fraction`, 
 - **Earlier component audit.** The fourth-moment certificate adds 52 modules and 61 theorems. The fixed-ray estimate over $\mathbb{F}_5$ and its supporting results add 493 modules and 3,836 theorems. The combined import environment reports 1,106 modules and 12,966 theorems with zero non-standard axioms. See `lean/SUPPLEMENT.md` in the v3 component ZIP for the import and counting conventions.
 - **Other papers.** The shifted-prime and characteristic-three Cartier-slice manuscripts (2612.02853 and 2612.02854) have written proofs and exact finite checks. They are outside the main theorem archive.
 - **Open problems explicitly not claimed:** Exact $E(q) = 0$ on the remaining $189$ odd prime powers $q < 1087$ ($p \ge 5$, $q \ne 625$), exponential saving on the full unweighted operator norm $\|K_h\|_{\mathrm{op}}$, and exception-free shifted-prime cancellation on non-flat Cartier slices ($h_2 \ne 0$).
+
+---
+
+## Web-Wide Goldbach Literature, Open Frontiers & Obstruction Firewall (`literature/`)
+
+To position this repository (`v0.6.0`) against the broader $\mathbb{F}_q[T]$ and $\mathbb{Z}$ Goldbach research landscape without modifying any published `v0.6.0` paper, Lean archive, or SHA-256 manifest, the self-contained [`literature/`](literature/README.md) directory maintains a machine-validated survey and bibliographic hub (cutoff `2026-12-24 15:30 UTC`, **144** curated entries across arXiv, Hexagon Math, Zenodo, `goldbach.tech`, `goldbach-proofs`, and GitHub):
+
+- **Hub & Machine-Readable Catalog:** [`literature/README.md`](literature/README.md) · [`literature/index.json`](literature/index.json) (`schema`: [`index.schema.json`](literature/schema/index.schema.json)) · [`literature/bibliography.bib`](literature/bibliography.bib) (1-to-1 key parity)
+- **Surveys:** [01 State-of-the-Art Benchmarks ($\mathbb{Z}$ & $\mathbb{F}_q[T]$)](literature/surveys/01_state_of_the_art_benchmarks.md) · [02 Finite-Field Frontier 2026](literature/surveys/02_finite_field_frontier_2026.md) · [03 arXiv / Hexagon / Zenodo Synthesis](literature/surveys/03_arxiv_hexagon_zenodo_2026.md) · [04 Lean 4, `goldbach.tech` & GitHub Atlas](literature/surveys/04_formalization_desk_and_github.md)
+- **Actionable Attack Map & Pre-Flight Firewall:** [05 Open Frontiers (`OF-1`–`OF-4`) & $\mathbb{F}_q[T] \leftrightarrow \mathbb{Z}$ Transfer Dictionary](literature/surveys/05_open_frontiers_and_fq_z_bridge.md) · [06 Certified Obstructions (`FW-01`–`FW-17`), Retractions, Errata & Ledger Reconciliation](literature/surveys/06_obstructions_errata_retractions.md)
+- **Verification:** `python3 -B -I literature/scripts/validate_literature.py` (pure Python 3.10+ stdlib; validates JSON schema, BibTeX parity, relative links, zero-PII hygiene, and `v0.6.0` SHA-256 integrity).
