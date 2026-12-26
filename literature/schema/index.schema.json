@@ -1,0 +1,410 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/429349613/fq-char3-two-point-chowla/blob/main/literature/schema/index.schema.json",
+  "title": "Goldbach and Finite-Field Chowla Literature Index Schema",
+  "description": "Strict machine-readable schema for literature/index.json enforcing identifier namespace separation, epistemic tiering, frontier/firewall cross-referencing, and 1-to-1 parity with literature/bibliography.bib.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "as_of_date",
+    "repository",
+    "baseline_release",
+    "coverage_summary",
+    "entries"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Semantic version of the index schema contract."
+    },
+    "as_of_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "ISO-8601 UTC date of the literature verification cutoff."
+    },
+    "repository": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Canonical owner/name slug of the target repository."
+    },
+    "baseline_release": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Immutable repository release tag serving as the baseline."
+    },
+    "coverage_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "arxiv_candidates_swept",
+        "arxiv_verified",
+        "arxiv_pdf_statement_checked",
+        "hexagon_works_swept",
+        "hexagon_deep_fetched",
+        "zenodo_records_swept",
+        "goldbach_tech_desks",
+        "goldbach_tech_tasks",
+        "cutoff_utc"
+      ],
+      "properties": {
+        "arxiv_candidates_swept": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "arxiv_verified": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "arxiv_pdf_statement_checked": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hexagon_works_swept": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hexagon_deep_fetched": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "zenodo_records_swept": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "goldbach_tech_desks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "goldbach_tech_tasks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cutoff_utc": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 110,
+      "maxItems": 145,
+      "items": {
+        "$ref": "#/$defs/entry"
+      },
+      "description": "Curated, non-duplicate, high-signal bibliography entries sorted lexicographically by id."
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bib_key",
+        "id",
+        "id_namespace",
+        "url",
+        "aliases",
+        "authors",
+        "title",
+        "date",
+        "domain",
+        "status",
+        "epistemic_tier",
+        "verification_depth",
+        "relation_to_repo",
+        "hypotheses",
+        "summary",
+        "open_frontiers",
+        "firewall_ids",
+        "survey_refs"
+      ],
+      "properties": {
+        "bib_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]+$",
+          "description": "Unique BibTeX citation key matching literature/bibliography.bib 1-to-1."
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^(arXiv|hexagon|zenodo|doi|github|goldbach_tech):[^\\s]+$",
+          "description": "Unique canonical prefixed identifier."
+        },
+        "id_namespace": {
+          "type": "string",
+          "enum": [
+            "arXiv",
+            "hexagon",
+            "zenodo",
+            "doi",
+            "github",
+            "goldbach_tech"
+          ],
+          "description": "Identifier namespace matching the prefix before ':' in id."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[^\\s]+$",
+          "description": "Canonical HTTPS landing URL for the work."
+        },
+        "aliases": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z_]+:[^\\s]+$"
+          },
+          "description": "Cross-platform prefixed aliases (arXiv, hexagon, zenodo, doi, github, palomar, etc.)."
+        },
+        "authors": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Ordered list of authors or institutional/repository contributors."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Verbatim or canonical work title."
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+          "description": "Publication or latest verified revision date (YYYY, YYYY-MM, or YYYY-MM-DD)."
+        },
+        "domain": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "fq_char2",
+              "fq_char3",
+              "fq_odd",
+              "fq_general",
+              "z_binary",
+              "z_ternary",
+              "z_chen_almost_prime",
+              "z_exceptional_set",
+              "z_linnik_additive",
+              "z_sieve_parity",
+              "z_primes_ap",
+              "z_chowla_mobius",
+              "z_kloosterman_automorphic",
+              "z_grh_zero_density",
+              "lean_formalization",
+              "computational"
+            ]
+          },
+          "description": "Controlled-vocabulary mathematical and formalization domain tags."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "withdrawn",
+            "superseded",
+            "erratum_noted",
+            "flagged_unrefereed"
+          ],
+          "description": "Lifecycle and integrity status as of the audit cutoff."
+        },
+        "epistemic_tier": {
+          "type": "string",
+          "enum": [
+            "PR",
+            "LEAN_UNCOND",
+            "LEAN_COND",
+            "PP",
+            "PY_CERT",
+            "COMPUTATIONAL",
+            "OBSTRUCTION",
+            "WITHDRAWN"
+          ],
+          "description": "Primary verification and publication tier."
+        },
+        "verification_depth": {
+          "type": "string",
+          "enum": [
+            "statement",
+            "abstract",
+            "metadata",
+            "reproduced",
+            "lean_audited"
+          ],
+          "description": "Depth to which this entry was audited during the live literature sweep."
+        },
+        "relation_to_repo": {
+          "type": "string",
+          "enum": [
+            "in_repo_primary",
+            "in_repo_companion",
+            "sibling_repo",
+            "direct_competitor",
+            "foundational_input",
+            "external_frontier",
+            "formalization_ecosystem",
+            "obstruction_reference",
+            "retraction_firewall"
+          ],
+          "description": "Relationship of the work to 429349613/fq-char3-two-point-chowla."
+        },
+        "hypotheses": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Explicitly stated analytic, cohomological, or computational hypotheses."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Concise 1-3 sentence technical summary of main results and exact scope."
+        },
+        "open_frontiers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "OF-1",
+              "OF-2",
+              "OF-3",
+              "OF-4"
+            ]
+          },
+          "description": "Open frontier IDs in surveys/05_open_frontiers_and_fq_z_bridge.md connected to this work."
+        },
+        "firewall_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^FW-(0[1-9]|1[0-7])$"
+          },
+          "description": "Certified obstruction/firewall IDs in surveys/06_obstructions_errata_retractions.md."
+        },
+        "survey_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "surveys/01_state_of_the_art_benchmarks.md",
+              "surveys/02_finite_field_frontier_2026.md",
+              "surveys/03_arxiv_hexagon_zenodo_2026.md",
+              "surveys/04_formalization_desk_and_github.md",
+              "surveys/05_open_frontiers_and_fq_z_bridge.md",
+              "surveys/06_obstructions_errata_retractions.md"
+            ]
+          },
+          "description": "Relative survey paths inside literature/ citing or analyzing this entry."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "id_namespace": {
+                "const": "arXiv"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^arXiv:[^\\s]+$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id_namespace": {
+                "const": "hexagon"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^hexagon:[^\\s]+$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id_namespace": {
+                "const": "zenodo"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^zenodo:[^\\s]+$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id_namespace": {
+                "const": "doi"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^doi:[^\\s]+$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id_namespace": {
+                "const": "github"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^github:[^\\s]+$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id_namespace": {
+                "const": "goldbach_tech"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^goldbach_tech:[^\\s]+$"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
